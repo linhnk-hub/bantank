@@ -703,15 +703,18 @@ export class SoundManager {
       this.applyVolume();
       void this.hydrateCustomActionBuffers();
 
-      // Listen for window tab visibility
+      // Listen for window tab visibility (handles iOS 'interrupted' as well as 'suspended')
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           if (this.ctx && this.ctx.state === 'running') {
             this.ctx.suspend();
           }
         } else {
-          if (this.ctx && this.ctx.state === 'suspended' && this.isUnlocked) {
-            this.ctx.resume();
+          const ctxState = this.ctx?.state as string | undefined;
+          if (this.ctx && (ctxState === 'suspended' || ctxState === 'interrupted') && this.isUnlocked) {
+            this.ctx.resume().catch(() => {
+              // Wait for next user gesture if OS policy blocks background resume
+            });
           }
         }
       });
@@ -724,7 +727,7 @@ export class SoundManager {
   }
 
   /**
-   * Unlocks audio context on user interaction (pointerdown, keydown, touchstart).
+   * Unlocks audio context on user interaction (touchend, pointerup, click, keydown, touchstart).
    */
   public unlock(): void {
     const ctx = this.initContext();
@@ -743,7 +746,21 @@ export class SoundManager {
       }
     };
 
-    if (ctx.state === 'suspended') {
+    // Prime iOS/iPadOS Safari WebKit hardware audio session with a silent 1-sample buffer
+    try {
+      if (typeof ctx.createBuffer === 'function' && typeof ctx.createBufferSource === 'function') {
+        const silentBuffer = ctx.createBuffer(1, 1, 22050);
+        const silentSource = ctx.createBufferSource();
+        silentSource.buffer = silentBuffer;
+        silentSource.connect(ctx.destination);
+        silentSource.start(0);
+      }
+    } catch {
+      // Ignore in headless/strict environments
+    }
+
+    const ctxState = ctx.state as string;
+    if (ctxState === 'suspended' || ctxState === 'interrupted') {
       ctx.resume().then(() => {
         this.isUnlocked = true;
         if (this.settings.bgmEnabled && !this.isBgmPlaying && !this.customBgmActive) {

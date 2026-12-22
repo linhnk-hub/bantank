@@ -1699,6 +1699,8 @@ export class MusicManager {
   private staticBgmPreloadStarted: boolean = false;
   private awaitingAutoplayUnlock: boolean = false;
   private autoplayUnlockHandler: (() => void) | null = null;
+  private autoplayPrimeHandler: (() => void) | null = null;
+  private streamPlayAttemptToken: number = 0;
   private customBufferDecoder:
     | ((arrayBuffer: ArrayBuffer) => Promise<{
         duration: number;
@@ -4673,28 +4675,34 @@ export class MusicManager {
    * để tự động mở khóa AudioContext và phát nhạc nền ngay sau tương tác.
    */
   private removeAutoplayUnlockListeners(): void {
-    if (!this.autoplayUnlockHandler) {
-      this.hasPendingAutoplayUnlockListener = false;
-      return;
-    }
     const handler = this.autoplayUnlockHandler;
+    const primeHandler = this.autoplayPrimeHandler;
     if (typeof window !== 'undefined') {
-      window.removeEventListener('pointerdown', handler, true);
-      window.removeEventListener('pointerup', handler, true);
-      window.removeEventListener('touchstart', handler, true);
-      window.removeEventListener('touchend', handler, true);
-      window.removeEventListener('click', handler, true);
-      window.removeEventListener('keydown', handler, true);
+      if (primeHandler) {
+        window.removeEventListener('pointerdown', primeHandler, true);
+        window.removeEventListener('touchstart', primeHandler, true);
+      }
+      if (handler) {
+        window.removeEventListener('pointerup', handler, true);
+        window.removeEventListener('touchend', handler, true);
+        window.removeEventListener('click', handler, true);
+        window.removeEventListener('keydown', handler, true);
+      }
     }
     if (typeof document !== 'undefined') {
-      document.removeEventListener('pointerdown', handler, true);
-      document.removeEventListener('pointerup', handler, true);
-      document.removeEventListener('touchstart', handler, true);
-      document.removeEventListener('touchend', handler, true);
-      document.removeEventListener('click', handler, true);
-      document.removeEventListener('keydown', handler, true);
+      if (primeHandler) {
+        document.removeEventListener('pointerdown', primeHandler, true);
+        document.removeEventListener('touchstart', primeHandler, true);
+      }
+      if (handler) {
+        document.removeEventListener('pointerup', handler, true);
+        document.removeEventListener('touchend', handler, true);
+        document.removeEventListener('click', handler, true);
+        document.removeEventListener('keydown', handler, true);
+      }
     }
     this.autoplayUnlockHandler = null;
+    this.autoplayPrimeHandler = null;
     this.hasPendingAutoplayUnlockListener = false;
   }
 
@@ -4755,13 +4763,15 @@ export class MusicManager {
         return;
       }
 
-      // Synchronous HTMLAudioElement resume/play directly inside the user gesture handler
-      // (most reliable immediate unlock on iOS Safari, Android Chrome, and strict desktop autoplay).
+      // Synchronous HTMLAudioElement resume/play directly inside the user activation gesture handler
+      // (touchend/pointerup/click/keydown — reliable on iOS/iPadOS WebKit as well as Android/Desktop).
       if (this.currentAudioElement && this.currentAudioElement.paused) {
         const audio = this.currentAudioElement;
         const myGenId = this.playbackGenerationId;
+        const myAttemptToken = ++this.streamPlayAttemptToken;
         const shouldFadeIn = this.activeContext.mode === 'HOME';
         const targetVol = Math.max(0, Math.min(1, soundManager.getSettings().bgmVolume));
+        audio.muted = targetVol <= 0;
         audio.volume = shouldFadeIn ? Math.min(targetVol, targetVol * 0.04) : targetVol;
         this.pendingStreamPlay = true;
         const applyPostPlayVolume = () => {
@@ -4783,7 +4793,14 @@ export class MusicManager {
             applyPostPlayVolume();
             this.notify();
           }).catch(() => {
-            if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+            if (
+              this.currentAudioElement !== audio ||
+              this.playbackGenerationId !== myGenId ||
+              this.streamPlayAttemptToken !== myAttemptToken ||
+              !audio.paused
+            ) {
+              return;
+            }
             this.pendingStreamPlay = false;
             this.isPlaying = false;
             this.awaitingAutoplayUnlock = true;
@@ -4825,21 +4842,28 @@ export class MusicManager {
     }
     this.hasPendingAutoplayUnlockListener = true;
 
+    // On iOS/iPadOS WebKit, touchstart/pointerdown do NOT activate HTMLMediaElement.play().
+    // Use touchstart/pointerdown strictly to prime AudioContext, and run HTMLAudioElement.play()
+    // synchronously inside touchend/pointerup/click/keydown so there is zero Abort/NotAllowed race.
+    const handlePrimeContext = () => {
+      SoundManager.getInstance().unlock();
+    };
     const handleFirstInteraction = () => {
       this.unlockFromUserGesture();
     };
 
+    this.autoplayPrimeHandler = handlePrimeContext;
     this.autoplayUnlockHandler = handleFirstInteraction;
-    window.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('pointerdown', handlePrimeContext, { capture: true, passive: true });
+    window.addEventListener('touchstart', handlePrimeContext, { capture: true, passive: true });
     window.addEventListener('pointerup', handleFirstInteraction, { capture: true, passive: true });
-    window.addEventListener('touchstart', handleFirstInteraction, { capture: true, passive: true });
     window.addEventListener('touchend', handleFirstInteraction, { capture: true, passive: true });
     window.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
     window.addEventListener('keydown', handleFirstInteraction, { capture: true, passive: true });
     if (typeof document !== 'undefined') {
-      document.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
+      document.addEventListener('pointerdown', handlePrimeContext, { capture: true, passive: true });
+      document.addEventListener('touchstart', handlePrimeContext, { capture: true, passive: true });
       document.addEventListener('pointerup', handleFirstInteraction, { capture: true, passive: true });
-      document.addEventListener('touchstart', handleFirstInteraction, { capture: true, passive: true });
       document.addEventListener('touchend', handleFirstInteraction, { capture: true, passive: true });
       document.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
       document.addEventListener('keydown', handleFirstInteraction, { capture: true, passive: true });
@@ -5121,9 +5145,11 @@ export class MusicManager {
       const audio = new Audio(streamUrl);
       audio.preload = 'auto';
       audio.loop = this.loopConfig.loop;
+      (audio as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
       const targetVol = this.isBgmEnabledForMode(this.activeContext.mode)
         ? soundManager.getSettings().bgmVolume
         : 0;
+      audio.muted = targetVol <= 0;
       const shouldFadeIn = fadeInDurationMs > 0 && targetVol > 0;
       audio.volume = shouldFadeIn
         ? Math.max(0, Math.min(1, targetVol * 0.04))
@@ -5131,6 +5157,7 @@ export class MusicManager {
       this.currentAudioElement = audio;
       this.currentStreamUrl = streamUrl;
       this.pendingStreamPlay = true;
+      const myAttemptToken = ++this.streamPlayAttemptToken;
       let hasStartedStreamFade = false;
 
       const triggerFadeIfNeeded = () => {
@@ -5210,7 +5237,14 @@ export class MusicManager {
             this.notify();
           })
           .catch((err) => {
-            if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+            if (
+              this.currentAudioElement !== audio ||
+              this.playbackGenerationId !== myGenId ||
+              this.streamPlayAttemptToken !== myAttemptToken ||
+              !audio.paused
+            ) {
+              return;
+            }
             const errName = String((err as { name?: string } | null)?.name || '');
             this.pendingStreamPlay = false;
             this.isPlaying = false;
@@ -5324,7 +5358,8 @@ export class MusicManager {
         }
       };
 
-      const isContextSuspended = (ctx as AudioContext).state === 'suspended';
+      const ctxState = (ctx as AudioContext).state as string;
+      const isContextSuspended = ctxState === 'suspended' || ctxState === 'interrupted';
       if (isContextSuspended) {
         this.awaitingAutoplayUnlock = true;
         this.ensureAutoplayInteractionUnlock();

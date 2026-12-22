@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Gamepad2, Loader2, ShieldAlert, Wrench } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Gamepad2, Loader2, Music, ShieldAlert, Wrench } from 'lucide-react';
 import { GameLogo } from './GameLogo.tsx';
 import { LanguageSelector } from './LanguageSelector.tsx';
 import { QuickAudioToggleButton } from './QuickAudioToggleButton.tsx';
@@ -64,6 +64,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   const [isVideoBuffering, setIsVideoBuffering] = useState<boolean>(() =>
     Boolean(musicManager.getHomeVideoUrl()) && !musicManager.isHomeVideoLoaded()
   );
+  const [isAwaitingAudioUnlock, setIsAwaitingAudioUnlock] = useState<boolean>(() =>
+    musicManager.isAwaitingAutoplayUnlock() && !SoundManager.getInstance().isHomeBgmMuted()
+  );
 
   // Gate 2C Task 3: Deterministic 5.000s Home intro timeline (mount-scoped, immune to rerenders & slow video load)
   useEffect(() => {
@@ -96,6 +99,13 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   }, [maintenanceMgr]);
 
   useEffect(() => {
+    const syncAudioPrompt = () => {
+      setIsAwaitingAudioUnlock(
+        musicManager.isAwaitingAutoplayUnlock() && !SoundManager.getInstance().isHomeBgmMuted()
+      );
+    };
+    syncAudioPrompt();
+    const unsubSound = SoundManager.getInstance().subscribe(syncAudioPrompt);
     const unsubMusic = musicManager.subscribe(() => {
       const nextConfig = musicManager.getHomeVideoConfig();
       const nextUrl = musicManager.getHomeVideoUrl();
@@ -110,8 +120,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       });
       setIsHomeVideoLoading(musicManager.isHomeVideoLoading());
       setHomeVideoError(musicManager.getHomeVideoError());
+      syncAudioPrompt();
     });
-    return unsubMusic;
+    return () => {
+      unsubSound();
+      unsubMusic();
+    };
   }, [musicManager]);
 
   const tryPlayIntroVideo = () => {
@@ -234,6 +248,24 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         }`}
       />
 
+      {/* iOS/iPadOS Safari Autoplay Unlock Prompt during 0-5s intro (shown only while browser policy holds unmuted audio) */}
+      {!isIntroUiVisible && isAwaitingAudioUnlock && (
+        <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-30 pointer-events-auto">
+          <button
+            type="button"
+            data-testid="welcome-ios-audio-unlock-btn"
+            onClick={() => {
+              SoundManager.getInstance().unlock();
+              musicManager.unlockFromUserGesture();
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/92 hover:bg-[#10142b] text-[#FFB800] text-xs font-btn font-bold shadow-[0_0_14px_rgba(255,184,0,0.3)] cursor-pointer active:scale-95 touch-manipulation"
+          >
+            <Music className="w-3.5 h-3.5 text-[#FFB800] animate-pulse shrink-0" />
+            <span>{t('Chạm để bật nhạc nền', 'Tap to enable audio')}</span>
+          </button>
+        </div>
+      )}
+
       {/* Top Controls Bar: Home-only Music Toggle + Language Selector (VI | EN) */}
       <div
         data-testid="welcome-top-controls"
@@ -242,7 +274,23 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <QuickAudioToggleButton compact scope="HOME" />
+        {isAwaitingAudioUnlock ? (
+          <button
+            type="button"
+            tabIndex={isIntroUiVisible ? 0 : -1}
+            data-testid="welcome-ios-audio-unlock-btn"
+            onClick={() => {
+              SoundManager.getInstance().unlock();
+              musicManager.unlockFromUserGesture();
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/95 hover:bg-[#10142b] text-[#FFB800] text-xs font-btn font-bold shadow-[0_0_14px_rgba(255,184,0,0.3)] cursor-pointer active:scale-95 touch-manipulation"
+          >
+            <Music className="w-3.5 h-3.5 text-[#FFB800] animate-pulse shrink-0" />
+            <span>{t('Chạm để bật nhạc nền', 'Tap to enable audio')}</span>
+          </button>
+        ) : (
+          <QuickAudioToggleButton compact scope="HOME" />
+        )}
         <LanguageSelector compact />
       </div>
 

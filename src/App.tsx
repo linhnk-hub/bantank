@@ -237,23 +237,26 @@ export default function App() {
     SoundManager.getInstance().unlock();
     void SoundManager.getInstance().preloadStaticActionSfxBinaries();
     MusicManager.getInstance().preloadStaticBgmBuffers(false);
+    const primeAudioContext = () => {
+      SoundManager.getInstance().unlock();
+    };
     const unlockAudio = () => {
       SoundManager.getInstance().unlock();
       MusicManager.getInstance().unlockFromUserGesture();
     };
-    window.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+    window.addEventListener('pointerdown', primeAudioContext, { capture: true, passive: true });
+    window.addEventListener('touchstart', primeAudioContext, { capture: true, passive: true });
     window.addEventListener('pointerup', unlockAudio, { capture: true, passive: true });
     window.addEventListener('touchend', unlockAudio, { capture: true, passive: true });
     window.addEventListener('click', unlockAudio, { capture: true, passive: true });
     window.addEventListener('keydown', unlockAudio, { capture: true, passive: true });
-    window.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
     return () => {
-      window.removeEventListener('pointerdown', unlockAudio, true);
+      window.removeEventListener('pointerdown', primeAudioContext, true);
+      window.removeEventListener('touchstart', primeAudioContext, true);
       window.removeEventListener('pointerup', unlockAudio, true);
       window.removeEventListener('touchend', unlockAudio, true);
       window.removeEventListener('click', unlockAudio, true);
       window.removeEventListener('keydown', unlockAudio, true);
-      window.removeEventListener('touchstart', unlockAudio, true);
     };
   }, []);
 
