@@ -105,9 +105,11 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
           <h2 className="font-btn text-3xl font-black text-[#FF0055] mt-1 uppercase tracking-wider">
             {t('THẤT BẠI', 'GAME OVER')}
           </h2>
-          <p className="text-xs text-neutral-400 mt-1">
-            {t('Dừng chân tại Màn', 'Reached Stage')} {stageId}/{TOTAL_CAMPAIGN_STAGES}: {stageName}
-          </p>
+          {!isTrialMode && (
+            <p className="text-xs text-neutral-400 mt-1">
+              {t('Dừng chân tại Màn', 'Reached Stage')} {stageId}/{TOTAL_CAMPAIGN_STAGES}: {stageName}
+            </p>
+          )}
         </div>
 
         {/* Scores & Progression Summary (Hidden High Score XP in Trial Mode) */}

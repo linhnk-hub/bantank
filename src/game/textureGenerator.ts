@@ -20,9 +20,9 @@ export function generateTileTextures(scene: Phaser.Scene): void {
       ctx.fillRect(0, 0, 16, 16);
 
       // Brick rows: each row 4px tall (3px brick + 1px mortar)
-      const brickRed = '#c84c0c';
-      const brickLight = '#e47d33';
-      const brickDark = '#8c2800';
+      const brickRed = '#8c5a32';
+      const brickLight = '#cfa06e';
+      const brickDark = '#5c3a21';
 
       // 4 brick horizontal strips
       for (let r = 0; r < 4; r++) {
@@ -1027,9 +1027,9 @@ function drawSubTile(ctx: CanvasRenderingContext2D, srcX: number, srcY: number):
   ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, 8, 8);
 
-  const brickRed = '#c84c0c';
-  const brickLight = '#e47d33';
-  const brickDark = '#8c2800';
+  const brickRed = '#8c5a32';
+  const brickLight = '#cfa06e';
+  const brickDark = '#5c3a21';
 
   // 2 rows of bricks inside an 8px sub-tile
   for (let r = 0; r < 2; r++) {

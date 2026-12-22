@@ -22,6 +22,7 @@ import {
   tileGridToRenderPoint,
 } from '../renderConfig.ts';
 import { TankTrackAnimator } from '../tankTrackAnimator.ts';
+import { GamepadManager, type GamepadSample } from '../gamepadManager.ts';
 import { SoundManager } from '../../core/audio.ts';
 import { MusicManager } from '../../core/musicManager.ts';
 import { CoopOnlineManager } from '../../core/coopOnlineManager.ts';
@@ -44,6 +45,8 @@ const BATTLE_RENDER_DEPTH = {
   BASE_EXPLOSION: 27,
   P1_EXPLOSION: 28,
 } as const;
+
+export const BATTLE_VIEWPORT_PAD_PX = 10 as const;
 
 const LOGICAL_SHIELD_OFFSET_PX = 2;
 const LOGICAL_SHIELD_SIZE_PX = 20;
@@ -135,6 +138,9 @@ export class BattleScene extends Phaser.Scene {
   private keyP?: Phaser.Input.Keyboard.Key;
   private keyEsc?: Phaser.Input.Keyboard.Key;
   private onPauseCallback?: () => void;
+  private onResumeCallback?: () => void;
+  private gamepadManager: GamepadManager = GamepadManager.getInstance();
+  private latestGamepadSample: GamepadSample | null = null;
 
   constructor(customEngine?: GameEngine) {
     super({ key: 'BattleScene' });
@@ -168,6 +174,10 @@ export class BattleScene extends Phaser.Scene {
 
   public setPauseCallback(cb: () => void): void {
     this.onPauseCallback = cb;
+  }
+
+  public setResumeCallback(cb: () => void): void {
+    this.onResumeCallback = cb;
   }
 
   public setFpsLimit(limit: number = 60): void {
@@ -230,17 +240,25 @@ export class BattleScene extends Phaser.Scene {
       ? this.engine.getVirtualTouchInputP2()
       : this.engine.getVirtualTouchInput();
     const ext = isGuest ? { ...NEUTRAL_INPUT } : this.engine.getExternalInput();
+    const gp = this.latestGamepadSample;
     return {
-      up: Boolean(this.cursors?.up.isDown || this.wasd?.W.isDown || touch.up || ext.up),
-      down: Boolean(this.cursors?.down.isDown || this.wasd?.S.isDown || touch.down || ext.down),
-      left: Boolean(this.cursors?.left.isDown || this.wasd?.A.isDown || touch.left || ext.left),
-      right: Boolean(this.cursors?.right.isDown || this.wasd?.D.isDown || touch.right || ext.right),
+      up: Boolean(this.cursors?.up.isDown || this.wasd?.W.isDown || touch.up || ext.up || gp?.up),
+      down: Boolean(
+        this.cursors?.down.isDown || this.wasd?.S.isDown || touch.down || ext.down || gp?.down
+      ),
+      left: Boolean(
+        this.cursors?.left.isDown || this.wasd?.A.isDown || touch.left || ext.left || gp?.left
+      ),
+      right: Boolean(
+        this.cursors?.right.isDown || this.wasd?.D.isDown || touch.right || ext.right || gp?.right
+      ),
       shoot: Boolean(
         this.cursors?.space.isDown ||
           this.wasd?.SPACE.isDown ||
           this.wasd?.J.isDown ||
           touch.shoot ||
-          ext.shoot
+          ext.shoot ||
+          gp?.shoot
       ),
     };
   }
@@ -391,7 +409,11 @@ export class BattleScene extends Phaser.Scene {
     // 1. Generate fallback procedural textures (tiles, tank, bullet, enemies, ruined base, VFX)
     generateTileTextures(this);
 
-    // 2. Black background (832x832 projected render surface)
+    // 2. Arena background (832x832 projected render surface) with 10px safe viewport margin
+    // so the 80x80 tank shield rim never clips at any of the 4 outer walls.
+    this.cameras.main.setBackgroundColor('#050510');
+    this.cameras.main.setScroll(-BATTLE_VIEWPORT_PAD_PX, -BATTLE_VIEWPORT_PAD_PX);
+
     this.add
       .rectangle(
         0,
@@ -605,14 +627,25 @@ export class BattleScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
-    // Check Pause hotkeys (P or ESC) — disabled in TWO_PLAYERS_ONLINE & VS ONLINE (M7.8 Mục XIV)
+    // Poll connected Gamepad (auto-detected on PC, Tablet, and Mobile)
+    this.latestGamepadSample = this.gamepadManager.poll();
+
+    // Check Pause hotkeys (P, ESC, or Gamepad Start button) — disabled in TWO_PLAYERS_ONLINE & VS ONLINE
+    const pauseKeyTriggered =
+      (this.keyP && Phaser.Input.Keyboard.JustDown(this.keyP)) ||
+      (this.keyEsc && Phaser.Input.Keyboard.JustDown(this.keyEsc));
+    const startBtnTriggered = this.latestGamepadSample.justPressedStart;
+
     if (
       this.engine.getGameMode() !== 'TWO_PLAYERS_ONLINE' &&
       !this.engine.isVsMode() &&
-      ((this.keyP && Phaser.Input.Keyboard.JustDown(this.keyP)) ||
-        (this.keyEsc && Phaser.Input.Keyboard.JustDown(this.keyEsc)))
+      (pauseKeyTriggered || startBtnTriggered)
     ) {
-      this.onPauseCallback?.();
+      if (this.engine.getState().matchState === 'PAUSED' && startBtnTriggered) {
+        this.onResumeCallback?.();
+      } else {
+        this.onPauseCallback?.();
+      }
     }
 
     // 0. Read true unsmoothed frame delta from Phaser loop

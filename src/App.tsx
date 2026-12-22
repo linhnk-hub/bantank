@@ -2043,6 +2043,7 @@ export default function App() {
                   onStateUpdate={setGameState}
                   onFpsUpdate={setFps}
                   onPause={handlePause}
+                  onResume={handleResume}
                   canvasSizePx={layout.canvasSizePx}
                 />
 
@@ -2145,6 +2146,7 @@ export default function App() {
                 onStateUpdate={setGameState}
                 onFpsUpdate={setFps}
                 onPause={handlePause}
+                onResume={handleResume}
                 canvasSizePx={layout.canvasSizePx}
               />
 
@@ -2284,6 +2286,7 @@ export default function App() {
                       onStateUpdate={setGameState}
                       onFpsUpdate={setFps}
                       onPause={handlePause}
+                      onResume={handleResume}
                       canvasSizePx={layout.canvasSizePx}
                     />
                   </div>

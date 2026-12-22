@@ -8,7 +8,7 @@ import Phaser from 'phaser';
 import { RENDER_CONFIG } from './renderConfig.ts';
 import { ArtSystemPreloadScene } from './assetLoader.ts';
 import { StageViewerScene, type SceneTileHoverInfo } from './scenes/StageViewerScene.ts';
-import { BattleScene } from './scenes/BattleScene.ts';
+import { BattleScene, BATTLE_VIEWPORT_PAD_PX } from './scenes/BattleScene.ts';
 import { GameEngine } from '../core/gameEngine.ts';
 import { CoopOnlineManager } from '../core/coopOnlineManager.ts';
 import type { GameCoreState } from '../core/types.ts';
@@ -24,6 +24,7 @@ interface PhaserGameProps {
   onStateUpdate?: (state: GameCoreState) => void;
   onFpsUpdate?: (fps: number) => void;
   onPause?: () => void;
+  onResume?: () => void;
   canvasSizePx?: number;
   fpsLimit?: 30 | 60;
 }
@@ -37,6 +38,7 @@ export const PhaserGame: React.FC<PhaserGameProps> = ({
   onStateUpdate,
   onFpsUpdate,
   onPause,
+  onResume,
   canvasSizePx,
   fpsLimit = 60,
 }) => {
@@ -71,6 +73,9 @@ export const PhaserGame: React.FC<PhaserGameProps> = ({
       if (onPause) {
         battleScene.setPauseCallback(onPause);
       }
+      if (onResume) {
+        battleScene.setResumeCallback(onResume);
+      }
       activeScene = battleScene;
       targetSceneKey = 'BattleScene';
     }
@@ -86,11 +91,12 @@ export const PhaserGame: React.FC<PhaserGameProps> = ({
 
     const preloadScene = new ArtSystemPreloadScene(targetSceneKey);
 
+    const viewportPadPx = mode === 'battle' ? BATTLE_VIEWPORT_PAD_PX * 2 : 0;
     const config: Phaser.Types.Core.GameConfig = {
       type: isCoarseTouchDevice ? Phaser.CANVAS : Phaser.AUTO,
       parent: containerRef.current,
-      width: RENDER_CONFIG.RENDER_WORLD_WIDTH_PX,
-      height: RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX,
+      width: RENDER_CONFIG.RENDER_WORLD_WIDTH_PX + viewportPadPx,
+      height: RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX + viewportPadPx,
       backgroundColor: '#050510',
       pixelArt: true, // Crisp retro nearest-neighbor pixel rendering
       roundPixels: true,
@@ -192,16 +198,30 @@ export const PhaserGame: React.FC<PhaserGameProps> = ({
     }
   }, [fpsLimit]);
 
+  // Sync pause & resume callbacks (Battle mode)
+  useEffect(() => {
+    if (battleSceneRef.current && onPause) {
+      battleSceneRef.current.setPauseCallback(onPause);
+    }
+  }, [onPause]);
+
+  useEffect(() => {
+    if (battleSceneRef.current && onResume) {
+      battleSceneRef.current.setResumeCallback(onResume);
+    }
+  }, [onResume]);
+
   // Instantly recalculate & refresh Phaser scale on canvasSizePx or orientation update
   useEffect(() => {
     if (gameRef.current) {
+      const viewportPadPx = mode === 'battle' ? BATTLE_VIEWPORT_PAD_PX * 2 : 0;
       gameRef.current.scale.resize(
-        RENDER_CONFIG.RENDER_WORLD_WIDTH_PX,
-        RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX
+        RENDER_CONFIG.RENDER_WORLD_WIDTH_PX + viewportPadPx,
+        RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX + viewportPadPx
       );
       gameRef.current.scale.refresh();
     }
-  }, [canvasSizePx]);
+  }, [canvasSizePx, mode]);
 
   return (
     <div

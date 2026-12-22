@@ -103,6 +103,8 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
       p2Counts.POWER * SCORE_VALUES.POWER +
       p2Counts.ARMOR * SCORE_VALUES.ARMOR;
 
+  const p1Score = state.p1Stats?.score ?? state.score ?? p1StageXp;
+  const p2Score = state.p2Stats?.score ?? p2StageXp;
   const localStageXp = isOnlineGuest ? p2StageXp : p1StageXp;
   const startingLives = getStartingLivesForDifficultyAndMode(
     state.difficulty ?? 'DEFAULT',
@@ -119,37 +121,6 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
     stageElapsedSeconds: state.stageElapsedSeconds ?? 0,
     matchDurationSeconds: state.matchDurationSeconds ?? 120,
   });
-
-  const rows = [
-    {
-      label: 'Basic Tank',
-      unitXp: SCORE_VALUES.BASIC,
-      p1Count: p1Counts.BASIC,
-      p2Count: p2Counts.BASIC,
-      color: 'text-slate-100',
-    },
-    {
-      label: 'Fast Tank',
-      unitXp: SCORE_VALUES.FAST,
-      p1Count: p1Counts.FAST,
-      p2Count: p2Counts.FAST,
-      color: 'text-sky-300',
-    },
-    {
-      label: 'Power Tank',
-      unitXp: SCORE_VALUES.POWER,
-      p1Count: p1Counts.POWER,
-      p2Count: p2Counts.POWER,
-      color: 'text-emerald-300',
-    },
-    {
-      label: 'Armor Tank',
-      unitXp: SCORE_VALUES.ARMOR,
-      p1Count: p1Counts.ARMOR,
-      p2Count: p2Counts.ARMOR,
-      color: 'text-amber-500',
-    },
-  ];
 
   const hasMatchingPostStageReady = Boolean(
     postStageReady &&
@@ -187,58 +158,25 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
           </h2>
         </div>
 
-        {/* Enemy Breakdown Table */}
-        <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-3.5 sm:p-4 mb-4">
-          <div className="grid grid-cols-12 text-xs font-bold uppercase text-neutral-400 border-b border-neutral-800 pb-2 mb-2">
-            <div className="col-span-6">{t('Loại Xe Địch', 'Enemy Type')}</div>
-            <div className="col-span-3 text-right text-red-400">{t('P1 Diệt', 'P1 Kills')}</div>
-            {isTwoPlayers && (
-              <div className="col-span-3 text-right text-[#00F0FF]">
+        {/* XP Summary (Unified with GameOverModal) */}
+        <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-4 mb-5 space-y-2.5 text-xs sm:text-sm">
+          <div className="flex justify-between items-center">
+            <span className="text-neutral-400">
+              {t('XP Người chơi 1 (P1):', 'Player 1 (P1) XP:')}
+            </span>
+            <span className="font-hud font-bold text-[#FFB800]">{p1Score} XP</span>
+          </div>
+
+          {isTwoPlayers && state.p2Stats && (
+            <div className="flex justify-between items-center">
+              <span className="text-neutral-400">
                 {state.gameMode === 'TWO_PLAYERS_AI'
-                  ? t('A.I Diệt', 'A.I Kills')
-                  : t('P2 Diệt', 'P2 Kills')}
-              </div>
-            )}
-          </div>
-
-          <div className="space-y-2 text-xs sm:text-sm">
-            {rows.map((r) => (
-              <div key={r.label} className="grid grid-cols-12 items-center">
-                <div className={`col-span-6 font-semibold ${r.color}`}>
-                  {r.label}{' '}
-                  <span className="text-[11px] text-neutral-500 font-hud">({r.unitXp} XP)</span>
-                </div>
-                <div className="col-span-3 text-right font-hud">
-                  <span className="text-neutral-200">{r.p1Count}</span>
-                  <span className="text-neutral-500 text-[11px] ml-1">
-                    ({r.p1Count * r.unitXp} XP)
-                  </span>
-                </div>
-                {isTwoPlayers && (
-                  <div className="col-span-3 text-right font-hud">
-                    <span className="text-neutral-200">{r.p2Count}</span>
-                    <span className="text-neutral-500 text-[11px] ml-1">
-                      ({r.p2Count * r.unitXp} XP)
-                    </span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="border-t border-neutral-800 mt-3 pt-3 grid grid-cols-12 items-center text-xs sm:text-sm font-bold">
-            <div className="col-span-6 text-neutral-300">
-              {t('XP Tiêu Diệt Địch', 'Enemy Kill XP')}
+                  ? t('XP Đồng đội A.I (P2):', 'Ally A.I (P2) XP:')
+                  : t('XP Đồng đội Online (P2):', 'Online Co-op (P2) XP:')}
+              </span>
+              <span className="font-hud font-bold text-[#00F0FF]">{p2Score} XP</span>
             </div>
-            <div className="col-span-3 text-right font-hud text-[#FFB800]">
-              +{p1StageXp} XP
-            </div>
-            {isTwoPlayers && (
-              <div className="col-span-3 text-right font-hud text-[#00F0FF]">
-                +{p2StageXp} XP
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Achievement Bonus, Stars & Military Rank (Hidden high-score/rank persistence details in Trial Mode) */}
