@@ -4721,7 +4721,7 @@ export class MusicManager {
       return false;
     }
     if (this.currentAudioElement) {
-      return !this.currentAudioElement.paused;
+      return !this.currentAudioElement.paused && !this.currentAudioElement.muted;
     }
     return this.isPlaying;
   }
@@ -4882,6 +4882,21 @@ export class MusicManager {
     if (!homeBgmEnabled) {
       this.activeContext = { stageId: 0, mode: 'HOME' };
       this.previewTrackId = null;
+      const homeResolved = this.resolveEffectiveTrack(0, 'HOME');
+      const isKeepingMutedHomeTrack =
+        Boolean(homeResolved.trackId) &&
+        this.activeTrackId === homeResolved.trackId &&
+        !this.isPaused &&
+        (Boolean(this.currentAudioElement) ||
+          Boolean(this.currentGain && this.currentSource) ||
+          this.activeSources.size > 0);
+      if (isKeepingMutedHomeTrack) {
+        this.muteActivePlaybackInPlace();
+        this.awaitingAutoplayUnlock = false;
+        this.removeAutoplayUnlockListeners();
+        this.notify();
+        return;
+      }
       this.stopAllCustomSources();
       soundManager.stopBgm();
       this.isPlaying = false;
@@ -4993,6 +5008,24 @@ export class MusicManager {
       this.activeSources.size === 1
     ) {
       this.ensureAutoplayInteractionUnlock();
+      this.notify();
+      return;
+    }
+
+    // If the exact resolved track is currently active while BGM is muted (and not paused),
+    // keep it alive and muted in-place rather than tearing down its playback position.
+    if (
+      !bgmEnabled &&
+      !this.isPaused &&
+      resolved.trackId &&
+      this.activeTrackId === resolved.trackId &&
+      (Boolean(this.currentAudioElement) ||
+        Boolean(this.currentGain && this.currentSource) ||
+        this.activeSources.size > 0)
+    ) {
+      this.muteActivePlaybackInPlace();
+      this.awaitingAutoplayUnlock = false;
+      this.removeAutoplayUnlockListeners();
       this.notify();
       return;
     }
@@ -5403,7 +5436,7 @@ export class MusicManager {
         const fadeSec = this.loopConfig.crossfadeDurationSec;
         const fadeOutStart = now + playDuration - fadeSec;
         gainNode.gain.setValueAtTime(targetVol, fadeOutStart);
-        gainNode.gain.linearRampToValueAtTime(0.001, now + playDuration);
+        gainNode.gain.linearRampToValueAtTime(targetVol > 0 ? 0.001 : 0, now + playDuration);
 
         source.connect(gainNode);
         gainNode.connect(ctx.destination);
@@ -5504,11 +5537,41 @@ export class MusicManager {
     this.syncPlaybackWithContext(this.activeContext.stageId, this.activeContext.mode);
   }
 
+  private muteActivePlaybackInPlace(): void {
+    const soundManager = SoundManager.getInstance();
+    this.cancelStreamVolumeFadeIn();
+    if (this.currentGain && this.currentSource) {
+      const ctx = soundManager.initContext();
+      if (ctx) {
+        this.currentGain.gain.cancelScheduledValues?.(ctx.currentTime);
+        this.currentGain.gain.setValueAtTime(0, ctx.currentTime);
+      }
+    }
+    if (this.currentAudioElement) {
+      this.currentAudioElement.muted = true;
+      this.currentAudioElement.volume = 0;
+    }
+  }
+
   public onVolumeOrToggleChanged(): void {
     const soundManager = SoundManager.getInstance();
     const settings = soundManager.getSettings();
     const bgmEnabled = this.isBgmEnabledForMode(this.activeContext.mode);
     if (!bgmEnabled) {
+      // Mute active track in-place without stopping or resetting currentTime
+      // so unmuting later continues seamlessly from the ongoing playback position.
+      if (
+        !this.isPaused &&
+        (Boolean(this.currentAudioElement) ||
+          Boolean(this.currentGain && this.currentSource) ||
+          this.activeSources.size > 0)
+      ) {
+        this.muteActivePlaybackInPlace();
+        this.awaitingAutoplayUnlock = false;
+        this.removeAutoplayUnlockListeners();
+        this.notify();
+        return;
+      }
       this.stopAllCustomSources();
       soundManager.stopBgm();
       this.isPlaying = false;
@@ -5517,17 +5580,68 @@ export class MusicManager {
       this.notify();
       return;
     }
+    const targetVol = Math.max(0, Math.min(1, settings.bgmVolume));
     if (this.currentGain && this.currentSource) {
       const ctx = soundManager.initContext();
       if (ctx) {
+        const ctxState = ctx.state as string;
+        if (ctxState === 'suspended' || ctxState === 'interrupted') {
+          void ctx.resume?.().catch(() => {});
+        }
         this.currentGain.gain.cancelScheduledValues?.(ctx.currentTime);
-        this.currentGain.gain.setValueAtTime(settings.bgmVolume, ctx.currentTime);
+        this.currentGain.gain.setValueAtTime(targetVol, ctx.currentTime);
+        this.isPlaying = true;
+        this.awaitingAutoplayUnlock = false;
+        this.notify();
       }
     } else if (this.currentAudioElement) {
+      const audio = this.currentAudioElement;
       this.cancelStreamVolumeFadeIn();
-      this.currentAudioElement.volume = Math.max(0, Math.min(1, settings.bgmVolume));
+      audio.muted = targetVol <= 0;
+      audio.volume = targetVol;
+      if (audio.paused && !this.isPaused && targetVol > 0) {
+        const myGenId = this.playbackGenerationId;
+        const myAttemptToken = ++this.streamPlayAttemptToken;
+        this.pendingStreamPlay = true;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+            this.pendingStreamPlay = false;
+            this.isPlaying = true;
+            this.awaitingAutoplayUnlock = false;
+            this.removeAutoplayUnlockListeners();
+            this.notify();
+          }).catch(() => {
+            if (
+              this.currentAudioElement !== audio ||
+              this.playbackGenerationId !== myGenId ||
+              this.streamPlayAttemptToken !== myAttemptToken ||
+              !audio.paused
+            ) {
+              return;
+            }
+            this.pendingStreamPlay = false;
+            this.isPlaying = false;
+            this.awaitingAutoplayUnlock = true;
+            this.ensureAutoplayInteractionUnlock();
+            this.notify();
+          });
+        } else {
+          this.pendingStreamPlay = false;
+          this.isPlaying = true;
+          this.awaitingAutoplayUnlock = false;
+          this.notify();
+        }
+      } else {
+        this.isPlaying = !audio.paused;
+        this.notify();
+      }
     } else if (!this.isPaused) {
-      if (this.previewTrackId && this.tracks.has(this.previewTrackId)) {
+      if (this.activeSources.size > 0 && this.activeTrackId) {
+        this.isPlaying = true;
+        this.notify();
+      } else if (this.previewTrackId && this.tracks.has(this.previewTrackId)) {
         this.previewTrack(this.previewTrackId);
       } else {
         this.syncPlaybackWithContext(this.activeContext.stageId, this.activeContext.mode);
