@@ -176,7 +176,7 @@ export const VsTitleStatusLine: React.FC<{
   return (
     <div
       data-testid="vs-title-status-line"
-      className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-mono leading-tight"
+      className="flex flex-col items-center justify-center gap-0.5 text-[11px] sm:text-xs font-mono leading-tight"
     >
       <span
         className={`font-btn font-black uppercase tracking-wider ${
@@ -194,16 +194,13 @@ export const VsTitleStatusLine: React.FC<{
             : t('Hiệp chính', 'Main Round')}
       </span>
       {activeAlerts.length > 0 && (
-        <>
-          <span className="text-neutral-600">•</span>
-          <span
-            className={`font-bold ${
-              vs.anyTankInDangerZone ? 'text-[#FF0055] animate-pulse' : 'text-amber-300'
-            }`}
-          >
-            {activeAlerts.join(' • ')}
-          </span>
-        </>
+        <span
+          className={`font-bold text-[10px] sm:text-[11px] ${
+            vs.anyTankInDangerZone ? 'text-[#FF0055] animate-pulse' : 'text-amber-300'
+          }`}
+        >
+          {activeAlerts.join(' • ')}
+        </span>
       )}
     </div>
   );

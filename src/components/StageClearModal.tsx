@@ -172,9 +172,6 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
       <div className="w-full max-w-lg bg-[#0b0d1e] border-2 border-[#FFB800]/80 rounded-xl p-5 sm:p-6 shadow-2xl text-[#EAF4FF] my-auto">
         {/* Header */}
         <div className="text-center border-b border-neutral-800 pb-4 mb-4">
-          <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#FFB800]/15 text-[#FFB800] border border-[#FFB800]/40 mb-2">
-            <Trophy className="w-6 h-6" />
-          </div>
           <div className="font-hud text-xs font-bold tracking-widest uppercase text-[#FFB800]">
             {isFinalStage
               ? t(
