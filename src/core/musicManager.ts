@@ -1650,6 +1650,9 @@ export class MusicManager {
   private currentSource: AudioBufferSourceNode | null = null;
   private currentGain: GainNode | null = null;
   private currentAudioElement: HTMLAudioElement | null = null;
+  private currentStreamUrl: string | null = null;
+  private pendingStreamPlay: boolean = false;
+  private deferredStaticBgmPreloadTimer: ReturnType<typeof setTimeout> | null = null;
   private streamFadeRafId: number | null = null;
   private streamFadeTimerId: ReturnType<typeof setInterval> | null = null;
   private nextCrossfadeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -1708,7 +1711,7 @@ export class MusicManager {
   private constructor() {
     this.registerCanonicalStaticBgmTracks();
     this.loadPersistedState();
-    this.preloadStaticBgmBuffers();
+    this.preloadStaticBgmBuffers(false);
     try {
       const globalRef = globalThis as unknown as {
         __bantankMusicManagerSync?: () => void;
@@ -1753,7 +1756,7 @@ export class MusicManager {
     }
   }
 
-  public preloadStaticBgmBuffers(): void {
+  public preloadStaticBgmBuffers(forceImmediateAll: boolean = true): void {
     if (
       this.staticBgmPreloadStarted ||
       this.hasCustomCloudAdapter ||
@@ -1762,8 +1765,9 @@ export class MusicManager {
     ) {
       return;
     }
-    this.staticBgmPreloadStarted = true;
-    for (const spec of STATIC_BGM_TRACK_SPECS) {
+
+    const fetchSpecBuffer = (spec: StaticBgmTrackSpec) => {
+      if (this.rawBlobs.has(spec.id) || this.audioBuffers.has(spec.id)) return;
       void fetch(spec.runtimeUrl)
         .then(async (res) => {
           if (!res.ok) return;
@@ -1775,6 +1779,37 @@ export class MusicManager {
         .catch(() => {
           // Stream URL fallback remains available
         });
+    };
+
+    if (!forceImmediateAll) {
+      // Do not compete with initial HTMLAudioElement stream of bgm-index.mp3 + intro-bantank.mp4 on boot.
+      // Prefetch bgm-stage.mp3 gently after initial Home startup settles.
+      if (this.deferredStaticBgmPreloadTimer === null) {
+        this.deferredStaticBgmPreloadTimer = setTimeout(() => {
+          this.deferredStaticBgmPreloadTimer = null;
+          this.staticBgmPreloadStarted = true;
+          const stageSpec = STATIC_BGM_TRACK_SPECS.find((s) => s.id === STATIC_BGM_STAGE_ID);
+          if (stageSpec) fetchSpecBuffer(stageSpec);
+        }, 2500);
+      }
+      return;
+    }
+
+    if (this.deferredStaticBgmPreloadTimer !== null) {
+      clearTimeout(this.deferredStaticBgmPreloadTimer);
+      this.deferredStaticBgmPreloadTimer = null;
+    }
+    this.staticBgmPreloadStarted = true;
+    for (const spec of STATIC_BGM_TRACK_SPECS) {
+      // Avoid duplicate concurrent download if bgm-index.mp3 is currently streaming via HTMLAudioElement
+      if (
+        spec.id === STATIC_BGM_INDEX_ID &&
+        this.currentAudioElement &&
+        this.currentStreamUrl === spec.runtimeUrl
+      ) {
+        continue;
+      }
+      fetchSpecBuffer(spec);
     }
   }
 
@@ -4683,6 +4718,17 @@ export class MusicManager {
     return this.isPlaying;
   }
 
+  private isTrackStreamLoadingOrPlaying(trackId: string | null): boolean {
+    if (!trackId || !this.currentAudioElement || this.currentAudioElement.ended) {
+      return false;
+    }
+    const streamUrl = this.streamUrls.get(trackId) ?? null;
+    if (!streamUrl || this.currentStreamUrl !== streamUrl) {
+      return false;
+    }
+    return !this.currentAudioElement.paused || this.pendingStreamPlay;
+  }
+
   public unlockFromUserGesture(): void {
     try {
       const soundManager = SoundManager.getInstance();
@@ -4693,22 +4739,33 @@ export class MusicManager {
         this.removeAutoplayUnlockListeners();
         return;
       }
-      // If decoded Web Audio buffer is ready and we are currently stuck on a paused HTMLAudioElement or idle, switch cleanly
-      if (
-        this.activeTrackId &&
-        this.audioBuffers.has(this.activeTrackId) &&
-        (!this.currentSource || !this.isPlaying || this.awaitingAutoplayUnlock)
-      ) {
-        this.syncPlaybackWithContext(this.activeContext.stageId, this.activeContext.mode);
+
+      // If an HTMLAudioElement stream or WebAudio source is ALREADY actively playing (or buffering play),
+      // never stop and restart it from 0:00 on an unrelated user click.
+      const hasActiveStream =
+        Boolean(this.currentAudioElement) &&
+        !this.currentAudioElement!.ended &&
+        (!this.currentAudioElement!.paused || this.pendingStreamPlay) &&
+        this.isPlaying &&
+        !this.awaitingAutoplayUnlock;
+      const hasActiveWebAudio =
+        Boolean(this.currentSource) && this.isPlaying && !this.awaitingAutoplayUnlock;
+      if (hasActiveStream || hasActiveWebAudio) {
+        this.removeAutoplayUnlockListeners();
         return;
       }
+
+      // Synchronous HTMLAudioElement resume/play directly inside the user gesture handler
+      // (most reliable immediate unlock on iOS Safari, Android Chrome, and strict desktop autoplay).
       if (this.currentAudioElement && this.currentAudioElement.paused) {
         const audio = this.currentAudioElement;
+        const myGenId = this.playbackGenerationId;
         const shouldFadeIn = this.activeContext.mode === 'HOME';
         const targetVol = Math.max(0, Math.min(1, soundManager.getSettings().bgmVolume));
-        audio.volume = shouldFadeIn ? 0 : targetVol;
+        audio.volume = shouldFadeIn ? Math.min(targetVol, targetVol * 0.04) : targetVol;
+        this.pendingStreamPlay = true;
         const applyPostPlayVolume = () => {
-          if (this.currentAudioElement !== audio) return;
+          if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
           if (shouldFadeIn) {
             this.startStreamVolumeFadeIn(audio, HOME_BGM_FADE_IN_DURATION_MS);
           } else {
@@ -4718,17 +4775,23 @@ export class MusicManager {
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
+            if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+            this.pendingStreamPlay = false;
             this.isPlaying = true;
             this.awaitingAutoplayUnlock = false;
             this.removeAutoplayUnlockListeners();
             applyPostPlayVolume();
             this.notify();
           }).catch(() => {
+            if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+            this.pendingStreamPlay = false;
             this.isPlaying = false;
             this.awaitingAutoplayUnlock = true;
             this.ensureAutoplayInteractionUnlock();
+            this.notify();
           });
         } else {
+          this.pendingStreamPlay = false;
           this.isPlaying = true;
           this.awaitingAutoplayUnlock = false;
           this.removeAutoplayUnlockListeners();
@@ -4737,6 +4800,17 @@ export class MusicManager {
         }
         return;
       }
+
+      // If Web Audio buffer is ready and AudioContext is already running, start cleanly
+      if (
+        this.activeTrackId &&
+        this.audioBuffers.has(this.activeTrackId) &&
+        (!this.currentSource || !this.isPlaying || this.awaitingAutoplayUnlock)
+      ) {
+        this.syncPlaybackWithContext(this.activeContext.stageId, this.activeContext.mode);
+        return;
+      }
+
       if (!this.isPlaying || this.awaitingAutoplayUnlock || this.activeSources.size === 0) {
         this.syncPlaybackWithContext(this.activeContext.stageId, this.activeContext.mode);
       }
@@ -4793,17 +4867,19 @@ export class MusicManager {
       return;
     }
 
-    const isActivelyRunningAudio =
-      (this.currentAudioElement && !this.currentAudioElement.paused) ||
+    const isActivelyRunningOrLoadingAudio =
+      this.isTrackStreamLoadingOrPlaying(this.activeTrackId) ||
       (this.currentSource && soundManager.initContext()?.state === 'running');
     if (
       this.activeContext.stageId === 0 &&
       this.activeContext.mode === 'HOME' &&
-      isActivelyRunningAudio &&
+      isActivelyRunningOrLoadingAudio &&
       !this.awaitingAutoplayUnlock &&
       this.activeSources.size === 1
     ) {
-      this.isPlaying = true;
+      if (!this.pendingStreamPlay) {
+        this.isPlaying = true;
+      }
       this.awaitingAutoplayUnlock = false;
       this.notify();
       return;
@@ -4863,21 +4939,36 @@ export class MusicManager {
     const resolved = this.resolveEffectiveTrack(stageId, mode);
     const bgmEnabled = this.isBgmEnabledForMode(mode);
 
-    // If the exact resolved track is ALREADY actively playing cleanly (not paused, not awaiting unlock),
-    // avoid tearing down and recreating the element/source across async auth or screen re-renders.
-    const isAlreadyPlayingSameTrack =
+    // If the exact resolved track is ALREADY actively playing or currently buffering its initial play(),
+    // avoid tearing down and recreating the element/source across async auth or video/screen events.
+    const isAlreadyPlayingOrPendingSameTrack =
       bgmEnabled &&
       !this.isPaused &&
       !this.awaitingAutoplayUnlock &&
       resolved.trackId &&
       this.activeTrackId === resolved.trackId &&
-      this.isPlaying &&
       this.activeSources.size === 1 &&
-      ((this.currentAudioElement && !this.currentAudioElement.paused) ||
-        (this.currentSource && soundManager.initContext()?.state === 'running') ||
-        (typeof Audio === 'undefined' && typeof window === 'undefined'));
+      (this.isTrackStreamLoadingOrPlaying(resolved.trackId) ||
+        (this.isPlaying && this.currentSource && soundManager.initContext()?.state === 'running') ||
+        (this.isPlaying && typeof Audio === 'undefined' && typeof window === 'undefined'));
 
-    if (isAlreadyPlayingSameTrack) {
+    if (isAlreadyPlayingOrPendingSameTrack) {
+      this.notify();
+      return;
+    }
+
+    // If the exact stream is already loaded and simply waiting for user gesture unlock, keep it prepared!
+    if (
+      bgmEnabled &&
+      !this.isPaused &&
+      this.awaitingAutoplayUnlock &&
+      resolved.trackId &&
+      this.activeTrackId === resolved.trackId &&
+      this.currentAudioElement &&
+      this.currentStreamUrl === (this.streamUrls.get(resolved.trackId) ?? null) &&
+      this.activeSources.size === 1
+    ) {
+      this.ensureAutoplayInteractionUnlock();
       this.notify();
       return;
     }
@@ -4966,7 +5057,8 @@ export class MusicManager {
     }
 
     const startTimeMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    audio.volume = 0;
+    const initialTarget = resolveTargetVolume();
+    audio.volume = Math.max(0, Math.min(1, initialTarget * 0.04));
 
     const step = () => {
       if (this.currentAudioElement !== audio || audio.paused) {
@@ -4976,8 +5068,8 @@ export class MusicManager {
       const targetVol = resolveTargetVolume();
       const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
       const rawProgress = Math.max(0, Math.min(1, (nowMs - startTimeMs) / safeDurationMs));
-      // Smooth sine ease-in-out curve for gentle, non-abrupt musical swell
-      const easedProgress = 0.5 - 0.5 * Math.cos(Math.PI * rawProgress);
+      // Smooth sine ease-in-out curve starting gently at 4% of target so music swells softly immediately
+      const easedProgress = 0.04 + 0.96 * (0.5 - 0.5 * Math.cos(Math.PI * rawProgress));
       audio.volume = Math.max(0, Math.min(1, targetVol * easedProgress));
 
       if (rawProgress >= 1) {
@@ -4998,10 +5090,15 @@ export class MusicManager {
     }
   }
 
-  private startTrackStreamPlayback(streamUrl: string, fadeInDurationMs: number = 0): void {
+  private startTrackStreamPlayback(
+    streamUrl: string,
+    fadeInDurationMs: number = 0,
+    genId?: number
+  ): void {
     const soundManager = SoundManager.getInstance();
     soundManager.setCustomBgmActive(true);
     soundManager.stopBgm();
+    const myGenId = genId ?? this.playbackGenerationId;
 
     if (typeof Audio === 'undefined') {
       const virtualSource = {
@@ -5014,6 +5111,8 @@ export class MusicManager {
         onended: null as (() => void) | null,
       };
       this.activeSources.add(virtualSource);
+      this.currentStreamUrl = streamUrl;
+      this.pendingStreamPlay = false;
       this.isPlaying = true;
       return;
     }
@@ -5026,12 +5125,16 @@ export class MusicManager {
         ? soundManager.getSettings().bgmVolume
         : 0;
       const shouldFadeIn = fadeInDurationMs > 0 && targetVol > 0;
-      audio.volume = shouldFadeIn ? 0 : Math.max(0, Math.min(1, targetVol));
+      audio.volume = shouldFadeIn
+        ? Math.max(0, Math.min(1, targetVol * 0.04))
+        : Math.max(0, Math.min(1, targetVol));
       this.currentAudioElement = audio;
+      this.currentStreamUrl = streamUrl;
+      this.pendingStreamPlay = true;
       let hasStartedStreamFade = false;
 
       const triggerFadeIfNeeded = () => {
-        if (this.currentAudioElement !== audio) return;
+        if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
         if (shouldFadeIn && !hasStartedStreamFade) {
           hasStartedStreamFade = true;
           this.startStreamVolumeFadeIn(audio, fadeInDurationMs);
@@ -5042,6 +5145,9 @@ export class MusicManager {
         stop: () => {
           if (this.currentAudioElement === audio) {
             this.cancelStreamVolumeFadeIn();
+            this.currentAudioElement = null;
+            this.currentStreamUrl = null;
+            this.pendingStreamPlay = false;
           }
           try {
             audio.pause();
@@ -5049,14 +5155,14 @@ export class MusicManager {
           } catch {
             // ignore
           }
-          if (this.currentAudioElement === audio) {
-            this.currentAudioElement = null;
-          }
           this.activeSources.delete(handle);
         },
         disconnect: () => {
           if (this.currentAudioElement === audio) {
             this.cancelStreamVolumeFadeIn();
+            this.currentAudioElement = null;
+            this.currentStreamUrl = null;
+            this.pendingStreamPlay = false;
           }
           try {
             audio.removeAttribute('src');
@@ -5064,25 +5170,25 @@ export class MusicManager {
           } catch {
             // ignore
           }
-          if (this.currentAudioElement === audio) {
-            this.currentAudioElement = null;
-          }
           this.activeSources.delete(handle);
         },
         onended: null as ((...args: any[]) => any) | null,
       };
 
       audio.onended = () => {
+        if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
         if (!audio.loop) {
           this.activeSources.delete(handle);
-          if (this.currentAudioElement === audio) {
-            this.cancelStreamVolumeFadeIn();
-            this.currentAudioElement = null;
-          }
+          this.cancelStreamVolumeFadeIn();
+          this.currentAudioElement = null;
+          this.currentStreamUrl = null;
+          this.pendingStreamPlay = false;
         }
       };
 
       audio.onplaying = () => {
+        if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+        this.pendingStreamPlay = false;
         this.isPlaying = true;
         this.awaitingAutoplayUnlock = false;
         this.removeAutoplayUnlockListeners();
@@ -5095,19 +5201,27 @@ export class MusicManager {
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise
           .then(() => {
+            if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+            this.pendingStreamPlay = false;
             this.isPlaying = true;
             this.awaitingAutoplayUnlock = false;
             this.removeAutoplayUnlockListeners();
             triggerFadeIfNeeded();
             this.notify();
           })
-          .catch(() => {
+          .catch((err) => {
+            if (this.currentAudioElement !== audio || this.playbackGenerationId !== myGenId) return;
+            const errName = String((err as { name?: string } | null)?.name || '');
+            this.pendingStreamPlay = false;
             this.isPlaying = false;
-            this.awaitingAutoplayUnlock = true;
-            this.ensureAutoplayInteractionUnlock();
+            if (errName !== 'AbortError') {
+              this.awaitingAutoplayUnlock = true;
+              this.ensureAutoplayInteractionUnlock();
+            }
             this.notify();
           });
       } else {
+        this.pendingStreamPlay = false;
         this.isPlaying = true;
         triggerFadeIfNeeded();
       }
@@ -5145,7 +5259,7 @@ export class MusicManager {
       const effectiveStreamFadeMs = withFadeIn
         ? Math.max(fadeInDurationMs, HOME_BGM_FADE_IN_DURATION_MS)
         : fadeInDurationMs;
-      this.startTrackStreamPlayback(streamUrl, effectiveStreamFadeMs);
+      this.startTrackStreamPlayback(streamUrl, effectiveStreamFadeMs, myGenId);
       return;
     }
 
@@ -5337,6 +5451,8 @@ export class MusicManager {
     this.currentSource = null;
     this.currentGain = null;
     this.currentAudioElement = null;
+    this.currentStreamUrl = null;
+    this.pendingStreamPlay = false;
   }
 
   public pause(): void {

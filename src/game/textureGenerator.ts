@@ -1394,235 +1394,267 @@ function generateEnemyBulletTexture(scene: Phaser.Scene): void {
   canvas.refresh();
 }
 
+function drawPixelDisc(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  color: string,
+  outlineColor?: string,
+  ditherColor?: string
+): void {
+  const r2 = radius * radius;
+  const outR2 = (radius + 1) * (radius + 1);
+  for (let y = Math.floor(cy - radius - 1); y <= Math.ceil(cy + radius + 1); y++) {
+    for (let x = Math.floor(cx - radius - 1); x <= Math.ceil(cx + radius + 1); x++) {
+      const dx = x - cx;
+      const dy = y - cy;
+      const d2 = dx * dx + dy * dy;
+      if (d2 <= r2) {
+        ctx.fillStyle = ditherColor && (x + y) % 2 === 0 ? ditherColor : color;
+        ctx.fillRect(x, y, 1, 1);
+      } else if (outlineColor && d2 <= outR2) {
+        ctx.fillStyle = outlineColor;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+}
+
 function generateExplosionTextures(scene: Phaser.Scene): void {
-  // 1. Small Hit Spark (8x8) for non-lethal impact
+  // 1. Small Hit Spark (8x8) - Crisp starburst spark fallback
   if (!scene.textures.exists('hit_spark')) {
     const canvas = scene.textures.createCanvas('hit_spark', 8, 8);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 8, 8);
-      ctx.fillStyle = '#ea580c';
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(3, 0, 2, 8);
+      ctx.fillRect(0, 3, 8, 2);
+      ctx.fillStyle = '#f97316';
       ctx.fillRect(3, 1, 2, 6);
       ctx.fillRect(1, 3, 6, 2);
+      ctx.fillRect(1, 1, 1, 1);
+      ctx.fillRect(6, 1, 1, 1);
+      ctx.fillRect(1, 6, 1, 1);
+      ctx.fillRect(6, 6, 1, 1);
       ctx.fillStyle = '#fef08a';
+      ctx.fillRect(3, 2, 2, 4);
+      ctx.fillRect(2, 3, 4, 2);
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(3, 3, 2, 2);
       canvas.refresh();
     }
   }
 
-  // 2. Explosion Frame 1 (16x16) - Initial flash
+  // 2. Explosion Frame 1 (16x16) - White-hot core + starburst rays fallback
   if (!scene.textures.exists('explosion_1')) {
     const canvas = scene.textures.createCanvas('explosion_1', 16, 16);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 16, 16);
-      ctx.fillStyle = '#ea580c';
-      ctx.beginPath();
-      ctx.arc(8, 8, 5, 0, Math.PI * 2);
-      ctx.fill();
+      drawPixelDisc(ctx, 8, 8, 4.5, '#ef4444', '#1a0a04');
+      drawPixelDisc(ctx, 8, 8, 3.2, '#f59e0b');
+      drawPixelDisc(ctx, 8, 8, 1.8, '#ffffff');
       ctx.fillStyle = '#fde047';
-      ctx.beginPath();
-      ctx.arc(8, 8, 3, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillRect(7, 1, 2, 14);
+      ctx.fillRect(1, 7, 14, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(7, 6, 2, 4);
+      ctx.fillRect(6, 7, 4, 2);
       canvas.refresh();
     }
   }
 
-  // 3. Explosion Frame 2 (24x24) - Expanding fireball
+  // 3. Explosion Frame 2 (24x24) - Multi-lobe pixel fireball + armor shrapnel fallback
   if (!scene.textures.exists('explosion_2')) {
     const canvas = scene.textures.createCanvas('explosion_2', 24, 24);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 24, 24);
-      ctx.fillStyle = '#dc2626';
-      ctx.beginPath();
-      ctx.arc(12, 12, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath();
-      ctx.arc(12, 12, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath();
-      ctx.arc(12, 12, 3, 0, Math.PI * 2);
-      ctx.fill();
+      for (const [lx, ly] of [[12, 7], [12, 17], [7, 12], [17, 12], [12, 12]]) {
+        drawPixelDisc(ctx, lx, ly, 4.5, '#991b1b', '#0b0c10');
+      }
+      for (const [lx, ly] of [[12, 8], [12, 16], [8, 12], [16, 12], [12, 12]]) {
+        drawPixelDisc(ctx, lx, ly, 3.5, '#ea580c');
+      }
+      drawPixelDisc(ctx, 12, 12, 4.5, '#facc15');
+      drawPixelDisc(ctx, 12, 12, 2.5, '#ffffff');
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(3, 4, 2, 2);
+      ctx.fillRect(19, 18, 2, 2);
       canvas.refresh();
     }
   }
 
-  // 4. Explosion Frame 3 (32x32) - Maximum blast & smoke
+  // 4. Explosion Frame 3 (32x32) - Peak pixel blast + dithered soot clouds fallback
   if (!scene.textures.exists('explosion_3')) {
     const canvas = scene.textures.createCanvas('explosion_3', 32, 32);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 32, 32);
-      ctx.fillStyle = '#404040';
-      ctx.beginPath();
-      ctx.arc(16, 16, 13, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ea580c';
-      ctx.beginPath();
-      ctx.arc(16, 16, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath();
-      ctx.arc(16, 16, 5, 0, Math.PI * 2);
-      ctx.fill();
+      for (const [lx, ly] of [[16, 7], [16, 25], [7, 16], [25, 16], [10, 10], [22, 10], [10, 22], [22, 22]]) {
+        drawPixelDisc(ctx, lx, ly, 5.2, '#1f2937', '#050608', '#334155');
+      }
+      for (const [lx, ly] of [[16, 11], [16, 21], [11, 16], [21, 16], [16, 16]]) {
+        drawPixelDisc(ctx, lx, ly, 5.5, '#dc2626');
+      }
+      drawPixelDisc(ctx, 16, 16, 7, '#f97316');
+      drawPixelDisc(ctx, 16, 16, 4.5, '#fde047');
+      drawPixelDisc(ctx, 16, 16, 2.5, '#ffffff');
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(4, 6, 3, 2);
+      ctx.fillRect(25, 24, 3, 2);
       canvas.refresh();
     }
   }
 
-  // 5. Explosion Frame 4 (24x24) - Dissipating smoke
+  // 5. Explosion Frame 4 (28x28) - Dithered smoke billows + ember core fallback
   if (!scene.textures.exists('explosion_4')) {
-    const canvas = scene.textures.createCanvas('explosion_4', 24, 24);
+    const canvas = scene.textures.createCanvas('explosion_4', 28, 28);
+    if (canvas) {
+      const ctx = canvas.getContext();
+      ctx.clearRect(0, 0, 28, 28);
+      for (const [lx, ly] of [[14, 7], [9, 10], [19, 10], [9, 18], [19, 18], [14, 21], [14, 14]]) {
+        drawPixelDisc(ctx, lx, ly, 4.8, '#1e293b', '#050608', '#374151');
+      }
+      drawPixelDisc(ctx, 14, 14, 3.2, '#dc2626');
+      drawPixelDisc(ctx, 14, 14, 1.8, '#fb923c');
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(13, 13, 2, 2);
+      canvas.refresh();
+    }
+  }
+
+  // 6. Explosion Frame 5 (24x24) - Dispersing smoke puffs + cooling embers fallback
+  if (!scene.textures.exists('explosion_5')) {
+    const canvas = scene.textures.createCanvas('explosion_5', 24, 24);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 24, 24);
-      ctx.fillStyle = '#262626';
-      ctx.beginPath();
-      ctx.arc(12, 12, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#737373';
-      ctx.beginPath();
-      ctx.arc(12, 12, 4, 0, Math.PI * 2);
-      ctx.fill();
+      for (const [lx, ly] of [[12, 5], [7, 8], [17, 8], [6, 16], [18, 16], [12, 19], [12, 12]]) {
+        drawPixelDisc(ctx, lx, ly, 3.2, '#1f2937', '#050608', '#475569');
+      }
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(11, 11, 2, 2);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(12, 12, 1, 1);
       canvas.refresh();
     }
   }
 }
 
 /**
- * Creates distinct Eagle Base Explosion textures:
- * Uses radiant white, golden amber, brilliant sunburst rays and shockwave rings.
- * Completely distinct from tank explosion (orange/red).
+ * Creates distinct Eagle Base Explosion fallback textures:
+ * Crisp Neo-Retro pixel-art cyan core + imperial gold wing fragments + dark slate smoke.
  */
 export function generateEagleExplosionTextures(scene: Phaser.Scene): void {
-  // 1. Eagle Explosion Frame 1 (24x24) - Divine golden-white flash core with radiant rays
+  // 1. Eagle Explosion Frame 1 (24x24) - Cyan-white energy breach + golden wings corona
   if (!scene.textures.exists('eagle_exp_1')) {
     const canvas = scene.textures.createCanvas('eagle_exp_1', 24, 24);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 24, 24);
-      // Golden corona
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath();
-      ctx.arc(12, 12, 10, 0, Math.PI * 2);
-      ctx.fill();
-      // Brilliant sun yellow
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(12, 12, 7, 0, Math.PI * 2);
-      ctx.fill();
-      // Pure white-hot epicenter
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(12, 12, 4, 0, Math.PI * 2);
-      ctx.fill();
-      // Cross starburst rays
-      ctx.fillRect(11, 2, 2, 20);
-      ctx.fillRect(2, 11, 20, 2);
+      drawPixelDisc(ctx, 12, 12, 7, '#d97706', '#0f172a');
+      drawPixelDisc(ctx, 12, 12, 5, '#fde047');
+      drawPixelDisc(ctx, 12, 12, 3.5, '#00f0ff');
+      drawPixelDisc(ctx, 12, 12, 2, '#ffffff');
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(11, 1, 2, 22);
+      ctx.fillRect(1, 11, 22, 2);
+      ctx.fillStyle = '#00f0ff';
+      ctx.fillRect(4, 4, 2, 2);
+      ctx.fillRect(18, 4, 2, 2);
+      ctx.fillRect(4, 18, 2, 2);
+      ctx.fillRect(18, 18, 2, 2);
       canvas.refresh();
     }
   }
 
-  // 2. Eagle Explosion Frame 2 (36x36) - Expanding radiant gold blast with shockwave ring
+  // 2. Eagle Explosion Frame 2 (36x36) - Imperial gold fireball + cyan energy beams & wing fragments
   if (!scene.textures.exists('eagle_exp_2')) {
     const canvas = scene.textures.createCanvas('eagle_exp_2', 36, 36);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 36, 36);
-      // Outer radiant golden ring
-      ctx.strokeStyle = '#fef08a';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(18, 18, 16, 0, Math.PI * 2);
-      ctx.stroke();
-      // Golden explosion body
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath();
-      ctx.arc(18, 18, 13, 0, Math.PI * 2);
-      ctx.fill();
-      // Inner amber flame
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(18, 18, 9, 0, Math.PI * 2);
-      ctx.fill();
-      // White hot core
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(18, 18, 5, 0, Math.PI * 2);
-      ctx.fill();
-      // Star rays
-      ctx.fillStyle = '#fef08a';
-      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
-        const rx = 18 + Math.cos(angle) * 14;
-        const ry = 18 + Math.sin(angle) * 14;
-        ctx.fillRect(Math.round(rx) - 1, Math.round(ry) - 1, 2, 2);
+      for (const [lx, ly] of [[18, 9], [18, 27], [9, 18], [27, 18], [18, 18]]) {
+        drawPixelDisc(ctx, lx, ly, 7.5, '#991b1b', '#0b0f19');
       }
+      drawPixelDisc(ctx, 18, 18, 10, '#ea580c');
+      drawPixelDisc(ctx, 18, 18, 7, '#facc15');
+      drawPixelDisc(ctx, 18, 18, 4, '#00f0ff');
+      drawPixelDisc(ctx, 18, 18, 2.5, '#ffffff');
+      ctx.fillStyle = '#00f0ff';
+      ctx.fillRect(17, 2, 2, 9);
+      ctx.fillRect(17, 25, 2, 9);
+      ctx.fillRect(2, 17, 9, 2);
+      ctx.fillRect(25, 17, 9, 2);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(5, 6, 3, 2);
+      ctx.fillRect(28, 6, 3, 2);
       canvas.refresh();
     }
   }
 
-  // 3. Eagle Explosion Frame 3 (48x48) - Grand imperial golden nova shockwave
+  // 3. Eagle Explosion Frame 3 (48x48) - Grand imperial nova blast + slate clouds & gold debris
   if (!scene.textures.exists('eagle_exp_3')) {
     const canvas = scene.textures.createCanvas('eagle_exp_3', 48, 48);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 48, 48);
-      // Expanding golden shockwave ring
-      ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(24, 24, 22, 0, Math.PI * 2);
-      ctx.stroke();
-      // Golden smoke clouds
-      ctx.fillStyle = '#d97706';
-      ctx.beginPath();
-      ctx.arc(24, 24, 17, 0, Math.PI * 2);
-      ctx.fill();
-      // Amber inner blast
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(24, 24, 12, 0, Math.PI * 2);
-      ctx.fill();
-      // Pure white light burst
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(24, 24, 7, 0, Math.PI * 2);
-      ctx.fill();
-      // Radiant golden spark particles
-      ctx.fillStyle = '#fef08a';
-      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 6) {
-        const px = 24 + Math.cos(angle) * 20;
-        const py = 24 + Math.sin(angle) * 20;
-        ctx.fillRect(Math.round(px) - 1, Math.round(py) - 1, 3, 3);
+      for (const [lx, ly] of [[24, 10], [24, 38], [10, 24], [38, 24], [14, 14], [34, 14], [14, 34], [34, 34]]) {
+        drawPixelDisc(ctx, lx, ly, 8.5, '#0f172a', '#03050a', '#334155');
       }
+      for (const [lx, ly] of [[24, 16], [24, 32], [16, 24], [32, 24], [24, 24]]) {
+        drawPixelDisc(ctx, lx, ly, 8, '#dc2626');
+      }
+      drawPixelDisc(ctx, 24, 24, 11, '#f97316');
+      drawPixelDisc(ctx, 24, 24, 7.5, '#fde047');
+      drawPixelDisc(ctx, 24, 24, 4, '#00f0ff');
+      drawPixelDisc(ctx, 24, 24, 2.5, '#ffffff');
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(6, 9, 3, 2);
+      ctx.fillRect(39, 9, 3, 2);
+      ctx.fillRect(38, 37, 3, 2);
+      ctx.fillStyle = '#00f0ff';
+      ctx.fillRect(4, 23, 3, 2);
+      ctx.fillRect(41, 23, 3, 2);
       canvas.refresh();
     }
   }
 
-  // 4. Eagle Explosion Frame 4 (36x36) - Dissipating golden light and smoke aura
+  // 4. Eagle Explosion Frame 4 (36x36) - Dissipating slate-blue smoke billows + ember core
   if (!scene.textures.exists('eagle_exp_4')) {
     const canvas = scene.textures.createCanvas('eagle_exp_4', 36, 36);
     if (canvas) {
       const ctx = canvas.getContext();
       ctx.clearRect(0, 0, 36, 36);
-      // Fading outer ring
-      ctx.strokeStyle = '#b45309';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(18, 18, 15, 0, Math.PI * 2);
-      ctx.stroke();
-      // Dissipating amber smoke
-      ctx.fillStyle = '#78350f';
-      ctx.beginPath();
-      ctx.arc(18, 18, 11, 0, Math.PI * 2);
-      ctx.fill();
-      // Core embers
-      ctx.fillStyle = '#d97706';
-      ctx.beginPath();
-      ctx.arc(18, 18, 6, 0, Math.PI * 2);
-      ctx.fill();
+      for (const [lx, ly] of [[18, 9], [11, 13], [25, 13], [11, 23], [25, 23], [18, 27], [18, 18]]) {
+        drawPixelDisc(ctx, lx, ly, 6.2, '#0f172a', '#03050a', '#334155');
+      }
+      drawPixelDisc(ctx, 18, 18, 4.2, '#dc2626');
+      drawPixelDisc(ctx, 18, 18, 2.4, '#f59e0b');
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(17, 17, 2, 2);
+      ctx.fillStyle = '#00f0ff';
+      ctx.fillRect(28, 26, 2, 2);
+      canvas.refresh();
+    }
+  }
+
+  // 5. Eagle Explosion Frame 5 (36x36) - Dispersing dark slate puffs + residual embers
+  if (!scene.textures.exists('eagle_exp_5')) {
+    const canvas = scene.textures.createCanvas('eagle_exp_5', 36, 36);
+    if (canvas) {
+      const ctx = canvas.getContext();
+      ctx.clearRect(0, 0, 36, 36);
+      for (const [lx, ly] of [[18, 7], [10, 12], [26, 12], [9, 24], [27, 24], [18, 29], [18, 18]]) {
+        drawPixelDisc(ctx, lx, ly, 4.6, '#0f172a', '#03050a', '#334155');
+      }
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(17, 17, 2, 2);
+      ctx.fillStyle = '#00f0ff';
+      ctx.fillRect(27, 17, 2, 2);
       canvas.refresh();
     }
   }

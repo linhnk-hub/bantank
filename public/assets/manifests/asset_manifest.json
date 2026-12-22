@@ -6,8 +6,8 @@
   "logicalTilePx": 16,
   "sourceTilePx": 64,
   "quarterTilePx": 32,
-  "totalResourceGroups": 19,
-  "totalPngFiles": 83,
+  "totalResourceGroups": 22,
+  "totalPngFiles": 94,
   "coopAiSpriteMapping": {
     "mode": "TWO_PLAYERS_AI",
     "allyTankGroup": "ai-p2",
@@ -1469,6 +1469,192 @@
         0
       ],
       "layerRequirement": "Must render above GRASS in Phase 2.4"
+    },
+    {
+      "id": "hit_spark",
+      "phaserKey": "hit_spark",
+      "category": "vfx",
+      "group": "hit-spark",
+      "path": "assets/vfx/hit-spark/hit_spark.png",
+      "width": 32,
+      "height": 32,
+      "logicalWidth": 8,
+      "logicalHeight": 8,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "explosion_1",
+      "phaserKey": "explosion_1",
+      "category": "vfx",
+      "group": "tank-explosion",
+      "frame": 1,
+      "path": "assets/vfx/tank-explosion/explosion_1.png",
+      "width": 64,
+      "height": 64,
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "explosion_2",
+      "phaserKey": "explosion_2",
+      "category": "vfx",
+      "group": "tank-explosion",
+      "frame": 2,
+      "path": "assets/vfx/tank-explosion/explosion_2.png",
+      "width": 96,
+      "height": 96,
+      "logicalWidth": 24,
+      "logicalHeight": 24,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "explosion_3",
+      "phaserKey": "explosion_3",
+      "category": "vfx",
+      "group": "tank-explosion",
+      "frame": 3,
+      "path": "assets/vfx/tank-explosion/explosion_3.png",
+      "width": 128,
+      "height": 128,
+      "logicalWidth": 32,
+      "logicalHeight": 32,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "explosion_4",
+      "phaserKey": "explosion_4",
+      "category": "vfx",
+      "group": "tank-explosion",
+      "frame": 4,
+      "path": "assets/vfx/tank-explosion/explosion_4.png",
+      "width": 112,
+      "height": 112,
+      "logicalWidth": 28,
+      "logicalHeight": 28,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "explosion_5",
+      "phaserKey": "explosion_5",
+      "category": "vfx",
+      "group": "tank-explosion",
+      "frame": 5,
+      "path": "assets/vfx/tank-explosion/explosion_5.png",
+      "width": 96,
+      "height": 96,
+      "logicalWidth": 24,
+      "logicalHeight": 24,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "eagle_exp_1",
+      "phaserKey": "eagle_exp_1",
+      "category": "vfx",
+      "group": "eagle-explosion",
+      "frame": 1,
+      "path": "assets/vfx/eagle-explosion/eagle_exp_1.png",
+      "width": 96,
+      "height": 96,
+      "logicalWidth": 24,
+      "logicalHeight": 24,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "eagle_exp_2",
+      "phaserKey": "eagle_exp_2",
+      "category": "vfx",
+      "group": "eagle-explosion",
+      "frame": 2,
+      "path": "assets/vfx/eagle-explosion/eagle_exp_2.png",
+      "width": 144,
+      "height": 144,
+      "logicalWidth": 36,
+      "logicalHeight": 36,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "eagle_exp_3",
+      "phaserKey": "eagle_exp_3",
+      "category": "vfx",
+      "group": "eagle-explosion",
+      "frame": 3,
+      "path": "assets/vfx/eagle-explosion/eagle_exp_3.png",
+      "width": 192,
+      "height": 192,
+      "logicalWidth": 48,
+      "logicalHeight": 48,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "eagle_exp_4",
+      "phaserKey": "eagle_exp_4",
+      "category": "vfx",
+      "group": "eagle-explosion",
+      "frame": 4,
+      "path": "assets/vfx/eagle-explosion/eagle_exp_4.png",
+      "width": 144,
+      "height": 144,
+      "logicalWidth": 36,
+      "logicalHeight": 36,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "eagle_exp_5",
+      "phaserKey": "eagle_exp_5",
+      "category": "vfx",
+      "group": "eagle-explosion",
+      "frame": 5,
+      "path": "assets/vfx/eagle-explosion/eagle_exp_5.png",
+      "width": 144,
+      "height": 144,
+      "logicalWidth": 36,
+      "logicalHeight": 36,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
     }
   ]
 }

@@ -236,7 +236,7 @@ export default function App() {
     MaintenanceManager.getInstance().startCloudSync();
     SoundManager.getInstance().unlock();
     void SoundManager.getInstance().preloadStaticActionSfxBinaries();
-    MusicManager.getInstance().preloadStaticBgmBuffers();
+    MusicManager.getInstance().preloadStaticBgmBuffers(false);
     const unlockAudio = () => {
       SoundManager.getInstance().unlock();
       MusicManager.getInstance().unlockFromUserGesture();

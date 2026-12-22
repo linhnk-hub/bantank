@@ -84,7 +84,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   }, []);
 
   useEffect(() => {
-    musicManager.preloadStaticHomeVideoOnce();
     SoundManager.getInstance().unlock();
     musicManager.syncMenuPlayback();
   }, [musicManager]);
@@ -195,29 +194,20 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               musicManager.markHomeVideoLoaded(homeVideoUrl);
               setIsVideoBuffering(false);
               tryPlayIntroVideo();
-              if (
-                !musicManager.isBgmActivelyPlaying() &&
-                !musicManager.isAwaitingAutoplayUnlock() &&
-                !SoundManager.getInstance().isHomeBgmMuted()
-              ) {
-                musicManager.syncMenuPlayback();
-              }
+              musicManager.syncMenuPlayback();
             }}
             onCanPlay={() => {
               musicManager.markHomeVideoLoaded(homeVideoUrl);
               setIsVideoBuffering(false);
               tryPlayIntroVideo();
             }}
+            onCanPlayThrough={() => {
+              musicManager.preloadStaticHomeVideoOnce();
+            }}
             onPlaying={() => {
               musicManager.markHomeVideoLoaded(homeVideoUrl);
               setIsVideoBuffering(false);
-              if (
-                !musicManager.isBgmActivelyPlaying() &&
-                !musicManager.isAwaitingAutoplayUnlock() &&
-                !SoundManager.getInstance().isHomeBgmMuted()
-              ) {
-                musicManager.syncMenuPlayback();
-              }
+              musicManager.syncMenuPlayback();
             }}
             onTimeUpdate={(e) => {
               musicManager.setHomeVideoPlaybackTime(e.currentTarget.currentTime);

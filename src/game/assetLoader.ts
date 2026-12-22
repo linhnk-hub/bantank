@@ -8,7 +8,7 @@ import Phaser from 'phaser';
 export const ART_SYSTEM_MANIFEST_PATH = 'assets/manifests/asset_manifest.json' as const;
 export const ART_SYSTEM_MANIFEST_CACHE_KEY = 'art_system_v1_1_manifest' as const;
 export const ART_SYSTEM_PRELOAD_SCENE_KEY = 'ArtSystemPreloadScene' as const;
-export const EXPECTED_ART_SYSTEM_ASSET_COUNT = 83 as const;
+export const EXPECTED_ART_SYSTEM_ASSET_COUNT = 94 as const;
 
 export const REQUIRED_TANK_TEXTURE_PREFIXES = [
   'tank_p1',
@@ -27,6 +27,20 @@ export const REQUIRED_EAGLE_ALIASES = [
   'tile_9_center',
   'tile_eagle_center',
   'tile_eagle_ruined',
+] as const;
+
+export const REQUIRED_VFX_TEXTURE_KEYS = [
+  'hit_spark',
+  'explosion_1',
+  'explosion_2',
+  'explosion_3',
+  'explosion_4',
+  'explosion_5',
+  'eagle_exp_1',
+  'eagle_exp_2',
+  'eagle_exp_3',
+  'eagle_exp_4',
+  'eagle_exp_5',
 ] as const;
 
 export interface ArtSystemManifestAsset {
@@ -289,6 +303,13 @@ export function validateArtSystemManifest(raw: unknown): ManifestValidationResul
     );
   }
 
+  const missingVfxKeys = REQUIRED_VFX_TEXTURE_KEYS.filter((key) => !seenTextureKeys.has(key));
+  if (missingVfxKeys.length > 0) {
+    errors.push(
+      `Manifest is missing required explosion VFX texture keys (${missingVfxKeys.length}): ${missingVfxKeys.join(', ')}.`
+    );
+  }
+
   return {
     valid: errors.length === 0,
     errors,
@@ -373,7 +394,7 @@ export function registerEagleCompatibilityAliases(
 }
 
 /**
- * Loads the Art System V1.1 manifest and queues all 83 PNG assets (51 base + 32 tank Frame 1)
+ * Loads the Art System V1.1 manifest and queues all 94 PNG assets (51 base + 32 tank Frame 1 + 11 explosion VFX)
  * during Phaser's `preload()` phase.
  * Existing textures are never overwritten; duplicate keys are never queued.
  * Any missing or failed PNGs are logged clearly and seamlessly fall back to `generateTileTextures()`.

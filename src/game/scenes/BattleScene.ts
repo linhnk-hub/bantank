@@ -1138,6 +1138,13 @@ export class BattleScene extends Phaser.Scene {
             ? BATTLE_RENDER_DEPTH.P1_EXPLOSION
             : BATTLE_RENDER_DEPTH.TANK_EXPLOSION
         );
+        if (ev.type === 'P1_EXPLOSION') {
+          try {
+            this.cameras?.main?.shake?.(120, 0.0025);
+          } catch {
+            // Ignore in headless environments without a camera pipeline
+          }
+        }
         this.visualEffects.push({
           id: ev.id,
           type: ev.type,
@@ -1155,12 +1162,17 @@ export class BattleScene extends Phaser.Scene {
         exp.setOrigin(0.5, 0.5);
         exp.setDisplaySize(initialBaseExpRenderSize, initialBaseExpRenderSize);
         exp.setDepth(BATTLE_RENDER_DEPTH.BASE_EXPLOSION);
+        try {
+          this.cameras?.main?.shake?.(240, 0.0045);
+        } catch {
+          // Ignore in headless environments without a camera pipeline
+        }
         this.visualEffects.push({
           id: ev.id,
           type: ev.type,
           sprite: exp,
           elapsedMs: 0,
-          totalDurationMs: 800, // 0.8s majestic grand golden explosion
+          totalDurationMs: 800, // 0.8s majestic grand imperial explosion
         });
       }
     }
@@ -1176,17 +1188,20 @@ export class BattleScene extends Phaser.Scene {
           remainingEffects.push(eff);
           if (eff.type === 'TANK_EXPLOSION' || eff.type === 'P1_EXPLOSION') {
             const progress = eff.elapsedMs / eff.totalDurationMs;
-            let nextExpTex = 'explosion_4';
+            let nextExpTex = 'explosion_5';
             let nextLogicalExpSize = 24;
-            if (progress < 0.25) {
+            if (progress < 0.16) {
               nextExpTex = 'explosion_1';
               nextLogicalExpSize = 16;
-            } else if (progress < 0.55) {
+            } else if (progress < 0.38) {
               nextExpTex = 'explosion_2';
               nextLogicalExpSize = 24;
-            } else if (progress < 0.8) {
+            } else if (progress < 0.65) {
               nextExpTex = 'explosion_3';
               nextLogicalExpSize = 32;
+            } else if (progress < 0.84) {
+              nextExpTex = 'explosion_4';
+              nextLogicalExpSize = 28;
             }
             if (eff.sprite.texture.key !== nextExpTex) {
               const nextRenderExpSize = logicalToRenderPx(nextLogicalExpSize);
@@ -1194,19 +1209,22 @@ export class BattleScene extends Phaser.Scene {
               eff.sprite.setDisplaySize(nextRenderExpSize, nextRenderExpSize);
             }
           } else if (eff.type === 'BASE_EXPLOSION') {
-            // Distinct Eagle Base Explosion frames: radiant white, golden amber, shockwave rings
+            // Distinct Eagle Base Explosion 5-frame sequence: cyan-gold breach -> nova blast -> slate smoke
             const progress = eff.elapsedMs / eff.totalDurationMs;
-            let nextBaseTex = 'eagle_exp_4';
+            let nextBaseTex = 'eagle_exp_5';
             let nextLogicalBaseSize = 36;
-            if (progress < 0.25) {
+            if (progress < 0.16) {
               nextBaseTex = 'eagle_exp_1';
               nextLogicalBaseSize = 24;
-            } else if (progress < 0.55) {
+            } else if (progress < 0.38) {
               nextBaseTex = 'eagle_exp_2';
               nextLogicalBaseSize = 36;
-            } else if (progress < 0.8) {
+            } else if (progress < 0.65) {
               nextBaseTex = 'eagle_exp_3';
               nextLogicalBaseSize = 48;
+            } else if (progress < 0.84) {
+              nextBaseTex = 'eagle_exp_4';
+              nextLogicalBaseSize = 36;
             }
             if (eff.sprite.texture.key !== nextBaseTex) {
               const nextRenderBaseSize = logicalToRenderPx(nextLogicalBaseSize);
