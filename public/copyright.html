@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Bản kiểm toán bản quyền và giấy phép tài sản của trò chơi Bắn Tank Online – Đánh giá nguồn gốc hình ảnh, âm thanh, bản đồ, thư viện mã nguồn mở và rủi ro pháp lý."
+    />
+    <meta name="robots" content="index, follow" />
+    <title>Kiểm toán Bản quyền &amp; Giấy phép Tài sản – Bắn Tank Online</title>
+    <link rel="canonical" href="https://bantank.online/copyright.html" />
+    <link rel="icon" type="image/png" href="/logo-bantank.png" />
+    <link rel="apple-touch-icon" href="/logo-bantank.png" />
+    <meta property="og:title" content="Kiểm toán Bản quyền & Giấy phép Tài sản – Bắn Tank Online" />
+    <meta
+      property="og:description"
+      content="Báo cáo kiểm toán bản quyền và giấy phép tài sản M7.6 của Bắn Tank Online đối chiếu Luật Sở hữu trí tuệ 160/2026/VBHN-LQ-VPQH và Nghị định 134/2026/NĐ-CP."
+    />
+    <meta property="og:url" content="https://bantank.online/copyright.html" />
+    <meta property="og:site_name" content="Bắn Tank Online" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://bantank.online/logo-bantank.png" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Tektur', 'system-ui', 'sans-serif'],
+              mono: ['Tektur', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --crt-dark: #050510;
+        --neon-amber: #FFB800;
+        --laser-cyan: #00F0FF;
+        --alert-red: #FF0055;
+        --steel-gray: #687386;
+        --crt-white: #EAF4FF;
+      }
+      html,
+      body,
+      button,
+      input {
+        font-family: "Tektur", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0;
+        background-color: #050510;
+        color: #EAF4FF;
+      }
+      .font-pixel,
+      .font-hud,
+      .font-btn {
+        font-family: "Tektur", system-ui, sans-serif;
+      }
+      .neo-retro-crt::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0) 2px,
+          rgba(0, 240, 255, 0.025) 3px,
+          rgba(0, 0, 0, 0.14) 4px
+        );
+        opacity: 0.45;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body class="neo-retro-crt min-h-[100dvh] w-full bg-[#050510] text-[#EAF4FF] selection:bg-[#FFB800] selection:text-[#050510] overflow-x-hidden flex flex-col justify-start">
+    <!-- =====================================================================
+         THANH ĐIỀU HƯỚNG ĐẦU TRANG (ĐỒNG BỘ VỚI LANDING PAGE & POLICY PAGE)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800/80 pt-[env(safe-area-inset-top)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <!-- Thương hiệu & Logo -->
+        <a
+          href="/"
+          class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl"
+          aria-label="Trang chủ Bắn Tank Online"
+        >
+          <img
+            src="/logo-bantank.png"
+            onerror="this.style.display='none'"
+            alt="Logo Bắn Tank Online"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain border border-amber-500/40 bg-neutral-900 p-1 shadow-md group-hover:border-amber-400 transition-colors"
+          />
+          <div class="flex flex-col">
+            <span class="text-base sm:text-lg font-black uppercase tracking-wider text-white group-hover:text-amber-400 transition-colors">
+              Bắn Tank Online
+            </span>
+            <span class="text-[11px] text-neutral-400 font-medium hidden sm:inline">
+              CHIẾN TRƯỜNG HUYỀN THOẠI
+            </span>
+          </div>
+        </a>
+
+        <!-- Liên kết điều hướng trên Desktop -->
+        <nav
+          id="desktop-nav"
+          class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-semibold text-neutral-300"
+          aria-label="Điều hướng chính"
+        >
+          <a href="/landing.html#gioi-thieu" class="text-neutral-300 hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent">Giới thiệu</a>
+          <a href="/landing.html#tinh-nang" class="text-neutral-300 hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent">Tính năng</a>
+          <a href="/landing.html#che-do-choi" class="text-neutral-300 hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent">Chế độ chơi</a>
+          <a href="/landing.html#huong-dan" class="text-neutral-300 hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent">Hướng dẫn</a>
+          <a href="/privacy.html" class="text-neutral-300 hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent">Quyền riêng tư</a>
+          <a
+            href="/copyright.html"
+            aria-current="page"
+            class="text-amber-400 font-bold border-b-2 border-amber-400 py-1"
+          >
+            Bản quyền &amp; Kiểm toán
+          </a>
+        </nav>
+
+        <!-- Cụm nút hành động bên phải -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <!-- Bộ chuyển ngôn ngữ VI | EN -->
+          <div
+            class="inline-flex h-8 items-center rounded border border-[#687386]/60 bg-[#0b0d1e] p-0.5 font-btn text-xs font-bold tracking-wider"
+            role="group"
+            aria-label="Language selector"
+          >
+            <button
+              type="button"
+              data-lang-switch="vi"
+              class="lang-btn h-full inline-flex items-center justify-center px-2 rounded-sm transition-colors bg-[#FFB800] text-[#050510] font-black"
+            >
+              VI
+            </button>
+            <span class="px-0.5 text-[#687386] select-none">|</span>
+            <button
+              type="button"
+              data-lang-switch="en"
+              class="lang-btn h-full inline-flex items-center justify-center px-2 rounded-sm transition-colors text-[#EAF4FF]/75 hover:text-[#00F0FF]"
+            >
+              EN
+            </button>
+          </div>
+        </div>
+
+        <!-- Nút mở menu trên Mobile -->
+        <div class="flex items-center gap-1.5 sm:hidden">
+          <div
+            class="inline-flex h-8 items-center rounded border border-[#687386]/60 bg-[#0b0d1e] p-0.5 font-btn text-[11px] font-bold"
+            role="group"
+            aria-label="Language selector mobile"
+          >
+            <button
+              type="button"
+              data-lang-switch="vi"
+              class="lang-btn h-full inline-flex items-center justify-center px-1.5 rounded-sm transition-colors bg-[#FFB800] text-[#050510] font-black"
+            >
+              VI
+            </button>
+            <span class="text-[#687386] select-none">|</span>
+            <button
+              type="button"
+              data-lang-switch="en"
+              class="lang-btn h-full inline-flex items-center justify-center px-1.5 rounded-sm transition-colors text-[#EAF4FF]/75 hover:text-[#00F0FF]"
+            >
+              EN
+            </button>
+          </div>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="h-8 w-8 inline-flex items-center justify-center rounded bg-[#0b0d1e] border border-[#687386]/50 text-[#EAF4FF] hover:text-[#FFB800]"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+          >
+            <svg id="icon-menu-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+            <svg id="icon-menu-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu điều hướng thu gọn trên Mobile -->
+      <nav
+        id="mobile-menu-panel"
+        class="hidden md:hidden bg-neutral-900/95 border-b border-neutral-800 px-4 pt-3 pb-4 space-y-2"
+        aria-label="Menu di động"
+      >
+        <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+          <a
+            href="/landing.html#gioi-thieu"
+            class="mobile-nav-link px-3 py-2 rounded-lg bg-neutral-950/70 border border-neutral-800 text-neutral-200 hover:border-amber-500/40 hover:text-amber-400 transition-colors"
+          >
+            <span class="inline-block pb-0.5 border-b-2 border-transparent">Giới thiệu</span>
+          </a>
+          <a
+            href="/landing.html#tinh-nang"
+            class="mobile-nav-link px-3 py-2 rounded-lg bg-neutral-950/70 border border-neutral-800 text-neutral-200 hover:border-amber-500/40 hover:text-amber-400 transition-colors"
+          >
+            <span class="inline-block pb-0.5 border-b-2 border-transparent">Tính năng</span>
+          </a>
+          <a
+            href="/landing.html#che-do-choi"
+            class="mobile-nav-link px-3 py-2 rounded-lg bg-neutral-950/70 border border-neutral-800 text-neutral-200 hover:border-amber-500/40 hover:text-amber-400 transition-colors"
+          >
+            <span class="inline-block pb-0.5 border-b-2 border-transparent">Chế độ chơi</span>
+          </a>
+          <a
+            href="/landing.html#huong-dan"
+            class="mobile-nav-link px-3 py-2 rounded-lg bg-neutral-950/70 border border-neutral-800 text-neutral-200 hover:border-amber-500/40 hover:text-amber-400 transition-colors"
+          >
+            <span class="inline-block pb-0.5 border-b-2 border-transparent">Hướng dẫn</span>
+          </a>
+          <a
+            href="/privacy.html"
+            class="mobile-nav-link px-3 py-2 rounded-lg bg-neutral-950/70 border border-neutral-800 text-neutral-200 hover:border-amber-500/40 hover:text-amber-400 transition-colors"
+          >
+            <span class="inline-block pb-0.5 border-b-2 border-transparent">Quyền riêng tư</span>
+          </a>
+          <a
+            href="/copyright.html"
+            aria-current="page"
+            class="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-400 text-amber-400 font-bold text-center transition-colors"
+          >
+            <span class="inline-block pb-0.5 border-b-2 border-amber-400">Bản quyền &amp; Kiểm toán</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =====================================================================
+         NỘI DUNG CHÍNH: BẢN KIỂM TOÁN BẢN QUYỀN & GIẤY PHÉP TÀI SẢN
+    ====================================================================== -->
+    <main id="top" class="flex-1 relative">
+      <!-- Ánh sáng nền đồng bộ với Hero của Landing Page & Policy Page -->
+      <div
+        class="absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_75%_60%_at_50%_-10%,rgba(245,158,11,0.15),rgba(10,10,10,0))] pointer-events-none"
+      ></div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10 space-y-6">
+        <!-- Phần mở đầu tiêu đề trang -->
+        <div class="space-y-4 pb-4 border-b border-neutral-800/90">
+          <div class="text-xs uppercase tracking-[0.2em] text-cyan-300/80 font-bold">
+            Read-Only Full Source &amp; Asset Audit • M7.6
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-tight">
+            Bản kiểm toán <span class="text-amber-400">Bản quyền &amp; Giấy phép</span> Tài sản
+          </h1>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-neutral-400">
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300 font-medium">
+              Ngày kiểm toán: 21/12/2026
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300 font-medium">
+              Phạm vi: 143 tệp public/ &amp; 303 gói npm
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-rose-950/60 border border-rose-500/50 text-rose-300 font-bold">
+              Kết luận: NOT CLEARED – DO NOT OPEN DONATE
+            </span>
+          </div>
+        </div>
+
+        <!-- Khung giới thiệu tổng quan & chỉ số kiểm toán -->
+        <section class="rounded-2xl bg-neutral-900/90 border border-amber-500/40 p-6 sm:p-7 space-y-5 shadow-xl">
+          <div class="space-y-2.5">
+            <p class="text-sm sm:text-base text-neutral-200 leading-relaxed">
+              Tài liệu này ghi nhận kết quả kiểm toán toàn bộ mã nguồn và tài sản thực tế của trò chơi <strong class="text-white">Bắn Tank Online</strong> (phát hành trực tuyến tại <a href="https://bantank.online/" class="text-amber-400 hover:underline">bantank.online</a>) trước khi công khai rộng rãi và mở cổng <strong class="text-white">Donate tự nguyện</strong>.
+            </p>
+            <p class="text-sm text-neutral-300 leading-relaxed">
+              Cuộc kiểm toán được thực hiện theo nguyên tắc <strong class="text-cyan-300">Read-Only</strong> (không chỉnh sửa, không xóa tài sản hay bản đồ Stage 1–10), đối chiếu bằng chứng kỹ thuật thực tế gồm mã băm <strong class="text-white">SHA-256</strong>, kích thước pixel, luồng âm thanh/video (<code class="text-amber-300">ffprobe</code>), siêu dữ liệu XMP/ID3, mã nguồn sử dụng và hệ thống pháp luật Việt Nam có hiệu lực.
+            </p>
+          </div>
+
+          <!-- Chỉ số tổng quan 4 ô -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3.5">
+              <div class="text-[11px] uppercase tracking-wider text-neutral-400">Tổng tài sản public/</div>
+              <div class="text-2xl font-black text-white tabular-nums mt-1">143 tệp</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">122 PNG · 9 MP3 · 1 MP4 · 11 khác</div>
+            </div>
+            <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3.5">
+              <div class="text-[11px] uppercase tracking-wider text-neutral-400">Gói npm (node_modules)</div>
+              <div class="text-2xl font-black text-cyan-300 tabular-nums mt-1">303 gói</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">MIT/Apache/BSD/ISC/MPL-2.0</div>
+            </div>
+            <div class="rounded-xl bg-neutral-950/80 border border-amber-500/30 p-3.5">
+              <div class="text-[11px] uppercase tracking-wider text-neutral-400">Thiếu chứng cứ nguồn</div>
+              <div class="text-2xl font-black text-amber-400 tabular-nums mt-1">100 tệp</div>
+              <div class="text-[11px] text-neutral-400 mt-0.5">83 sprite + 11 ava + 5 UI + 1 JSON</div>
+            </div>
+            <div class="rounded-xl bg-rose-950/40 border border-rose-500/40 p-3.5">
+              <div class="text-[11px] uppercase tracking-wider text-rose-300">Blocker mở Donate</div>
+              <div class="text-2xl font-black text-rose-400 tabular-nums mt-1">13 tài sản</div>
+              <div class="text-[11px] text-rose-200/80 mt-0.5">9 MP3 + 1 MP4 + 3 Avatar rủi ro cao</div>
+            </div>
+          </div>
+
+          <!-- Điều hướng nhanh mục lục -->
+          <div class="pt-2 border-t border-neutral-800/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2.5">Mục lục báo cáo kiểm toán</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+              <a href="#sec-01" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">01. Căn cứ pháp lý</a>
+              <a href="#sec-02" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">02. Kiểm kê 143 tệp</a>
+              <a href="#sec-03" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">03. Sổ đăng ký giấy phép</a>
+              <a href="#sec-04" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">04. Thẩm định AI Điều 5a</a>
+              <a href="#sec-05" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">05. Kiểm toán âm thanh</a>
+              <a href="#sec-06" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">06. Đối chiếu bản đồ</a>
+              <a href="#sec-07" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">07. Thư viện &amp; liên kết</a>
+              <a href="#sec-08" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">08. Tổng hợp rủi ro</a>
+              <a href="#sec-09" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">09. Hành động bắt buộc</a>
+              <a href="#sec-10" class="px-2.5 py-1.5 rounded-lg bg-neutral-950/70 border border-neutral-800 hover:border-amber-500/50 hover:text-amber-300 transition-colors truncate">10. Kết luận &amp; liên hệ</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mục 01 -->
+        <article id="sec-01" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              01
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              Căn cứ pháp lý đối chiếu (Pháp luật Việt Nam hiện hành)
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+            Mọi kết luận trong báo cáo được đối chiếu trực tiếp với hệ thống văn bản pháp luật Sở hữu trí tuệ của Việt Nam có hiệu lực tại thời điểm kiểm toán:
+          </p>
+          <ul class="space-y-2.5 text-sm text-neutral-300 leading-relaxed pl-1">
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-400 font-bold mt-0.5">•</span>
+              <span>
+                <strong class="text-white">Luật Sở hữu trí tuệ theo Văn bản hợp nhất 160/2026/VBHN-LQ-VPQH</strong> và <strong class="text-white">Luật 131/2025/QH15</strong> sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ (có hiệu lực từ 01/04/2026).
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-400 font-bold mt-0.5">•</span>
+              <span>
+                <strong class="text-white">Nghị định 17/2023/NĐ-CP</strong> và <strong class="text-white">Nghị định 134/2026/NĐ-CP</strong> sửa đổi, bổ sung một số điều quy định chi tiết thi hành Luật SHTT về quyền tác giả, quyền liên quan.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-400 font-bold mt-0.5">•</span>
+              <span>
+                <strong class="text-white">Điều 6, 14, 15, 17, 19, 20, 25, 28 Luật SHTT:</strong> xác định căn cứ phát sinh quyền tác giả, các loại hình tác phẩm được bảo hộ (tác phẩm tạo hình, âm nhạc, điện ảnh/video, chương trình máy tính), các đối tượng không bảo hộ (ý tưởng, nguyên lý, quy luật), quyền nhân thân, quyền tài sản (sao chép, làm tác phẩm phái sinh, truyền đạt đến công chúng qua mạng) và hành vi xâm phạm.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-400 font-bold mt-0.5">•</span>
+              <span>
+                <strong class="text-white">Điều 29, 30, 31, 35 Luật SHTT:</strong> bảo hộ quyền liên quan của người biểu diễn và nhà sản xuất bản ghi âm, ghi hình đối với các tệp nhạc nền và hiệu ứng âm thanh ghi sẵn.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-400 font-bold mt-0.5">•</span>
+              <span>
+                <strong class="text-cyan-300">Điều 5a Nghị định 17/2023/NĐ-CP (bổ sung bởi Nghị định 134/2026/NĐ-CP):</strong> quy định điều kiện bảo hộ và tính hợp pháp đối với sản phẩm có sử dụng AI — đòi hỏi con người phải đóng góp đáng kể và mang tính quyết định, chịu trách nhiệm về tính hợp pháp của tác phẩm, không xâm phạm quyền đối với dữ liệu đầu vào và lưu giữ được bằng chứng về prompt, lựa chọn, chỉnh sửa, sắp xếp.
+              </span>
+            </li>
+          </ul>
+          <div class="p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            <strong class="text-amber-300">Lưu ý về mô hình Donate tự nguyện:</strong> Dù không quy đổi Xu, vật phẩm hay quyền lợi trong game, việc công khai trò chơi trên miền công cộng (<code class="text-cyan-300">bantank.online</code>) kết hợp tiếp nhận tài trợ tài chính vẫn thuộc phạm vi điều chỉnh của quyền sao chép và quyền truyền đạt tác phẩm, bản ghi âm đến công chúng theo Điều 20 và Điều 30 Luật SHTT. Các ngoại lệ giới hạn quyền tại Điều 25 không bao trùm việc sử dụng toàn bộ bản nhạc, video hoặc hiệu ứng âm thanh không rõ giấy phép.
+          </div>
+        </article>
+
+        <!-- Mục 02 -->
+        <article id="sec-02" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                02
+              </span>
+              <h2 class="text-lg sm:text-xl font-bold text-white">
+                ASSET_INVENTORY — Kiểm kê toàn bộ 143 tài sản thực tế
+              </h2>
+            </div>
+            <span id="asset-count-badge" class="text-xs font-mono px-2.5 py-1 rounded-md bg-neutral-950 border border-neutral-700 text-cyan-300 tabular-nums">
+              Hiển thị 143 / 143 tệp
+            </span>
+          </div>
+
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            Bảng kiểm kê đầy đủ từng tệp trong <code class="text-amber-300">public/</code> (gồm thông số định dạng, kích thước, dung lượng byte, mã băm <strong class="text-white">SHA-256</strong> chính xác, vị trí sử dụng trong mã nguồn, chứng cứ nguồn gốc, mức độ rủi ro và trạng thái kiểm toán). Không tìm thấy ảnh/âm thanh nhúng Base64 hoặc data URI ẩn trong <code class="text-amber-300">src/</code>.
+          </p>
+
+          <!-- Bộ lọc tương tác -->
+          <div class="space-y-3 p-4 rounded-xl bg-neutral-950/80 border border-neutral-800">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="flex-1">
+                <label for="asset-search" class="sr-only">Tìm theo đường dẫn, nhóm hoặc SHA-256</label>
+                <input
+                  id="asset-search"
+                  type="search"
+                  placeholder="Tìm theo đường dẫn tệp, mã SHA-256 hoặc từ khóa (vd: bgm, ava05, p1, brick)..."
+                  class="w-full px-3.5 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-400"
+                />
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="asset-risk-filter" class="sr-only">Lọc theo trạng thái rủi ro</label>
+                <select
+                  id="asset-risk-filter"
+                  class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs sm:text-sm text-neutral-200 focus:outline-none focus:border-amber-400"
+                >
+                  <option value="ALL">Tất cả trạng thái</option>
+                  <option value="BLOCKER">BLOCKER / Cao</option>
+                  <option value="NEEDS_EVIDENCE">Cần hồ sơ / Giấy phép</option>
+                  <option value="CLEARED">Đạt / Nội bộ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Lọc theo nhóm tài sản">
+              <button type="button" data-cat-filter="ALL" class="cat-filter-btn px-3 py-1.5 rounded-md text-xs font-bold bg-amber-500 text-neutral-950 transition-colors">
+                Tất cả (143)
+              </button>
+              <button type="button" data-cat-filter="UI_VIDEO" class="cat-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-amber-500/40 transition-colors">
+                UI, Video &amp; HTML (9)
+              </button>
+              <button type="button" data-cat-filter="AVATAR" class="cat-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-amber-500/40 transition-colors">
+                Avatar (12)
+              </button>
+              <button type="button" data-cat-filter="AUDIO" class="cat-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-amber-500/40 transition-colors">
+                Âm thanh (12)
+              </button>
+              <button type="button" data-cat-filter="SPRITES" class="cat-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-amber-500/40 transition-colors">
+                Sprites, VFX &amp; Manifest (97)
+              </button>
+              <button type="button" data-cat-filter="QA" class="cat-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-amber-500/40 transition-colors">
+                QA nội bộ (13)
+              </button>
+            </div>
+          </div>
+
+          <!-- Bảng kiểm kê -->
+          <div class="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70 max-h-[540px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 z-10 bg-neutral-900 border-b border-neutral-700 text-[11px] uppercase tracking-wider text-neutral-300">
+                <tr>
+                  <th class="py-3 px-3 font-bold">#</th>
+                  <th class="py-3 px-3 font-bold min-w-[220px]">Đường dẫn tệp</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">Thông số</th>
+                  <th class="py-3 px-3 font-bold text-right whitespace-nowrap">Bytes</th>
+                  <th class="py-3 px-3 font-bold min-w-[180px]">SHA-256</th>
+                  <th class="py-3 px-3 font-bold min-w-[210px]">Nguồn gốc &amp; Sử dụng</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="asset-inventory-tbody" class="divide-y divide-neutral-800/70 text-neutral-300">
+                <tr>
+                  <td colspan="7" class="py-6 px-4 text-center text-neutral-400">
+                    Đang tải danh mục 143 tài sản...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <noscript>
+            <p class="text-xs text-amber-300">Vui lòng bật JavaScript để xem và lọc bảng chi tiết toàn bộ 143 tệp tài sản.</p>
+          </noscript>
+        </article>
+
+        <!-- Mục 03 -->
+        <article id="sec-03" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              03
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              LICENSE_REGISTER — Sổ đăng ký giấy phép theo nhóm tài sản
+            </h2>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-neutral-900 border-b border-neutral-700 text-[11px] uppercase tracking-wider text-neutral-300">
+                <tr>
+                  <th class="py-3 px-3 font-bold">Nhóm tài sản</th>
+                  <th class="py-3 px-3 font-bold text-right">Số lượng</th>
+                  <th class="py-3 px-3 font-bold">Tình trạng giấy phép</th>
+                  <th class="py-3 px-3 font-bold">Thiếu sót pháp lý chính</th>
+                  <th class="py-3 px-3 font-bold">Mức rủi ro</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-800/70 text-neutral-300">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Logo, Slogan &amp; Mode Banners</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">5 PNG</td>
+                  <td class="py-2.5 px-3">NEEDS EVIDENCE</td>
+                  <td class="py-2.5 px-3">Thiếu hồ sơ prompt AI, hóa đơn gói thương mại và file PSD gốc dù có XMP Photoshop 22.0.</td>
+                  <td class="py-2.5 px-3 font-bold text-amber-300">TRUNG BÌNH</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Avatars (<code class="text-amber-300">ava01..ava11</code>)</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">11 PNG</td>
+                  <td class="py-2.5 px-3">NEEDS EVIDENCE / HIGH RISK</td>
+                  <td class="py-2.5 px-3">Thiếu prompt AI; <code class="text-rose-300">ava05, ava06</code> giống Terminator T-800; <code class="text-amber-300">ava10</code> giống Mammoth Tank.</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">CAO (ava05, 06)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Nhạc nền chính (<code class="text-amber-300">bgm-index.mp3</code>)</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">1 MP3</td>
+                  <td class="py-2.5 px-3">NEEDS LICENSE</td>
+                  <td class="py-2.5 px-3">Ghi chú code dẫn Pixabay <code class="text-cyan-300">614619</code> nhưng thiếu Pixabay License Certificate PDF.</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">CAO / BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Nhạc trận &amp; Hiệu ứng âm thanh</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">8 MP3</td>
+                  <td class="py-2.5 px-3">UNKNOWN</td>
+                  <td class="py-2.5 px-3">Không rõ tác giả và giấy phép; <code class="text-amber-300">die-base.mp3</code> mang tag REAPER 2020-10-23 chưa xác minh.</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">CAO / BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Video intro (<code class="text-amber-300">intro-bantank.mp4</code>)</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">1 MP4</td>
+                  <td class="py-2.5 px-3">BLOCKER</td>
+                  <td class="py-2.5 px-3">Chứa đồng thời hình ảnh + luồng AAC <code class="text-amber-300">10.03s</code> chưa có chứng từ AI commercial &amp; bản quyền nhạc.</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">CAO / BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Sprites Tank, Môi trường &amp; Powerups</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">83 PNG</td>
+                  <td class="py-2.5 px-3">NEEDS PROVENANCE</td>
+                  <td class="py-2.5 px-3">Code dựng pixel nội bộ (<code class="text-cyan-300">generateSprites.ts</code>), cần đóng gói hồ sơ tác giả &amp; đối chiếu hình mẫu.</td>
+                  <td class="py-2.5 px-3 font-bold text-amber-300">THẤP–TRUNG BÌNH</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">VFX Nổ &amp; Web Audio Synth nội bộ</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">11 PNG + TS</td>
+                  <td class="py-2.5 px-3">CLEARED</td>
+                  <td class="py-2.5 px-3">Sinh trực tiếp từ mã nguồn trong repository (<code class="text-cyan-300">audio.ts</code>, script VFX).</td>
+                  <td class="py-2.5 px-3 font-bold text-emerald-400">THẤP (ĐẠT)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Bản đồ Stage 1–10 &amp; VS Arena</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">11 bản đồ</td>
+                  <td class="py-2.5 px-3">CLEARED (Code)</td>
+                  <td class="py-2.5 px-3">Chủ dự án tự thiết kế ma trận trong <code class="text-cyan-300">src/core/maps.ts</code>, cần lưu hồ sơ tác giả.</td>
+                  <td class="py-2.5 px-3 font-bold text-emerald-400">THẤP</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">Thư viện phụ thuộc <code class="text-amber-300">node_modules</code></td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">303 gói</td>
+                  <td class="py-2.5 px-3">OSS LICENSED</td>
+                  <td class="py-2.5 px-3">Cần xuất tệp <code class="text-cyan-300">THIRD-PARTY-NOTICES.txt</code> để ghi nhận thông báo bản quyền OSS.</td>
+                  <td class="py-2.5 px-3 font-bold text-emerald-400">THẤP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Mục 04 -->
+        <article id="sec-04" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              04
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              AI_CREATION_PROVENANCE — Đối chiếu Điều 5a Nghị định 17/2023/NĐ-CP &amp; 134/2026/NĐ-CP
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+            Theo <strong class="text-white">Điều 5a</strong> được bổ sung bởi Nghị định 134/2026/NĐ-CP, tài sản tạo bằng công cụ AI chỉ được xem xét hợp pháp và thuộc quyền sử dụng an toàn khi chứng minh đủ 4 nhóm tiêu chí sau:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+            <div class="p-4 rounded-xl bg-neutral-950/75 border border-neutral-800 space-y-1.5">
+              <div class="font-bold text-amber-300">1. Đóng góp đáng kể của con người</div>
+              <p class="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                Tìm thấy dấu vết hậu kỳ thực tế: XMP <code class="text-cyan-300">Adobe Photoshop 22.0</code> trên <code class="text-white">logo-bantank.png</code> (12/11/2026), <code class="text-white">solo/coop/vs.png</code> (19/11/2026), <code class="text-white">ava01..11.png</code> (09/11/2026), cùng các script dựng pixel tự động trong <code class="text-cyan-300">src/scripts/</code>. Tuy nhiên chưa lưu file thiết kế gốc (.PSD/.AI) và nhật ký chọn lọc.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-neutral-950/75 border border-neutral-800 space-y-1.5">
+              <div class="font-bold text-amber-300">2. Bằng chứng prompt &amp; quá trình sáng tạo</div>
+              <p class="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                Hai tệp <code class="text-white">public/assets/aistudio/Paste_November_19...</code> và <code class="text-white">Paste_November_20...</code> thực chất là bản log kỹ thuật/QA, <strong class="text-rose-300">không chứa prompt sinh ảnh/video</strong>. Toàn kho mã nguồn hiện chưa có thư mục lưu trữ prompt, bản nháp và lịch sử chỉnh sửa cho UI, Avatar và Video intro.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-neutral-950/75 border border-neutral-800 space-y-1.5">
+              <div class="font-bold text-rose-300">3. Không gây phương hại dữ liệu đầu vào</div>
+              <p class="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                Chưa có biên lai/điều khoản gói thương mại của công cụ sinh ảnh/video. Đáng chú ý, <strong class="text-rose-300">ava05.png &amp; ava06.png</strong> mang tạo hình cyborg mặt kim loại mắt đỏ tương đồng cao với nhân vật <em>Terminator T-800</em>, và <strong class="text-amber-300">ava10.png</strong> mang phong cách tăng hai nòng gần với <em>Mammoth Tank</em> (C&amp;C/Red Alert).
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-neutral-950/75 border border-neutral-800 space-y-1.5">
+              <div class="font-bold text-amber-300">4. Trách nhiệm pháp lý của chủ dự án</div>
+              <p class="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                Chủ dự án chịu trách nhiệm trực tiếp về tính hợp pháp khi đưa tài sản lên <code class="text-cyan-300">bantank.online</code>. Nếu chưa thu thập đủ hồ sơ chứng minh Điều 5a và thay thế các mẫu có nguy cơ xâm phạm tạo hình bên thứ ba, dự án không đủ điều kiện pháp lý an toàn để mở Donate.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mục 05 -->
+        <article id="sec-05" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-rose-500/15 border border-rose-500/40 text-rose-300">
+              05
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              AUDIO_SOURCE_AUDIT — Kiểm toán toàn bộ âm thanh &amp; luồng nhạc MP4
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+            Đây là hạng mục rủi ro cao nhất theo Điều 20, 29, 30, 31 Luật SHTT (quyền tác giả tác phẩm âm nhạc và quyền liên quan của nhà sản xuất bản ghi âm). Tất cả 9 tệp MP3 và 1 luồng AAC trong video intro đã được phân tích bằng <code class="text-amber-300">ffprobe</code> và đối chiếu mã nguồn:
+          </p>
+
+          <div class="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-neutral-900 border-b border-neutral-700 text-[11px] uppercase tracking-wider text-neutral-300">
+                <tr>
+                  <th class="py-3 px-3 font-bold">Tệp / Nguồn</th>
+                  <th class="py-3 px-3 font-bold">Thông số kỹ thuật (ffprobe)</th>
+                  <th class="py-3 px-3 font-bold">Tag / Dấu vết mã nguồn</th>
+                  <th class="py-3 px-3 font-bold">Giấy phép</th>
+                  <th class="py-3 px-3 font-bold">Kết luận</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-800/70 text-neutral-300">
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-white">public/audio/bgm/bgm-index.mp3</td>
+                  <td class="py-2.5 px-3 tabular-nums">140.434s · 256 kbps · 44.1 kHz · 4,493,897 B</td>
+                  <td class="py-2.5 px-3">Không có ID3; <code class="text-cyan-300">musicManager.ts:1603-1610</code> ghi chú Pixabay ID <strong>614619</strong> (<code class="text-amber-300">ikoliks_aj</code>)</td>
+                  <td class="py-2.5 px-3">NEEDS LICENSE</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">BLOCKER (Thiếu PDF chứng nhận)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-white">public/audio/bgm/bgm-stage.mp3</td>
+                  <td class="py-2.5 px-3 tabular-nums">57.480s · 160 kbps · 24 kHz · 1,149,600 B</td>
+                  <td class="py-2.5 px-3">Không có tag; chưa rõ nguồn tác giả/URL gốc</td>
+                  <td class="py-2.5 px-3">UNKNOWN</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-white">public/audio/sfx/die-base.mp3</td>
+                  <td class="py-2.5 px-3 tabular-nums">3.553s · 322.6 kbps · 44.1 kHz · 143,269 B</td>
+                  <td class="py-2.5 px-3">ID3 v2.4.0: <code class="text-amber-300">encoded_by=REAPER</code>, <code class="text-amber-300">date=2020-10-23</code>, <code class="text-amber-300">time_reference=1824923</code></td>
+                  <td class="py-2.5 px-3">UNKNOWN</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-white">die-cpu.mp3 · die-player.mp3</td>
+                  <td class="py-2.5 px-3 tabular-nums">2.904s mỗi tệp · 92,928 B</td>
+                  <td class="py-2.5 px-3">Không tag, chưa xác định nguồn phát hành</td>
+                  <td class="py-2.5 px-3">UNKNOWN</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-white">game-over.mp3 · game-win.mp3</td>
+                  <td class="py-2.5 px-3 tabular-nums">5.688s (182,016 B) · 5.016s (160,496 B, 44.1 kHz)</td>
+                  <td class="py-2.5 px-3">Không tag, chưa có giấy phép thư viện SFX</td>
+                  <td class="py-2.5 px-3">UNKNOWN</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-white">gun-cpu.mp3 · gun-player.mp3</td>
+                  <td class="py-2.5 px-3 tabular-nums">1.392s (44,544 B) · 1.920s (61,440 B)</td>
+                  <td class="py-2.5 px-3">Không tag, chưa xác định nguồn gốc</td>
+                  <td class="py-2.5 px-3">UNKNOWN</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-white">public/intro-bantank.mp4 (luồng AAC)</td>
+                  <td class="py-2.5 px-3 tabular-nums">10.03s · AAC LC Stereo · 44.1 kHz · 128 kbps · mean -16.5 dB / max -0.1 dB</td>
+                  <td class="py-2.5 px-3">Nhúng âm thanh sẵn trong video intro; chưa rõ công cụ/nhà cung cấp</td>
+                  <td class="py-2.5 px-3">UNKNOWN</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">BLOCKER</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-mono text-emerald-300">Web Audio Synth (src/core/audio.ts)</td>
+                  <td class="py-2.5 px-3">Tổng hợp trực tiếp qua OscillatorNode / GainNode</td>
+                  <td class="py-2.5 px-3">Mã TypeScript nội bộ tự viết trong dự án</td>
+                  <td class="py-2.5 px-3">PROPRIETARY</td>
+                  <td class="py-2.5 px-3 font-bold text-emerald-400">CLEARED</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Mục 06 -->
+        <article id="sec-06" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              06
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              STAGE_MAP_SIMILARITY_REVIEW — Đối chiếu bản đồ Stage 1–10 &amp; VS Arena
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+            Kiểm tra nguyên trạng các cấu trúc bản đồ <code class="text-amber-300">STAGE_1_MAP</code> đến <code class="text-amber-300">STAGE_10_MAP</code> và <code class="text-amber-300">VS_ARENA_MAP</code> trong <code class="text-cyan-300">src/core/maps.ts</code> (không chỉnh sửa bất kỳ ô gạch hoặc tọa độ nào, bảo toàn tuyệt đối cấu trúc Stage 1 với <code class="text-white">BASE [12,6]</code> và tường <code class="text-white">BRICK [12,5]/[12,7]</code>):
+          </p>
+          <ul class="space-y-2 text-sm text-neutral-300 leading-relaxed pl-1">
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>
+                <strong class="text-white">Phân biệt ý tưởng và cách thể hiện (Điều 14 &amp; Điều 15 Luật SHTT):</strong> Thể loại bắn tăng bảo vệ căn cứ đại bàng trên lưới 13×13, tường gạch phá được, thép bất hoại, nước, bụi cỏ và băng là quy luật/ý tưởng trò chơi không thuộc đối tượng độc quyền bảo hộ.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>
+                <strong class="text-white">Đánh giá bố cục cụ thể:</strong> Chủ dự án tự thiết kế ma trận bản đồ Stage 1–10 và đấu trường VS; chưa ghi nhận bằng chứng sao chép nguyên bản toàn bộ bộ 35 màn chơi kinh điển của Battle City (1985). Rủi ro bản quyền đối với ma trận bản đồ được xếp mức <strong class="text-emerald-400">THẤP</strong>.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-400 font-bold">•</span>
+              <span>
+                <strong class="text-white">Khuyến nghị hồ sơ:</strong> Lưu trữ ghi chú thiết kế gốc của 10 màn chơi để chứng minh tính nguyên gốc nếu có tranh chấp, đồng thời tránh đặt tên hoặc mô tả thương mại gây nhầm lẫn là bản phát hành chính thức của chủ sở hữu Battle City / Tank 1990.
+              </span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Mục 07 -->
+        <article id="sec-07" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              07
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              THIRD_PARTY_DEPENDENCY_AUDIT — Thư viện npm, liên kết ngoài &amp; vệ sinh tệp
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-neutral-950/75 border border-neutral-800 space-y-2.5">
+              <div class="text-sm font-bold text-white">Phân bổ giấy phép 303 gói trong <code class="text-amber-300">node_modules</code></div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-neutral-800"><span>MIT</span><span class="text-emerald-400 font-bold tabular-nums">166</span></div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-neutral-800"><span>Apache-2.0</span><span class="text-emerald-400 font-bold tabular-nums">106</span></div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-neutral-800"><span>BSD-3-Clause</span><span class="text-emerald-400 font-bold tabular-nums">13</span></div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-neutral-800"><span>ISC</span><span class="text-emerald-400 font-bold tabular-nums">11</span></div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-amber-500/30"><span>MPL-2.0 (lightningcss)</span><span class="text-amber-300 font-bold tabular-nums">4</span></div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-neutral-800"><span>CC-BY-4.0 (caniuse-lite)</span><span class="text-cyan-300 font-bold tabular-nums">1</span></div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-neutral-800"><span>BSD-2-Clause (dotenv)</span><span class="text-emerald-400 font-bold tabular-nums">1</span></div>
+                <div class="flex justify-between px-2.5 py-1.5 rounded bg-neutral-900 border border-neutral-800"><span>0BSD (tslib)</span><span class="text-emerald-400 font-bold tabular-nums">1</span></div>
+              </div>
+              <p class="text-xs text-neutral-400 leading-relaxed pt-1">
+                Không phát hiện gói GPL/AGPL lây nhiễm bản quyền sang mã nguồn ứng dụng. Tuy nhiên vẫn cần tạo <code class="text-amber-300">THIRD-PARTY-NOTICES.txt</code> để tuân thủ nghĩa vụ giữ lại thông báo bản quyền của MIT, Apache-2.0, BSD, CC-BY-4.0 và MPL-2.0.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-neutral-950/75 border border-neutral-800 space-y-2.5">
+              <div class="text-sm font-bold text-white">Liên kết ngoài &amp; tệp dư thừa phát hiện khi kiểm toán</div>
+              <ul class="space-y-2 text-xs text-neutral-300 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 font-bold">•</span>
+                  <span><strong class="text-white">Hotlink ảnh ngoài:</strong> <code class="text-rose-300 break-all">https://i.ibb.co/Rkf42RD9/bantank.png</code> được dùng làm fallback trong <code class="text-cyan-300">landing.html</code> và <code class="text-cyan-300">policy.html</code> — phụ thuộc máy chủ ngoài tầm kiểm soát (trang kiểm toán này đã loại bỏ liên kết ngoài đó).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 font-bold">•</span>
+                  <span><strong class="text-white">CDN ngoài:</strong> Google Fonts (<code class="text-cyan-300">Tektur</code> — OFL 1.1) và <code class="text-cyan-300">cdn.tailwindcss.com</code> trên các trang tĩnh.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 font-bold">•</span>
+                  <span><strong class="text-white">Tệp QA &amp; nhật ký công khai nhầm:</strong> <code class="text-amber-300">public/qa/</code> (13 tệp) và <code class="text-amber-300">public/assets/aistudio/Paste_*</code> (2 tệp nhật ký) đang nằm trong thư mục public được triển khai ra internet.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-amber-400 font-bold">•</span>
+                  <span><strong class="text-white">Sai lệch thông số code:</strong> <code class="text-cyan-300">avatarManager.ts</code> đang khai báo <code class="text-amber-300">fileSize</code> cũ (như <code class="tabular-nums">806035</code>, <code class="tabular-nums">896815</code>) khác với dung lượng thực tế trên đĩa (<code class="tabular-nums">914746</code>, <code class="tabular-nums">860994</code>...).</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mục 08 -->
+        <article id="sec-08" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              08
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              COPYRIGHT_RISK_SUMMARY — Bảng đánh giá rủi ro 8 hạng mục
+            </h2>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-950/70">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-neutral-900 border-b border-neutral-700 text-[11px] uppercase tracking-wider text-neutral-300">
+                <tr>
+                  <th class="py-3 px-3 font-bold">Hạng mục</th>
+                  <th class="py-3 px-3 font-bold">Căn cứ pháp lý trọng tâm</th>
+                  <th class="py-3 px-3 font-bold">Mức rủi ro</th>
+                  <th class="py-3 px-3 font-bold">Đánh giá chi tiết</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-800/70 text-neutral-300">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">1. Âm thanh MP3 (9 tệp)</td>
+                  <td class="py-2.5 px-3">Điều 20, 28, 29, 30, 31 Luật SHTT</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">CAO (BLOCKER)</td>
+                  <td class="py-2.5 px-3">8/9 tệp không rõ nguồn; 1 tệp thiếu chứng nhận Pixabay; 1 tệp có dấu vết REAPER 2020-10-23 chưa xác minh quyền.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">2. Video intro (<code class="text-amber-300">intro-bantank.mp4</code>)</td>
+                  <td class="py-2.5 px-3">Điều 14, 20, 30 Luật SHTT; Điều 5a NĐ 134/2026</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">CAO (BLOCKER)</td>
+                  <td class="py-2.5 px-3">Chưa có chứng từ quyền thương mại video AI, chưa tách/kiểm chứng nguồn luồng âm thanh AAC <code class="tabular-nums">10.03s</code>.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">3. Avatar <code class="text-amber-300">ava05, ava06</code></td>
+                  <td class="py-2.5 px-3">Điều 20, 28 Luật SHTT; Điều 5a NĐ 134/2026</td>
+                  <td class="py-2.5 px-3 font-bold text-rose-400">CAO (BLOCKER)</td>
+                  <td class="py-2.5 px-3">Tạo hình có mức tương đồng rõ rệt với nhân vật Terminator T-800; tiềm ẩn rủi ro bản quyền tạo hình/thương hiệu.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">4. Avatar <code class="text-amber-300">ava10</code> &amp; nhóm Avatar còn lại</td>
+                  <td class="py-2.5 px-3">Điều 5a NĐ 17/2023 &amp; 134/2026</td>
+                  <td class="py-2.5 px-3 font-bold text-amber-300">TRUNG BÌNH–CAO</td>
+                  <td class="py-2.5 px-3"><code class="text-amber-300">ava10</code> gợi liên tưởng Mammoth Tank; toàn bộ 11 avatar thiếu prompt AI và hóa đơn gói thương mại.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">5. Logo, Slogan &amp; Banner chế độ</td>
+                  <td class="py-2.5 px-3">Điều 14, 20 Luật SHTT; Điều 5a NĐ 134/2026</td>
+                  <td class="py-2.5 px-3 font-bold text-amber-300">TRUNG BÌNH</td>
+                  <td class="py-2.5 px-3">Có metadata chỉnh sửa Photoshop 22.0 nhưng thiếu hồ sơ prompt ban đầu và tệp nguồn PSD đa lớp.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">6. Tank Sprites, Môi trường &amp; Powerups</td>
+                  <td class="py-2.5 px-3">Điều 14, 15 Luật SHTT</td>
+                  <td class="py-2.5 px-3 font-bold text-emerald-400">THẤP–TRUNG BÌNH</td>
+                  <td class="py-2.5 px-3">Phát sinh từ script pixel nội bộ trong repo; chỉ cần giữ tài liệu sáng tạo và tránh đặt tên gây nhầm lẫn IP cũ.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">7. Bản đồ Stage 1–10 &amp; VFX/Synth nội bộ</td>
+                  <td class="py-2.5 px-3">Điều 6, 14, 15 Luật SHTT</td>
+                  <td class="py-2.5 px-3 font-bold text-emerald-400">THẤP (ĐẠT)</td>
+                  <td class="py-2.5 px-3">Thuần mã nguồn tự viết trong dự án, cấu trúc ý tưởng trò chơi hợp lệ.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-white">8. Thư viện npm (303 gói OSS)</td>
+                  <td class="py-2.5 px-3">Điều 19, 20 Luật SHTT &amp; điều khoản OSS</td>
+                  <td class="py-2.5 px-3 font-bold text-emerald-400">THẤP</td>
+                  <td class="py-2.5 px-3">Giấy phép tương thích phát hành web; chỉ cần bổ sung tệp <code class="text-cyan-300">THIRD-PARTY-NOTICES.txt</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Mục 09 -->
+        <article id="sec-09" class="scroll-mt-24 rounded-2xl bg-neutral-900/60 border border-neutral-800 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+              09
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              ACTION_REQUIRED — Danh sách hành động bắt buộc trước khi mở Donate
+            </h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-rose-950/25 border border-rose-500/40 space-y-2.5">
+              <div class="text-xs sm:text-sm font-black uppercase tracking-wider text-rose-300">
+                Ưu tiên 1 — Bắt buộc xử lý (Blocker tuyệt đối)
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-neutral-200 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">1.</span>
+                  <span><strong class="text-white">Hoàn thiện hoặc thay thế toàn bộ 9 tệp âm thanh MP3:</strong> Tải và lưu trữ chứng nhận giấy phép hợp lệ (Pixabay License Certificate PDF cho <code class="text-amber-300">bgm-index.mp3</code> nếu xác thực đúng bản quyền thương mại không Content ID), hoặc thay mới toàn bộ <code class="text-amber-300">bgm-stage.mp3</code> và 7 tệp SFX bằng âm thanh CC0 / tự tổng hợp Web Audio / thư viện có hóa đơn thương mại rõ ràng.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">2.</span>
+                  <span><strong class="text-white">Xử lý video <code class="text-amber-300">public/intro-bantank.mp4</code>:</strong> Cung cấp hóa đơn/điều khoản thương mại của nền tảng tạo video và tắt/thay thế luồng âm thanh AAC 10.03s chưa rõ nguồn gốc (hoặc thay bằng intro tự dựng từ tài sản sạch).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">3.</span>
+                  <span><strong class="text-white">Thay thế <code class="text-amber-300">ava05.png</code>, <code class="text-amber-300">ava06.png</code> (và rà soát <code class="text-amber-300">ava10.png</code>):</strong> Thiết kế lại bằng tạo hình chiến binh/xe tăng hoàn toàn nguyên gốc, loại bỏ sự tương đồng với thương hiệu giải trí bên thứ ba.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-950/20 border border-amber-500/35 space-y-2.5">
+              <div class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-300">
+                Ưu tiên 2 — Hoàn thiện hồ sơ Điều 5a &amp; vệ sinh hạ tầng triển khai
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 font-bold">4.</span>
+                  <span><strong class="text-white">Lập hồ sơ chứng cứ AI Điều 5a:</strong> Lưu trữ tập trung prompt gốc, lịch sử chỉnh sửa Photoshop/tệp PSD và biên lai gói tài khoản AI cho Logo, Slogan, Banner chế độ và bộ Avatar.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 font-bold">5.</span>
+                  <span><strong class="text-white">Xuất thông báo mã nguồn mở:</strong> Bổ sung tệp <code class="text-cyan-300">THIRD-PARTY-NOTICES.txt</code> ghi nhận các gói MIT, Apache-2.0, BSD, ISC, MPL-2.0 và CC-BY-4.0.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 font-bold">6.</span>
+                  <span><strong class="text-white">Dọn dẹp tệp nội bộ trong <code class="text-amber-300">public/</code> &amp; hotlink ngoài:</strong> Di chuyển <code class="text-cyan-300">public/qa/</code> và <code class="text-cyan-300">public/assets/aistudio/</code> ra khỏi thư mục public triển khai production; xóa phụ thuộc <code class="text-rose-300">i.ibb.co</code> trong <code class="text-cyan-300">landing.html</code> và <code class="text-cyan-300">policy.html</code>; đồng bộ <code class="text-amber-300">fileSize</code> trong <code class="text-cyan-300">avatarManager.ts</code>.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mục 10 -->
+        <article id="sec-10" class="scroll-mt-24 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900 to-rose-950/35 border border-rose-500/45 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-300">
+              10
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">
+              Kết luận tổng thể &amp; Thông tin liên hệ pháp lý
+            </h2>
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-950/50 border border-rose-500/50 space-y-2">
+            <div class="text-sm sm:text-base font-black uppercase tracking-wider text-rose-300">
+              TRẠNG THÁI KIỂM TOÁN: NOT CLEARED – DO NOT OPEN DONATE
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-200 leading-relaxed">
+              Tại thời điểm kiểm toán ngày <strong class="text-white">21/12/2026</strong>, dự án <strong class="text-white">Bắn Tank Online chưa đạt điều kiện pháp lý an toàn để mở tính năng Donate tự nguyện hoặc phát hành thương mại mở rộng</strong> do còn 13 tài sản Blocker (9 tệp âm thanh MP3, video <code class="text-amber-300">intro-bantank.mp4</code>, avatar <code class="text-amber-300">ava05/ava06/ava10</code>) và thiếu hồ sơ chứng cứ AI theo Điều 5a Nghị định 17/2023/NĐ-CP sửa đổi bởi Nghị định 134/2026/NĐ-CP. Chỉ kích hoạt Donate sau khi hoàn tất toàn bộ Mục Ưu tiên 1 và xác nhận tái kiểm toán đạt chuẩn.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-1.5 text-sm text-neutral-200">
+            <div class="font-black text-amber-400 uppercase tracking-wider">Bắn Tank Online</div>
+            <div>
+              Email liên hệ bản quyền &amp; hỗ trợ:
+              <a href="mailto:admin@bantank.online" class="text-amber-300 hover:underline font-semibold">
+                admin@bantank.online
+              </a>
+            </div>
+            <div>
+              Website chính thức:
+              <a href="https://bantank.online/" class="text-amber-300 hover:underline font-semibold">
+                https://bantank.online/
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              href="/"
+              class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg inline-flex items-center gap-2"
+            >
+              <span>← Quay lại trang chủ Bắn Tank Online</span>
+            </a>
+            <a
+              href="/privacy.html"
+              class="px-5 py-3 rounded-xl bg-neutral-950 hover:bg-neutral-800 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all inline-flex items-center gap-2"
+            >
+              <span>Xem Chính sách quyền riêng tư</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER CÔNG KHAI (ĐỒNG BỘ VỚI LANDING PAGE & POLICY PAGE)
+    ====================================================================== -->
+    <footer class="bg-neutral-950 border-t border-neutral-800/90 text-neutral-400 text-xs sm:text-sm mt-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-neutral-900">
+          <!-- Cột 1: Thương hiệu & Mô tả -->
+          <div class="md:col-span-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <img
+                src="/logo-bantank.png"
+                onerror="this.style.display='none'"
+                alt="Logo Bắn Tank Online"
+                class="w-9 h-9 rounded-lg object-contain border border-amber-500/40 bg-neutral-900 p-1"
+              />
+              <span class="text-base font-black uppercase tracking-wider text-white">
+                Bắn Tank Online
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-md">
+              Trò chơi bắn xe tăng chiến thuật 2D trực tuyến trên trình duyệt web. Hỗ trợ chơi đơn (Solo), phối hợp đồng đội AI, chơi trực tuyến 2 người (Co-op Online) và chế độ Chơi thử không cần đăng nhập.
+            </p>
+            <p class="text-xs text-neutral-500">
+              Trang chủ chính thức:
+              <a href="https://bantank.online/" class="text-neutral-300 hover:text-amber-400 underline">https://bantank.online/</a>
+            </p>
+          </div>
+
+          <!-- Cột 2: Liên kết điều hướng nhanh -->
+          <div class="md:col-span-3 space-y-2.5">
+            <div class="text-xs font-black uppercase tracking-wider text-neutral-200">
+              Danh mục trang chủ
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li><a href="/landing.html#gioi-thieu" class="hover:text-amber-400 transition-colors">Giới thiệu trò chơi</a></li>
+              <li><a href="/landing.html#tinh-nang" class="hover:text-amber-400 transition-colors">Tính năng nổi bật</a></li>
+              <li><a href="/landing.html#che-do-choi" class="hover:text-amber-400 transition-colors">Các chế độ chơi</a></li>
+              <li><a href="/landing.html#huong-dan" class="hover:text-amber-400 transition-colors">Hướng dẫn bắt đầu</a></li>
+            </ul>
+          </div>
+
+          <!-- Cột 3: Pháp lý, Quyền riêng tư & Liên hệ hỗ trợ -->
+          <div class="md:col-span-4 space-y-2.5">
+            <div class="text-xs font-black uppercase tracking-wider text-neutral-200">
+              Pháp lý &amp; Hỗ trợ người chơi
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li>
+                <a
+                  href="/privacy.html"
+                  class="inline-flex items-center gap-1.5 text-neutral-300 hover:text-amber-400 transition-colors"
+                >
+                  <span>Chính sách quyền riêng tư</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/copyright.html"
+                  class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-semibold transition-colors"
+                >
+                  <span>Kiểm toán bản quyền &amp; giấy phép</span>
+                </a>
+              </li>
+              <li class="flex items-center gap-1.5 text-neutral-300">
+                <span>Liên hệ hỗ trợ:</span>
+                <a href="mailto:admin@bantank.online" class="text-neutral-200 hover:text-amber-400 underline">
+                  admin@bantank.online
+                </a>
+              </li>
+            </ul>
+            <p class="text-[11px] text-neutral-500 leading-relaxed pt-1">
+              Việc xác thực tài khoản được thực hiện thông qua Google OAuth &amp; Firebase Authentication. Khách truy cập có thể xem toàn bộ thông tin giới thiệu, Chính sách quyền riêng tư và Bản kiểm toán bản quyền mà không cần đăng nhập.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dòng bản quyền dưới cùng -->
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+          <div>© 2026 Bắn Tank Online</div>
+          <div class="flex items-center gap-4">
+            <a href="#top" class="hover:text-neutral-300 transition-colors">Lên đầu trang ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // =====================================================================
+        // 1. DỮ LIỆU KIỂM KÊ ĐẦY ĐỦ 143 TÀI SẢN TRONG PUBLIC/ (SHA-256 ĐÃ XÁC THỰC)
+        // =====================================================================
+        var TANK_RAW = [
+          ['ai-p1/ai_p1_down.png', 636, '72228ccbc8315a1dc3610689793956b45109efb2dc1c738e9b1dc37e881807a1'],
+          ['ai-p1/ai_p1_down_f1.png', 629, '1763363a69d97fc22283bfdc62ab91c5f0e7855e730e65b823c4753532afad80'],
+          ['ai-p1/ai_p1_left.png', 555, '516bd4b7497a93554c03be720377bdb755ab84ed8cf3d02ef9fd9601625209d4'],
+          ['ai-p1/ai_p1_left_f1.png', 558, 'c11089c13600e9c699ad5ff05164b6388e23a069b6e19c092f0c9128ef911505'],
+          ['ai-p1/ai_p1_right.png', 551, '1d8a1b7e009b89da6871949bb92fe975100f13945df20df07aba558fe0c0f32a'],
+          ['ai-p1/ai_p1_right_f1.png', 551, 'ba34cd538434e265ecd02c84332e1ded363dc24f64aaad416b6f79cdb3dbb37c'],
+          ['ai-p1/ai_p1_up.png', 645, '021fae3030716c07e876f2e7a1a2e0795c0dc613c2b54087722fe2460372eadb'],
+          ['ai-p1/ai_p1_up_f1.png', 651, '874865cadeda802975d049427039e500e1f876ba599706688b9563f9d28546b2'],
+          ['ai-p2/ai_p2_down.png', 599, '69abac893267fbe3eb4410a7606a975554872b4e510447cdf4f90627b8f04094'],
+          ['ai-p2/ai_p2_down_f1.png', 590, '321aca201643bf7dbb36514ff9849e76b56a2a47ca7eea83e9c914c364e8ae18'],
+          ['ai-p2/ai_p2_left.png', 519, '48ead7ad82ad448ef151f87942d01b8ab78abd068544d39e33cdf0d15a7be0ca'],
+          ['ai-p2/ai_p2_left_f1.png', 521, '1bb77d19a01ceb61fc4e6b7fc296412068bf219c322ada2106e5cf92dcd445cb'],
+          ['ai-p2/ai_p2_right.png', 507, '964e0d7d4d067e937c37b5ad0b23a27a4829e68f7b35c4e39a9cb5e6626fa4a3'],
+          ['ai-p2/ai_p2_right_f1.png', 504, 'd4f1f670f65619d41127057e249722c774c2a29a45530d9220e45e4fdde331a6'],
+          ['ai-p2/ai_p2_up.png', 607, 'a1ddbef02779e72927fda58c53c26cd16ab981a769cd1627f9051ca548fa7785'],
+          ['ai-p2/ai_p2_up_f1.png', 599, '84715a9bd39fb9ec6e5c0c78154f3254d3bc7a0c1e3ab28def36ca1b534c1474'],
+          ['armor/armor_down.png', 585, '6ec8ab19f74a129b5f2682864fc4b952ce1a241d06d20dcbed271e9a98a73fac'],
+          ['armor/armor_down_f1.png', 588, '6084244827d53a57b1ecd6ae679fb2dc87592795fe6098b264dfb9d4e6a55229'],
+          ['armor/armor_left.png', 453, 'dd6ce8abcdcd7a846f03d0925e7c92eeaa66dc1cc99065159a751b6b9a28391d'],
+          ['armor/armor_left_f1.png', 457, '0d0d270d2770266a301f81e490db2e96003075110525de041d3b9a1bbcff7fb8'],
+          ['armor/armor_right.png', 454, '68eb09bb1b7601a0c5ed5d480f10b7f17192866125a79b3ac3ca6bc2ff529435'],
+          ['armor/armor_right_f1.png', 457, '8d2f81444aa4af208646bf3a33fc1a666345045efd8ad1ba7ae4c2535f58dc86'],
+          ['armor/armor_up.png', 575, 'e5fdb6f8a8629402a22842d464a37523e0f76f60ad379ee9351d920cd7c4e47d'],
+          ['armor/armor_up_f1.png', 579, '8cc66298172496baf63000fdb8f6932d322853edfc2c3b9f2ba459e02aa2ca05'],
+          ['basic/basic_down.png', 453, '4bc77a034807bc046f4605393a883d6a54730e81cde0f33e2a35ebd8436c970d'],
+          ['basic/basic_down_f1.png', 461, '9b7fe6001f2936bf423efb31399e79bf279b95bf0d1d58dc9ab1a1c1b30a9677'],
+          ['basic/basic_left.png', 356, 'e114edd188a6d5bd233fb886abc4cf2d3fbfc5d0e4377860ccbc3508152c57bf'],
+          ['basic/basic_left_f1.png', 350, '2be06e9ccf112e4303ca4e52a276bd438523d8707d607188e13d59f53cb899f8'],
+          ['basic/basic_right.png', 362, 'bdd2686b3c8816acd636b6f46d1c9b7ba6c4dd6d2465c19ecca0acf4c9fd16ff'],
+          ['basic/basic_right_f1.png', 358, '98ab5ab058f8fca6fe3063410ba56598f54d519d24922ca4e6297a6b1eaac920'],
+          ['basic/basic_up.png', 443, '2751e7ef58446831eb9d84348f59a0538d5df13e3453f6b03dcd5b1c4ca0b963'],
+          ['basic/basic_up_f1.png', 440, '59c53ac342875982bc24c2f5353423e3b9523630b4b75481c92739bd2cc5d180'],
+          ['fast/fast_down.png', 528, '3c132394cb9d3d9f9556fd84f73bb79089ed7746359752c423d771d865b5aca6'],
+          ['fast/fast_down_f1.png', 536, 'be6bf911567ef8cba0902daa1b4f3198ab276218231864b2a06b5b35ca7882fd'],
+          ['fast/fast_left.png', 445, 'f15167db62addb06f5e0a0a069e204721e1e60ced149065548cd013a1b618d52'],
+          ['fast/fast_left_f1.png', 451, '4d91909aefa97014b80700ee7c58d7272831429440600f0b2d940e63f31d232b'],
+          ['fast/fast_right.png', 448, '351b0d8af1ee6d2172d02b5ccfc2245fbe4c0472b7939fdef434d191f84ea5d3'],
+          ['fast/fast_right_f1.png', 449, '12ed721d1aa43da01d45d71d75b2e1afbf701d275a76e4b9ce7e0435f955eb69'],
+          ['fast/fast_up.png', 523, '907c225cfbbf3145d3f6fe3477559120cbbc7d04424dcf40cd7c0a46a2684b7c'],
+          ['fast/fast_up_f1.png', 538, 'e83af0d342daaab6a0ec8dad7df4cd44187a0fc9a431d57a40d12cecbda257f6'],
+          ['p1/p1_down.png', 694, 'a23fa1af063f7fe90f903ce37e7a74b947eb1724665f69627ce7d8cdb2a87ead'],
+          ['p1/p1_down_f1.png', 681, '3f0e5d94255f907a9e3718d41d1a8babf9c345a583134df4e3f3d992dbf9fef1'],
+          ['p1/p1_left.png', 600, '6dff69d3e0bd11fbd23af1db0b25a978d45a206d135788dc8b58df19b5fc50ad'],
+          ['p1/p1_left_f1.png', 602, '81c763d59fd6a22f7c31f280ede717ddb1b0cc5e2afc5cea7b4f9d120705a2af'],
+          ['p1/p1_right.png', 596, '461dc2b3fab189d836aefc76b33cfaa804413dea0a8e2ca87c33bc14496ba325'],
+          ['p1/p1_right_f1.png', 599, '86bb91fd084f8053f7079b5fd2c463277fc258d5628b9b99c06d7a16290dbdc0'],
+          ['p1/p1_up.png', 714, '5079536ce0dffd8ea99dd0ca232cd0b5c801b9db9a53ee691f3c4c4e150b33c2'],
+          ['p1/p1_up_f1.png', 702, '30f088cbe73f8f5873493ce18cd63073b77c9aea8da56fb1878fb80894e0afef'],
+          ['p2/p2_down.png', 587, 'cb485e26c4435a529f359a482821a30e58af204904d02bdc60edc1de97b987a3'],
+          ['p2/p2_down_f1.png', 571, '88a6ae5e73d76cb943d1fd0405f8ff2c539f3b1b74e37e75715daa4cd3d2b85b'],
+          ['p2/p2_left.png', 454, '7ce0b435e40d3ca28e87b238a6da8f40e4f37c21d43c8fc60fbad84e998e8fe6'],
+          ['p2/p2_left_f1.png', 452, 'f98db2efe5ca2ab769d0149e55f1b514fdcf484346724b1233dcafe8db1cd963'],
+          ['p2/p2_right.png', 462, '6144f0ab4f50565cc71cad7ae2098f8b5a9f31aa013beddb7ed41319225c5136'],
+          ['p2/p2_right_f1.png', 457, '08f72d3ef74f1b7dc8f4e76848d551b29ea487470eff7d3778b7404e3e075700'],
+          ['p2/p2_up.png', 580, '776f1670498e9ebc18a3faad2ccc0cb99b16848d0b990d675be178856e5d85c4'],
+          ['p2/p2_up_f1.png', 567, '16fb064a6d56fc0e7fc6ab90c5f0a52b8262b6f1199256ed8dbd3ead5c4dd393'],
+          ['power/power_down.png', 533, 'c9709fa309e9a0e7f6cfa772dcf74d4f8ebf0254a2f798a42fe3973dac39a572'],
+          ['power/power_down_f1.png', 528, '1b37a09038cce3998c597fde08c615b6ce1b83f97f631a0afcd5dc29025f72c1'],
+          ['power/power_left.png', 435, '60c866cd290d0e41ac10493d10d97985ff767e714e5e012f2ad475bfe698868b'],
+          ['power/power_left_f1.png', 432, '6b005851facf88be86c55226b4ad02f2c7512982a1a6ef51eb044e432fafbd88'],
+          ['power/power_right.png', 429, '203da3ffb986a650cc02656c9d558adee17784cc42db4194437492c136f756d8'],
+          ['power/power_right_f1.png', 426, 'fd221fed5f1ed388a2fc6f7f364a8c951f9ea8bbc4313c11d40f0e5374b8ab9a'],
+          ['power/power_up.png', 540, '48fa5b42130541cb0bf07b08d2f1c2df32535599db72f2559aa4acafdd4fc39f'],
+          ['power/power_up_f1.png', 528, 'fb6391ab86b613ece4d70bbef23f3dc0795ff69d8bcbe140614e26d7596d4db8']
+        ];
+
+        var ASSETS = [
+          // UI, Video & HTML (9)
+          { path: 'public/logo-bantank.png', cat: 'UI_VIDEO', spec: 'PNG 500×500 RGBA', bytes: 241860, sha: 'b2049fb9a6f1454423364eea8c92a81701040cbe9bad95f374686db87cee5e75', src: 'XMP Photoshop 22.0 (2026-11-12); WelcomeScreen, landing, policy, copyright', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI + PSD' },
+          { path: 'public/slogan.png', cat: 'UI_VIDEO', spec: 'PNG 767×325 RGBA', bytes: 291844, sha: 'd73f0c0591f4c80cf4793bb70c042cdbff00104f2cd01dc0833318363a3929e8', src: 'Không có XMP; WelcomeScreen intro/slogan', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/solo.png', cat: 'UI_VIDEO', spec: 'PNG 1608×372 RGB', bytes: 698081, sha: '97b25ba65140ce200e84e3d90cf5ca59ef6f24e355c3a6cee32cbef2079800b4', src: 'XMP Photoshop 22.0 (2026-11-19); Banner chế độ Solo', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI + PSD' },
+          { path: 'public/coop.png', cat: 'UI_VIDEO', spec: 'PNG 1608×372 RGB', bytes: 734960, sha: 'd99ffce0963984e52345889ef358a31517e04481264e7feed79d37413518d8dd', src: 'XMP Photoshop 22.0 (2026-11-19); Banner chế độ Co-op', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI + PSD' },
+          { path: 'public/vs.png', cat: 'UI_VIDEO', spec: 'PNG 1608×372 RGB', bytes: 734637, sha: 'fd5cc80c717d15a515090509ae9593983fe415f5e65408fd90026e6c7a55bfae', src: 'XMP Photoshop 22.0 (2026-11-19); Banner chế độ VS', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI + PSD' },
+          { path: 'public/intro-bantank.mp4', cat: 'UI_VIDEO', spec: 'MP4 H.264 2730×1536 24fps 10.00s + AAC 10.03s', bytes: 5426439, sha: 'e8f5046cfd00b7f5333a4bedec7cb45fc5a81201101be9448b2e24877180c73a', src: 'WelcomeScreen video intro; thiếu giấy phép thương mại & nguồn AAC', risk: 'BLOCKER', status: 'BLOCKER (Cao)' },
+          { path: 'public/landing.html', cat: 'UI_VIDEO', spec: 'HTML Trang giới thiệu', bytes: 93930, sha: 'e33a77af590ae0f3e2e846721f88a49156a7fff297e03542e369d80794a60944', src: 'Mã HTML nội bộ; chứa fallback i.ibb.co & Tailwind CDN', risk: 'CLEARED', status: 'Nội bộ (cần bỏ hotlink)' },
+          { path: 'public/policy.html', cat: 'UI_VIDEO', spec: 'HTML Quyền riêng tư', bytes: 57634, sha: 'e55c983d31d39c6f7625a91726c3e1ae37972ea63ada083765a4e1a9f1936dff', src: 'Mã HTML nội bộ; chứa fallback i.ibb.co & Tailwind CDN', risk: 'CLEARED', status: 'Nội bộ (cần bỏ hotlink)' },
+          { path: 'public/privacy.html', cat: 'UI_VIDEO', spec: 'HTML Quyền riêng tư (bản sao)', bytes: 57634, sha: 'e55c983d31d39c6f7625a91726c3e1ae37972ea63ada083765a4e1a9f1936dff', src: 'Trùng SHA-256 với policy.html', risk: 'CLEARED', status: 'Nội bộ (cần bỏ hotlink)' },
+
+          // Avatars (12)
+          { path: 'public/avatar/README.md', cat: 'AVATAR', spec: 'Markdown (1 byte)', bytes: 1, sha: '01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b', src: 'Tệp giữ chỗ trống', risk: 'CLEARED', status: 'Nội bộ' },
+          { path: 'public/avatar/ava01.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 914746, sha: 'a8e5256fad6865d891c2ccc38fd7b7bb594fb73a4d88dbe8cf1be9f10d61de98', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/avatar/ava02.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 860994, sha: '68ebe049f1dd7a9c4590fc3e9ff7ce1f4237056a752f3f2f07fa6cae661c52f3', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/avatar/ava03.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 900427, sha: '66c2934e4ddb5c1ed000e82127345ebf3bbb40748228973121375f9a41858c93', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/avatar/ava04.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 865467, sha: 'fefa628e52acf87fd150272363927c5ba6dfb0ea93a02ee9793d30bc0e89698c', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/avatar/ava05.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 806957, sha: 'fc843c587d513c405aa8bb8503b2dcc60e1b48b668fdc8bbfbf5b3d002bc5847', src: 'XMP Photoshop 22.0; Tương đồng cao Terminator T-800', risk: 'BLOCKER', status: 'Rủi ro CAO (Thay thế)' },
+          { path: 'public/avatar/ava06.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 767528, sha: '5ebbaf35e623cba386151df106381a5e491f0a161206ddd683b09e7cd95a9b07', src: 'XMP Photoshop 22.0; Tương đồng cao Terminator T-800', risk: 'BLOCKER', status: 'Rủi ro CAO (Thay thế)' },
+          { path: 'public/avatar/ava07.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 744713, sha: '1b91f26a1ed282c62849fbd3c41a2fa94200a7285313a358311715cc147d9d2c', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/avatar/ava08.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 757657, sha: '7472ff5c457b07b5b3fd788ccdd7ebef0e41f6d0c43e278610106d0131fff3f5', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/avatar/ava09.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 924502, sha: 'f057777d3d6c8faeab3fc71c8d67fb2a216d42ec21b1e12554de3d047c6efc1f', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+          { path: 'public/avatar/ava10.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 849885, sha: '2c026903ffff5099fe7f265717fd9f85f168ade0adf761648b45a49f83be3ddd', src: 'XMP Photoshop 22.0; Phong cách gợi Mammoth Tank', risk: 'BLOCKER', status: 'Rủi ro TB–Cao (Rà soát)' },
+          { path: 'public/avatar/ava11.png', cat: 'AVATAR', spec: 'PNG 1000×1000 RGB', bytes: 828472, sha: '6d2afbba6b4eb60ceb7dff58ea15a105f7a915233455a7660b38ef433fb49e49', src: 'XMP Photoshop 22.0 (2026-11-09); avatarManager.ts', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ AI' },
+
+          // Audio (12)
+          { path: 'public/audio/README.md', cat: 'AUDIO', spec: 'Markdown tài liệu âm thanh', bytes: 1152, sha: '2d7a69b5673fa86b814034772f25dcdf6f641e3d0e9bb3498b19ea3917020486', src: 'Tài liệu cấu trúc thư mục audio nội bộ', risk: 'CLEARED', status: 'Nội bộ' },
+          { path: 'public/audio/bgm/README.md', cat: 'AUDIO', spec: 'Markdown (1 byte)', bytes: 1, sha: '01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b', src: 'Tệp giữ chỗ trống', risk: 'CLEARED', status: 'Nội bộ' },
+          { path: 'public/audio/sfx/README.md', cat: 'AUDIO', spec: 'Markdown (1 byte)', bytes: 1, sha: '01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b', src: 'Tệp giữ chỗ trống', risk: 'CLEARED', status: 'Nội bộ' },
+          { path: 'public/audio/bgm/bgm-index.mp3', cat: 'AUDIO', spec: 'MP3 140.434s · 256kbps · 44.1kHz', bytes: 4493897, sha: '82ca0ab945a42e3b55a87d1c14551a0fb4add8525dbcb7aeec6ad5bfc7c55cd0', src: 'musicManager.ts dẫn Pixabay 614619 (ikoliks_aj); thiếu PDF', risk: 'BLOCKER', status: 'BLOCKER (Thiếu PDF)' },
+          { path: 'public/audio/bgm/bgm-stage.mp3', cat: 'AUDIO', spec: 'MP3 57.480s · 160kbps · 24kHz', bytes: 1149600, sha: '0e1e715025daaf5644bd67b689612beb5f4a74b2782397326f0ee0c012c66d82', src: 'Không metadata; nhạc nền màn chơi; chưa rõ nguồn', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+          { path: 'public/audio/sfx/die-base.mp3', cat: 'AUDIO', spec: 'MP3 3.553s · 322.6kbps · 44.1kHz', bytes: 143269, sha: 'b53a5211a7d738a6616530c4e2f1e63df4ca97ce6f9011857641364895dd7426', src: 'ID3 v2.4.0 REAPER 2020-10-23; chưa rõ tác giả/giấy phép', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+          { path: 'public/audio/sfx/die-cpu.mp3', cat: 'AUDIO', spec: 'MP3 2.904s', bytes: 92928, sha: '288457b2f6f6adf58654cdc0d13c39f41041a9644cb1be0f77b931b9067369a2', src: 'Không metadata; audio.ts; chưa rõ nguồn gốc', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+          { path: 'public/audio/sfx/die-player.mp3', cat: 'AUDIO', spec: 'MP3 2.904s', bytes: 92928, sha: 'f7f21b3d499404cfbf1517857abaf6ccef82d3f6158af3702e63bb0ed8e58899', src: 'Không metadata; audio.ts; chưa rõ nguồn gốc', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+          { path: 'public/audio/sfx/game-over.mp3', cat: 'AUDIO', spec: 'MP3 5.688s', bytes: 182016, sha: '8d11bca54524bfd9613d8290ab29a413dae2a9d90196daebda1665449f851d8b', src: 'Không metadata; audio.ts; chưa rõ nguồn gốc', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+          { path: 'public/audio/sfx/game-win.mp3', cat: 'AUDIO', spec: 'MP3 5.016s · 44.1kHz', bytes: 160496, sha: 'fbc5eade4de7c9397476eb015b2fc3233f129509d658358d16adaa8245f61bfb', src: 'Không metadata; audio.ts; chưa rõ nguồn gốc', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+          { path: 'public/audio/sfx/gun-cpu.mp3', cat: 'AUDIO', spec: 'MP3 1.392s', bytes: 44544, sha: '2a65a1ab5298ba6b2c3825cce2da7a7cb976e5757997b85483c1ba1e2d29012e', src: 'Không metadata; audio.ts; chưa rõ nguồn gốc', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+          { path: 'public/audio/sfx/gun-player.mp3', cat: 'AUDIO', spec: 'MP3 1.920s', bytes: 61440, sha: '798dfa1a4e6dff4d07ef87cfed7cafef0c35e730be2b2d4783e97e4589ed137c', src: 'Không metadata; audio.ts; chưa rõ nguồn gốc', risk: 'BLOCKER', status: 'BLOCKER (Không nguồn)' },
+
+          // Assets: AI Studio, Manifest, Environment, Powerups, VFX (33)
+          { path: 'public/assets/aistudio/Paste_November_19__2026_-_7_39AM_c20d2c6b', cat: 'SPRITES', spec: 'Text log AI Studio', bytes: 41597, sha: 'c20d2c6bcc2428ad1a2de95bfc3f3d70d9e63f1f90a08e90d630fbc482f67a73', src: 'Log hội thoại kỹ thuật; không chứa prompt ảnh/video', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/assets/aistudio/Paste_November_20__2026_-_10_38PM_4df61e92', cat: 'SPRITES', spec: 'Text log AI Studio', bytes: 35584, sha: '4df61e926734cc0e364f05644b7a019a0ac095c55bbbf46c0d196d3eb85eda69', src: 'Log hội thoại kỹ thuật; không chứa prompt ảnh/video', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/assets/manifests/asset_manifest.json', cat: 'SPRITES', spec: 'JSON Manifest 1.4', bytes: 36554, sha: '67ee5ac9b9d9bf97742d2563fc50af214c6fc82ae5a31992bc473762d902e2b8', src: 'Danh mục nạp sprite trong game; phát sinh từ code nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Nội bộ (thiếu VFX mới)' },
+          { path: 'public/assets/environment/brick/brick_full.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 304, sha: 'e455dd0ac1eceb78bf2b15dc7206c10832a19a7d5c8d98325f5468b25bc297f0', src: 'Sprite gạch Neo-Retro; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/brick/brick_q_bl.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 198, sha: 'bf208ee71c836cf22f6c289aaab26c66c30c4c6de6684d677d0f471c83b34c36', src: 'Quarter gạch góc dưới trái; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/brick/brick_q_br.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 198, sha: 'bf208ee71c836cf22f6c289aaab26c66c30c4c6de6684d677d0f471c83b34c36', src: 'Quarter gạch góc dưới phải; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/brick/brick_q_tl.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 198, sha: 'bf208ee71c836cf22f6c289aaab26c66c30c4c6de6684d677d0f471c83b34c36', src: 'Quarter gạch góc trên trái; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/brick/brick_q_tr.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 198, sha: 'bf208ee71c836cf22f6c289aaab26c66c30c4c6de6684d677d0f471c83b34c36', src: 'Quarter gạch góc trên phải; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/eagle-base/eagle_alive.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 580, sha: '367e5acd7078939bdc195cbd8a47bbbd030ec8b4aefebf9b3aecfdac5d4cdf89', src: 'Căn cứ đại bàng còn sống; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/eagle-base/eagle_destroyed.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 855, sha: 'a91eb7b01500261e573eedb74d5840d809fb64b6895d62f93f2d39bf53871c44', src: 'Căn cứ đại bàng bị phá hủy; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/grass/grass.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 1012, sha: 'ae0811ce7c3fef250b408cd67f81f57162b80f4ae91f94946e0eae12ece132da', src: 'Bụi cỏ che khuất; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/ice/ice.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 463, sha: 'b3eae4a7b7284d3360c318d633cc1acd076f142318d7cf5ad5c33e0a4d7b62cc', src: 'Mặt băng trơn trượt; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/steel/steel_full.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 364, sha: '97c3fdef1b817f7e485843ab042824ccaf974649bd4cbf03b859bd29d2abe06c', src: 'Tường thép Neo-Retro; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/steel/steel_q_bl.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 209, sha: '1834db2090d379825c5abdb5b02eb6cb89050f4f61e5b797c3ea87ecd0587b0a', src: 'Quarter thép dưới trái; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/steel/steel_q_br.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 209, sha: '1834db2090d379825c5abdb5b02eb6cb89050f4f61e5b797c3ea87ecd0587b0a', src: 'Quarter thép dưới phải; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/steel/steel_q_tl.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 209, sha: '1834db2090d379825c5abdb5b02eb6cb89050f4f61e5b797c3ea87ecd0587b0a', src: 'Quarter thép trên trái; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/steel/steel_q_tr.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 209, sha: '1834db2090d379825c5abdb5b02eb6cb89050f4f61e5b797c3ea87ecd0587b0a', src: 'Quarter thép trên phải; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/environment/water/water.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 339, sha: 'd5543288ad9e4f7cbc685a4c7ddaccffb95f275a80935ecf7bb397e74edafeb5', src: 'Địa hình nước; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/powerups/bomb/item_bomb.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 691, sha: '2b44b8295113d79cc0d6aafde1aea45b4c3da8d1ab4eb72c9f351eabe5ca90b5', src: 'Vật phẩm Bom; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/powerups/firepower/item_firepower.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 542, sha: '6072597087bcef85912d67f25a7c9f8150bfcbae59e23f74608c8f976d2bfa97', src: 'Vật phẩm Hỏa lực; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/powerups/speed/item_speed.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 475, sha: '1500e47bf5fcbcf2685eff60fb96e6eae4663c0962f57f2e0685bc4757d89e9b', src: 'Vật phẩm Tăng tốc; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/powerups/steel-wall/item_steel_wall.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 494, sha: 'e894e0ce0142c49cffb8ff22b0c74781c91261e2b3ead04fcefcec6838fb77bb', src: 'Vật phẩm Khiên thép; script pixel nội bộ', risk: 'NEEDS_EVIDENCE', status: 'Cần hồ sơ nguồn gốc' },
+          { path: 'public/assets/vfx/eagle-explosion/eagle_exp_1.png', cat: 'SPRITES', spec: 'PNG 96×96', bytes: 525, sha: '36d19f6d78be7f3f9f32b9ec25c19a7e7a9cbe3b6c3c892df2ed6808cb0273b4', src: 'VFX nổ đại bàng khung 1; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/eagle-explosion/eagle_exp_2.png', cat: 'SPRITES', spec: 'PNG 144×144', bytes: 1269, sha: '6409c2030cbbaef75f1dd2a110a22856a095f16e3d2dd2ef37bf46987a8f338d', src: 'VFX nổ đại bàng khung 2; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/eagle-explosion/eagle_exp_3.png', cat: 'SPRITES', spec: 'PNG 192×192', bytes: 2417, sha: '17cc414d5dff9a3ff45b211e55ae6a8c0c1efac7b45f39a8d5c077e4434d10fb', src: 'VFX nổ đại bàng khung 3; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/eagle-explosion/eagle_exp_4.png', cat: 'SPRITES', spec: 'PNG 144×144', bytes: 1152, sha: 'ec12050634068a06a5ce41186f2d7ad738bfec56f2c6bbdb539e993e02dafda5', src: 'VFX nổ đại bàng khung 4; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/eagle-explosion/eagle_exp_5.png', cat: 'SPRITES', spec: 'PNG 144×144', bytes: 922, sha: '46a85baec698eb4f72a8c77ec4c674f8eef0c6261ad502333f99e160bdeae352', src: 'VFX nổ đại bàng khung 5; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/hit-spark/hit_spark.png', cat: 'SPRITES', spec: 'PNG 32×32', bytes: 226, sha: 'ec823b42bd60ec18cb073a2ca3a05e80628795c3333ccad499d47bed71613048', src: 'VFX tia lửa trúng đạn; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/tank-explosion/explosion_1.png', cat: 'SPRITES', spec: 'PNG 64×64', bytes: 416, sha: 'bfab0951de0ae7404f1f539258deb3d886df6809735d9668a68d721e4b7f7546', src: 'VFX nổ xe tăng khung 1; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/tank-explosion/explosion_2.png', cat: 'SPRITES', spec: 'PNG 96×96', bytes: 796, sha: '81bd23a91dac09722158dd6851c28311f81a243dc6b38d437eb5ae4a57bfad36', src: 'VFX nổ xe tăng khung 2; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/tank-explosion/explosion_3.png', cat: 'SPRITES', spec: 'PNG 128×128', bytes: 1395, sha: 'abe997310f08181f280dfc42310669ae7b07b0d808fe38afaf18fa0bb044767c', src: 'VFX nổ xe tăng khung 3; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/tank-explosion/explosion_4.png', cat: 'SPRITES', spec: 'PNG 112×112', bytes: 916, sha: 'b641179e9e9018916e5f4b4a5726deb22effc0f12c97f58a776ee413a02a02d1', src: 'VFX nổ xe tăng khung 4; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+          { path: 'public/assets/vfx/tank-explosion/explosion_5.png', cat: 'SPRITES', spec: 'PNG 96×96', bytes: 620, sha: '44db705d8df91aa4ae4a87004cce1ab37700067789bdf260c22fb19c5a058351', src: 'VFX nổ xe tăng khung 5; sinh từ code nội bộ', risk: 'CLEARED', status: 'Đạt (Nội bộ)' },
+
+          // QA nội bộ (13)
+          { path: 'public/qa/gate-2.1/contact_sheet_a_tanks_overview.png', cat: 'QA', spec: 'PNG 524×734', bytes: 20554, sha: 'eec6a0eb715a479cfc8b6a70bd5a7bf42c9a3cbf391762d5135d39f931940f9c', src: 'Ảnh đối chiếu QA Gate 2.1 nội bộ', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.1/contact_sheet_b_tank_gameplay_size.png', cat: 'QA', spec: 'PNG 620×706', bytes: 23231, sha: 'f240f5e20c8dc3ab65736812bc251bcfa83110d5de45aa94c08c7b3bd9d85e57', src: 'Ảnh đối chiếu QA Gate 2.1 nội bộ', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.1/contact_sheet_c_environment_defense_quarters.png', cat: 'QA', spec: 'PNG 680×560', bytes: 18027, sha: '6c75f03a16252145d1528f1342cf4c2a6aa733428a9491164cfb8f637c10b9fa', src: 'Ảnh đối chiếu QA Gate 2.1 nội bộ', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.1/contact_sheet_d_support_items.png', cat: 'QA', spec: 'PNG 640×430', bytes: 15556, sha: 'b833bcfe5456228121ae1a089ab4b7847aab4c8b86938504ec1f4ff57baf0cfc', src: 'Ảnh đối chiếu QA Gate 2.1 nội bộ', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.1/contact_sheet_e_ai_tank_comparison.png', cat: 'QA', spec: 'PNG 680×560', bytes: 22938, sha: 'e436927f3fd25f20b527218e33639b68ccc23905ea3db1f0cf0f529c2046fcfb', src: 'Ảnh đối chiếu QA Gate 2.1 nội bộ', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.1/contact_sheet_f_before_after_polish.png', cat: 'QA', spec: 'PNG 740×680', bytes: 29714, sha: 'a2c2db8db9e72a55a308d12fea7c198f8017b9e6db1d50b85aaad0fb030a2f2c', src: 'Ảnh đối chiếu QA Gate 2.1 nội bộ', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.1/contact_sheet_g_polished_4dirs_and_grass_tank.png', cat: 'QA', spec: 'PNG 680×560', bytes: 24672, sha: 'e207c58cd9c7c19a4b21d314b2773a72c2873fe9c1737e4adbcad0b0d64d95a6', src: 'Ảnh đối chiếu QA Gate 2.1 nội bộ', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.3/index.html', cat: 'QA', spec: 'HTML QA Gate 2.3', bytes: 20304, sha: 'ab6a0353594f0b04848ef9b4a1c87317d56da6582379fdabd93a34b85f0047be', src: 'Trang kiểm thử nội bộ Gate 2.3', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.3/proof_1_tanks_8x4.png', cat: 'QA', spec: 'PNG 820×740', bytes: 28116, sha: '3372306f00f7b6d7b279a0a4f85743da21eb2618ead4836a5c77b267c65a8eb5', src: 'Ảnh chứng minh QA Gate 2.3', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.3/proof_2_environment_quarters.png', cat: 'QA', spec: 'PNG 820×640', bytes: 21923, sha: '70f6c7eb85fed56d92211e92dd866567fe8da8913e7f2fa11c235c527810b320', src: 'Ảnh chứng minh QA Gate 2.3', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.3/proof_3_support_items_layering.png', cat: 'QA', spec: 'PNG 820×640', bytes: 23203, sha: 'f49b697ce6218489f6b83093c0f989f802e813c6b0e5d58bc46d3be017bcd5bf', src: 'Ảnh chứng minh QA Gate 2.3', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.3/proof_4_battlefield_832x832_render_proof.png', cat: 'QA', spec: 'PNG 832×832', bytes: 31916, sha: 'ddf60c46326667c1d2009809d992cf1419fd57adf022a309c599391b9cf66f7c', src: 'Ảnh chứng minh QA Gate 2.3', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' },
+          { path: 'public/qa/gate-2.3/proof_5_scale_comparison_64_16_4x.png', cat: 'QA', spec: 'PNG 820×760', bytes: 24563, sha: '58feb64e6acdef76fd9dbe158e29d97e1b05eaff9217daa86b629bcd5f82d940', src: 'Ảnh chứng minh QA Gate 2.3', risk: 'CLEARED', status: 'Nội bộ (nên gỡ khỏi public)' }
+        ];
+
+        for (var t = 0; t < TANK_RAW.length; t++) {
+          ASSETS.push({
+            path: 'public/assets/tanks/' + TANK_RAW[t][0],
+            cat: 'SPRITES',
+            spec: 'PNG 64×64',
+            bytes: TANK_RAW[t][1],
+            sha: TANK_RAW[t][2],
+            src: 'Sprite xe tăng Neo-Retro; script generateSprites.ts nội bộ',
+            risk: 'NEEDS_EVIDENCE',
+            status: 'Cần hồ sơ nguồn gốc'
+          });
+        }
+
+        // Sắp xếp lại theo đường dẫn chữ cái giống kết quả kiểm toán gốc
+        ASSETS.sort(function (a, b) {
+          return a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
+        });
+
+        var tbodyEl = document.getElementById('asset-inventory-tbody');
+        var countBadgeEl = document.getElementById('asset-count-badge');
+        var searchInput = document.getElementById('asset-search');
+        var riskSelect = document.getElementById('asset-risk-filter');
+        var catButtons = document.querySelectorAll('[data-cat-filter]');
+        var activeCat = 'ALL';
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderAssets() {
+          if (!tbodyEl) return;
+          var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+          var riskVal = riskSelect ? riskSelect.value : 'ALL';
+          var filtered = [];
+
+          for (var i = 0; i < ASSETS.length; i++) {
+            var item = ASSETS[i];
+            if (activeCat !== 'ALL' && item.cat !== activeCat) continue;
+            if (riskVal !== 'ALL' && item.risk !== riskVal) continue;
+            if (q) {
+              var hay = (item.path + ' ' + item.sha + ' ' + item.src + ' ' + item.status).toLowerCase();
+              if (hay.indexOf(q) === -1) continue;
+            }
+            filtered.push(item);
+          }
+
+          if (countBadgeEl) {
+            countBadgeEl.textContent = 'Hiển thị ' + filtered.length + ' / ' + ASSETS.length + ' tệp';
+          }
+
+          if (filtered.length === 0) {
+            tbodyEl.innerHTML =
+              '<tr><td colspan="7" class="py-8 px-4 text-center text-neutral-400">Không tìm thấy tệp phù hợp với bộ lọc hiện tại.</td></tr>';
+            return;
+          }
+
+          var rows = [];
+          for (var r = 0; r < filtered.length; r++) {
+            var a = filtered[r];
+            var badgeClass =
+              a.risk === 'BLOCKER'
+                ? 'bg-rose-500/15 border-rose-500/40 text-rose-300'
+                : a.risk === 'NEEDS_EVIDENCE'
+                ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                : 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
+
+            rows.push(
+              '<tr class="hover:bg-neutral-900/70 transition-colors">' +
+                '<td class="py-2 px-3 text-neutral-500 tabular-nums">' + (r + 1) + '</td>' +
+                '<td class="py-2 px-3 font-mono text-white break-all">' + escapeHtml(a.path) + '</td>' +
+                '<td class="py-2 px-3 whitespace-nowrap text-neutral-300">' + escapeHtml(a.spec) + '</td>' +
+                '<td class="py-2 px-3 text-right font-mono tabular-nums text-cyan-300">' + a.bytes.toLocaleString('en-US') + '</td>' +
+                '<td class="py-2 px-3 font-mono text-[11px] text-neutral-400 break-all select-all">' + escapeHtml(a.sha) + '</td>' +
+                '<td class="py-2 px-3 text-neutral-300">' + escapeHtml(a.src) + '</td>' +
+                '<td class="py-2 px-3 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded border text-[11px] font-bold ' + badgeClass + '">' + escapeHtml(a.status) + '</span></td>' +
+              '</tr>'
+            );
+          }
+          tbodyEl.innerHTML = rows.join('');
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', renderAssets);
+        }
+        if (riskSelect) {
+          riskSelect.addEventListener('change', renderAssets);
+        }
+        for (var c = 0; c < catButtons.length; c++) {
+          catButtons[c].addEventListener('click', function (ev) {
+            activeCat = ev.currentTarget.getAttribute('data-cat-filter') || 'ALL';
+            for (var x = 0; x < catButtons.length; x++) {
+              var b = catButtons[x];
+              var isSel = b.getAttribute('data-cat-filter') === activeCat;
+              b.className = isSel
+                ? 'cat-filter-btn px-3 py-1.5 rounded-md text-xs font-bold bg-amber-500 text-neutral-950 transition-colors'
+                : 'cat-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:border-amber-500/40 transition-colors';
+            }
+            renderAssets();
+          });
+        }
+        renderAssets();
+
+        // =====================================================================
+        // 2. MENU MOBILE
+        // =====================================================================
+        var toggleBtn = document.getElementById('mobile-menu-toggle');
+        var panel = document.getElementById('mobile-menu-panel');
+        var iconOpen = document.getElementById('icon-menu-open');
+        var iconClose = document.getElementById('icon-menu-close');
+        if (toggleBtn && panel) {
+          toggleBtn.addEventListener('click', function () {
+            var isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+              panel.classList.remove('hidden');
+              toggleBtn.setAttribute('aria-expanded', 'true');
+              if (iconOpen) iconOpen.classList.add('hidden');
+              if (iconClose) iconClose.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+              toggleBtn.setAttribute('aria-expanded', 'false');
+              if (iconOpen) iconOpen.classList.remove('hidden');
+              if (iconClose) iconClose.classList.add('hidden');
+            }
+          });
+        }
+
+        // =====================================================================
+        // 3. HỆ THỐNG ĐA NGÔN NGỮ (VI | EN) ĐỒNG BỘ VỚI POLICY.HTML
+        // =====================================================================
+        var LANG_STORAGE_KEY = 'bantank_lang_pref_v1';
+        var VI_TITLE = 'Kiểm toán Bản quyền & Giấy phép Tài sản – Bắn Tank Online';
+        var EN_TITLE = 'Copyright & Asset License Audit – Bắn Tank Online';
+        var EN_DICTIONARY = {
+          'CHIẾN TRƯỜNG HUYỀN THOẠI': 'LEGENDARY BATTLEFIELD',
+          'Giới thiệu': 'Overview',
+          'Tính năng': 'Features',
+          'Chế độ chơi': 'Game Modes',
+          'Hướng dẫn': 'How to Play',
+          'Quyền riêng tư': 'Privacy Policy',
+          'Bản quyền & Kiểm toán': 'Copyright & Audit',
+          'Kiểm toán bản quyền & giấy phép': 'Copyright & License Audit',
+          'Ngày kiểm toán: 21/12/2026': 'Audit Date: 21/12/2026',
+          'Phạm vi: 143 tệp public/ & 303 gói npm': 'Scope: 143 public/ files & 303 npm packages',
+          'Kết luận: NOT CLEARED – DO NOT OPEN DONATE': 'Verdict: NOT CLEARED – DO NOT OPEN DONATE',
+          'Mục lục báo cáo kiểm toán': 'Audit Report Contents',
+          '01. Căn cứ pháp lý': '01. Legal Basis',
+          '02. Kiểm kê 143 tệp': '02. 143-File Inventory',
+          '03. Sổ đăng ký giấy phép': '03. License Register',
+          '04. Thẩm định AI Điều 5a': '04. AI Art. 5a Review',
+          '05. Kiểm toán âm thanh': '05. Audio Audit',
+          '06. Đối chiếu bản đồ': '06. Map Review',
+          '07. Thư viện & liên kết': '07. Dependencies & Links',
+          '08. Tổng hợp rủi ro': '08. Risk Summary',
+          '09. Hành động bắt buộc': '09. Action Required',
+          '10. Kết luận & liên hệ': '10. Verdict & Contact',
+          'Căn cứ pháp lý đối chiếu (Pháp luật Việt Nam hiện hành)': 'Applicable Legal Basis (Current Vietnamese IP Law)',
+          'ASSET_INVENTORY — Kiểm kê toàn bộ 143 tài sản thực tế': 'ASSET_INVENTORY — Complete 143-Asset Technical Audit',
+          'LICENSE_REGISTER — Sổ đăng ký giấy phép theo nhóm tài sản': 'LICENSE_REGISTER — Asset Group License Register',
+          'AI_CREATION_PROVENANCE — Đối chiếu Điều 5a Nghị định 17/2023/NĐ-CP & 134/2026/NĐ-CP': 'AI_CREATION_PROVENANCE — Decree 17/2023 & 134/2026 Article 5a Audit',
+          'AUDIO_SOURCE_AUDIT — Kiểm toán toàn bộ âm thanh & luồng nhạc MP4': 'AUDIO_SOURCE_AUDIT — Full Audio & MP4 Stream Audit',
+          'STAGE_MAP_SIMILARITY_REVIEW — Đối chiếu bản đồ Stage 1–10 & VS Arena': 'STAGE_MAP_SIMILARITY_REVIEW — Stage 1–10 & VS Arena Map Review',
+          'THIRD_PARTY_DEPENDENCY_AUDIT — Thư viện npm, liên kết ngoài & vệ sinh tệp': 'THIRD_PARTY_DEPENDENCY_AUDIT — npm Packages, External Links & Hygiene',
+          'COPYRIGHT_RISK_SUMMARY — Bảng đánh giá rủi ro 8 hạng mục': 'COPYRIGHT_RISK_SUMMARY — 8-Category Copyright Risk Matrix',
+          'ACTION_REQUIRED — Danh sách hành động bắt buộc trước khi mở Donate': 'ACTION_REQUIRED — Mandatory Remediation Before Opening Donate',
+          'Kết luận tổng thể & Thông tin liên hệ pháp lý': 'Overall Verdict & Legal Contact Information',
+          '← Quay lại trang chủ Bắn Tank Online': '← Back to Bắn Tank Online Home',
+          'Xem Chính sách quyền riêng tư': 'View Privacy Policy',
+          'Trò chơi bắn xe tăng chiến thuật 2D trực tuyến trên trình duyệt web. Hỗ trợ chơi đơn (Solo), phối hợp đồng đội AI, chơi trực tuyến 2 người (Co-op Online) và chế độ Chơi thử không cần đăng nhập.': '2D tactical tank battle game playable directly in your web browser. Supports Solo, AI Ally Co-op, 2-Player Online Co-op, and instant Trial Mode without sign-in.',
+          'Trang chủ chính thức:': 'Official Website:',
+          'Danh mục trang chủ': 'Home Navigation',
+          'Giới thiệu trò chơi': 'Game Overview',
+          'Tính năng nổi bật': 'Key Features',
+          'Các chế độ chơi': 'Game Modes',
+          'Hướng dẫn bắt đầu': 'Getting Started',
+          'Pháp lý & Hỗ trợ người chơi': 'Legal & Player Support',
+          'Chính sách quyền riêng tư': 'Privacy Policy',
+          'Liên hệ hỗ trợ:': 'Support Contact:',
+          'Lên đầu trang ↑': 'Back to top ↑'
+        };
+
+        var trackedTextNodes = [];
+        function collectTextNodes(root) {
+          var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+          var node;
+          while ((node = walker.nextNode())) {
+            var raw = node.nodeValue || '';
+            var normalizedKey = raw.replace(/\s+/g, ' ').trim();
+            if (normalizedKey && EN_DICTIONARY[normalizedKey]) {
+              var leadMatch = raw.match(/^\s*/);
+              var trailMatch = raw.match(/\s*$/);
+              var lead = leadMatch ? leadMatch[0] : '';
+              var trail = trailMatch ? trailMatch[0] : '';
+              trackedTextNodes.push({
+                node: node,
+                vi: raw,
+                en: lead + EN_DICTIONARY[normalizedKey] + trail
+              });
+            }
+          }
+        }
+        collectTextNodes(document.body);
+
+        function applyLanguage(lang) {
+          var normalized = lang === 'en' ? 'en' : 'vi';
+          document.documentElement.setAttribute('lang', normalized);
+          document.title = normalized === 'en' ? EN_TITLE : VI_TITLE;
+          try {
+            window.localStorage.setItem(LANG_STORAGE_KEY, normalized);
+          } catch (e) {}
+
+          for (var i = 0; i < trackedTextNodes.length; i++) {
+            var item = trackedTextNodes[i];
+            item.node.nodeValue = normalized === 'en' ? item.en : item.vi;
+          }
+
+          var langBtns = document.querySelectorAll('[data-lang-switch]');
+          for (var j = 0; j < langBtns.length; j++) {
+            var btn = langBtns[j];
+            var btnLang = btn.getAttribute('data-lang-switch');
+            var isMobileBtn = !!btn.closest('[aria-label="Language selector mobile"]');
+            var padCls = isMobileBtn ? 'px-1.5' : 'px-2';
+            if (btnLang === normalized) {
+              btn.className = 'lang-btn h-full inline-flex items-center justify-center ' + padCls + ' rounded-sm transition-colors bg-[#FFB800] text-[#050510] font-black';
+            } else {
+              btn.className = 'lang-btn h-full inline-flex items-center justify-center ' + padCls + ' rounded-sm transition-colors text-[#EAF4FF]/75 hover:text-[#00F0FF]';
+            }
+          }
+        }
+
+        var langSwitchButtons = document.querySelectorAll('[data-lang-switch]');
+        for (var k = 0; k < langSwitchButtons.length; k++) {
+          langSwitchButtons[k].addEventListener('click', function (ev) {
+            var targetLang = ev.currentTarget.getAttribute('data-lang-switch') || 'vi';
+            applyLanguage(targetLang);
+          });
+        }
+
+        try {
+          var savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+          if (savedLang === 'en') {
+            applyLanguage('en');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>
