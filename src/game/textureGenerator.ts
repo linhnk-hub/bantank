@@ -1355,29 +1355,59 @@ function generateEnemyTextures(scene: Phaser.Scene): void {
 }
 
 function generateShieldTexture(scene: Phaser.Scene): void {
-  if (scene.textures.exists('shield_aura')) return;
+  const frames: Array<{ key: string; phase: 0 | 1 }> = [
+    { key: 'shield_aura', phase: 0 },
+    { key: 'shield_aura_f1', phase: 1 },
+  ];
 
-  const canvas = scene.textures.createCanvas('shield_aura', 18, 18);
-  if (!canvas) return;
-  const ctx = canvas.getContext();
+  for (const { key, phase } of frames) {
+    if (scene.textures.exists(key)) continue;
 
-  ctx.clearRect(0, 0, 18, 18);
+    const size = 80;
+    const canvas = scene.textures.createCanvas(key, size, size);
+    if (!canvas) continue;
+    const ctx = canvas.getContext();
+    ctx.clearRect(0, 0, size, size);
 
-  // Outer glowing ring
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(9, 9, 8, 0, Math.PI * 2);
-  ctx.stroke();
+    const drawOct = (inset: number, stroke: string, lineWidth: number) => {
+      const c = 14;
+      const a = inset;
+      const b = size - inset;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      ctx.moveTo(a + c, a);
+      ctx.lineTo(b - c, a);
+      ctx.lineTo(b, a + c);
+      ctx.lineTo(b, b - c);
+      ctx.lineTo(b - c, b);
+      ctx.lineTo(a + c, b);
+      ctx.lineTo(a, b - c);
+      ctx.lineTo(a, a + c);
+      ctx.closePath();
+      ctx.stroke();
+    };
 
-  // Bright sparkles on diagonals
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(9, 0, 1, 2);
-  ctx.fillRect(9, 16, 1, 2);
-  ctx.fillRect(0, 9, 2, 1);
-  ctx.fillRect(16, 9, 2, 1);
+    drawOct(5, '#061c38', 7);
+    drawOct(5, phase === 0 ? '#0ea5e9' : '#00f0ff', 4);
+    drawOct(5, phase === 0 ? '#00f0ff' : '#baf6ff', 2);
 
-  canvas.refresh();
+    ctx.fillStyle = phase === 0 ? '#fff2a6' : '#ffffff';
+    // Cardinal or corner highlight nodes
+    if (phase === 0) {
+      ctx.fillRect(6, 6, 4, 4);
+      ctx.fillRect(size - 10, 6, 4, 4);
+      ctx.fillRect(6, size - 10, 4, 4);
+      ctx.fillRect(size - 10, size - 10, 4, 4);
+    } else {
+      ctx.fillRect(size / 2 - 4, 1, 8, 4);
+      ctx.fillRect(size / 2 - 4, size - 5, 8, 4);
+      ctx.fillRect(1, size / 2 - 4, 4, 8);
+      ctx.fillRect(size - 5, size / 2 - 4, 4, 8);
+    }
+
+    canvas.refresh();
+  }
 }
 
 function generateEnemyBulletTexture(scene: Phaser.Scene): void {

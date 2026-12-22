@@ -45,9 +45,9 @@ const BATTLE_RENDER_DEPTH = {
   P1_EXPLOSION: 28,
 } as const;
 
-const LOGICAL_SHIELD_OFFSET_PX = 1;
-const LOGICAL_SHIELD_SIZE_PX = 18;
-const RENDER_SHIELD_SIZE_PX = logicalToRenderPx(LOGICAL_SHIELD_SIZE_PX); // 72
+const LOGICAL_SHIELD_OFFSET_PX = 2;
+const LOGICAL_SHIELD_SIZE_PX = 20;
+const RENDER_SHIELD_SIZE_PX = logicalToRenderPx(LOGICAL_SHIELD_SIZE_PX); // 80
 const RENDER_BULLET_SIZE_PX = logicalToRenderPx(BULLET_CONFIG.SIZE); // 16
 const RENDER_SUPPORT_TIMER_OFFSET_PX = logicalToRenderPx(15); // 60
 const RENDER_SUPPORT_TIMER_FONT_PX = logicalToRenderPx(7); // 28
@@ -736,8 +736,9 @@ export class BattleScene extends Phaser.Scene {
             ? guestVisual.p1VisualShieldTimer
             : state.p1State.shieldTimer;
           const pulsePhase = Math.floor(p1ShieldTimerForVisual * 10) % 2 === 0;
-          const tankAlpha = pulsePhase ? 0.7 : 1.0;
-          const auraAlpha = pulsePhase ? 0.95 : 0.45;
+          const tankAlpha = pulsePhase ? 0.78 : 1.0;
+          const auraAlpha = pulsePhase ? 1.0 : 0.86;
+          const shieldTexKey = pulsePhase ? 'shield_aura' : 'shield_aura_f1';
 
           if (this.p1Sprite.alpha !== tankAlpha) {
             this.p1Sprite.setAlpha(tankAlpha);
@@ -753,6 +754,10 @@ export class BattleScene extends Phaser.Scene {
               this.p1ShieldSprite.y !== p1ShieldRenderPos.y
             ) {
               this.p1ShieldSprite.setPosition(p1ShieldRenderPos.x, p1ShieldRenderPos.y);
+            }
+            if (this.p1ShieldSprite.texture.key !== shieldTexKey) {
+              this.p1ShieldSprite.setTexture(shieldTexKey);
+              this.p1ShieldSprite.setDisplaySize(RENDER_SHIELD_SIZE_PX, RENDER_SHIELD_SIZE_PX);
             }
             if (!this.p1ShieldSprite.visible) {
               this.p1ShieldSprite.setVisible(true);
@@ -863,8 +868,9 @@ export class BattleScene extends Phaser.Scene {
             ? guestVisual.p2VisualShieldTimer
             : (state.p2State?.shieldTimer ?? 1);
           const pulsePhase = Math.floor(p2ShieldTimerForVisual * 10) % 2 === 0;
-          const tankAlpha = pulsePhase ? 0.7 : 1.0;
-          const auraAlpha = pulsePhase ? 0.95 : 0.45;
+          const tankAlpha = pulsePhase ? 0.78 : 1.0;
+          const auraAlpha = pulsePhase ? 1.0 : 0.86;
+          const shieldTexKey = pulsePhase ? 'shield_aura' : 'shield_aura_f1';
 
           if (this.p2Sprite.alpha !== tankAlpha) {
             this.p2Sprite.setAlpha(tankAlpha);
@@ -875,6 +881,10 @@ export class BattleScene extends Phaser.Scene {
               this.p2ShieldSprite.y !== p2ShieldRenderPos.y
             ) {
               this.p2ShieldSprite.setPosition(p2ShieldRenderPos.x, p2ShieldRenderPos.y);
+            }
+            if (this.p2ShieldSprite.texture.key !== shieldTexKey) {
+              this.p2ShieldSprite.setTexture(shieldTexKey);
+              this.p2ShieldSprite.setDisplaySize(RENDER_SHIELD_SIZE_PX, RENDER_SHIELD_SIZE_PX);
             }
             if (!this.p2ShieldSprite.visible) {
               this.p2ShieldSprite.setVisible(true);
@@ -970,8 +980,9 @@ export class BattleScene extends Phaser.Scene {
       const isShielded = enemy.isShielded || enemy.spawnShieldTimer > 0;
       if (isShielded) {
         const pulsePhase = Math.floor(enemy.spawnShieldTimer * 12) % 2 === 0;
-        const tankAlpha = pulsePhase ? 0.75 : 1.0;
-        const auraAlpha = pulsePhase ? 0.9 : 0.4;
+        const tankAlpha = pulsePhase ? 0.8 : 1.0;
+        const auraAlpha = pulsePhase ? 0.96 : 0.82;
+        const shieldTexKey = pulsePhase ? 'shield_aura' : 'shield_aura_f1';
         sprite.setAlpha(tankAlpha);
 
         const enemyShieldRenderPos = logicalToRenderPoint(
@@ -982,7 +993,7 @@ export class BattleScene extends Phaser.Scene {
           shield = this.add.image(
             enemyShieldRenderPos.x,
             enemyShieldRenderPos.y,
-            'shield_aura'
+            shieldTexKey
           );
           shield.setOrigin(0, 0);
           shield.setDisplaySize(RENDER_SHIELD_SIZE_PX, RENDER_SHIELD_SIZE_PX);
@@ -991,6 +1002,10 @@ export class BattleScene extends Phaser.Scene {
         } else {
           if (shield.x !== enemyShieldRenderPos.x || shield.y !== enemyShieldRenderPos.y) {
             shield.setPosition(enemyShieldRenderPos.x, enemyShieldRenderPos.y);
+          }
+          if (shield.texture.key !== shieldTexKey) {
+            shield.setTexture(shieldTexKey);
+            shield.setDisplaySize(RENDER_SHIELD_SIZE_PX, RENDER_SHIELD_SIZE_PX);
           }
           shield.setVisible(true);
         }
@@ -1839,13 +1854,14 @@ export class BattleScene extends Phaser.Scene {
       let shield = this.vsAiShieldSprites.get(c.id);
       if (c.protectionTicksRemaining > 0) {
         const pulse = Math.floor(c.protectionTicksRemaining / 6) % 2 === 0;
-        sprite.setAlpha(pulse ? 0.72 : 1.0);
+        const shieldTexKey = pulse ? 'shield_aura' : 'shield_aura_f1';
+        sprite.setAlpha(pulse ? 0.78 : 1.0);
         const aiShieldRenderPos = logicalToRenderPoint(
           aiLogicalX - LOGICAL_SHIELD_OFFSET_PX,
           aiLogicalY - LOGICAL_SHIELD_OFFSET_PX
         );
         if (!shield) {
-          shield = this.add.image(aiShieldRenderPos.x, aiShieldRenderPos.y, 'shield_aura');
+          shield = this.add.image(aiShieldRenderPos.x, aiShieldRenderPos.y, shieldTexKey);
           shield.setOrigin(0, 0);
           shield.setDisplaySize(RENDER_SHIELD_SIZE_PX, RENDER_SHIELD_SIZE_PX);
           shield.setDepth(BATTLE_RENDER_DEPTH.PLAYER_SHIELD);
@@ -1854,9 +1870,13 @@ export class BattleScene extends Phaser.Scene {
           if (shield.x !== aiShieldRenderPos.x || shield.y !== aiShieldRenderPos.y) {
             shield.setPosition(aiShieldRenderPos.x, aiShieldRenderPos.y);
           }
+          if (shield.texture.key !== shieldTexKey) {
+            shield.setTexture(shieldTexKey);
+            shield.setDisplaySize(RENDER_SHIELD_SIZE_PX, RENDER_SHIELD_SIZE_PX);
+          }
           shield.setVisible(true);
         }
-        shield.setAlpha(pulse ? 0.95 : 0.45);
+        shield.setAlpha(pulse ? 1.0 : 0.86);
       } else {
         sprite.setAlpha(1.0);
         if (shield && shield.visible) {

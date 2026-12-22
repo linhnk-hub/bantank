@@ -6,8 +6,8 @@
   "logicalTilePx": 16,
   "sourceTilePx": 64,
   "quarterTilePx": 32,
-  "totalResourceGroups": 22,
-  "totalPngFiles": 94,
+  "totalResourceGroups": 23,
+  "totalPngFiles": 96,
   "coopAiSpriteMapping": {
     "mode": "TWO_PLAYERS_AI",
     "allyTankGroup": "ai-p2",
@@ -1654,6 +1654,40 @@
       "origin": [
         0.5,
         0.5
+      ]
+    },
+    {
+      "id": "shield_aura",
+      "phaserKey": "shield_aura",
+      "category": "vfx",
+      "group": "tank-shield",
+      "frame": 1,
+      "path": "assets/vfx/tank-shield/shield_1.png",
+      "width": 80,
+      "height": 80,
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "projectionScale": 4,
+      "origin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "shield_aura_f1",
+      "phaserKey": "shield_aura_f1",
+      "category": "vfx",
+      "group": "tank-shield",
+      "frame": 2,
+      "path": "assets/vfx/tank-shield/shield_2.png",
+      "width": 80,
+      "height": 80,
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "projectionScale": 4,
+      "origin": [
+        0,
+        0
       ]
     }
   ]

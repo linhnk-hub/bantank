@@ -181,7 +181,7 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
               : t('HOÀN THÀNH NHIỆM VỤ', 'MISSION ACCOMPLISHED')}
           </div>
           <h2 className="font-btn text-2xl sm:text-3xl font-black text-[#EAF4FF] mt-1 uppercase tracking-wide">
-            {isFinalStage
+            {isFinalStage || isTrialMode
               ? t('CHIẾN THẮNG', 'VICTORY')
               : `${t('QUA MÀN', 'STAGE CLEAR')} ${stageId}: ${stageName}`}
           </h2>
@@ -357,9 +357,11 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
         {isTrialMode ? (
           <div className="space-y-2.5">
             <div className="w-full py-2.5 px-4 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 text-xs font-semibold text-center leading-relaxed">
+              {t('Bạn đã hoàn thành chế độ CHƠI THỬ.', 'You have completed TRIAL MODE.')}
+              <br />
               {t(
-                'Bạn đã hoàn thành Màn 1 Chơi thử! Đăng nhập để chơi toàn bộ chiến dịch và lưu tiến độ Quân hàm.',
-                'You cleared Demo Stage 1! Sign in to play the full campaign and save your Military Rank.'
+                'Hãy đăng ký tài khoản để tiếp tục trải nghiệm các chế độ thú vị khác.',
+                'Please register an account to continue exploring other exciting modes.'
               )}
             </div>
             <button

@@ -8,7 +8,7 @@ import Phaser from 'phaser';
 export const ART_SYSTEM_MANIFEST_PATH = 'assets/manifests/asset_manifest.json' as const;
 export const ART_SYSTEM_MANIFEST_CACHE_KEY = 'art_system_v1_1_manifest' as const;
 export const ART_SYSTEM_PRELOAD_SCENE_KEY = 'ArtSystemPreloadScene' as const;
-export const EXPECTED_ART_SYSTEM_ASSET_COUNT = 94 as const;
+export const EXPECTED_ART_SYSTEM_ASSET_COUNT = 96 as const;
 
 export const REQUIRED_TANK_TEXTURE_PREFIXES = [
   'tank_p1',
@@ -41,6 +41,8 @@ export const REQUIRED_VFX_TEXTURE_KEYS = [
   'eagle_exp_3',
   'eagle_exp_4',
   'eagle_exp_5',
+  'shield_aura',
+  'shield_aura_f1',
 ] as const;
 
 export interface ArtSystemManifestAsset {
@@ -393,13 +395,105 @@ export function registerEagleCompatibilityAliases(
   return { registered, skippedExisting, missingSource };
 }
 
+let cachedManifestJson: unknown = null;
+const cachedDecodedImages = new Map<string, HTMLImageElement>();
+let warmupPromise: Promise<void> | null = null;
+
+function isValidDecodedImage(img: HTMLImageElement | undefined): img is HTMLImageElement {
+  return Boolean(img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
+}
+
+function loadSingleImageIntoCache(phaserKey: string, url: string): Promise<void> {
+  if (isValidDecodedImage(cachedDecodedImages.get(phaserKey))) {
+    return Promise.resolve();
+  }
+  return new Promise<void>((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    img.onload = () => {
+      if (isValidDecodedImage(img)) {
+        cachedDecodedImages.set(phaserKey, img);
+      }
+      done();
+    };
+    img.onerror = () => {
+      done();
+    };
+    img.src = url;
+  });
+}
+
 /**
- * Loads the Art System V1.1 manifest and queues all 94 PNG assets (51 base + 32 tank Frame 1 + 11 explosion VFX)
- * during Phaser's `preload()` phase.
- * Existing textures are never overwritten; duplicate keys are never queued.
- * Any missing or failed PNGs are logged clearly and seamlessly fall back to `generateTileTextures()`.
+ * Warms the Art System V1.1 manifest and PNG image cache in the background while the user
+ * is on Home / Menu / Mode Selection screens so entering Battle has zero black-screen delay.
  */
-export function preloadArtSystemAssets(scene: Phaser.Scene): void {
+export function warmupArtSystemAssets(): Promise<void> {
+  if (
+    typeof window === 'undefined' ||
+    typeof fetch === 'undefined' ||
+    typeof Image === 'undefined'
+  ) {
+    return Promise.resolve();
+  }
+  if (warmupPromise) return warmupPromise;
+
+  warmupPromise = (async () => {
+    try {
+      let manifestData = cachedManifestJson;
+      if (!manifestData) {
+        const manifestUrl = resolveArtAssetUrl(ART_SYSTEM_MANIFEST_PATH);
+        const res = await fetch(manifestUrl, { cache: 'default' });
+        if (!res.ok) return;
+        manifestData = await res.json();
+        cachedManifestJson = manifestData;
+      }
+
+      const validation = validateArtSystemManifest(manifestData);
+      if (validation.entries.length === 0) return;
+
+      const entries = validation.entries;
+      const concurrency = 12;
+      let cursor = 0;
+
+      const worker = async (): Promise<void> => {
+        while (cursor < entries.length) {
+          const idx = cursor++;
+          const entry = entries[idx];
+          try {
+            const url = resolveArtAssetUrl(entry.path);
+            await loadSingleImageIntoCache(entry.phaserKey, url);
+          } catch {
+            // Skip invalid entry silently; Phaser loader handles warnings
+          }
+        }
+      };
+
+      const workers: Promise<void>[] = [];
+      for (let i = 0; i < Math.min(concurrency, entries.length); i++) {
+        workers.push(worker());
+      }
+      await Promise.all(workers);
+    } catch {
+      // Non-fatal; ArtSystemPreloadScene will load directly if warmup fails
+    }
+  })();
+
+  return warmupPromise;
+}
+
+/**
+ * Loads the Art System V1.1 manifest and queues any not-yet-cached PNG assets
+ * during Phaser's `preload()` phase. Returns the number of newly queued HTTP loads.
+ * Existing textures are never overwritten; duplicate keys are never queued.
+ * Already-warmed images are registered synchronously so BattleScene starts instantaneously.
+ */
+export function preloadArtSystemAssets(scene: Phaser.Scene): number {
   const queuedKeys = new Set<string>();
   const failedAssets: Array<{ key: string; type: string; url: string }> = [];
   let pendingAliasBindings: ManifestAliasBinding[] = [];
@@ -440,6 +534,7 @@ export function preloadArtSystemAssets(scene: Phaser.Scene): void {
 
   const enqueueManifestAssets = (manifestData: unknown): number => {
     manifestLoaded = true;
+    cachedManifestJson = manifestData;
     const validation = validateArtSystemManifest(manifestData);
 
     for (const warning of validation.warnings) {
@@ -458,6 +553,12 @@ export function preloadArtSystemAssets(scene: Phaser.Scene): void {
         continue;
       }
       if (queuedKeys.has(entry.phaserKey)) {
+        continue;
+      }
+
+      const cachedImg = cachedDecodedImages.get(entry.phaserKey);
+      if (isValidDecodedImage(cachedImg)) {
+        scene.textures.addImage(entry.phaserKey, cachedImg);
         continue;
       }
 
@@ -483,6 +584,24 @@ export function preloadArtSystemAssets(scene: Phaser.Scene): void {
     scene.load.off(Phaser.Loader.Events.COMPLETE, onLoadComplete);
   };
 
+  const cacheLoadedTextures = (): void => {
+    for (const key of expectedEntryKeys) {
+      if (isValidDecodedImage(cachedDecodedImages.get(key))) continue;
+      if (!scene.textures.exists(key)) continue;
+      const tex = scene.textures.get(key);
+      if (!tex || tex.key === '__MISSING') continue;
+      const src = tex.getSourceImage();
+      if (
+        src &&
+        typeof HTMLImageElement !== 'undefined' &&
+        src instanceof HTMLImageElement &&
+        isValidDecodedImage(src)
+      ) {
+        cachedDecodedImages.set(key, src);
+      }
+    }
+  };
+
   const onManifestLoaded = (_key: string, _type: string, data: unknown): void => {
     enqueueManifestAssets(data);
   };
@@ -493,6 +612,7 @@ export function preloadArtSystemAssets(scene: Phaser.Scene): void {
         `[ArtSystemAssetLoader] Asset manifest "${ART_SYSTEM_MANIFEST_PATH}" did not load. Falling back to procedural textures.`
       );
     } else {
+      cacheLoadedTextures();
       if (pendingAliasBindings.length > 0) {
         registerEagleCompatibilityAliases(scene, pendingAliasBindings);
       }
@@ -515,9 +635,15 @@ export function preloadArtSystemAssets(scene: Phaser.Scene): void {
 
   scene.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, onFileLoadError);
 
-  if (scene.cache.json.exists(ART_SYSTEM_MANIFEST_CACHE_KEY)) {
-    const cachedManifest = scene.cache.json.get(ART_SYSTEM_MANIFEST_CACHE_KEY);
-    const queuedCount = enqueueManifestAssets(cachedManifest);
+  const warmManifest = scene.cache.json.exists(ART_SYSTEM_MANIFEST_CACHE_KEY)
+    ? scene.cache.json.get(ART_SYSTEM_MANIFEST_CACHE_KEY)
+    : cachedManifestJson;
+
+  if (warmManifest) {
+    if (!scene.cache.json.exists(ART_SYSTEM_MANIFEST_CACHE_KEY)) {
+      scene.cache.json.add(ART_SYSTEM_MANIFEST_CACHE_KEY, warmManifest);
+    }
+    const queuedCount = enqueueManifestAssets(warmManifest);
     if (queuedCount > 0) {
       scene.load.once(Phaser.Loader.Events.COMPLETE, onLoadComplete);
     } else {
@@ -525,7 +651,7 @@ export function preloadArtSystemAssets(scene: Phaser.Scene): void {
       verifyLoadedTextures();
       cleanupListeners();
     }
-    return;
+    return queuedCount;
   }
 
   scene.load.once(manifestEventName, onManifestLoaded);
@@ -533,11 +659,13 @@ export function preloadArtSystemAssets(scene: Phaser.Scene): void {
 
   const manifestUrl = resolveArtAssetUrl(ART_SYSTEM_MANIFEST_PATH);
   scene.load.json(ART_SYSTEM_MANIFEST_CACHE_KEY, manifestUrl);
+  return 1;
 }
 
 /**
  * Dedicated Phaser preload boot scene that loads all approved Art System V1.1 PNG assets
  * inside Phaser's official `preload()` lifecycle before starting the target gameplay or inspector scene.
+ * When assets are already cached by `warmupArtSystemAssets()`, transitions instantaneously with zero delay.
  */
 export class ArtSystemPreloadScene extends Phaser.Scene {
   private readonly nextSceneKey: string;
@@ -548,7 +676,47 @@ export class ArtSystemPreloadScene extends Phaser.Scene {
   }
 
   preload(): void {
-    preloadArtSystemAssets(this);
+    this.cameras.main.setBackgroundColor('#050510');
+    const pendingLoads = preloadArtSystemAssets(this);
+    if (pendingLoads <= 0) {
+      return;
+    }
+
+    const w = this.scale.width || 832;
+    const h = this.scale.height || 832;
+    const barW = Math.round(w * 0.52);
+    const barH = 16;
+    const barX = Math.round((w - barW) / 2);
+    const barY = Math.round(h / 2 - barH / 2);
+
+    const track = this.add.graphics();
+    track.fillStyle(0x0b0d1e, 1);
+    track.fillRect(barX - 4, barY - 4, barW + 8, barH + 8);
+    track.lineStyle(2, 0x00f0ff, 0.7);
+    track.strokeRect(barX - 4, barY - 4, barW + 8, barH + 8);
+
+    const fill = this.add.graphics();
+    const label = this.add
+      .text(Math.round(w / 2), barY - 26, 'ĐANG TẢI TRẬN ĐẤU...', {
+        fontFamily: 'monospace',
+        fontSize: '20px',
+        color: '#FFB800',
+        fontStyle: 'bold',
+      })
+      .setOrigin(0.5, 0.5);
+
+    const onProgress = (value: number) => {
+      const clamped = Math.max(0.05, Math.min(1, value));
+      fill.clear();
+      fill.fillStyle(0x00f0ff, 1);
+      fill.fillRect(barX, barY, Math.round(barW * clamped), barH);
+      label.setText(`ĐANG TẢI TRẬN ĐẤU... ${Math.round(clamped * 100)}%`);
+    };
+
+    this.load.on(Phaser.Loader.Events.PROGRESS, onProgress);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.load.off(Phaser.Loader.Events.PROGRESS, onProgress);
+    });
   }
 
   create(): void {

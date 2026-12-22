@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { RotateCcw, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { GameCoreState } from '../core/types.ts';
 import type { CoopRematchReadyState } from '../core/coopOnlineManager.ts';
 import { TOTAL_CAMPAIGN_STAGES } from '../core/campaignStages.ts';
@@ -186,10 +186,9 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             <button
               type="button"
               onClick={onRestart}
-              className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/20 active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+              className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/20 active:scale-95 cursor-pointer flex items-center justify-center"
             >
-              <RotateCcw className="w-4 h-4" />
-              <span>{t('CHƠI THỬ', 'TRY DEMO')}</span>
+              <span>{t('CHƠI LẠI', 'PLAY AGAIN')}</span>
             </button>
             <button
               type="button"

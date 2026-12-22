@@ -5,6 +5,7 @@
 
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { PhaserGame } from './game/PhaserGame.tsx';
+import { warmupArtSystemAssets } from './game/assetLoader.ts';
 import { TerrainLegend } from './components/TerrainLegend.tsx';
 import { M3Hud } from './components/M3Hud.tsx';
 import { VsHud, VsTitleStatusLine } from './components/VsHud.tsx';
@@ -237,6 +238,7 @@ export default function App() {
     SoundManager.getInstance().unlock();
     void SoundManager.getInstance().preloadStaticActionSfxBinaries();
     MusicManager.getInstance().preloadStaticBgmBuffers(false);
+    void warmupArtSystemAssets();
     const primeAudioContext = () => {
       SoundManager.getInstance().unlock();
     };
@@ -2033,7 +2035,7 @@ export default function App() {
                   maxWidth: `${layout.canvasSizePx}px`,
                   maxHeight: `${layout.canvasSizePx}px`,
                 }}
-                className="flex-none flex items-center justify-center overflow-hidden p-0 relative mx-auto rounded-md border-2 border-[#00F0FF]/35 bg-black"
+                className="flex-none flex items-center justify-center overflow-hidden p-0 relative mx-auto rounded-md border-2 border-[#00F0FF]/35 bg-[#050510]"
               >
                 <PhaserGame
                   mode="battle"
@@ -2135,7 +2137,7 @@ export default function App() {
                 maxWidth: `${layout.canvasSizePx}px`,
                 maxHeight: `${layout.canvasSizePx}px`,
               }}
-              className="shrink-0 flex items-center justify-center overflow-hidden relative mx-auto rounded-lg border-2 border-[#00F0FF]/35 bg-black shadow-2xl mt-0.5 sm:mt-1"
+              className="shrink-0 flex items-center justify-center overflow-hidden relative mx-auto rounded-lg border-2 border-[#00F0FF]/35 bg-[#050510] shadow-2xl mt-0.5 sm:mt-1"
             >
               <PhaserGame
                 mode="battle"
@@ -2275,7 +2277,7 @@ export default function App() {
 
                 {/* Canvas Container - Top Aligned */}
                 <div className="p-3 sm:p-4 lg:p-5 bg-[#050510]/90 flex items-start justify-center relative">
-                  <div className="w-full max-w-[min(calc(100dvh-140px),832px)] aspect-square flex items-center justify-center rounded-md border-2 border-[#00F0FF]/35 bg-black overflow-hidden">
+                  <div className="w-full max-w-[min(calc(100dvh-140px),832px)] aspect-square flex items-center justify-center rounded-md border-2 border-[#00F0FF]/35 bg-[#050510] overflow-hidden">
                     <PhaserGame
                       mode="battle"
                       engine={gameEngine}
