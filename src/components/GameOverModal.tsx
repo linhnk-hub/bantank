@@ -5,6 +5,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { EnemyBreakdownTable } from './EnemyBreakdownTable.tsx';
 import type { GameCoreState } from '../core/types.ts';
 import type { CoopRematchReadyState } from '../core/coopOnlineManager.ts';
 import { TOTAL_CAMPAIGN_STAGES } from '../core/campaignStages.ts';
@@ -74,8 +75,6 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
     state.gameMode === 'TWO_PLAYERS_AI' || state.gameMode === 'TWO_PLAYERS_ONLINE';
   const isOnlineGuest = isCoopOnline && localOnlineRole === 'GUEST';
 
-  const p1Score = state.p1Stats?.score ?? state.score ?? 0;
-  const p2Score = state.p2Stats?.score ?? 0;
   const stageTotalXp =
     (state.p1Stats?.stageScore ?? state.score ?? 0) + (state.p2Stats?.stageScore ?? 0);
 
@@ -112,59 +111,42 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
           )}
         </div>
 
-        {/* Scores & Progression Summary (Hidden High Score XP in Trial Mode) */}
-        <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-4 mb-5 space-y-2.5 text-xs sm:text-sm">
-          <div className="flex justify-between items-center">
-            <span className="text-neutral-400">
-              {t('XP Người chơi 1 (P1):', 'Player 1 (P1) XP:')}
-            </span>
-            <span className="font-hud font-bold text-[#FFB800]">{p1Score} XP</span>
-          </div>
+        {/* Detailed Enemy Breakdown Table (Unified with StageClearModal) */}
+        <EnemyBreakdownTable state={state} isTrialMode={isTrialMode} />
 
-          {isTwoPlayers && state.p2Stats && (
+        {/* Progression Summary (Hidden in Trial Mode) */}
+        {!isTrialMode && (
+          <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-4 mb-5 space-y-2.5 text-xs sm:text-sm">
             <div className="flex justify-between items-center">
               <span className="text-neutral-400">
-                {state.gameMode === 'TWO_PLAYERS_AI'
-                  ? t('XP Đồng đội A.I (P2):', 'Ally A.I (P2) XP:')
-                  : t('XP Đồng đội Online (P2):', 'Online Co-op (P2) XP:')}
+                {t('XP tiêu diệt địch màn này:', 'Stage Combat XP:')}
               </span>
-              <span className="font-hud font-bold text-[#00F0FF]">{p2Score} XP</span>
+              <span className="font-hud font-bold text-neutral-200">+{stageTotalXp} XP</span>
             </div>
-          )}
 
-          {!isTrialMode && (
-            <>
-              <div className="flex justify-between items-center">
-                <span className="text-neutral-400">
-                  {t('XP tiêu diệt địch màn này:', 'Stage Combat XP:')}
-                </span>
-                <span className="font-hud font-bold text-neutral-200">+{stageTotalXp} XP</span>
-              </div>
-
-              <div className="border-t border-neutral-800 pt-2.5 grid grid-cols-2 gap-2 text-xs">
-                <div className="bg-[#0b0d1e] border border-neutral-800 rounded-lg p-2.5">
-                  <div className="text-[10px] uppercase font-bold text-neutral-400">
-                    <span>{t('Tổng Sao hiện có', 'Total Stars')}</span>
-                  </div>
-                  <div className="mt-1 flex items-baseline">
-                    <span className="font-hud font-black text-yellow-300 text-sm">
-                      {levelProgress.starBalance} ⭐
-                    </span>
-                  </div>
+            <div className="border-t border-neutral-800 pt-2.5 grid grid-cols-2 gap-2 text-xs">
+              <div className="bg-[#0b0d1e] border border-neutral-800 rounded-lg p-2.5">
+                <div className="text-[10px] uppercase font-bold text-neutral-400">
+                  <span>{t('Tổng Sao hiện có', 'Total Stars')}</span>
                 </div>
-
-                <div className="bg-[#0b0d1e] border border-neutral-800 rounded-lg p-2.5">
-                  <div className="text-[10px] uppercase font-bold text-neutral-400">
-                    <span>{t('Quân hàm', 'Rank')}</span>
-                  </div>
-                  <div className="mt-1 font-btn font-black text-[#FFB800] text-sm truncate">
-                    {rankLabel}
-                  </div>
+                <div className="mt-1 flex items-baseline">
+                  <span className="font-hud font-black text-yellow-300 text-sm">
+                    {levelProgress.starBalance} ⭐
+                  </span>
                 </div>
               </div>
-            </>
-          )}
-        </div>
+
+              <div className="bg-[#0b0d1e] border border-neutral-800 rounded-lg p-2.5">
+                <div className="text-[10px] uppercase font-bold text-neutral-400">
+                  <span>{t('Quân hàm', 'Rank')}</span>
+                </div>
+                <div className="mt-1 font-btn font-black text-[#FFB800] text-sm truncate">
+                  {rankLabel}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {returnToLobbyError && (
           <div className="mb-3 p-2.5 rounded-lg bg-red-950/60 border border-[#FF0055]/40 text-red-300 text-xs flex items-center justify-between gap-2">

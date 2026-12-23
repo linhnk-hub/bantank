@@ -4,7 +4,8 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, RotateCcw, Trophy, X } from 'lucide-react';
+import { CheckCircle2, X } from 'lucide-react';
+import { EnemyBreakdownTable } from './EnemyBreakdownTable.tsx';
 import type { GameCoreState } from '../core/types.ts';
 import type { CoopPostStageReadyState } from '../core/coopOnlineManager.ts';
 import { SCORE_VALUES } from '../core/scoreManager.ts';
@@ -103,8 +104,6 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
       p2Counts.POWER * SCORE_VALUES.POWER +
       p2Counts.ARMOR * SCORE_VALUES.ARMOR;
 
-  const p1Score = state.p1Stats?.score ?? state.score ?? p1StageXp;
-  const p2Score = state.p2Stats?.score ?? p2StageXp;
   const localStageXp = isOnlineGuest ? p2StageXp : p1StageXp;
   const startingLives = getStartingLivesForDifficultyAndMode(
     state.difficulty ?? 'DEFAULT',
@@ -158,26 +157,8 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
           </h2>
         </div>
 
-        {/* XP Summary (Unified with GameOverModal) */}
-        <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-4 mb-5 space-y-2.5 text-xs sm:text-sm">
-          <div className="flex justify-between items-center">
-            <span className="text-neutral-400">
-              {t('XP Người chơi 1 (P1):', 'Player 1 (P1) XP:')}
-            </span>
-            <span className="font-hud font-bold text-[#FFB800]">{p1Score} XP</span>
-          </div>
-
-          {isTwoPlayers && state.p2Stats && (
-            <div className="flex justify-between items-center">
-              <span className="text-neutral-400">
-                {state.gameMode === 'TWO_PLAYERS_AI'
-                  ? t('XP Đồng đội A.I (P2):', 'Ally A.I (P2) XP:')
-                  : t('XP Đồng đội Online (P2):', 'Online Co-op (P2) XP:')}
-              </span>
-              <span className="font-hud font-bold text-[#00F0FF]">{p2Score} XP</span>
-            </div>
-          )}
-        </div>
+        {/* Detailed Enemy Breakdown Table */}
+        <EnemyBreakdownTable state={state} isTrialMode={isTrialMode} />
 
         {/* Achievement Bonus, Stars & Military Rank (Hidden high-score/rank persistence details in Trial Mode) */}
         {!isTrialMode && (
@@ -305,10 +286,9 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
             <button
               type="button"
               onClick={onNextStageOrReplay}
-              className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/25 active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+              className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/25 active:scale-95 cursor-pointer flex items-center justify-center"
             >
-              <RotateCcw className="w-4 h-4" />
-              <span>{t('CHƠI THỬ', 'TRY DEMO')}</span>
+              <span>{t('CHƠI LẠI', 'PLAY AGAIN')}</span>
             </button>
             <button
               type="button"

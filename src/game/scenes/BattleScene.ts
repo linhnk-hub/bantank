@@ -40,6 +40,8 @@ const BATTLE_RENDER_DEPTH = {
   VS_SAFE_ZONE: 18,
   GRASS: 20,
   SUPPORT_ITEM: 22,
+  ITEM_SPAWN: 23,
+  MUZZLE_FLASH: 24,
   HIT_SPARK: 25,
   TANK_EXPLOSION: 26,
   BASE_EXPLOSION: 27,
@@ -51,7 +53,7 @@ export const BATTLE_VIEWPORT_PAD_PX = 10 as const;
 const LOGICAL_SHIELD_OFFSET_PX = 2;
 const LOGICAL_SHIELD_SIZE_PX = 20;
 const RENDER_SHIELD_SIZE_PX = logicalToRenderPx(LOGICAL_SHIELD_SIZE_PX); // 80
-const RENDER_BULLET_SIZE_PX = logicalToRenderPx(BULLET_CONFIG.SIZE); // 16
+const RENDER_BULLET_SIZE_PX = logicalToRenderPx(BULLET_CONFIG.SIZE + 2); // 24px crisp centered warhead
 const RENDER_SUPPORT_TIMER_OFFSET_PX = logicalToRenderPx(15); // 60
 const RENDER_SUPPORT_TIMER_FONT_PX = logicalToRenderPx(7); // 28
 const RENDER_SUPPORT_TIMER_PAD_X_PX = logicalToRenderPx(1); // 4
@@ -62,6 +64,7 @@ interface ActiveVisualEffect {
   sprite: Phaser.GameObjects.Image;
   elapsedMs: number;
   totalDurationMs: number;
+  isEnemy?: boolean;
 }
 
 export class BattleScene extends Phaser.Scene {
@@ -112,6 +115,7 @@ export class BattleScene extends Phaser.Scene {
   private renderThrottleAccumulatorMs: number = 0;
   private activeEnemyIds: Set<string> = new Set();
   private activeBulletIds: Set<string> = new Set();
+  private recentMuzzleBulletIds: Set<string> = new Set();
   private activeVsAiIds: Set<string> = new Set();
   private trackAnimator: TankTrackAnimator = new TankTrackAnimator();
   private lastTrackAnimTickCount: number = -1;
@@ -478,15 +482,18 @@ export class BattleScene extends Phaser.Scene {
     this.vsSafeZoneGraphics = this.add.graphics();
     this.vsSafeZoneGraphics.setDepth(BATTLE_RENDER_DEPTH.VS_SAFE_ZONE);
 
-    // 7. Subscribe to engine audio events
-    this.engine.on('P1_SHOOT', () => {
+    // 7. Subscribe to engine audio events & trigger directional muzzle flashes
+    this.engine.on('P1_SHOOT', (bullet?: unknown) => {
       SoundManager.getInstance().playP1Shoot();
+      this.spawnMuzzleFlashFromBullet(bullet, false);
     });
-    this.engine.on('P2_SHOOT', () => {
+    this.engine.on('P2_SHOOT', (bullet?: unknown) => {
       SoundManager.getInstance().playP1Shoot();
+      this.spawnMuzzleFlashFromBullet(bullet, false);
     });
-    this.engine.on('ENEMY_SHOOT', () => {
+    this.engine.on('ENEMY_SHOOT', (bullet?: unknown) => {
       SoundManager.getInstance().playEnemyShoot();
+      this.spawnMuzzleFlashFromBullet(bullet, true);
     });
 
     // 8. Wire Guest snapshot confirmation callback & subscribe to Co-op Online snapshots
@@ -1113,19 +1120,30 @@ export class BattleScene extends Phaser.Scene {
         }
       }
 
-      const bulletRenderPos = logicalToRenderPoint(bX, bY);
+      const bulletCenterPos = logicalToRenderPoint(bX + 2, bY + 2);
+      const bulletAngle = this.directionToAngleDeg(b.direction);
       let bSprite = this.bulletSprites.get(b.id);
       const bTex = b.ownerType === 'enemy' ? 'bullet_enemy' : 'bullet';
 
       if (!bSprite) {
-        bSprite = this.add.image(bulletRenderPos.x, bulletRenderPos.y, bTex);
-        bSprite.setOrigin(0, 0);
+        // Also fire muzzle flash on Online Guest / newly spawned bullets if not yet triggered by event
+        this.spawnMuzzleFlashFromBullet(b, b.ownerType === 'enemy');
+        bSprite = this.add.image(bulletCenterPos.x, bulletCenterPos.y, bTex);
+        bSprite.setOrigin(0.5, 0.5);
         bSprite.setDisplaySize(RENDER_BULLET_SIZE_PX, RENDER_BULLET_SIZE_PX);
+        bSprite.setAngle(bulletAngle);
         bSprite.setDepth(BATTLE_RENDER_DEPTH.BULLET);
         this.bulletSprites.set(b.id, bSprite);
       } else {
-        if (bSprite.x !== bulletRenderPos.x || bSprite.y !== bulletRenderPos.y) {
-          bSprite.setPosition(bulletRenderPos.x, bulletRenderPos.y);
+        if (bSprite.x !== bulletCenterPos.x || bSprite.y !== bulletCenterPos.y) {
+          bSprite.setPosition(bulletCenterPos.x, bulletCenterPos.y);
+        }
+        if (bSprite.angle !== bulletAngle) {
+          bSprite.setAngle(bulletAngle);
+        }
+        if (bSprite.texture.key !== bTex) {
+          bSprite.setTexture(bTex);
+          bSprite.setDisplaySize(RENDER_BULLET_SIZE_PX, RENDER_BULLET_SIZE_PX);
         }
       }
     }
@@ -1157,10 +1175,10 @@ export class BattleScene extends Phaser.Scene {
         isGameOver: state.matchState === 'GAME_OVER',
       });
       if (ev.type === 'HIT_SPARK') {
-        const clampedLogicalX = Math.max(4, Math.min(MAP_DIMENSIONS.TOTAL_WIDTH_PX - 4, ev.x));
-        const clampedLogicalY = Math.max(4, Math.min(MAP_DIMENSIONS.TOTAL_HEIGHT_PX - 4, ev.y));
+        const clampedLogicalX = Math.max(5, Math.min(MAP_DIMENSIONS.TOTAL_WIDTH_PX - 5, ev.x));
+        const clampedLogicalY = Math.max(5, Math.min(MAP_DIMENSIONS.TOTAL_HEIGHT_PX - 5, ev.y));
         const sparkRenderPos = logicalToRenderPoint(clampedLogicalX, clampedLogicalY);
-        const sparkRenderSize = logicalToRenderPx(8);
+        const sparkRenderSize = logicalToRenderPx(10.5);
         const spark = this.add.image(sparkRenderPos.x, sparkRenderPos.y, 'hit_spark');
         spark.setOrigin(0.5, 0.5);
         spark.setDisplaySize(sparkRenderSize, sparkRenderSize);
@@ -1170,7 +1188,7 @@ export class BattleScene extends Phaser.Scene {
           type: ev.type,
           sprite: spark,
           elapsedMs: 0,
-          totalDurationMs: 150,
+          totalDurationMs: 220,
         });
       } else if (ev.type === 'TANK_EXPLOSION' || ev.type === 'P1_EXPLOSION') {
         // Tank explosion max logical size 32x32 -> clamp center within [16, 192] so it stays 100% inside Canvas
@@ -1280,7 +1298,56 @@ export class BattleScene extends Phaser.Scene {
               eff.sprite.setDisplaySize(nextRenderBaseSize, nextRenderBaseSize);
             }
           } else if (eff.type === 'HIT_SPARK') {
-            eff.sprite.setAlpha(Math.max(0, 1.0 - eff.elapsedMs / eff.totalDurationMs));
+            const progress = eff.elapsedMs / eff.totalDurationMs;
+            let nextTex = 'hit_spark';
+            let nextLogicalSize = 10.5;
+            if (progress >= 0.68) {
+              nextTex = 'hit_spark_3';
+              nextLogicalSize = 14;
+              eff.sprite.setAlpha(Math.max(0, 1.0 - (progress - 0.68) / 0.32));
+            } else if (progress >= 0.32) {
+              nextTex = 'hit_spark_2';
+              nextLogicalSize = 13;
+            }
+            if (eff.sprite.texture.key !== nextTex && this.textures.exists(nextTex)) {
+              const sz = logicalToRenderPx(nextLogicalSize);
+              eff.sprite.setTexture(nextTex);
+              eff.sprite.setDisplaySize(sz, sz);
+            }
+          } else if (eff.type === 'MUZZLE_FLASH') {
+            const progress = eff.elapsedMs / eff.totalDurationMs;
+            const nextTex = eff.isEnemy
+              ? progress < 0.5
+                ? 'muzzle_enemy_1'
+                : 'muzzle_enemy_2'
+              : progress < 0.5
+                ? 'muzzle_player_1'
+                : 'muzzle_player_2';
+            if (eff.sprite.texture.key !== nextTex && this.textures.exists(nextTex)) {
+              const sz = logicalToRenderPx(progress < 0.5 ? 11 : 12);
+              eff.sprite.setTexture(nextTex);
+              eff.sprite.setDisplaySize(sz, sz);
+            }
+            if (progress >= 0.5) {
+              eff.sprite.setAlpha(Math.max(0, 1.0 - (progress - 0.5) / 0.5));
+            }
+          } else if (eff.type === 'ITEM_SPAWN') {
+            const progress = eff.elapsedMs / eff.totalDurationMs;
+            let nextTex = 'item_spawn_1';
+            let nextLogicalSize = 16;
+            if (progress >= 0.66) {
+              nextTex = 'item_spawn_3';
+              nextLogicalSize = 23;
+              eff.sprite.setAlpha(Math.max(0, 1.0 - (progress - 0.66) / 0.34));
+            } else if (progress >= 0.3) {
+              nextTex = 'item_spawn_2';
+              nextLogicalSize = 21;
+            }
+            if (eff.sprite.texture.key !== nextTex && this.textures.exists(nextTex)) {
+              const sz = logicalToRenderPx(nextLogicalSize);
+              eff.sprite.setTexture(nextTex);
+              eff.sprite.setDisplaySize(sz, sz);
+            }
           }
         }
       }
@@ -1303,6 +1370,7 @@ export class BattleScene extends Phaser.Scene {
   public refreshAllTerrain(): void {
     this.resetGuestVisualSmoothing();
     this.trackAnimator.clear();
+    this.recentMuzzleBulletIds.clear();
     this.lastTrackAnimTickCount = -1;
     // Clean up existing visual effects
     for (const eff of this.visualEffects) {
@@ -1726,6 +1794,66 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
+  private directionToAngleDeg(direction: Direction | string | undefined): number {
+    switch (direction) {
+      case 'RIGHT':
+        return 90;
+      case 'DOWN':
+        return 180;
+      case 'LEFT':
+        return -90;
+      case 'UP':
+      default:
+        return 0;
+    }
+  }
+
+  private spawnMuzzleFlashFromBullet(rawBullet: unknown, isEnemy: boolean): void {
+    if (!rawBullet || typeof rawBullet !== 'object') return;
+    const b = rawBullet as {
+      id?: string;
+      x?: number;
+      y?: number;
+      direction?: Direction;
+      ownerType?: string;
+    };
+    if (typeof b.x !== 'number' || typeof b.y !== 'number') return;
+
+    const bulletId = typeof b.id === 'string' && b.id.length > 0 ? b.id : '';
+    if (bulletId) {
+      if (this.recentMuzzleBulletIds.has(bulletId)) return;
+      if (this.recentMuzzleBulletIds.size > 256) {
+        this.recentMuzzleBulletIds.clear();
+      }
+      this.recentMuzzleBulletIds.add(bulletId);
+    }
+
+    const texKey = isEnemy ? 'muzzle_enemy_1' : 'muzzle_player_1';
+    if (!this.textures.exists(texKey)) return;
+
+    const dir = b.direction ?? 'UP';
+    const centerX = b.x + 2;
+    const centerY = b.y + 2;
+    // Slight offset back towards the cannon barrel tip
+    const renderPos = logicalToRenderPoint(centerX, centerY);
+    const sizePx = logicalToRenderPx(11);
+
+    const flash = this.add.image(renderPos.x, renderPos.y, texKey);
+    flash.setOrigin(0.5, 0.78);
+    flash.setDisplaySize(sizePx, sizePx);
+    flash.setAngle(this.directionToAngleDeg(dir));
+    flash.setDepth(BATTLE_RENDER_DEPTH.MUZZLE_FLASH);
+
+    this.visualEffects.push({
+      id: `muzzle_${bulletId || Date.now()}`,
+      type: 'MUZZLE_FLASH',
+      sprite: flash,
+      elapsedMs: 0,
+      totalDurationMs: 115,
+      isEnemy,
+    });
+  }
+
   private syncSupportItems(state: GameCoreState): void {
     const activeItems = state.itemSystem?.activeItems ?? [];
     const activeIds = new Set<string>();
@@ -1764,6 +1892,23 @@ export class BattleScene extends Phaser.Scene {
         container.add([icon, timerText]);
         entry = { container, icon, timerText };
         this.supportItemSprites.set(item.id, entry);
+
+        // Spawn crisp 3-frame energy apparition burst when a new support item appears
+        if (this.textures.exists('item_spawn_1')) {
+          const spawnCenter = logicalToRenderPoint(item.x + 8, item.y + 8);
+          const spawnSize = logicalToRenderPx(16);
+          const spawnVfx = this.add.image(spawnCenter.x, spawnCenter.y, 'item_spawn_1');
+          spawnVfx.setOrigin(0.5, 0.5);
+          spawnVfx.setDisplaySize(spawnSize, spawnSize);
+          spawnVfx.setDepth(BATTLE_RENDER_DEPTH.ITEM_SPAWN);
+          this.visualEffects.push({
+            id: `item_spawn_${item.id}`,
+            type: 'ITEM_SPAWN',
+            sprite: spawnVfx,
+            elapsedMs: 0,
+            totalDurationMs: 420,
+          });
+        }
       } else {
         if (entry.container.x !== itemRenderPos.x || entry.container.y !== itemRenderPos.y) {
           entry.container.setPosition(itemRenderPos.x, itemRenderPos.y);

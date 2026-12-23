@@ -6,8 +6,8 @@
   "logicalTilePx": 16,
   "sourceTilePx": 64,
   "quarterTilePx": 32,
-  "totalResourceGroups": 23,
-  "totalPngFiles": 96,
+  "totalResourceGroups": 26,
+  "totalPngFiles": 107,
   "coopAiSpriteMapping": {
     "mode": "TWO_PLAYERS_AI",
     "allyTankGroup": "ai-p2",
@@ -1476,10 +1476,44 @@
       "category": "vfx",
       "group": "hit-spark",
       "path": "assets/vfx/hit-spark/hit_spark.png",
-      "width": 32,
-      "height": 32,
-      "logicalWidth": 8,
-      "logicalHeight": 8,
+      "width": 48,
+      "height": 48,
+      "logicalWidth": 12,
+      "logicalHeight": 12,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "hit_spark_2",
+      "phaserKey": "hit_spark_2",
+      "category": "vfx",
+      "group": "hit-spark",
+      "frame": 2,
+      "path": "assets/vfx/hit-spark/hit_spark_2.png",
+      "width": 48,
+      "height": 48,
+      "logicalWidth": 12,
+      "logicalHeight": 12,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "hit_spark_3",
+      "phaserKey": "hit_spark_3",
+      "category": "vfx",
+      "group": "hit-spark",
+      "frame": 3,
+      "path": "assets/vfx/hit-spark/hit_spark_3.png",
+      "width": 48,
+      "height": 48,
+      "logicalWidth": 12,
+      "logicalHeight": 12,
       "projectionScale": 4,
       "origin": [
         0.5,
@@ -1688,6 +1722,157 @@
       "origin": [
         0,
         0
+      ]
+    },
+    {
+      "id": "muzzle_player_1",
+      "phaserKey": "muzzle_player_1",
+      "category": "vfx",
+      "group": "muzzle-flash",
+      "frame": 1,
+      "path": "assets/vfx/muzzle-flash/muzzle_player_1.png",
+      "width": 48,
+      "height": 48,
+      "logicalWidth": 12,
+      "logicalHeight": 12,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "id": "muzzle_player_2",
+      "phaserKey": "muzzle_player_2",
+      "category": "vfx",
+      "group": "muzzle-flash",
+      "frame": 2,
+      "path": "assets/vfx/muzzle-flash/muzzle_player_2.png",
+      "width": 48,
+      "height": 48,
+      "logicalWidth": 12,
+      "logicalHeight": 12,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "id": "muzzle_enemy_1",
+      "phaserKey": "muzzle_enemy_1",
+      "category": "vfx",
+      "group": "muzzle-flash",
+      "frame": 1,
+      "path": "assets/vfx/muzzle-flash/muzzle_enemy_1.png",
+      "width": 48,
+      "height": 48,
+      "logicalWidth": 12,
+      "logicalHeight": 12,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "id": "muzzle_enemy_2",
+      "phaserKey": "muzzle_enemy_2",
+      "category": "vfx",
+      "group": "muzzle-flash",
+      "frame": 2,
+      "path": "assets/vfx/muzzle-flash/muzzle_enemy_2.png",
+      "width": 48,
+      "height": 48,
+      "logicalWidth": 12,
+      "logicalHeight": 12,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.78
+      ]
+    },
+    {
+      "id": "bullet_player",
+      "phaserKey": "bullet",
+      "category": "vfx",
+      "group": "bullets",
+      "path": "assets/vfx/bullets/bullet_player.png",
+      "width": 32,
+      "height": 32,
+      "logicalWidth": 8,
+      "logicalHeight": 8,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "bullet_enemy",
+      "phaserKey": "bullet_enemy",
+      "category": "vfx",
+      "group": "bullets",
+      "path": "assets/vfx/bullets/bullet_enemy.png",
+      "width": 32,
+      "height": 32,
+      "logicalWidth": 8,
+      "logicalHeight": 8,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "item_spawn_1",
+      "phaserKey": "item_spawn_1",
+      "category": "vfx",
+      "group": "item-spawn",
+      "frame": 1,
+      "path": "assets/vfx/item-spawn/item_spawn_1.png",
+      "width": 80,
+      "height": 80,
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "item_spawn_2",
+      "phaserKey": "item_spawn_2",
+      "category": "vfx",
+      "group": "item-spawn",
+      "frame": 2,
+      "path": "assets/vfx/item-spawn/item_spawn_2.png",
+      "width": 80,
+      "height": 80,
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "item_spawn_3",
+      "phaserKey": "item_spawn_3",
+      "category": "vfx",
+      "group": "item-spawn",
+      "frame": 3,
+      "path": "assets/vfx/item-spawn/item_spawn_3.png",
+      "width": 80,
+      "height": 80,
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "projectionScale": 4,
+      "origin": [
+        0.5,
+        0.5
       ]
     }
   ]

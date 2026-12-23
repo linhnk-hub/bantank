@@ -8,7 +8,7 @@ import Phaser from 'phaser';
 export const ART_SYSTEM_MANIFEST_PATH = 'assets/manifests/asset_manifest.json' as const;
 export const ART_SYSTEM_MANIFEST_CACHE_KEY = 'art_system_v1_1_manifest' as const;
 export const ART_SYSTEM_PRELOAD_SCENE_KEY = 'ArtSystemPreloadScene' as const;
-export const EXPECTED_ART_SYSTEM_ASSET_COUNT = 96 as const;
+export const EXPECTED_ART_SYSTEM_ASSET_COUNT = 107 as const;
 
 export const REQUIRED_TANK_TEXTURE_PREFIXES = [
   'tank_p1',
@@ -43,6 +43,17 @@ export const REQUIRED_VFX_TEXTURE_KEYS = [
   'eagle_exp_5',
   'shield_aura',
   'shield_aura_f1',
+  'hit_spark_2',
+  'hit_spark_3',
+  'muzzle_player_1',
+  'muzzle_player_2',
+  'muzzle_enemy_1',
+  'muzzle_enemy_2',
+  'bullet',
+  'bullet_enemy',
+  'item_spawn_1',
+  'item_spawn_2',
+  'item_spawn_3',
 ] as const;
 
 export interface ArtSystemManifestAsset {
