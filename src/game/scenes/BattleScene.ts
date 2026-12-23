@@ -1178,7 +1178,7 @@ export class BattleScene extends Phaser.Scene {
         const clampedLogicalX = Math.max(5, Math.min(MAP_DIMENSIONS.TOTAL_WIDTH_PX - 5, ev.x));
         const clampedLogicalY = Math.max(5, Math.min(MAP_DIMENSIONS.TOTAL_HEIGHT_PX - 5, ev.y));
         const sparkRenderPos = logicalToRenderPoint(clampedLogicalX, clampedLogicalY);
-        const sparkRenderSize = logicalToRenderPx(10.5);
+        const sparkRenderSize = logicalToRenderPx(12);
         const spark = this.add.image(sparkRenderPos.x, sparkRenderPos.y, 'hit_spark');
         spark.setOrigin(0.5, 0.5);
         spark.setDisplaySize(sparkRenderSize, sparkRenderSize);
@@ -1188,7 +1188,7 @@ export class BattleScene extends Phaser.Scene {
           type: ev.type,
           sprite: spark,
           elapsedMs: 0,
-          totalDurationMs: 220,
+          totalDurationMs: 260,
         });
       } else if (ev.type === 'TANK_EXPLOSION' || ev.type === 'P1_EXPLOSION') {
         // Tank explosion max logical size 32x32 -> clamp center within [16, 192] so it stays 100% inside Canvas
@@ -1300,14 +1300,14 @@ export class BattleScene extends Phaser.Scene {
           } else if (eff.type === 'HIT_SPARK') {
             const progress = eff.elapsedMs / eff.totalDurationMs;
             let nextTex = 'hit_spark';
-            let nextLogicalSize = 10.5;
+            let nextLogicalSize = 12;
             if (progress >= 0.68) {
               nextTex = 'hit_spark_3';
-              nextLogicalSize = 14;
+              nextLogicalSize = 16;
               eff.sprite.setAlpha(Math.max(0, 1.0 - (progress - 0.68) / 0.32));
             } else if (progress >= 0.32) {
               nextTex = 'hit_spark_2';
-              nextLogicalSize = 13;
+              nextLogicalSize = 15;
             }
             if (eff.sprite.texture.key !== nextTex && this.textures.exists(nextTex)) {
               const sz = logicalToRenderPx(nextLogicalSize);

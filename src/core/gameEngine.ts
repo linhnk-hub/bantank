@@ -1937,6 +1937,11 @@ export class GameEngine {
       if (bulletResult.hitBase) {
         baseHitByBulletThisTick = true;
         this.emitCombatEvent('BASE_EXPLOSION', 104, 200);
+      } else if (
+        !bulletResult.isAlive &&
+        (bulletResult.hitBrick || bulletResult.hitSteel || bulletResult.hitObstacle)
+      ) {
+        this.emitCombatEvent('HIT_SPARK', b.x + 2, b.y + 2);
       }
       if (bulletResult.isAlive) {
         survivingBullets.push(b);
@@ -1959,6 +1964,7 @@ export class GameEngine {
         if (checkBulletVsBullet(pb, eb)) {
           cancelledBulletIds.add(pb.id);
           cancelledBulletIds.add(eb.id);
+          this.emitCombatEvent('HIT_SPARK', pb.x + 2, pb.y + 2);
         }
       }
     }
@@ -2547,12 +2553,16 @@ export class GameEngine {
 
     if (snapshot.brickSubTiles && typeof snapshot.brickSubTiles === 'object') {
       for (const [key, mask] of Object.entries(snapshot.brickSubTiles as Record<string, number>)) {
+        const prevMask = this.state.terrain.brickSubTiles[key] ?? 0b1111;
         this.state.terrain.brickSubTiles[key] = mask;
         const [rStr, cStr] = key.split('_');
         const r = Number(rStr);
         const c = Number(cStr);
         if (!Number.isNaN(r) && !Number.isNaN(c) && this.state.terrain.currentMap[r]) {
           this.state.terrain.currentMap[r][c] = mask === 0 ? 0 : 1;
+          if (isSameStageContinuity && mask < prevMask) {
+            this.emitCombatEvent('HIT_SPARK', c * 16 + 8, r * 16 + 8);
+          }
         }
       }
     }
@@ -2561,6 +2571,7 @@ export class GameEngine {
         this.state.terrain.steelSubTiles = {};
       }
       for (const [key, mask] of Object.entries(snapshot.steelSubTiles as Record<string, number>)) {
+        const prevMask = this.state.terrain.steelSubTiles[key] ?? 0b1111;
         this.state.terrain.steelSubTiles[key] = mask;
         const [rStr, cStr] = key.split('_');
         const r = Number(rStr);
@@ -2568,6 +2579,9 @@ export class GameEngine {
         if (!Number.isNaN(r) && !Number.isNaN(c) && this.state.terrain.currentMap[r]) {
           if (mask === 0) {
             this.state.terrain.currentMap[r][c] = 0;
+          }
+          if (isSameStageContinuity && mask < prevMask) {
+            this.emitCombatEvent('HIT_SPARK', c * 16 + 8, r * 16 + 8);
           }
         }
       }
