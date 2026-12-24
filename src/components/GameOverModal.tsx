@@ -8,7 +8,6 @@ import { X } from 'lucide-react';
 import { EnemyBreakdownTable } from './EnemyBreakdownTable.tsx';
 import type { GameCoreState } from '../core/types.ts';
 import type { CoopRematchReadyState } from '../core/coopOnlineManager.ts';
-import { TOTAL_CAMPAIGN_STAGES } from '../core/campaignStages.ts';
 import { AuthManager } from '../core/authManager.ts';
 import {
   PlayerLevelManager,
@@ -69,7 +68,6 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
   if (!isOpen || !state) return null;
 
   const stageId = state.currentStageId ?? 1;
-  const stageName = state.currentStageName || `Stage ${stageId}`;
   const isCoopOnline = state.gameMode === 'TWO_PLAYERS_ONLINE';
   const isTwoPlayers =
     state.gameMode === 'TWO_PLAYERS_AI' || state.gameMode === 'TWO_PLAYERS_ONLINE';
@@ -104,11 +102,6 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
           <h2 className="font-btn text-3xl font-black text-[#FF0055] mt-1 uppercase tracking-wider">
             {t('THẤT BẠI', 'GAME OVER')}
           </h2>
-          {!isTrialMode && (
-            <p className="text-xs text-neutral-400 mt-1">
-              {t('Dừng chân tại Màn', 'Reached Stage')} {stageId}/{TOTAL_CAMPAIGN_STAGES}: {stageName}
-            </p>
-          )}
         </div>
 
         {/* Detailed Enemy Breakdown Table (Unified with StageClearModal) */}

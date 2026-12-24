@@ -358,7 +358,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         }`}
       >
         <div className="flex flex-col items-center text-center max-w-3xl w-full">
-          {/* Top Hero Artwork: public/welcome.png (static transparent, +10% visual scale on mobile without pushing buttons) */}
+          {/* Top Hero Artwork: public/welcome.png (+10% visual scale on mobile without pushing buttons, back-and-forth light sheen) */}
           {hasWelcomeArt ? (
             <div
               data-testid="welcome-art-container"
@@ -369,16 +369,34 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 isIntroUiVisible ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <img
-                src="/welcome.png"
-                alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
-                data-testid="welcome-art-image"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                draggable={false}
-                onError={() => setHasWelcomeArt(false)}
-                className="relative z-10 block w-full h-auto bg-transparent object-contain select-none pointer-events-none scale-[1.10] origin-bottom sm:scale-100"
-              />
+              <div className="relative w-full scale-[1.10] origin-bottom sm:scale-100">
+                <img
+                  src="/welcome.png"
+                  alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
+                  data-testid="welcome-art-image"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  onError={() => setHasWelcomeArt(false)}
+                  className="relative z-10 block w-full h-auto bg-transparent object-contain select-none pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    WebkitMaskImage: "url('/welcome.png')",
+                    maskImage: "url('/welcome.png')",
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskPosition: 'center',
+                  }}
+                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                >
+                  <div className="welcome-light-sweep welcome-light-sweep-gold absolute -inset-y-6 left-0 w-[42%]" />
+                </div>
+              </div>
             </div>
           ) : (
             <>
@@ -446,6 +464,24 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   onError={() => setHasLoginBtnArt(false)}
                   className="welcome-login-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                 />
+
+                {/* Back-and-forth light sheen masked to opaque login.png pixels */}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    WebkitMaskImage: "url('/login.png')",
+                    maskImage: "url('/login.png')",
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskPosition: 'center',
+                  }}
+                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                >
+                  <span className="welcome-light-sweep welcome-light-sweep-warm absolute -inset-y-4 left-0 w-[38%]" />
+                </span>
 
                 {/* Localized System Label Centered Inside Blank Button Bar */}
                 <span
@@ -516,6 +552,24 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     onError={() => setHasTrialBtnArt(false)}
                     className="welcome-trial-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                   />
+
+                  {/* Back-and-forth light sheen masked to opaque trial.png pixels */}
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      WebkitMaskImage: "url('/trial.png')",
+                      maskImage: "url('/trial.png')",
+                      WebkitMaskSize: 'contain',
+                      maskSize: 'contain',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskPosition: 'center',
+                      maskPosition: 'center',
+                    }}
+                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                  >
+                    <span className="welcome-light-sweep welcome-light-sweep-cyan absolute -inset-y-4 left-0 w-[38%]" />
+                  </span>
 
                   {/* Localized System Label Centered Inside Blank Button Bar */}
                   <span

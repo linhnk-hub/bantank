@@ -634,13 +634,13 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
             data-testid="battle-hud-lives"
             className="grid grid-cols-2 gap-1 w-full min-w-0"
           >
-            <div className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80 min-w-0 overflow-hidden">
-              <Heart className="w-3 h-3 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
-              <span className="font-extrabold text-[#ff85a7] whitespace-nowrap truncate">P1:{p1Lives}</span>
+            <div className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80 min-w-0">
+              <Heart className="w-2.5 h-2.5 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
+              <span className="font-extrabold text-[#ff85a7] text-[10px] tracking-tight whitespace-nowrap">P1:{p1Lives}</span>
             </div>
-            <div className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#112e34]/85 border border-[#2d8a86]/80 min-w-0 overflow-hidden">
-              <Heart className="w-3 h-3 text-[#2dd4bf] fill-[#2dd4bf] shrink-0" />
-              <span className="font-extrabold text-[#5eead4] whitespace-nowrap truncate">P2:{p2Lives}</span>
+            <div className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#112e34]/85 border border-[#2d8a86]/80 min-w-0">
+              <Heart className="w-2.5 h-2.5 text-[#2dd4bf] fill-[#2dd4bf] shrink-0" />
+              <span className="font-extrabold text-[#5eead4] text-[10px] tracking-tight whitespace-nowrap">P2:{p2Lives}</span>
             </div>
           </div>
           <div className="grid grid-cols-3 gap-1 w-full min-w-0">
@@ -678,14 +678,14 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
           >
             <div
               data-testid="battle-hud-lives"
-              className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80 min-w-0 overflow-hidden"
+              className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80 min-w-0"
             >
-              <Heart className="w-3 h-3 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
-              <span className="font-extrabold text-[#ff85a7] whitespace-nowrap truncate">P1:{p1Lives}</span>
+              <Heart className="w-2.5 h-2.5 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
+              <span className="font-extrabold text-[#ff85a7] text-[10px] tracking-tight whitespace-nowrap">P1:{p1Lives}</span>
             </div>
-            <div className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#112e34]/85 border border-[#2d8a86]/80 min-w-0 overflow-hidden">
-              <Heart className="w-3 h-3 text-[#2dd4bf] fill-[#2dd4bf] shrink-0" />
-              <span className="font-extrabold text-[#5eead4] whitespace-nowrap truncate">AI:{p2Lives}</span>
+            <div className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#112e34]/85 border border-[#2d8a86]/80 min-w-0">
+              <Heart className="w-2.5 h-2.5 text-[#2dd4bf] fill-[#2dd4bf] shrink-0" />
+              <span className="font-extrabold text-[#5eead4] text-[10px] tracking-tight whitespace-nowrap">AI:{p2Lives}</span>
             </div>
           </div>
           <div className="grid grid-cols-3 gap-1 w-full min-w-0">
