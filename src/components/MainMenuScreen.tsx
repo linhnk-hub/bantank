@@ -5,12 +5,14 @@
 
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowRight,
   Bot,
-  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
   Globe,
   Lock,
   RefreshCw,
+  Shield,
   Star,
   UserCheck,
 } from 'lucide-react';
@@ -29,14 +31,20 @@ import {
 } from '../core/playerLevelSystem.ts';
 import { StageProgressionManager } from '../core/stageProgression.ts';
 import { StageManager } from '../core/stageManager.ts';
+import { VS_ARENA_MAP } from '../core/vsMap.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { getSessionBadgeInfo } from './AuthSessionBanner.tsx';
 import { TopMenuActionDrawer } from './TopMenuActionDrawer.tsx';
 import { GameLogo } from './GameLogo.tsx';
+import { TacticalConsoleFrame } from './TacticalConsoleFrame.tsx';
+import { StageMapMiniPreview } from './StageMapMiniPreview.tsx';
 import { VS_TANK_COLOR_SPEC, type VsMode } from '../core/vsTypes.ts';
+import tankShowcaseSoloImg from '../assets/images/tank_showcase_solo_1798128158461.jpg';
+import tankShowcaseCoopImg from '../assets/images/tank_showcase_coop_1798128159550.jpg';
+import tankShowcaseVsImg from '../assets/images/tank_showcase_vs_1798128159162.jpg';
 
 export type LobbyCardMode = 'SOLO' | 'COOP_AI' | 'COOP_ONLINE';
-type ExpandedMenuGroup = 'SOLO' | 'COOP' | 'VS' | null;
+type ModeTab = 'SOLO' | 'COOP' | 'VS';
 
 export interface MainMenuScreenProps {
   user: {
@@ -68,10 +76,142 @@ export interface MainMenuScreenProps {
   isSuperAdmin?: boolean;
 }
 
+const SingleTankIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 32 20" fill="none" className={className} aria-hidden="true">
+    <path d="M16 6h14v2.5H16z" fill="currentColor" opacity="0.95" />
+    <path d="M8 6.5c0-1.1.9-2 2-2h7.5c1.1 0 2 .9 2 2V10H8V6.5z" fill="currentColor" />
+    <rect x="3" y="10" width="21" height="4.5" rx="2" fill="currentColor" />
+    <rect x="1.5" y="13.5" width="24" height="4.5" rx="2.25" stroke="currentColor" strokeWidth="1.6" />
+    <circle cx="5" cy="15.75" r="1" fill="currentColor" />
+    <circle cx="9.5" cy="15.75" r="1" fill="currentColor" />
+    <circle cx="14" cy="15.75" r="1" fill="currentColor" />
+    <circle cx="18.5" cy="15.75" r="1" fill="currentColor" />
+    <circle cx="22.5" cy="15.75" r="1" fill="currentColor" />
+  </svg>
+);
+
+const DualTankIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-5' }) => (
+  <svg viewBox="0 0 38 20" fill="none" className={className} aria-hidden="true">
+    <g opacity="0.58">
+      <path d="M22 4.5h12v2H22z" fill="currentColor" />
+      <rect x="16" y="3.5" width="8" height="4.5" rx="1.2" fill="currentColor" />
+      <rect x="12" y="8" width="16" height="3.5" rx="1.75" fill="currentColor" />
+    </g>
+    <g>
+      <path d="M14 8.5h11v2H14z" fill="currentColor" />
+      <rect x="7" y="7" width="8.5" height="4.5" rx="1.3" fill="currentColor" />
+      <rect x="2.5" y="11.5" width="18" height="4" rx="2" fill="currentColor" />
+      <rect x="1.5" y="14.5" width="20" height="3.8" rx="1.9" stroke="currentColor" strokeWidth="1.4" />
+    </g>
+  </svg>
+);
+
+const CrossedSwordsIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M4 20l4.5-4.5" />
+    <path d="M6.5 13.5l4 4" />
+    <path d="M9.5 14.5L19 5l1-1-1 1-4.5 1.5L7.5 13.5" />
+    <path d="M20 20l-4.5-4.5" />
+    <path d="M17.5 13.5l-4 4" />
+    <path d="M14.5 14.5L5 5 4 4l1 1 4.5 1.5 7 7" />
+  </svg>
+);
+
+const StarRatingRow: React.FC<{ label: string; value: number; max?: number }> = ({
+  label,
+  value,
+  max = 5,
+}) => (
+  <div className="flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold leading-none">
+    <span className="text-slate-200 whitespace-nowrap">{label}:</span>
+    <span className="inline-flex items-center gap-0.5" aria-label={`${label} ${value}/${max}`}>
+      {Array.from({ length: max }).map((_, idx) => {
+        const filled = idx < value;
+        return (
+          <Star
+            key={idx}
+            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
+              filled
+                ? 'text-[#ffb82e] fill-[#ffb82e] drop-shadow-[0_0_5px_rgba(255,184,46,0.55)]'
+                : 'text-[#4e6176] fill-[#121c27]'
+            }`}
+            aria-hidden="true"
+          />
+        );
+      })}
+    </span>
+  </div>
+);
+
+interface ShowcaseProfile {
+  img: string;
+  altVi: string;
+  altEn: string;
+  attack: number;
+  armor: number;
+  accentHex: string;
+  unitLabelVi: string;
+  unitLabelEn: string;
+}
+
+const SHOWCASE_PROFILES: Record<'SOLO' | 'COOP_AI' | 'COOP_ONLINE' | 'VS_P1_P2' | 'VS_P1_AI_P2_AI', ShowcaseProfile> = {
+  SOLO: {
+    img: tankShowcaseSoloImg,
+    altVi: 'Xe tăng chiến đấu đơn độc màu xanh rêu',
+    altEn: 'Olive-green solo battle tank',
+    attack: 4,
+    armor: 3,
+    accentHex: '#ffb82e',
+    unitLabelVi: 'Chiến Xa Đơn',
+    unitLabelEn: 'Solo Tank',
+  },
+  COOP_AI: {
+    img: tankShowcaseCoopImg,
+    altVi: 'Cặp xe tăng phối hợp cùng A.I',
+    altEn: 'Allied tanks teaming up with A.I',
+    attack: 4,
+    armor: 4,
+    accentHex: '#3ee6ff',
+    unitLabelVi: 'Song Xa P1 + A.I',
+    unitLabelEn: 'Duo P1 + A.I',
+  },
+  COOP_ONLINE: {
+    img: tankShowcaseCoopImg,
+    altVi: 'Cặp xe tăng phối hợp trực tuyến P1 và P2',
+    altEn: 'Online co-op allied tanks P1 and P2',
+    attack: 5,
+    armor: 4,
+    accentHex: '#34d399',
+    unitLabelVi: 'Song Xa Online',
+    unitLabelEn: 'Online Co-op Duo',
+  },
+  VS_P1_P2: {
+    img: tankShowcaseVsImg,
+    altVi: 'Hai xe tăng đỏ và vàng đối đầu trực tiếp',
+    altEn: 'Red and gold rival tanks facing off',
+    attack: 5,
+    armor: 3,
+    accentHex: '#ff4f7d',
+    unitLabelVi: 'Đối Kháng 1v1',
+    unitLabelEn: '1v1 Duel',
+  },
+  VS_P1_AI_P2_AI: {
+    img: tankShowcaseVsImg,
+    altVi: 'Đội hình hai phe đối kháng 2v2 cùng A.I',
+    altEn: '2v2 rival tank squads with A.I',
+    attack: 5,
+    armor: 5,
+    accentHex: '#ff4f7d',
+    unitLabelVi: 'Đại Chiến 2v2',
+    unitLabelEn: '2v2 Squad Duel',
+  },
+};
+
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   user,
   session,
   isProcessing,
+  selectedLobbyMode,
   onSelectLobbyMode,
   onConfirmMode,
   onStartSoloDirect,
@@ -93,8 +233,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const effectiveUid = user.uid || '';
 
   const [avatarError, setAvatarError] = useState(false);
+  const [showcaseImgError, setShowcaseImgError] = useState<Record<string, boolean>>({});
   const [isTopMenuOpen, setIsTopMenuOpen] = useState(false);
-  const [expandedGroup, setExpandedGroup] = useState<ExpandedMenuGroup>(null);
   const [, setAvatarTick] = useState(0);
   const [playerStats, setPlayerStats] = useState(() =>
     playerStatsMgr.getPlayerStatisticsSnapshot(effectiveUid)
@@ -102,6 +242,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [levelProgress, setLevelProgress] = useState<PlayerLevelProgressInfo>(() =>
     levelMgr.getLevelProgressForUid(effectiveUid)
   );
+
+  const initialTab: ModeTab =
+    selectedLobbyMode === 'COOP_AI' || selectedLobbyMode === 'COOP_ONLINE' ? 'COOP' : 'SOLO';
+  const [activeTab, setActiveTab] = useState<ModeTab>(initialTab);
+  const [selectedCoopSubMode, setSelectedCoopSubMode] = useState<'COOP_AI' | 'COOP_ONLINE'>(
+    selectedLobbyMode === 'COOP_ONLINE' ? 'COOP_ONLINE' : 'COOP_AI'
+  );
+  const [selectedVsSubMode, setSelectedVsSubMode] = useState<VsMode>('VS_P1_P2');
 
   useEffect(() => {
     avatarManager.observeCatalog();
@@ -198,545 +346,581 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   );
   const soloStages = stageMgr.getLiveCampaignStageViews();
 
-  const handleSoloStageSelect = (stageId: number) => {
-    if (isActionDisabled) return;
-    if (!isSuperAdmin && stageId > soloUnlockedStage) return;
-    onSelectLobbyMode('SOLO');
-    if (onStartSoloDirect) {
-      onStartSoloDirect(stageId);
-    } else {
-      onConfirmMode('SOLO');
+  const [selectedStageId, setSelectedStageId] = useState<number>(1);
+
+  useEffect(() => {
+    if (!isSuperAdmin && selectedStageId > soloUnlockedStage) {
+      setSelectedStageId(soloUnlockedStage);
+    }
+  }, [isSuperAdmin, soloUnlockedStage, selectedStageId]);
+
+  const activeCampaignStage =
+    soloStages.find((s) => s.id === selectedStageId) || soloStages[0];
+
+  const isSelectedStageUnlocked =
+    activeTab !== 'SOLO' || isSuperAdmin || activeCampaignStage.id <= soloUnlockedStage;
+
+  const activeMapMatrix = activeTab === 'VS' ? VS_ARENA_MAP : activeCampaignStage.map;
+  const formattedStageNum = String(activeCampaignStage.id).padStart(2, '0');
+  const activeMapCaption =
+    activeTab === 'VS'
+      ? t('Đấu Trường VS (13×13)', 'VS Arena (13×13)')
+      : `Map ${formattedStageNum}: ${activeCampaignStage.name}`;
+
+  const activeShowcaseKey =
+    activeTab === 'SOLO'
+      ? 'SOLO'
+      : activeTab === 'COOP'
+        ? selectedCoopSubMode
+        : selectedVsSubMode;
+  const showcaseProfile = SHOWCASE_PROFILES[activeShowcaseKey];
+  const activeImgBroken = Boolean(showcaseImgError[activeShowcaseKey]);
+
+  const handleTabSelect = (tab: ModeTab) => {
+    setActiveTab(tab);
+    if (tab === 'SOLO') {
+      onSelectLobbyMode('SOLO');
+    } else if (tab === 'COOP') {
+      onSelectLobbyMode(selectedCoopSubMode);
     }
   };
 
   const handleCoopSubSelect = (mode: 'COOP_AI' | 'COOP_ONLINE') => {
-    if (isActionDisabled) return;
+    setSelectedCoopSubMode(mode);
+    setActiveTab('COOP');
     onSelectLobbyMode(mode);
-    onConfirmMode(mode);
   };
 
-  const handleVsSubSelect = (mode: VsMode) => {
-    if (isActionDisabled) return;
-    onStartVsMatch?.(mode);
+  const handleStageStep = (delta: number) => {
+    if (!soloStages.length) return;
+    const maxAllowed = activeTab === 'SOLO' && !isSuperAdmin ? soloUnlockedStage : soloStages.length;
+    setSelectedStageId((prev) => {
+      const next = prev + delta;
+      if (next < 1) return maxAllowed;
+      if (next > maxAllowed) return 1;
+      return next;
+    });
   };
+
+  const handleStagePick = (stageId: number) => {
+    if (activeTab === 'SOLO' && !isSuperAdmin && stageId > soloUnlockedStage) return;
+    setSelectedStageId(stageId);
+  };
+
+  const handleLaunchBattle = () => {
+    if (isActionDisabled) return;
+    if (activeTab === 'SOLO') {
+      if (!isSuperAdmin && activeCampaignStage.id > soloUnlockedStage) return;
+      onSelectLobbyMode('SOLO');
+      if (onStartSoloDirect) {
+        onStartSoloDirect(activeCampaignStage.id);
+      } else {
+        onConfirmMode('SOLO');
+      }
+      return;
+    }
+    if (activeTab === 'COOP') {
+      onSelectLobbyMode(selectedCoopSubMode);
+      onConfirmMode(selectedCoopSubMode);
+      return;
+    }
+    onStartVsMatch?.(selectedVsSubMode);
+  };
+
+  const canLaunch =
+    !isActionDisabled &&
+    isSelectedStageUnlocked &&
+    (activeTab !== 'VS' || Boolean(onStartVsMatch));
 
   return (
-    <div
-      data-testid="mode-selection-root"
-      className="relative h-[100dvh] max-h-[100dvh] w-full flex flex-col justify-between bg-[#050510] text-[#EAF4FF] select-none overflow-hidden pb-[max(0.25rem,env(safe-area-inset-bottom))]"
-    >
-      {/* Tactical Neo-Retro Background Layers */}
-      <div className="fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,184,0,0.16),rgba(0,240,255,0.06),rgba(5,5,16,0))] pointer-events-none" />
-      <div className="fixed inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
-
-      {/* Top Header Bar */}
-      <header className="sticky top-0 z-40 w-full border-b border-[#00F0FF]/25 bg-[#050510]/96 px-2.5 sm:px-4 lg:px-6 pt-[max(0.45rem,env(safe-area-inset-top))] pb-1.5 lg:py-2 shrink-0 shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
-        <div className="max-w-6xl lg:max-w-[1440px] mx-auto flex items-center justify-between gap-2 min-w-0">
-          {/* Left: Player Avatar, Display Name, Military Rank */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 min-w-0">
-            <div
-              className={`${
-                isTopMenuOpen ? 'hidden sm:flex' : 'flex'
-              } items-center gap-1.5 sm:gap-2 lg:gap-3 px-1 py-0.5 min-w-0`}
-            >
-              {resolvedAvatarUrl && !avatarError ? (
-                <img
-                  src={resolvedAvatarUrl}
-                  alt={displayLabel}
-                  className="w-7 h-7 lg:w-9 lg:h-9 rounded-full object-cover shrink-0 border border-[#FFB800]/40"
-                  referrerPolicy="no-referrer"
-                  onError={() => setAvatarError(true)}
-                />
-              ) : (
-                <UserCheck className="w-4 h-4 lg:w-5 lg:h-5 text-[#00F0FF] shrink-0" />
-              )}
-
-              <span className="inline-flex items-baseline font-bold text-[#FFB800] text-sm sm:text-base lg:text-xl min-w-0">
-                <span className="truncate max-w-[110px] xs:max-w-[150px] sm:max-w-[210px] lg:max-w-[280px]">
-                  {displayLabel}
-                </span>
-                {roleTrademarkBadge && (
-                  <sup
-                    data-testid="role-trademark-badge"
-                    className="ml-0.5 text-[10px] lg:text-xs font-black leading-none text-[#FFB800] select-none shrink-0"
-                  >
-                    {roleTrademarkBadge}
-                  </sup>
-                )}
-              </span>
-
-              <span
-                data-testid="top-menu-player-level"
-                className="inline-flex items-center px-2 py-0.5 lg:px-3 lg:py-1 rounded bg-[#0b0d1e] border border-[#FFB800]/35 text-[11px] lg:text-sm font-bold text-[#FFB800] shrink-0"
-                title={playerStats.levelSystemLabel}
+    <TacticalConsoleFrame>
+      <div
+        data-testid="mode-selection-root"
+        className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+      >
+        {/* Top Armored Header Bar */}
+        <header className="relative z-40 w-full border-b border-[#4c6985]/65 bg-gradient-to-b from-[#233242]/95 via-[#182433]/95 to-[#101a26]/95 px-3 sm:px-5 pt-[max(0.45rem,env(safe-area-inset-top))] pb-1.5 sm:py-2 shrink-0 shadow-[0_3px_14px_rgba(0,0,0,0.65)]">
+          <div className="max-w-[740px] mx-auto flex items-center justify-between gap-2 min-w-0">
+            {/* Left: Avatar Ring + Display Name + Rank Tag */}
+            <div className="flex items-center gap-2 min-w-0">
+              <div
+                className={`${
+                  isTopMenuOpen ? 'hidden sm:flex' : 'flex'
+                } items-center gap-2 min-w-0`}
               >
-                {rankDisplayLabel}
-              </span>
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full p-[2px] bg-gradient-to-b from-[#9bb6d0] via-[#4a6178] to-[#1c2836] shadow-[0_2px_6px_rgba(0,0,0,0.7)] shrink-0 flex items-center justify-center">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-[#0e1722] flex items-center justify-center">
+                    {resolvedAvatarUrl && !avatarError ? (
+                      <img
+                        src={resolvedAvatarUrl}
+                        alt={displayLabel}
+                        className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                        onError={() => setAvatarError(true)}
+                      />
+                    ) : (
+                      <UserCheck className="w-4 h-4 text-[#7bdfff]" />
+                    )}
+                  </div>
+                </div>
 
-              {badgeInfo.label && (
-                <span
-                  className={`hidden md:inline-block text-xs lg:text-sm px-1.5 py-0.5 lg:px-2.5 lg:py-1 rounded font-medium shrink-0 ${badgeInfo.badgeStyle}`}
-                >
-                  {badgeInfo.label}
+                <span className="inline-flex items-baseline font-bold text-[#f3f7fc] text-sm sm:text-base min-w-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                  <span className="truncate max-w-[115px] xs:max-w-[160px] sm:max-w-[230px]">
+                    {displayLabel}
+                  </span>
+                  {roleTrademarkBadge && (
+                    <sup
+                      data-testid="role-trademark-badge"
+                      className="ml-0.5 text-[10px] font-black leading-none text-[#ffb82e] select-none shrink-0"
+                    >
+                      {roleTrademarkBadge}
+                    </sup>
+                  )}
                 </span>
+
+                <span
+                  data-testid="top-menu-player-level"
+                  className="inline-flex items-center px-2 py-0.5 rounded bg-[#2a1d0b]/90 border border-[#d69128]/75 text-[11px] sm:text-xs font-bold text-[#ffcb66] shrink-0 shadow-[inset_0_1px_0_rgba(255,220,145,0.2)]"
+                  title={playerStats.levelSystemLabel}
+                >
+                  {rankDisplayLabel}
+                </span>
+
+                {badgeInfo.label && (
+                  <span
+                    className={`hidden md:inline-block text-[11px] px-2 py-0.5 rounded font-medium shrink-0 ${badgeInfo.badgeStyle}`}
+                  >
+                    {badgeInfo.label}
+                  </span>
+                )}
+              </div>
+
+              {session.status === 'NO_SESSION' && onRetryAcquire && (
+                <button
+                  type="button"
+                  onClick={onRetryAcquire}
+                  disabled={isProcessing}
+                  className="flex items-center gap-1 px-2 py-1 rounded bg-[#ffb82e] hover:bg-amber-400 text-[#050510] transition-colors font-bold text-xs active:scale-95 disabled:opacity-50 cursor-pointer shrink-0"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isProcessing ? 'animate-spin' : ''}`} />
+                  <span>{t('Kết nối', 'Connect')}</span>
+                </button>
               )}
             </div>
 
-            {session.status === 'NO_SESSION' && onRetryAcquire && (
-              <button
-                type="button"
-                onClick={onRetryAcquire}
-                disabled={isProcessing}
-                className="flex items-center gap-1 px-2 py-1 rounded bg-[#FFB800] hover:bg-amber-400 text-[#050510] transition-all font-bold text-xs active:scale-95 disabled:opacity-50 cursor-pointer shrink-0"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${isProcessing ? 'animate-spin' : ''}`} />
-                <span>{t('Kết nối', 'Connect')}</span>
-              </button>
-            )}
+            {/* Right: Existing Hamburger Action Drawer */}
+            <TopMenuActionDrawer
+              onOpenSettings={onOpenSettings}
+              onOpenFriends={onOpenFriends}
+              pendingFriendRequestsCount={pendingFriendRequestsCount}
+              onOpenSupport={onOpenSupport}
+              onOpenContact={onOpenContact}
+              onOpenDevTools={onOpenDevTools}
+              onExit={onSignOut}
+              exitLabel={t('Đăng xuất', 'Sign Out')}
+              isSuperAdmin={isSuperAdmin}
+              isExitDisabled={isProcessing}
+              onOpenChange={setIsTopMenuOpen}
+            />
           </div>
+        </header>
 
-          {/* Right: Unified Horizontal Slide-Out Action Drawer */}
-          <TopMenuActionDrawer
-            onOpenSettings={onOpenSettings}
-            onOpenFriends={onOpenFriends}
-            pendingFriendRequestsCount={pendingFriendRequestsCount}
-            onOpenSupport={onOpenSupport}
-            onOpenContact={onOpenContact}
-            onOpenDevTools={onOpenDevTools}
-            onExit={onSignOut}
-            exitLabel={t('Đăng xuất', 'Sign Out')}
-            isSuperAdmin={isSuperAdmin}
-            isExitDisabled={isProcessing}
-            onOpenChange={setIsTopMenuOpen}
-          />
-        </div>
-      </header>
-
-      {/* Main Content Area — Top-anchored so clicking any mode card never shifts logo or buttons */}
-      <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-start overflow-hidden px-3 sm:px-6 lg:px-8 pt-2 sm:pt-3 lg:pt-3 pb-1.5 sm:pb-2 max-w-5xl lg:max-w-[1440px] mx-auto w-full animate-neo-fade-in">
-        {/* Hero Brand & Clean Header Progression Stats (Fixed Top Anchor) */}
-        <div
-          data-testid="mode-selection-hero"
-          className="w-full shrink-0 flex flex-col items-center text-center mb-2 sm:mb-3 lg:mb-3"
-        >
-          <div className="flex items-center justify-center gap-2.5 sm:gap-4 lg:gap-5 mb-1 lg:mb-1.5 max-w-full">
-            <GameLogo className="unified-game-logo logo-inline-row mode-select-logo" />
-            <div className="text-left min-w-0">
-              <div className="text-[10px] sm:text-[11px] lg:text-sm font-hud font-bold uppercase tracking-[0.2em] text-[#00F0FF]">
-                BẮN TANK ONLINE
-              </div>
-              {/* Section XI: Mobile title ~10% smaller & nowrap so "thoại" never orphan-wraps; Desktop scaled +30% */}
+        {/* Centered Tactical Console Core */}
+        <main className="relative z-10 flex-1 min-h-0 w-full max-w-[700px] mx-auto px-3 sm:px-5 pt-2 sm:pt-3 pb-1.5 sm:pb-2.5 flex flex-col items-center justify-between gap-2 sm:gap-2.5 overflow-hidden">
+          {/* 1. Hero Brand Row + 2. Riveted Stats Plaque */}
+          <div
+            data-testid="mode-selection-hero"
+            className="w-full shrink-0 flex flex-col items-center gap-1.5 sm:gap-2"
+          >
+            <div className="flex items-center justify-center gap-2.5 sm:gap-4 max-w-full">
+              <GameLogo className="unified-game-logo logo-inline-row mode-select-logo drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
               <h1
                 data-testid="home-hero-title"
-                className="font-btn text-[clamp(1.02rem,3.85vw,1.65rem)] sm:text-[clamp(1.3rem,4.5vw,2.25rem)] lg:text-[clamp(1.7rem,4.5vw,2.95rem)] whitespace-nowrap font-black text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-[#FFB800] to-amber-600 tracking-tight sm:tracking-wide uppercase leading-tight neo-glitch-text"
+                className="font-btn text-[clamp(1.38rem,5.4vw,2.35rem)] sm:text-[clamp(1.9rem,4.5vw,2.75rem)] font-black uppercase leading-[0.98] tracking-tight text-left text-balance"
               >
-                {t('CHIẾN TRƯỜNG HUYỀN THOẠI', 'LEGENDARY BATTLEFIELD')}
+                <span className="block tactical-title-gradient">
+                  {t('CHIẾN TRƯỜNG', 'LEGENDARY')}
+                </span>
+                <span className="block tactical-title-gradient">
+                  {t('HUYỀN THOẠI', 'BATTLEFIELD')}
+                </span>
               </h1>
             </div>
+
+            {/* Riveted 3-Column Armored Stats Plaque */}
+            <div
+              data-testid="home-header-stats-bar"
+              className="relative w-full max-w-[440px] sm:max-w-[500px] tactical-stats-plaque px-2.5 sm:px-4 py-1.5 sm:py-2"
+            >
+              <span aria-hidden="true" className="tactical-rivet absolute top-1.5 left-2" />
+              <span aria-hidden="true" className="tactical-rivet absolute top-1.5 right-2" />
+              <span aria-hidden="true" className="tactical-rivet absolute bottom-1.5 left-2" />
+              <span aria-hidden="true" className="tactical-rivet absolute bottom-1.5 right-2" />
+
+              <div className="grid grid-cols-3 divide-x divide-[#5a738d]/45">
+                <div className="flex flex-col items-center justify-center px-1.5 sm:px-3 gap-0.5">
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-300 leading-none">
+                    {t('Quân hàm', 'Rank')}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-btn font-black text-xs sm:text-sm text-[#ffcb66] leading-tight whitespace-nowrap">
+                    <Shield className="w-3.5 h-3.5 text-[#f09e28] fill-[#f09e28]/25 shrink-0" aria-hidden="true" />
+                    <span className="truncate max-w-[92px] sm:max-w-none">{rankDisplayLabel}</span>
+                  </span>
+                </div>
+
+                <div className="flex flex-col items-center justify-center px-1.5 sm:px-3 gap-0.5">
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-300 leading-none">
+                    {t('Kinh nghiệm', 'Experience')}
+                  </span>
+                  <span className="font-hud font-black text-xs sm:text-sm text-[#54ecff] tabular-nums leading-tight whitespace-nowrap">
+                    {levelProgress.xpVerificationStatus === 'VERIFIED' && levelProgress.totalXp !== null
+                      ? `${levelProgress.totalXp} XP`
+                      : '--'}
+                  </span>
+                </div>
+
+                <div className="flex flex-col items-center justify-center px-1.5 sm:px-3 gap-0.5">
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-300 leading-none">
+                    {t('Sao', 'Stars')}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-hud font-black text-xs sm:text-sm text-[#ffeaad] tabular-nums leading-tight">
+                    <span>{levelProgress.starBalance}</span>
+                    <Star className="w-3.5 h-3.5 text-[#ffb82e] fill-[#ffb82e] shrink-0" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Stacked Progression Bar: Rank below Quân hàm, XP below Kinh nghiệm, Stars + Star icon below Sao */}
+          {/* 3. Segmented 3-Tab Mode Selector Bar */}
           <div
-            data-testid="home-header-stats-bar"
-            className="mt-1 lg:mt-1.5 inline-grid grid-cols-3 divide-x divide-neutral-800 rounded-lg lg:rounded-xl neo-bevel-card border border-[#00F0FF]/30 text-xs sm:text-sm lg:text-base overflow-hidden"
+            role="tablist"
+            aria-label={t('Chế độ chơi', 'Game modes')}
+            className="w-full shrink-0 tactical-tab-shell rounded-lg p-[3px] grid grid-cols-3 gap-1"
           >
-            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-7 py-1 lg:py-1.5 gap-0.5">
-              <span className="text-[10px] sm:text-xs lg:text-xs text-neutral-400 font-semibold leading-tight">
-                {t('Quân hàm', 'Rank')}
-              </span>
-              <span className="font-btn font-black text-[#FFB800] leading-tight">
-                {rankDisplayLabel}
-              </span>
-            </div>
-            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-7 py-1 lg:py-1.5 gap-0.5">
-              <span className="text-[10px] sm:text-xs lg:text-xs text-neutral-400 font-semibold leading-tight">
-                {t('Kinh nghiệm', 'Experience')}
-              </span>
-              <span className="font-hud font-bold text-[#00F0FF] leading-tight">
-                {levelProgress.xpVerificationStatus === 'VERIFIED' && levelProgress.totalXp !== null
-                  ? `${levelProgress.totalXp} XP`
-                  : '--'}
-              </span>
-            </div>
-            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-7 py-1 lg:py-1.5 gap-0.5">
-              <span className="text-[10px] sm:text-xs lg:text-xs text-neutral-400 font-semibold leading-tight">
-                {t('Sao', 'Stars')}
-              </span>
-              <span className="font-hud font-black text-yellow-300 inline-flex items-center gap-1 lg:gap-1.5 leading-tight">
-                <span>{levelProgress.starBalance}</span>
-                <Star className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#FFB800] fill-[#FFB800] shrink-0" aria-hidden="true" />
-              </span>
-            </div>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'SOLO'}
+              data-testid="home-mode-solo-btn"
+              disabled={isActionDisabled}
+              onClick={() => handleTabSelect('SOLO')}
+              className={`h-9 sm:h-10 rounded-md border flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 ${
+                activeTab === 'SOLO'
+                  ? 'tactical-tab-active-cyan text-white'
+                  : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <SingleTankIcon className={`w-5 h-3.5 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
+              <span>SOLO</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'COOP'}
+              data-testid="home-mode-coop-toggle"
+              disabled={isActionDisabled}
+              onClick={() => handleTabSelect('COOP')}
+              className={`h-9 sm:h-10 rounded-md border flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 ${
+                activeTab === 'COOP'
+                  ? 'tactical-tab-active-cyan text-white'
+                  : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <DualTankIcon className={`w-6 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
+              <span>CO-OP</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'VS'}
+              data-testid="home-mode-vs-toggle"
+              disabled={isActionDisabled}
+              onClick={() => handleTabSelect('VS')}
+              className={`h-9 sm:h-10 rounded-md border flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 ${
+                activeTab === 'VS'
+                  ? 'tactical-tab-active-red text-white'
+                  : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <CrossedSwordsIcon className={`w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff85a4]' : 'text-slate-400'}`} />
+              <span>VS</span>
+            </button>
           </div>
-        </div>
 
-        {/* NEO-RETRO 3-Card Home Mode Flow (SOLO | CO-OP | VS) — Hard height limit, no outer scroll */}
-        <div className="w-full flex-1 min-h-0 overflow-hidden">
-          <div
-            data-testid="home-mode-cards-grid"
-            className="w-full h-full grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3.5 lg:gap-6 items-start content-start overflow-hidden"
-          >
-            {/* 1. SOLO — Expands Campaign Stage List (Màn 1–10) */}
-            <div
-              data-testid="home-mode-card-solo"
-              className={`relative neo-bevel-card rounded-xl lg:rounded-2xl border transition-colors duration-150 overflow-hidden flex flex-col ${
-                expandedGroup === 'SOLO'
-                  ? 'border-[#FFB800] neo-bevel-amber'
-                  : 'border-[#FFB800]/60 hover:border-[#FFB800]'
-              }`}
+          {/* 4. 2-Column Tactical Showcase Panel (BẢN ĐỒ | XE ĐANG CHỌN) */}
+          <div className="w-full flex-1 min-h-0 grid grid-cols-2 gap-2.5 sm:gap-3.5 items-stretch overflow-hidden">
+            {/* LEFT PANEL: BẢN ĐỒ */}
+            <section
+              aria-label={t('Bản đồ', 'Map')}
+              className="relative flex flex-col min-h-0 rounded-lg overflow-hidden tactical-panel-frame border border-[#3ee6ff]/55"
             >
-              <button
-                type="button"
-                data-testid="home-mode-solo-btn"
-                aria-expanded={expandedGroup === 'SOLO'}
-                disabled={isActionDisabled}
-                onClick={() =>
-                  setExpandedGroup((prev) => (prev === 'SOLO' ? null : 'SOLO'))
-                }
-                className="group relative w-full shrink-0 text-left px-3.5 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-4 flex flex-col justify-end h-[66px] sm:h-[76px] md:h-[104px] lg:h-[clamp(112px,17.5dvh,164px)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
-              >
-                {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                  <img
-                    src="/solo.png"
-                    alt=""
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover object-center tv-card-bg-static"
-                  />
-                  <div className="absolute inset-0 bg-[#050510]/30 transition-colors duration-200 group-hover:bg-[#050510]/15" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/20 to-[#050510]/10" />
-                  <div className="absolute inset-0 tv-card-scanlines opacity-40" />
-                  <div className="absolute inset-x-0 top-0 h-12 tv-card-scanline-sweep" />
-                  <div className="absolute inset-x-0 top-[36%] h-2.5 tv-card-glitch-bar" />
+              {/* Cyan Header Strip */}
+              <div className="tactical-panel-header-cyan px-2.5 py-1.5 flex items-center gap-1.5 shrink-0">
+                <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5ef0ff] shrink-0" aria-hidden="true" />
+                <span className="font-btn text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#e2faff] truncate">
+                  {t('BẢN ĐỒ', 'MAP')}
+                </span>
+              </div>
+
+              {/* Map Viewport */}
+              <div className="flex-1 min-h-0 flex flex-col items-center justify-center p-1.5 sm:p-2.5 gap-1 overflow-hidden">
+                <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+                  <div className="h-full max-h-full aspect-square max-w-full flex items-center justify-center">
+                    <StageMapMiniPreview
+                      map={activeMapMatrix}
+                      theme="tactical"
+                      responsive
+                      showSpawns
+                      locked={!isSelectedStageUnlocked}
+                    />
+                  </div>
                 </div>
 
-                <div className="relative z-10 mt-auto flex items-center gap-2.5 lg:gap-4">
-                  <span
-                    data-testid="home-mode-solo-arrow"
-                    className={`w-7 h-7 lg:w-12 lg:h-12 rounded-lg lg:rounded-xl border flex items-center justify-center text-[#FFB800] transition-all duration-200 shrink-0 ${
-                      expandedGroup === 'SOLO'
-                        ? 'rotate-180 bg-[#FFB800]/25 border-[#FFB800] shadow-[0_0_16px_rgba(255,184,0,0.65)]'
-                        : 'bg-[#050510]/75 border-[#FFB800]/60 shadow-[0_0_10px_rgba(255,184,0,0.25)] group-hover:bg-[#FFB800]/20 group-hover:border-[#FFB800] group-hover:shadow-[0_0_14px_rgba(255,184,0,0.5)]'
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4 lg:w-6 lg:h-6" />
+                {/* Caption + Stage Stepper */}
+                <div className="w-full shrink-0 flex items-center justify-between gap-1 px-0.5">
+                  {activeTab !== 'VS' ? (
+                    <button
+                      type="button"
+                      onClick={() => handleStageStep(-1)}
+                      aria-label={t('Màn trước', 'Previous stage')}
+                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#4c6f8f]/70 bg-[#122030] hover:border-[#3ee6ff] hover:text-[#3ee6ff] text-slate-300 flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                  ) : (
+                    <span className="w-5 h-5 shrink-0" />
+                  )}
+
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-200 truncate text-center leading-tight">
+                    {activeMapCaption}
                   </span>
-                  <h2
-                    className={`font-btn text-xl sm:text-2xl lg:text-[2.6rem] font-black transition-colors uppercase tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] leading-tight ${
-                      expandedGroup === 'SOLO'
-                        ? 'text-[#FFB800]'
-                        : 'text-[#EAF4FF] group-hover:text-[#FFB800]'
-                    }`}
-                  >
-                    SOLO
-                  </h2>
-                </div>
-              </button>
 
-              {expandedGroup === 'SOLO' && (
-                <div
-                  data-testid="home-solo-stages"
-                  className="relative z-10 px-2 py-1.5 sm:px-2.5 sm:py-2 lg:px-3 lg:py-2 border-t border-[#FFB800]/25 bg-[#050510]/95 grid grid-cols-2 gap-1.5 lg:gap-1.5 overflow-hidden max-h-[270px] lg:max-h-[clamp(210px,calc(100dvh-420px),275px)] animate-neo-expand"
-                >
-                  {soloStages.map((stage) => {
-                    const isUnlocked = isSuperAdmin || stage.id <= soloUnlockedStage;
-                    const isCompleted = soloCompletedStages.has(stage.id);
-                    return (
-                      <button
-                        key={stage.id}
-                        type="button"
-                        data-testid={`home-solo-stage-btn-${stage.id}`}
-                        disabled={isActionDisabled || !isUnlocked}
-                        onClick={() => handleSoloStageSelect(stage.id)}
-                        className={`h-[37px] sm:h-[40px] lg:h-[clamp(36px,5.2dvh,45px)] px-2 py-1 lg:px-2.5 lg:py-1 rounded-lg border flex items-center justify-between gap-1 text-left transition-colors ${
-                          !isUnlocked
-                            ? 'bg-[#060710] border-neutral-800/80 text-neutral-600 cursor-not-allowed opacity-50'
-                            : isCompleted
-                              ? 'bg-[#11162a] hover:bg-[#FFB800]/20 border-[#FFB800]/70 hover:border-[#FFB800] text-white cursor-pointer active:scale-[0.99]'
-                              : 'bg-[#0b0d1e] hover:bg-[#FFB800]/15 border-[#FFB800]/45 hover:border-[#FFB800] text-neutral-300 cursor-pointer active:scale-[0.99]'
-                        }`}
-                      >
-                        <div className="min-w-0 leading-tight">
-                          <div
-                            className={`font-btn text-[11px] lg:text-xs font-black uppercase truncate ${
-                              !isUnlocked
-                                ? 'text-neutral-600'
+                  {activeTab !== 'VS' ? (
+                    <button
+                      type="button"
+                      onClick={() => handleStageStep(1)}
+                      aria-label={t('Màn sau', 'Next stage')}
+                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#4c6f8f]/70 bg-[#122030] hover:border-[#3ee6ff] hover:text-[#3ee6ff] text-slate-300 flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  ) : (
+                    <span className="w-5 h-5 shrink-0" />
+                  )}
+                </div>
+
+                {/* Compact Stage Selector Strip (SOLO) */}
+                {activeTab === 'SOLO' && (
+                  <div
+                    data-testid="home-solo-stages"
+                    className="w-full shrink-0 grid grid-cols-5 gap-1 pt-0.5"
+                  >
+                    {soloStages.map((stage) => {
+                      const isUnlocked = isSuperAdmin || stage.id <= soloUnlockedStage;
+                      const isCompleted = soloCompletedStages.has(stage.id);
+                      const isSelected = stage.id === activeCampaignStage.id;
+                      return (
+                        <button
+                          key={stage.id}
+                          type="button"
+                          data-testid={`home-solo-stage-btn-${stage.id}`}
+                          disabled={!isUnlocked}
+                          onClick={() => handleStagePick(stage.id)}
+                          title={`${t('Màn', 'Stage')} ${stage.id}: ${stage.name}`}
+                          className={`h-6 sm:h-[26px] rounded text-[10px] sm:text-[11px] font-hud font-bold border flex items-center justify-center transition-colors ${
+                            !isUnlocked
+                              ? 'bg-[#0b121c] border-[#263547] text-slate-600 cursor-not-allowed opacity-55'
+                              : isSelected
+                                ? 'bg-[#124861] border-[#4eeaff] text-white shadow-[0_0_8px_rgba(62,230,255,0.4)] cursor-pointer'
                                 : isCompleted
-                                  ? 'text-white'
-                                  : 'text-neutral-300'
-                            }`}
-                          >
-                            {t(`Màn ${stage.id}`, `Stage ${stage.id}`)}
-                          </div>
-                          <div
-                            className={`text-[9px] lg:text-[10px] truncate ${
-                              !isUnlocked
-                                ? 'text-neutral-600'
-                                : isCompleted
-                                  ? 'text-neutral-200'
-                                  : 'text-neutral-400'
-                            }`}
-                          >
-                            {stage.name}
-                          </div>
-                        </div>
-                        {isUnlocked ? (
-                          <ArrowRight
-                            className={`w-3.5 h-3.5 shrink-0 ${
-                              isCompleted ? 'text-[#FFB800]' : 'text-[#FFB800]/75'
-                            }`}
-                          />
-                        ) : (
-                          <Lock className="w-3 h-3 text-neutral-600 shrink-0" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+                                  ? 'bg-[#1c2b3c] border-[#ffb82e]/70 text-white hover:border-[#ffb82e] cursor-pointer'
+                                  : 'bg-[#111c29] border-[#3d566f] text-slate-300 hover:border-[#4eeaff]/80 hover:text-white cursor-pointer'
+                          }`}
+                        >
+                          {isUnlocked ? stage.id : <Lock className="w-2.5 h-2.5" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
-            {/* 2. CO-OP — Expands CO-OP A.I & CO-OP ONLINE */}
-            <div
-              data-testid="home-mode-card-coop"
-              className={`relative neo-bevel-card rounded-xl lg:rounded-2xl border transition-colors duration-150 overflow-hidden flex flex-col ${
-                expandedGroup === 'COOP'
-                  ? 'border-[#00F0FF] neo-bevel-cyan'
-                  : 'border-[#00F0FF]/60 hover:border-[#00F0FF]'
-              }`}
+                {activeTab === 'COOP' && (
+                  <div className="w-full shrink-0 text-center text-[10px] sm:text-[11px] font-semibold text-[#78e7ff]/90 py-1 px-1.5 rounded bg-[#0c1d2b] border border-[#2d627d]/60 truncate">
+                    {t('Xem trước chiến trường 10 màn', '10-stage campaign preview')}
+                  </div>
+                )}
+
+                {activeTab === 'VS' && (
+                  <div className="w-full shrink-0 text-center text-[10px] sm:text-[11px] font-semibold text-[#ff9bb5] py-1 px-1.5 rounded bg-[#27111a] border border-[#8e2945]/65 truncate">
+                    {t('Bản đồ đối kháng cố định', 'Fixed symmetrical VS arena')}
+                  </div>
+                )}
+              </div>
+            </section>
+
+            {/* RIGHT PANEL: XE ĐANG CHỌN */}
+            <section
+              aria-label={t('Xe đang chọn', 'Selected tank')}
+              className="relative flex flex-col min-h-0 rounded-lg overflow-hidden tactical-panel-frame border border-[#f5a623]/60"
             >
-              <button
-                type="button"
-                data-testid="home-mode-coop-toggle"
-                aria-expanded={expandedGroup === 'COOP'}
-                disabled={isActionDisabled}
-                onClick={() =>
-                  setExpandedGroup((prev) => (prev === 'COOP' ? null : 'COOP'))
-                }
-                className="group relative w-full shrink-0 text-left px-3.5 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-4 flex flex-col justify-end h-[66px] sm:h-[76px] md:h-[104px] lg:h-[clamp(112px,17.5dvh,164px)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
-              >
-                {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                  <img
-                    src="/coop.png"
-                    alt=""
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover object-center tv-card-bg-static"
-                  />
-                  <div className="absolute inset-0 bg-[#050510]/30 transition-colors duration-200 group-hover:bg-[#050510]/15" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/20 to-[#050510]/10" />
-                  <div className="absolute inset-0 tv-card-scanlines opacity-40" />
+              {/* Amber Header Strip */}
+              <div className="tactical-panel-header-amber px-2.5 py-1.5 flex items-center gap-1.5 shrink-0">
+                <SingleTankIcon className="w-4 h-3 sm:w-5 sm:h-3.5 text-[#ffca52] shrink-0" />
+                <span className="font-btn text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#fff2d4] truncate">
+                  {t('XE ĐANG CHỌN', 'SELECTED TANK')}
+                </span>
+              </div>
+
+              {/* Tank Holographic Turntable + Stats */}
+              <div className="flex-1 min-h-0 flex flex-col items-center justify-between p-1.5 sm:p-2.5 gap-1.5 bg-[#0d1826] overflow-hidden">
+                <div className="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+                  {/* Glowing Cyan Holographic Radar Disc */}
                   <div
-                    style={{ animationDelay: '-1.4s' }}
-                    className="absolute inset-x-0 top-0 h-12 tv-card-scanline-sweep"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-[4%] bottom-[6%] h-[42%] rounded-full tactical-radar-disc opacity-80"
                   />
+
+                  {!activeImgBroken ? (
+                    <img
+                      src={showcaseProfile.img}
+                      alt={lang === 'en' ? showcaseProfile.altEn : showcaseProfile.altVi}
+                      referrerPolicy="no-referrer"
+                      decoding="async"
+                      onError={() =>
+                        setShowcaseImgError((prev) => ({
+                          ...prev,
+                          [activeShowcaseKey]: true,
+                        }))
+                      }
+                      className="relative z-10 w-full h-full max-h-[210px] object-contain tactical-tank-blend drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
+                    />
+                  ) : (
+                    <div className="relative z-10 flex flex-col items-center justify-center gap-1 text-center p-2">
+                      <SingleTankIcon className="w-16 h-10 text-[#ffb82e]" />
+                      <span className="text-[11px] font-bold text-slate-300">
+                        {lang === 'en' ? showcaseProfile.unitLabelEn : showcaseProfile.unitLabelVi}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Star Ratings */}
+                <div className="w-full shrink-0 flex flex-col items-center gap-1 pb-0.5">
+                  <StarRatingRow label={t('Tấn công', 'Attack')} value={showcaseProfile.attack} />
+                  <StarRatingRow label={t('Giáp', 'Armor')} value={showcaseProfile.armor} />
+                </div>
+
+                {/* Sub-Mode Selectors inside card for CO-OP / VS */}
+                {activeTab === 'SOLO' && (
+                  <div className="w-full shrink-0 text-center text-[10px] sm:text-[11px] font-semibold text-[#ffda8a] py-1 px-1.5 rounded bg-[#21190c] border border-[#8f6621]/65 truncate">
+                    {lang === 'en' ? showcaseProfile.unitLabelEn : showcaseProfile.unitLabelVi}
+                  </div>
+                )}
+
+                {activeTab === 'COOP' && (
                   <div
-                    style={{ animationDelay: '-2.1s' }}
-                    className="absolute inset-x-0 top-[48%] h-2.5 tv-card-glitch-bar"
-                  />
-                </div>
-
-                <div className="relative z-10 mt-auto flex items-center gap-2.5 lg:gap-4">
-                  <span
-                    data-testid="home-mode-coop-arrow"
-                    className={`w-7 h-7 lg:w-12 lg:h-12 rounded-lg lg:rounded-xl border flex items-center justify-center text-[#00F0FF] transition-all duration-200 shrink-0 ${
-                      expandedGroup === 'COOP'
-                        ? 'rotate-180 bg-[#00F0FF]/25 border-[#00F0FF] shadow-[0_0_16px_rgba(0,240,255,0.65)]'
-                        : 'bg-[#050510]/75 border-[#00F0FF]/60 shadow-[0_0_10px_rgba(0,240,255,0.25)] group-hover:bg-[#00F0FF]/20 group-hover:border-[#00F0FF] group-hover:shadow-[0_0_14px_rgba(0,240,255,0.5)]'
-                    }`}
+                    data-testid="home-coop-submodes"
+                    className="w-full shrink-0 grid grid-cols-1 gap-1"
                   >
-                    <ChevronDown className="w-4 h-4 lg:w-6 lg:h-6" />
-                  </span>
-                  <h2
-                    className={`font-btn text-xl sm:text-2xl lg:text-[2.6rem] font-black transition-colors uppercase tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] leading-tight ${
-                      expandedGroup === 'COOP'
-                        ? 'text-[#00F0FF]'
-                        : 'text-[#EAF4FF] group-hover:text-[#00F0FF]'
-                    }`}
-                  >
-                    CO-OP
-                  </h2>
-                </div>
-              </button>
+                    <button
+                      type="button"
+                      data-testid="home-mode-card-coop-ai"
+                      disabled={isActionDisabled}
+                      onClick={() => handleCoopSubSelect('COOP_AI')}
+                      className={`h-7 px-2 rounded border flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-btn font-black uppercase transition-colors cursor-pointer ${
+                        selectedCoopSubMode === 'COOP_AI'
+                          ? 'bg-[#0e445c] border-[#4eeaff] text-white shadow-[0_0_8px_rgba(62,230,255,0.3)]'
+                          : 'bg-[#101c2a] border-[#38526b] text-slate-300 hover:border-[#4eeaff]/70'
+                      }`}
+                    >
+                      <Bot className="w-3.5 h-3.5 text-[#54ecff] shrink-0" />
+                      <span className="truncate">CO-OP P1 + A.I</span>
+                    </button>
 
-              {expandedGroup === 'COOP' && (
-                <div
-                  data-testid="home-coop-submodes"
-                  className="relative z-10 px-2.5 py-2 lg:px-3.5 lg:py-2.5 border-t border-[#00F0FF]/25 bg-[#050510]/95 grid grid-cols-1 gap-1.5 lg:gap-2 overflow-hidden animate-neo-expand"
-                >
-                  <button
-                    type="button"
-                    data-testid="home-mode-card-coop-ai"
-                    disabled={isActionDisabled}
-                    onClick={() => handleCoopSubSelect('COOP_AI')}
-                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-[#00F0FF]/15 border border-[#00F0FF]/45 hover:border-[#00F0FF] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer active:scale-[0.99]"
-                  >
-                    <div className="flex items-center gap-2 lg:gap-3 min-w-0">
-                      <Bot className="w-4 h-4 lg:w-5 lg:h-5 text-[#00F0FF] shrink-0" />
-                      <div className="min-w-0">
-                        <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase">
-                          CO-OP P1 + A.I
-                        </div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#00F0FF] shrink-0" />
-                  </button>
+                    <button
+                      type="button"
+                      data-testid="home-mode-card-coop-online"
+                      disabled={isActionDisabled}
+                      onClick={() => handleCoopSubSelect('COOP_ONLINE')}
+                      className={`h-7 px-2 rounded border flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-btn font-black uppercase transition-colors cursor-pointer ${
+                        selectedCoopSubMode === 'COOP_ONLINE'
+                          ? 'bg-[#104735] border-emerald-400 text-white shadow-[0_0_8px_rgba(52,211,153,0.3)]'
+                          : 'bg-[#101c2a] border-[#38526b] text-slate-300 hover:border-emerald-400/70'
+                      }`}
+                    >
+                      <Globe className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span className="truncate">CO-OP P1 + P2 ONLINE</span>
+                    </button>
+                  </div>
+                )}
 
-                  <button
-                    type="button"
-                    data-testid="home-mode-card-coop-online"
-                    disabled={isActionDisabled}
-                    onClick={() => handleCoopSubSelect('COOP_ONLINE')}
-                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-emerald-500/15 border border-emerald-400/45 hover:border-emerald-400 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer active:scale-[0.99]"
-                  >
-                    <div className="flex items-center gap-2 lg:gap-3 min-w-0">
-                      <Globe className="w-4 h-4 lg:w-5 lg:h-5 text-emerald-400 shrink-0" />
-                      <div className="min-w-0">
-                        <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase">
-                          CO-OP P1 + P2 ONLINE
-                        </div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-emerald-400 shrink-0" />
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* 3. VS — Expands P1 VS P2 & P1 + A.I VS P2 + A.I (2-Device Online Lobby) */}
-            <div
-              data-testid="home-mode-card-vs"
-              className={`relative neo-bevel-card rounded-xl lg:rounded-2xl border transition-colors duration-150 overflow-hidden flex flex-col ${
-                expandedGroup === 'VS'
-                  ? 'border-[#FF0055] neo-bevel-red'
-                  : 'border-[#FF0055]/60 hover:border-[#FF0055]'
-              }`}
-            >
-              <button
-                type="button"
-                data-testid="home-mode-vs-toggle"
-                aria-expanded={expandedGroup === 'VS'}
-                disabled={isActionDisabled}
-                onClick={() =>
-                  setExpandedGroup((prev) => (prev === 'VS' ? null : 'VS'))
-                }
-                className="group relative w-full shrink-0 text-left px-3.5 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-4 flex flex-col justify-end h-[66px] sm:h-[76px] md:h-[104px] lg:h-[clamp(112px,17.5dvh,164px)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
-              >
-                {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                  <img
-                    src="/vs.png"
-                    alt=""
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover object-center tv-card-bg-static"
-                  />
-                  <div className="absolute inset-0 bg-[#050510]/30 transition-colors duration-200 group-hover:bg-[#050510]/15" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/20 to-[#050510]/10" />
-                  <div className="absolute inset-0 tv-card-scanlines opacity-40" />
+                {activeTab === 'VS' && (
                   <div
-                    style={{ animationDelay: '-2.7s' }}
-                    className="absolute inset-x-0 top-0 h-12 tv-card-scanline-sweep"
-                  />
-                  <div
-                    style={{ animationDelay: '-3.6s' }}
-                    className="absolute inset-x-0 top-[28%] h-2.5 tv-card-glitch-bar"
-                  />
-                </div>
+                    data-testid="home-vs-submodes"
+                    className="w-full shrink-0 grid grid-cols-1 gap-1"
+                  >
+                    <button
+                      type="button"
+                      data-testid="lobby-vs-p1-p2-btn"
+                      disabled={isActionDisabled || !onStartVsMatch}
+                      onClick={() => setSelectedVsSubMode('VS_P1_P2')}
+                      className={`h-7 px-2 rounded border flex items-center justify-center gap-1 text-[10px] sm:text-[11px] font-btn font-black uppercase transition-colors cursor-pointer ${
+                        selectedVsSubMode === 'VS_P1_P2'
+                          ? 'bg-[#5a142a] border-[#ff4f7d] text-white shadow-[0_0_8px_rgba(255,79,125,0.35)]'
+                          : 'bg-[#161522] border-[#4c3846] text-slate-300 hover:border-[#ff4f7d]/70'
+                      }`}
+                    >
+                      <span className="w-2 h-2 rounded-xs shrink-0" style={{ backgroundColor: VS_TANK_COLOR_SPEC.P1.hex }} />
+                      <span className="truncate">P1 VS P2</span>
+                      <span className="w-2 h-2 rounded-xs shrink-0" style={{ backgroundColor: VS_TANK_COLOR_SPEC.P2.hex }} />
+                    </button>
 
-                <div className="relative z-10 mt-auto flex items-center gap-2.5 lg:gap-4">
-                  <span
-                    data-testid="home-mode-vs-arrow"
-                    className={`w-7 h-7 lg:w-12 lg:h-12 rounded-lg lg:rounded-xl border flex items-center justify-center text-[#FF0055] transition-all duration-200 shrink-0 ${
-                      expandedGroup === 'VS'
-                        ? 'rotate-180 bg-[#FF0055]/25 border-[#FF0055] shadow-[0_0_16px_rgba(255,0,85,0.65)]'
-                        : 'bg-[#050510]/75 border-[#FF0055]/60 shadow-[0_0_10px_rgba(255,0,85,0.25)] group-hover:bg-[#FF0055]/20 group-hover:border-[#FF0055] group-hover:shadow-[0_0_14px_rgba(255,0,85,0.5)]'
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4 lg:w-6 lg:h-6" />
-                  </span>
-                  <h2
-                    className={`font-btn text-xl sm:text-2xl lg:text-[2.6rem] font-black transition-colors uppercase tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] leading-tight ${
-                      expandedGroup === 'VS'
-                        ? 'text-[#FF0055]'
-                        : 'text-[#EAF4FF] group-hover:text-[#FF0055]'
-                    }`}
-                  >
-                    VS
-                  </h2>
-                </div>
-              </button>
-
-              {expandedGroup === 'VS' && (
-                <div
-                  data-testid="home-vs-submodes"
-                  className="relative z-10 px-2.5 py-2 lg:px-3.5 lg:py-2.5 border-t border-[#FF0055]/25 bg-[#050510]/95 grid grid-cols-1 gap-1.5 lg:gap-2 overflow-hidden animate-neo-expand"
-                >
-                  <button
-                    type="button"
-                    data-testid="lobby-vs-p1-p2-btn"
-                    disabled={isActionDisabled || !onStartVsMatch}
-                    onClick={() => handleVsSubSelect('VS_P1_P2')}
-                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-[#FF0055]/15 border border-[#FF0055]/45 hover:border-[#FF0055] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer disabled:opacity-50 active:scale-[0.99]"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase flex items-center gap-1.5">
-                        <span
-                          className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P1.hex }}
-                        />
-                        <span>P1 VS P2</span>
-                        <span
-                          className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P2.hex }}
-                        />
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#FF0055] shrink-0" />
-                  </button>
-
-                  <button
-                    type="button"
-                    data-testid="lobby-vs-ai-btn"
-                    disabled={isActionDisabled || !onStartVsMatch}
-                    onClick={() => handleVsSubSelect('VS_P1_AI_P2_AI')}
-                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-[#FF0055]/15 border border-[#FF0055]/45 hover:border-[#FF0055] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer disabled:opacity-50 active:scale-[0.99]"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase flex items-center gap-1.5 flex-wrap">
-                        <span
-                          className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P1.hex }}
-                        />
-                        <span
-                          className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P1.hex }}
-                        />
-                        <span>P1 + A.I VS P2 + A.I</span>
-                        <span
-                          className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P2.hex }}
-                        />
-                        <span
-                          className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P2.hex }}
-                        />
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#FF0055] shrink-0" />
-                  </button>
-                </div>
-              )}
-            </div>
+                    <button
+                      type="button"
+                      data-testid="lobby-vs-ai-btn"
+                      disabled={isActionDisabled || !onStartVsMatch}
+                      onClick={() => setSelectedVsSubMode('VS_P1_AI_P2_AI')}
+                      className={`h-7 px-2 rounded border flex items-center justify-center gap-1 text-[10px] sm:text-[11px] font-btn font-black uppercase transition-colors cursor-pointer ${
+                        selectedVsSubMode === 'VS_P1_AI_P2_AI'
+                          ? 'bg-[#5a142a] border-[#ff4f7d] text-white shadow-[0_0_8px_rgba(255,79,125,0.35)]'
+                          : 'bg-[#161522] border-[#4c3846] text-slate-300 hover:border-[#ff4f7d]/70'
+                      }`}
+                    >
+                      <span className="w-2 h-2 rounded-xs shrink-0" style={{ backgroundColor: VS_TANK_COLOR_SPEC.P1.hex }} />
+                      <span className="truncate">P1 + A.I VS P2 + A.I</span>
+                      <span className="w-2 h-2 rounded-xs shrink-0" style={{ backgroundColor: VS_TANK_COLOR_SPEC.P2.hex }} />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </section>
           </div>
-        </div>
-      </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 w-full border-t border-neutral-800 bg-[#050510]/90 px-4 py-1.5 text-center text-xs text-[#687386] shrink-0">
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
+          {/* 5. Primary Molten Orange-Red CTA Button */}
+          <div className="w-full shrink-0 flex items-center justify-center pt-0.5">
+            <button
+              type="button"
+              data-testid="home-deploy-btn"
+              disabled={!canLaunch}
+              onClick={handleLaunchBattle}
+              className="tactical-cta-bezel p-[4px] w-full max-w-[260px] sm:max-w-[300px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-transform"
+            >
+              <span className="tactical-cta-plate flex items-center justify-center gap-2 py-2.5 sm:py-3 px-6 font-btn text-base sm:text-xl font-black uppercase tracking-wider text-white drop-shadow-[0_2px_2px_rgba(68,14,0,0.85)]">
+                <span>{t('VÀO TRẬN', 'DEPLOY')}</span>
+                <span aria-hidden="true" className="text-lg sm:text-2xl leading-none -mt-0.5">»</span>
+              </span>
+            </button>
+          </div>
+        </main>
+
+        {/* Quiet Footer */}
+        <footer className="relative z-10 w-full border-t border-[#435e78]/50 bg-[#0d1724]/92 px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab] shrink-0">
           <span>© 2026 Bắn Tank Online</span>
-        </div>
-      </footer>
-    </div>
+        </footer>
+      </div>
+    </TacticalConsoleFrame>
   );
 };

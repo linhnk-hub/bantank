@@ -582,12 +582,12 @@
 /* Desktop-only responsively enlarged Mode Selection Logo — mobile/tablet retains compact logo-inline-row sizing */
 @media (min-width: 1024px) {
   .unified-game-logo.logo-inline-row.mode-select-logo {
-    width: clamp(128px, min(13vw, 19dvh), 200px) !important;
-    height: clamp(128px, min(13vw, 19dvh), 200px) !important;
-    min-width: clamp(128px, min(13vw, 19dvh), 200px) !important;
-    min-height: clamp(128px, min(13vw, 19dvh), 200px) !important;
-    max-width: clamp(128px, min(13vw, 19dvh), 200px) !important;
-    max-height: clamp(128px, min(13vw, 19dvh), 200px) !important;
+    width: clamp(86px, min(9.5vw, 12.5dvh), 126px) !important;
+    height: clamp(86px, min(9.5vw, 12.5dvh), 126px) !important;
+    min-width: clamp(86px, min(9.5vw, 12.5dvh), 126px) !important;
+    min-height: clamp(86px, min(9.5vw, 12.5dvh), 126px) !important;
+    max-width: clamp(86px, min(9.5vw, 12.5dvh), 126px) !important;
+    max-height: clamp(86px, min(9.5vw, 12.5dvh), 126px) !important;
   }
 }
 
@@ -779,5 +779,156 @@
   will-change: transform, opacity;
 }
 
+/* ============================================================================
+   Armored Dark-Steel Tactical Command Console (Mode Selection Redesign)
+   Pure CSS / GPU-compositor gradients, zero external URLs
+   ============================================================================ */
+.tactical-chassis-shell {
+  background-color: #0e1926;
+  box-shadow:
+    inset 0 0 0 2px rgba(95, 126, 158, 0.45),
+    inset 0 0 0 6px rgba(18, 29, 42, 0.92),
+    inset 0 0 42px rgba(0, 0, 0, 0.72);
+}
 
+.tactical-blueprint-bg {
+  background-color: #0c1724;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 50% 18%, rgba(36, 92, 138, 0.28) 0%, rgba(12, 23, 36, 0.65) 56%, rgba(6, 12, 20, 0.96) 100%),
+    linear-gradient(rgba(74, 138, 196, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 138, 196, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(74, 138, 196, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 138, 196, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px, 18px 18px, 18px 18px;
+}
 
+.tactical-blueprint-crosshairs {
+  background-image:
+    radial-gradient(circle at 12% 20%, transparent 0 54px, rgba(70, 156, 214, 0.14) 55px, transparent 56px),
+    radial-gradient(circle at 12% 20%, transparent 0 88px, rgba(70, 156, 214, 0.09) 89px, transparent 90px),
+    radial-gradient(circle at 88% 18%, transparent 0 42px, rgba(70, 156, 214, 0.13) 43px, transparent 44px),
+    linear-gradient(90deg, transparent calc(100% - 1px), rgba(70, 156, 214, 0.12) calc(100% - 1px)),
+    linear-gradient(180deg, transparent calc(100% - 1px), rgba(70, 156, 214, 0.12) calc(100% - 1px));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 180px 180px, 180px 180px;
+}
+
+.tactical-steel-plate {
+  background: linear-gradient(180deg, #2b3c4e 0%, #1c2836 52%, #131c27 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(164, 198, 232, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.tactical-stats-plaque {
+  background: linear-gradient(180deg, #3a4c5e 0%, #243343 44%, #18232f 100%);
+  border: 1.5px solid #59728b;
+  box-shadow:
+    inset 0 1px 0 rgba(210, 230, 250, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.65),
+    0 6px 20px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+
+.tactical-title-gradient {
+  background-image: linear-gradient(180deg, #fff09e 0%, #ffb524 44%, #e95b0c 88%, #c73c05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #1f0d04) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.85));
+}
+
+.tactical-tab-shell {
+  background: linear-gradient(180deg, #314253 0%, #1c2836 52%, #131c27 100%);
+  border: 1.5px solid #526a82;
+  box-shadow:
+    inset 0 1px 0 rgba(186, 214, 240, 0.25),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.7),
+    0 5px 16px rgba(0, 0, 0, 0.55);
+}
+
+.tactical-tab-active-cyan {
+  background: linear-gradient(180deg, rgba(24, 118, 152, 0.78) 0%, rgba(14, 62, 88, 0.94) 55%, rgba(9, 38, 58, 0.98) 100%);
+  border-color: #4eeaff;
+  box-shadow:
+    inset 0 1px 0 rgba(190, 248, 255, 0.65),
+    inset 0 0 18px rgba(48, 224, 255, 0.35),
+    0 0 16px rgba(0, 216, 255, 0.35);
+}
+
+.tactical-tab-active-red {
+  background: linear-gradient(180deg, rgba(164, 34, 68, 0.8) 0%, rgba(96, 18, 42, 0.94) 55%, rgba(58, 10, 26, 0.98) 100%);
+  border-color: #ff4f7d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 198, 214, 0.6),
+    inset 0 0 18px rgba(255, 56, 108, 0.35),
+    0 0 16px rgba(255, 36, 92, 0.35);
+}
+
+.tactical-panel-frame {
+  background: linear-gradient(180deg, #1b2837 0%, #101925 60%, #0b131e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(180, 210, 240, 0.22),
+    inset 0 0 28px rgba(0, 0, 0, 0.65),
+    0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.tactical-panel-header-cyan {
+  background: linear-gradient(180deg, rgba(30, 86, 118, 0.72) 0%, rgba(16, 44, 66, 0.88) 100%);
+  border-bottom: 1px solid rgba(78, 234, 255, 0.42);
+}
+
+.tactical-panel-header-amber {
+  background: linear-gradient(180deg, rgba(114, 78, 26, 0.74) 0%, rgba(58, 38, 14, 0.88) 100%);
+  border-bottom: 1px solid rgba(255, 190, 68, 0.45);
+}
+
+.tactical-radar-disc {
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 54%, rgba(62, 230, 255, 0.42) 0%, rgba(28, 150, 210, 0.24) 44%, rgba(0, 0, 0, 0) 72%),
+    repeating-radial-gradient(ellipse 84% 72% at 50% 54%, rgba(92, 238, 255, 0.45) 0 1.5px, transparent 2px 13px);
+}
+
+.tactical-tank-blend {
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000 62%, transparent 100%);
+}
+
+.tactical-cta-bezel {
+  background: linear-gradient(180deg, #5d7389 0%, #2a3949 48%, #1a2430 100%);
+  border: 1.5px solid #7f98b0;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 240, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.7),
+    0 8px 26px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(235, 84, 18, 0.34);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+
+.tactical-cta-plate {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 224, 148, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 78% 72%, rgba(255, 192, 92, 0.25) 0%, transparent 42%),
+    linear-gradient(180deg, #ff8b3d 0%, #ec4b12 48%, #b32b06 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 232, 182, 0.65),
+    inset 0 -3px 6px rgba(74, 10, 0, 0.65);
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+  transition: filter 160ms ease, transform 140ms ease;
+}
+
+.tactical-cta-bezel:hover:not(:disabled) .tactical-cta-plate {
+  filter: brightness(1.12);
+}
+
+.tactical-cta-bezel:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.tactical-rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #8ba5be 0%, #2a3948 65%, #0c141d 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.75);
+}
