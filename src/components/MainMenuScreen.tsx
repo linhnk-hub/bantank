@@ -384,9 +384,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   <img
                     src="/solo.png"
                     alt=""
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover object-center tv-card-bg-static"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/25 to-[#050510]/15" />
+                  <div className="absolute inset-0 bg-[#050510]/30 transition-colors duration-200 group-hover:bg-[#050510]/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/20 to-[#050510]/10" />
                   <div className="absolute inset-0 tv-card-scanlines opacity-40" />
                   <div className="absolute inset-x-0 top-0 h-12 tv-card-scanline-sweep" />
                   <div className="absolute inset-x-0 top-[36%] h-2.5 tv-card-glitch-bar" />
@@ -479,9 +481,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   <img
                     src="/coop.png"
                     alt=""
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover object-center tv-card-bg-static"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/25 to-[#050510]/15" />
+                  <div className="absolute inset-0 bg-[#050510]/30 transition-colors duration-200 group-hover:bg-[#050510]/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/20 to-[#050510]/10" />
                   <div className="absolute inset-0 tv-card-scanlines opacity-40" />
                   <div
                     style={{ animationDelay: '-1.4s' }}
@@ -534,9 +538,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                         <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase">
                           CO-OP A.I
                         </div>
-                        <div className="text-[11px] lg:text-sm text-neutral-400 truncate">
-                          {t('P1 phối hợp xe tăng A.I', 'P1 + Ally A.I Tank')}
-                        </div>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#00F0FF] shrink-0" />
@@ -554,9 +555,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       <div className="min-w-0">
                         <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase">
                           CO-OP ONLINE
-                        </div>
-                        <div className="text-[11px] lg:text-sm text-neutral-400 truncate">
-                          {t('Tạo / Tham gia phòng 2 thiết bị', 'Create / Join 2-device room')}
                         </div>
                       </div>
                     </div>
@@ -590,9 +588,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   <img
                     src="/vs.png"
                     alt=""
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover object-center tv-card-bg-static"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/25 to-[#050510]/15" />
+                  <div className="absolute inset-0 bg-[#050510]/30 transition-colors duration-200 group-hover:bg-[#050510]/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050510]/80 via-[#050510]/20 to-[#050510]/10" />
                   <div className="absolute inset-0 tv-card-scanlines opacity-40" />
                   <div
                     style={{ animationDelay: '-2.7s' }}
@@ -651,9 +651,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           style={{ backgroundColor: VS_TANK_COLOR_SPEC.P2.hex }}
                         />
                       </div>
-                      <div className="text-[11px] lg:text-sm text-neutral-400 truncate">
-                        {t('Đối kháng 1v1 trực tuyến 2 thiết bị', '1v1 Online PvP on 2 devices')}
-                      </div>
                     </div>
                     <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#FF0055] shrink-0" />
                   </button>
@@ -684,9 +681,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
                           style={{ backgroundColor: VS_TANK_COLOR_SPEC.AI_2.hex }}
                         />
-                      </div>
-                      <div className="text-[11px] lg:text-sm text-neutral-400 truncate">
-                        {t('Đối kháng 2v2 trực tuyến 2 thiết bị', '2v2 Online PvP on 2 devices')}
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#FF0055] shrink-0" />

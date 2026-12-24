@@ -363,29 +363,30 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <div
               data-testid="welcome-art-container"
               style={{
-                width: 'clamp(285px, min(92vw, 50dvh), 560px)',
+                width: 'clamp(285px, min(90vw, 48dvh), 540px)',
               }}
               className={`relative inline-block max-w-full bg-transparent transition-opacity duration-[1500ms] ease-out ${
                 isIntroUiVisible ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              {/* Soft radiant glow behind transparent welcome artwork */}
+              {/* Soft radiant glow behind transparent welcome artwork (pure radial gradient, no CSS blur cost) */}
               <div
                 aria-hidden="true"
-                className="welcome-hero-aura pointer-events-none absolute inset-x-[12%] inset-y-[10%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,184,48,0.28)_0%,rgba(255,90,20,0.12)_52%,rgba(5,5,16,0)_76%)] blur-xl"
+                className="welcome-hero-aura pointer-events-none absolute inset-x-[6%] inset-y-[4%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,196,64,0.34)_0%,rgba(255,104,24,0.16)_42%,rgba(5,5,16,0)_74%)]"
               />
 
               <img
                 src="/welcome.png"
                 alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
                 data-testid="welcome-art-image"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 draggable={false}
                 onError={() => setHasWelcomeArt(false)}
                 className="welcome-hero-glow relative z-10 block w-full h-auto bg-transparent object-contain select-none pointer-events-none"
               />
 
-              {/* Luminous shimmer sweep masked strictly to opaque artwork pixels */}
+              {/* Luminous shimmer sweep masked strictly to opaque artwork pixels (no mix-blend readback) */}
               <div
                 aria-hidden="true"
                 style={{
@@ -398,7 +399,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   WebkitMaskPosition: 'center',
                   maskPosition: 'center',
                 }}
-                className="pointer-events-none absolute inset-0 z-20 overflow-hidden mix-blend-screen"
+                className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
               >
                 <div className="welcome-hero-sheen absolute -inset-y-6 left-0 w-[55%]" />
               </div>
@@ -424,6 +425,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   src="/slogan.png"
                   alt={t('Chiến trường huyền thoại', 'Legendary Tank Battlefield')}
                   data-testid="welcome-slogan-image"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="block w-auto max-w-[300px] sm:max-w-[420px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
                   draggable={false}
@@ -432,14 +434,14 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             </>
           )}
 
-          {/* Action Buttons Placed Below welcome.png: public/login.png & public/trial.png */}
+          {/* Action Buttons Placed Below welcome.png: blank public/login.png & public/trial.png with translated system text */}
           <div
             data-testid="welcome-intro-actions"
             style={{
-              width: 'clamp(305px, min(95vw, 54dvh), 520px)',
+              width: 'clamp(260px, min(82vw, 44dvh), 410px)',
             }}
             className={`relative z-20 max-w-full flex flex-col items-center px-1 ${
-              hasWelcomeArt ? '-mt-[3%] mb-2' : 'mt-3 mb-4 gap-3'
+              hasWelcomeArt ? '-mt-[2%] mb-2' : 'mt-3 mb-4 gap-3'
             } ${!hasLoginBtnArt || !hasTrialBtnArt ? 'gap-3' : ''} transition-opacity duration-[1500ms] ease-out delay-[350ms] ${
               isIntroUiVisible ? 'opacity-100' : 'opacity-0'
             }`}
@@ -458,26 +460,27 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     : 'disabled:opacity-65 cursor-pointer disabled:cursor-not-allowed'
                 }`}
               >
-                {/* Blazing Fire Hover Aura behind login.png */}
+                {/* Blazing Fire Hover Aura behind login.png (zero CSS blur shader cost) */}
                 <span
                   aria-hidden="true"
-                  className="welcome-login-fire-aura pointer-events-none absolute inset-x-[10%] inset-y-[22%] rounded-xl bg-[radial-gradient(ellipse_at_center,rgba(255,190,45,0.85)_0%,rgba(255,82,0,0.65)_48%,rgba(255,20,0,0)_80%)] blur-lg"
+                  className="welcome-login-fire-aura pointer-events-none absolute inset-x-[4%] inset-y-[12%] rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(255,202,60,0.85)_0%,rgba(255,82,0,0.58)_44%,rgba(255,20,0,0)_76%)]"
                 />
                 {/* Rising fire sparks on hover */}
                 <span
                   aria-hidden="true"
-                  className="welcome-login-ember pointer-events-none absolute left-[12%] top-[24%] w-2 h-2 rounded-full bg-[#ffd166] opacity-0 blur-[1px]"
+                  className="welcome-login-ember pointer-events-none absolute left-[12%] top-[24%] w-2 h-2 rounded-full bg-[#ffd166] opacity-0"
                 />
                 <span
                   aria-hidden="true"
                   style={{ animationDelay: '0.28s' }}
-                  className="welcome-login-ember pointer-events-none absolute right-[12%] top-[26%] w-2 h-2 rounded-full bg-[#ff7b00] opacity-0 blur-[1px]"
+                  className="welcome-login-ember pointer-events-none absolute right-[12%] top-[26%] w-2 h-2 rounded-full bg-[#ff7b00] opacity-0"
                 />
 
                 <img
                   src="/login.png"
-                  alt={t('Đăng nhập', 'Sign In')}
+                  alt=""
                   data-testid="welcome-login-btn-image"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   draggable={false}
                   onError={() => setHasLoginBtnArt(false)}
@@ -497,19 +500,25 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     WebkitMaskPosition: 'center',
                     maskPosition: 'center',
                   }}
-                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden mix-blend-screen"
+                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
                 >
                   <span className="welcome-login-fire-sweep absolute -inset-y-4 left-0 w-[52%]" />
                 </span>
 
-                {isProcessing && (
-                  <span className="absolute inset-x-[18%] inset-y-[26%] z-30 flex items-center justify-center gap-2 rounded-lg bg-[#050510]/75 border border-[#FFB800]/60">
-                    <span className="w-4 h-4 border-2 border-white/40 border-t-[#FFB800] rounded-full animate-spin shrink-0" />
-                    <span className="font-btn text-xs font-extrabold text-[#FFB800] uppercase tracking-wider">
-                      {t('Đang kết nối...', 'Connecting...')}
-                    </span>
+                {/* Localized System Label Centered Inside Blank Button Bar */}
+                <span
+                  data-testid="welcome-signin-gradient-text"
+                  className="pointer-events-none absolute inset-y-0 left-[25%] right-[22%] z-30 flex items-center justify-center gap-1.5 font-btn font-black uppercase tracking-wider text-[#FFF3D1] whitespace-nowrap drop-shadow-[0_2px_3px_rgba(68,18,0,0.92)] text-[clamp(0.84rem,3.6vw,1.15rem)] sm:text-[clamp(0.95rem,2.2vw,1.2rem)]"
+                >
+                  {isProcessing && (
+                    <span className="w-3.5 h-3.5 border-2 border-[#FFF3D1]/40 border-t-[#FFF3D1] rounded-full animate-spin shrink-0" />
+                  )}
+                  <span className="truncate">
+                    {isProcessing
+                      ? t('ĐANG KẾT NỐI...', 'CONNECTING...')
+                      : t('ĐĂNG NHẬP', 'SIGN IN')}
                   </span>
-                )}
+                </span>
               </button>
             ) : (
               <button
@@ -548,23 +557,24 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
                   disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
                   className={`welcome-trial-btn group relative w-full min-h-[48px] flex items-center justify-center bg-transparent p-0 border-0 focus-visible:outline-none touch-manipulation ${
-                    hasLoginBtnArt ? '-mt-[10%]' : ''
+                    hasLoginBtnArt ? '-mt-[11%]' : ''
                   } ${
                     isMaintenanceActive
                       ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
                       : 'cursor-pointer disabled:opacity-50'
                   }`}
                 >
-                  {/* Electric Cyan/White Light Flash Burst on Hover */}
+                  {/* Electric Cyan/White Light Flash Burst on Hover (zero CSS blur shader cost) */}
                   <span
                     aria-hidden="true"
-                    className="welcome-trial-flash-aura pointer-events-none absolute inset-x-[10%] inset-y-[22%] rounded-xl bg-[radial-gradient(ellipse_at_center,rgba(220,253,255,0.92)_0%,rgba(0,240,255,0.68)_48%,rgba(0,240,255,0)_80%)] blur-lg"
+                    className="welcome-trial-flash-aura pointer-events-none absolute inset-x-[4%] inset-y-[12%] rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(220,253,255,0.88)_0%,rgba(0,240,255,0.58)_44%,rgba(0,240,255,0)_76%)]"
                   />
 
                   <img
                     src="/trial.png"
-                    alt={t('Chơi thử', 'Trial Play')}
+                    alt=""
                     data-testid="welcome-trial-btn-image"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     draggable={false}
                     onError={() => setHasTrialBtnArt(false)}
@@ -584,9 +594,17 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                       WebkitMaskPosition: 'center',
                       maskPosition: 'center',
                     }}
-                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden mix-blend-screen"
+                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
                   >
                     <span className="welcome-trial-flash-sweep absolute -inset-y-4 left-0 w-[52%]" />
+                  </span>
+
+                  {/* Localized System Label Centered Inside Blank Button Bar */}
+                  <span
+                    data-testid="welcome-trial-label-text"
+                    className="pointer-events-none absolute inset-y-0 left-[25%] right-[22%] z-30 flex items-center justify-center font-btn font-black uppercase tracking-wider text-[#B6FAFF] whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,28,38,0.95)] text-[clamp(0.84rem,3.6vw,1.15rem)] sm:text-[clamp(0.95rem,2.2vw,1.2rem)]"
+                  >
+                    {t('CHƠI THỬ', 'TRIAL PLAY')}
                   </span>
                 </button>
               ) : (

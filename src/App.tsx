@@ -14,6 +14,7 @@ import { PauseModal } from './components/PauseModal.tsx';
 import { GameOverModal } from './components/GameOverModal.tsx';
 import { StageClearModal } from './components/StageClearModal.tsx';
 import { TouchControls } from './components/TouchControls.tsx';
+import { ArenaPanelFrame } from './components/ArenaPanelFrame.tsx';
 import { PortraitLockOverlay } from './components/PortraitLockOverlay.tsx';
 import { DevToolsDrawer } from './components/DevToolsDrawer.tsx';
 import { SettingsModal, type SettingsTabId } from './components/SettingsModal.tsx';
@@ -1976,50 +1977,49 @@ export default function App() {
           <div className="flex-1 flex flex-col items-center justify-start w-full overflow-x-hidden px-2 pt-1 pb-2">
             <main
               style={{
-                boxSizing: 'content-box',
-                width: `${layout.canvasSizePx}px`,
-                height: `${layout.canvasSizePx}px`,
-                maxWidth: `${layout.canvasSizePx}px`,
-                maxHeight: `${layout.canvasSizePx}px`,
+                width: '100%',
+                maxWidth: `${layout.canvasSizePx + (layout.isTablet ? 28 : 20)}px`,
               }}
-              className="shrink-0 flex items-center justify-center overflow-hidden relative mx-auto rounded-lg border-2 border-[#00F0FF]/35 bg-[#050510] shadow-2xl mt-0.5 sm:mt-1"
+              className="shrink-0 mx-auto mt-0.5 sm:mt-1"
             >
-              <PhaserGame
-                mode="battle"
-                engine={gameEngine}
-                onStateUpdate={setGameState}
-                onFpsUpdate={setFps}
-                onPause={handlePause}
-                onResume={handleResume}
-                canvasSizePx={layout.canvasSizePx}
-              />
+              <ArenaPanelFrame bezelPx={layout.isTablet ? 14 : 10} className="w-full">
+                <PhaserGame
+                  mode="battle"
+                  engine={gameEngine}
+                  onStateUpdate={setGameState}
+                  onFpsUpdate={setFps}
+                  onPause={handlePause}
+                  onResume={handleResume}
+                  canvasSizePx={layout.canvasSizePx}
+                />
 
-              {/* In MENU state: Overlay allowing immediate match start */}
-              {gameState?.matchState === 'MENU' && (
-                <div className="absolute inset-0 bg-[#050510]/92 flex flex-col items-center justify-start pt-2 px-3 pb-3 text-center z-20 rounded-lg overflow-y-auto">
-                  <GameLogo className="mb-1.5" />
-                  <p className="font-btn text-xs sm:text-sm text-[#FFB800] font-bold mb-2">
-                    {centeredStageTitle}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={isMatchAllowed ? handleRestart : undefined}
-                    disabled={!isMatchAllowed}
-                    className={`font-btn py-2 px-5 rounded font-extrabold text-xs sm:text-sm shadow-lg transition-transform active:scale-95 flex items-center gap-1.5 shrink-0 ${
-                      isMatchAllowed
-                        ? 'bg-[#FFB800] hover:bg-amber-400 text-[#050510] shadow-[#FFB800]/30 cursor-pointer'
-                        : 'bg-neutral-800 text-neutral-500 border border-neutral-700 cursor-not-allowed'
-                    }`}
-                  >
-                    <Play className={`w-4 h-4 ${isMatchAllowed ? 'fill-black' : 'fill-neutral-500'}`} />
-                    <span>
-                      {isMatchAllowed
-                        ? t('BẮT ĐẦU TRẬN ĐẤU', 'START BATTLE')
-                        : t('ĐĂNG NHẬP ĐỂ BẮT ĐẦU', 'SIGN IN TO START')}
-                    </span>
-                  </button>
-                </div>
-              )}
+                {/* In MENU state: Overlay allowing immediate match start */}
+                {gameState?.matchState === 'MENU' && (
+                  <div className="absolute inset-0 bg-[#050510]/92 flex flex-col items-center justify-start pt-2 px-3 pb-3 text-center z-20 rounded overflow-y-auto">
+                    <GameLogo className="mb-1.5" />
+                    <p className="font-btn text-xs sm:text-sm text-[#FFB800] font-bold mb-2">
+                      {centeredStageTitle}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={isMatchAllowed ? handleRestart : undefined}
+                      disabled={!isMatchAllowed}
+                      className={`font-btn py-2 px-5 rounded font-extrabold text-xs sm:text-sm shadow-lg transition-transform active:scale-95 flex items-center gap-1.5 shrink-0 ${
+                        isMatchAllowed
+                          ? 'bg-[#FFB800] hover:bg-amber-400 text-[#050510] shadow-[#FFB800]/30 cursor-pointer'
+                          : 'bg-neutral-800 text-neutral-500 border border-neutral-700 cursor-not-allowed'
+                      }`}
+                    >
+                      <Play className={`w-4 h-4 ${isMatchAllowed ? 'fill-black' : 'fill-neutral-500'}`} />
+                      <span>
+                        {isMatchAllowed
+                          ? t('BẮT ĐẦU TRẬN ĐẤU', 'START BATTLE')
+                          : t('ĐĂNG NHẬP ĐỂ BẮT ĐẦU', 'SIGN IN TO START')}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </ArenaPanelFrame>
             </main>
 
             {isLocalSpectator && (
@@ -2123,7 +2123,10 @@ export default function App() {
 
                 {/* Canvas Container - Top Aligned */}
                 <div className="p-3 sm:p-4 lg:p-5 bg-[#050510]/90 flex items-start justify-center relative">
-                  <div className="w-full max-w-[min(calc(100dvh-140px),832px)] aspect-square flex items-center justify-center rounded-md border-2 border-[#00F0FF]/35 bg-[#050510] overflow-hidden">
+                  <ArenaPanelFrame
+                    bezelPx={14}
+                    className="w-full max-w-[min(calc(100dvh-140px),832px)] mx-auto"
+                  >
                     <PhaserGame
                       mode="battle"
                       engine={gameEngine}
@@ -2133,7 +2136,7 @@ export default function App() {
                       onResume={handleResume}
                       canvasSizePx={layout.canvasSizePx}
                     />
-                  </div>
+                  </ArenaPanelFrame>
 
                   {/* In MENU state: Overlay allowing immediate match start */}
                   {gameState?.matchState === 'MENU' && (

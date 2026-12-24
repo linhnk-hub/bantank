@@ -128,7 +128,7 @@ export const EnemyBreakdownTable: React.FC<EnemyBreakdownTableProps> = ({
 
       <div className="border-t border-neutral-800 mt-3 pt-3 grid grid-cols-12 items-center text-xs sm:text-sm font-bold">
         <div className={`${labelColClass} text-neutral-300`}>
-          {t('XP Tiêu Diệt Địch', 'Enemy Kill XP')}
+          {t('Điểm XP', 'Enemy Kill XP')}
         </div>
         <div className={`${primaryColClass} text-right font-hud text-[#FFB800]`}>
           +{p1StageXp} XP

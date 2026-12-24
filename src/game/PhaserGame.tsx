@@ -97,7 +97,7 @@ export const PhaserGame: React.FC<PhaserGameProps> = ({
       parent: containerRef.current,
       width: RENDER_CONFIG.RENDER_WORLD_WIDTH_PX + viewportPadPx,
       height: RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX + viewportPadPx,
-      backgroundColor: '#050510',
+      backgroundColor: mode === 'battle' ? '#141b23' : '#050510',
       pixelArt: true, // Crisp retro nearest-neighbor pixel rendering
       roundPixels: true,
       render: {
@@ -233,7 +233,9 @@ export const PhaserGame: React.FC<PhaserGameProps> = ({
       {/* Crisp pixel scaling container: strictly fits 100% inside parent with zero edge clipping */}
       <div
         ref={containerRef}
-        className="game-canvas-container aspect-square w-full h-full overflow-hidden bg-[#050510] flex items-center justify-center shrink-0 p-0 m-0"
+        className={`game-canvas-container aspect-square w-full h-full overflow-hidden flex items-center justify-center shrink-0 p-0 m-0 ${
+          mode === 'battle' ? 'bg-[#141b23]' : 'bg-[#050510]'
+        }`}
         style={{
           boxSizing: 'border-box',
           maxWidth: '100%',

@@ -67,6 +67,184 @@ interface ActiveVisualEffect {
   isEnemy?: boolean;
 }
 
+const ARENA_FLOOR_TEXTURE_KEY = 'arena_floor_slate';
+
+/**
+ * Deterministic PRNG (Mulberry32) so the armored deck floor looks identical
+ * across reloads and devices without runtime allocations on frame ticks.
+ */
+function createSeededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Generates an 832x832 dark blue-slate armored deck CanvasTexture matching
+ * the beveled metallic battle frame and mobile/tablet control console.
+ */
+function ensureArenaFloorTexture(scene: Phaser.Scene): string {
+  if (scene.textures.exists(ARENA_FLOOR_TEXTURE_KEY)) {
+    return ARENA_FLOOR_TEXTURE_KEY;
+  }
+
+  const width = RENDER_CONFIG.RENDER_WORLD_WIDTH_PX;
+  const height = RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX;
+  const tileSize = RENDER_CONFIG.RENDER_TILE_SIZE_PX;
+  const cols = MAP_DIMENSIONS.COLS;
+  const rows = MAP_DIMENSIONS.ROWS;
+
+  const canvasTexture = scene.textures.createCanvas(ARENA_FLOOR_TEXTURE_KEY, width, height);
+  if (!canvasTexture) {
+    return ARENA_FLOOR_TEXTURE_KEY;
+  }
+
+  const ctx = canvasTexture.getContext();
+  const rand = createSeededRandom(0x4b543133);
+
+  // Base slate fill
+  ctx.fillStyle = '#1b232d';
+  ctx.fillRect(0, 0, width, height);
+
+  // Symmetric recessed armored junction plates inspired by reference layout
+  const recessedPlates = new Set([
+    '3,5',
+    '9,5',
+    '3,8',
+    '9,8',
+    '6,2',
+    '6,10',
+  ]);
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const x = col * tileSize;
+      const y = row * tileSize;
+
+      // Subtle tile-to-tile cool slate tonal variance (#1a212a .. #222b36)
+      const delta = Math.round((rand() - 0.5) * 9);
+      const r = 29 + delta;
+      const g = 37 + delta;
+      const b = 46 + delta;
+      ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+      ctx.fillRect(x, y, tileSize, tileSize);
+
+      // Faint metallic grain specks across each plate
+      for (let i = 0; i < 6; i++) {
+        const gx = x + 3 + Math.floor(rand() * (tileSize - 6));
+        const gy = y + 3 + Math.floor(rand() * (tileSize - 6));
+        const gw = 1 + Math.floor(rand() * 2);
+        ctx.fillStyle = rand() > 0.5 ? 'rgba(130, 165, 200, 0.035)' : 'rgba(6, 10, 15, 0.09)';
+        ctx.fillRect(gx, gy, gw, 1);
+      }
+
+      // Soft directional bevel inside each steel plate
+      ctx.fillStyle = 'rgba(138, 175, 210, 0.06)';
+      ctx.fillRect(x + 1, y + 1, tileSize - 2, 1);
+      ctx.fillRect(x + 1, y + 1, 1, tileSize - 2);
+
+      ctx.fillStyle = 'rgba(5, 9, 14, 0.24)';
+      ctx.fillRect(x + 1, y + tileSize - 2, tileSize - 2, 1);
+      ctx.fillRect(x + tileSize - 2, y + 1, 1, tileSize - 2);
+
+      // Outer dark seam groove separating the 13x13 grid plates
+      ctx.strokeStyle = '#0f151c';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, tileSize - 1, tileSize - 1);
+
+      // Subtle inner square panel accent on select symmetric plates
+      if (recessedPlates.has(`${col},${row}`)) {
+        const inset = 10;
+        const inner = tileSize - inset * 2;
+        ctx.fillStyle = 'rgba(12, 18, 25, 0.42)';
+        ctx.fillRect(x + inset, y + inset, inner, inner);
+        ctx.strokeStyle = 'rgba(8, 12, 18, 0.72)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x + inset + 0.5, y + inset + 0.5, inner - 1, inner - 1);
+        ctx.strokeStyle = 'rgba(110, 148, 184, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + inset + 2.5, y + inset + 2.5, inner - 5, inner - 5);
+      }
+
+      // Tiny recessed corner rivets/bolts
+      const boltOffsets: [number, number][] = [
+        [6, 6],
+        [tileSize - 6, 6],
+        [6, tileSize - 6],
+        [tileSize - 6, tileSize - 6],
+      ];
+      for (const [bx, by] of boltOffsets) {
+        ctx.fillStyle = 'rgba(8, 12, 17, 0.58)';
+        ctx.fillRect(x + bx - 1, y + by - 1, 2, 2);
+        ctx.fillStyle = 'rgba(130, 168, 204, 0.16)';
+        ctx.fillRect(x + bx - 1, y + by - 2, 2, 1);
+      }
+
+      // Faint weathered hairline deck cracks/scuffs on ~20% of plates
+      if (rand() < 0.22 && !recessedPlates.has(`${col},${row}`)) {
+        const sx = x + 12 + rand() * (tileSize - 24);
+        const sy = y + 12 + rand() * (tileSize - 24);
+        const angle = rand() * Math.PI * 2;
+        const seg1 = 8 + rand() * 11;
+        const mx = sx + Math.cos(angle) * seg1;
+        const my = sy + Math.sin(angle) * seg1;
+        const seg2 = 5 + rand() * 8;
+        const ex = mx + Math.cos(angle + (rand() - 0.5) * 1.1) * seg2;
+        const ey = my + Math.sin(angle + (rand() - 0.5) * 1.1) * seg2;
+
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(mx, my);
+        ctx.lineTo(ex, ey);
+        ctx.strokeStyle = 'rgba(10, 15, 21, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(sx, sy + 1);
+        ctx.lineTo(mx, my + 1);
+        ctx.lineTo(ex, ey + 1);
+        ctx.strokeStyle = 'rgba(120, 155, 190, 0.06)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Soft recessed inner edge vignette along all 4 outer arena boundaries
+  const vigDepth = 26;
+  const topGrad = ctx.createLinearGradient(0, 0, 0, vigDepth);
+  topGrad.addColorStop(0, 'rgba(5, 9, 14, 0.34)');
+  topGrad.addColorStop(1, 'rgba(5, 9, 14, 0)');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, 0, width, vigDepth);
+
+  const botGrad = ctx.createLinearGradient(0, height - vigDepth, 0, height);
+  botGrad.addColorStop(0, 'rgba(5, 9, 14, 0)');
+  botGrad.addColorStop(1, 'rgba(5, 9, 14, 0.34)');
+  ctx.fillStyle = botGrad;
+  ctx.fillRect(0, height - vigDepth, width, vigDepth);
+
+  const leftGrad = ctx.createLinearGradient(0, 0, vigDepth, 0);
+  leftGrad.addColorStop(0, 'rgba(5, 9, 14, 0.32)');
+  leftGrad.addColorStop(1, 'rgba(5, 9, 14, 0)');
+  ctx.fillStyle = leftGrad;
+  ctx.fillRect(0, 0, vigDepth, height);
+
+  const rightGrad = ctx.createLinearGradient(width - vigDepth, 0, width, 0);
+  rightGrad.addColorStop(0, 'rgba(5, 9, 14, 0)');
+  rightGrad.addColorStop(1, 'rgba(5, 9, 14, 0.32)');
+  ctx.fillStyle = rightGrad;
+  ctx.fillRect(width - vigDepth, 0, vigDepth, height);
+
+  canvasTexture.refresh();
+  return ARENA_FLOOR_TEXTURE_KEY;
+}
+
 export class BattleScene extends Phaser.Scene {
   private engine: GameEngine;
   private p1Sprite?: Phaser.GameObjects.Image;
@@ -413,20 +591,19 @@ export class BattleScene extends Phaser.Scene {
     // 1. Generate fallback procedural textures (tiles, tank, bullet, enemies, ruined base, VFX)
     generateTileTextures(this);
 
-    // 2. Arena background (832x832 projected render surface) with 10px safe viewport margin
+    // 2. Arena background (832x832 armored dark-slate deck) with 10px safe viewport margin
     // so the 80x80 tank shield rim never clips at any of the 4 outer walls.
-    this.cameras.main.setBackgroundColor('#050510');
+    this.cameras.main.setBackgroundColor('#141b23');
     this.cameras.main.setScroll(-BATTLE_VIEWPORT_PAD_PX, -BATTLE_VIEWPORT_PAD_PX);
 
+    const floorTextureKey = ensureArenaFloorTexture(this);
     this.add
-      .rectangle(
-        0,
-        0,
-        RENDER_CONFIG.RENDER_WORLD_WIDTH_PX,
-        RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX,
-        0x000000
-      )
+      .image(0, 0, floorTextureKey)
       .setOrigin(0, 0)
+      .setDisplaySize(
+        RENDER_CONFIG.RENDER_WORLD_WIDTH_PX,
+        RENDER_CONFIG.RENDER_WORLD_HEIGHT_PX
+      )
       .setDepth(BATTLE_RENDER_DEPTH.BACKGROUND);
 
     // 3. Render initial terrain

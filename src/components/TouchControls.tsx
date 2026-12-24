@@ -840,7 +840,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
         WebkitTouchCallout: 'none',
         WebkitUserSelect: 'none',
       }}
-      className="battle-touch-lock notranslate relative w-full rounded-2xl border border-[#3a6282]/65 bg-gradient-to-b from-[#0d1c2e] via-[#091422] to-[#060e18] shadow-[inset_0_1px_0_rgba(170,215,255,0.14),0_10px_28px_rgba(0,0,0,0.65)] px-2.5 sm:px-5 pt-6 pb-3.5 select-none overflow-hidden"
+      className="battle-touch-lock notranslate relative w-full rounded-2xl border border-[#3a6282]/65 bg-gradient-to-b from-[#0d1c2e] via-[#091422] to-[#060e18] shadow-[inset_0_1px_0_rgba(170,215,255,0.14),0_10px_28px_rgba(0,0,0,0.65)] px-2.5 sm:px-5 pt-5 pb-3.5 select-none overflow-hidden"
     >
       {/* Top Tactical Bevel Bracket Trim */}
       <svg
@@ -865,7 +865,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
         />
       </svg>
 
-      {/* Top-Right Chamfered (Bo Chéo) Tactical Pause Corner Button */}
+      {/* Top-Right Compact Chamfered (Bo Chéo) Tactical Pause Corner Button */}
       {!disablePause && (
         <button
           type="button"
@@ -873,28 +873,28 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           onClick={onPauseClick}
           onContextMenu={(e) => e.preventDefault()}
           style={{
-            clipPath: 'polygon(0 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px))',
+            clipPath: 'polygon(0 0, 100% 0, 100% 100%, 11px 100%, 0 calc(100% - 11px))',
           }}
-          className="group absolute top-0 right-0 z-30 w-13 h-11 flex items-center justify-center pl-1.5 pb-1 bg-gradient-to-bl from-[#1b4666] via-[#102b40] to-[#091826] hover:from-[#225880] hover:to-[#0d2336] rounded-tr-2xl shadow-[0_0_16px_rgba(56,208,255,0.28)] active:scale-95 transition-all cursor-pointer"
+          className="group absolute top-0 right-0 z-30 w-10 h-8 flex items-center justify-center pl-1 pb-0.5 bg-gradient-to-bl from-[#1b4666] via-[#102b40] to-[#091826] hover:from-[#225880] hover:to-[#0d2336] rounded-tr-2xl shadow-[0_0_12px_rgba(56,208,255,0.26)] active:scale-95 transition-all cursor-pointer"
           aria-label={t('Tạm dừng', 'Pause')}
         >
           {/* Crisp Cyan Chamfered Border Accent */}
           <svg
-            viewBox="0 0 52 44"
+            viewBox="0 0 40 32"
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 w-full h-full"
             aria-hidden="true"
           >
             <polyline
-              points="1,0 1,27 16,43 52,43"
+              points="1,0 1,21 11,31 40,31"
               fill="none"
               stroke="rgba(86, 200, 245, 0.85)"
-              strokeWidth="1.6"
+              strokeWidth="1.4"
             />
           </svg>
           <span className="relative z-10 flex items-center justify-center gap-1" aria-hidden="true">
-            <span className="w-1.5 h-3.5 rounded-[1px] bg-[#9ae8ff] shadow-[0_0_7px_rgba(120,232,255,0.9)]" />
-            <span className="w-1.5 h-3.5 rounded-[1px] bg-[#9ae8ff] shadow-[0_0_7px_rgba(120,232,255,0.9)]" />
+            <span className="w-1 h-2.5 rounded-[1px] bg-[#9ae8ff] shadow-[0_0_6px_rgba(120,232,255,0.9)]" />
+            <span className="w-1 h-2.5 rounded-[1px] bg-[#9ae8ff] shadow-[0_0_6px_rgba(120,232,255,0.9)]" />
           </span>
         </button>
       )}
