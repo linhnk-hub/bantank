@@ -227,7 +227,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             />
           </div>
 
-          {/* Content Textarea (max 1000 chars with countdown) */}
+          {/* Content Textarea (max 200 chars with countdown) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <label
@@ -239,9 +239,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               <span
                 data-testid="contact-char-countdown"
                 className={`text-[11px] font-mono font-bold ${
-                  remainingChars <= 50
+                  remainingChars <= 20
                     ? 'text-rose-400'
-                    : remainingChars <= 200
+                    : remainingChars <= 50
                       ? 'text-amber-300'
                       : 'text-[#00F0FF]'
                 }`}
@@ -257,7 +257,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               maxLength={CONTACT_CONTENT_MAX_LENGTH}
               disabled={!isAuthenticated || isSubmitting}
               onChange={(e) => setContent(e.target.value.slice(0, CONTACT_CONTENT_MAX_LENGTH))}
-              placeholder={t('Nhập nội dung (tối đa 1000 ký tự)...', 'Enter your message (up to 1000 characters)...')}
+              placeholder={t('Nhập nội dung (tối đa 200 ký tự)...', 'Enter your message (up to 200 characters)...')}
               className="w-full px-3 py-2.5 rounded-lg bg-[#050510] border border-neutral-700 text-white placeholder-neutral-500 text-xs sm:text-sm resize-y focus:outline-none focus:border-[#00F0FF] disabled:opacity-50"
             />
           </div>

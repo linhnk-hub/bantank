@@ -377,7 +377,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 onClick={() =>
                   setExpandedGroup((prev) => (prev === 'SOLO' ? null : 'SOLO'))
                 }
-                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[98px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
+                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[93px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
               >
                 {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -474,7 +474,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 onClick={() =>
                   setExpandedGroup((prev) => (prev === 'COOP' ? null : 'COOP'))
                 }
-                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[98px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
+                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[93px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
               >
                 {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -581,7 +581,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 onClick={() =>
                   setExpandedGroup((prev) => (prev === 'VS' ? null : 'VS'))
                 }
-                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[98px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
+                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[93px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
               >
                 {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -670,7 +670,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                         />
                         <span
                           className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.AI_1.hex }}
+                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P1.hex }}
                         />
                         <span>P1 + A.I VS P2 + A.I</span>
                         <span
@@ -679,7 +679,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                         />
                         <span
                           className="w-2.5 h-2.5 lg:w-3 lg:h-3 rounded-xs shrink-0"
-                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.AI_2.hex }}
+                          style={{ backgroundColor: VS_TANK_COLOR_SPEC.P2.hex }}
                         />
                       </div>
                     </div>

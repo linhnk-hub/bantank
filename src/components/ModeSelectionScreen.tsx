@@ -594,7 +594,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   }`}
                 >
                   <Bot className="w-4 h-4 shrink-0" />
-                  <span>CO-OP A.I</span>
+                  <span>CO-OP P1 + A.I</span>
                 </button>
 
                 <button
@@ -609,7 +609,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   }`}
                 >
                   <Globe className="w-4 h-4 shrink-0" />
-                  <span>CO-OP ONLINE</span>
+                  <span>CO-OP P1 + P2 ONLINE</span>
                 </button>
               </div>
 
@@ -731,7 +731,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                       </div>
                       <div>
                         <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
-                          CO-OP A.I
+                          CO-OP P1 + A.I
                         </h2>
                       </div>
                     </div>
@@ -795,7 +795,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                       </div>
                       <div>
                         <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
-                          CO-OP ONLINE
+                          CO-OP P1 + P2 ONLINE
                         </h2>
                       </div>
                     </div>

@@ -31,7 +31,7 @@ export type ContactTag = 'FEEDBACK' | 'BUG_REPORT';
 export type ContactSeenFilter = 'ALL' | 'UNSEEN' | 'SEEN' | 'HIGHLIGHTED';
 
 export const CONTACT_TITLE_MAX_LENGTH = 150;
-export const CONTACT_CONTENT_MAX_LENGTH = 1000;
+export const CONTACT_CONTENT_MAX_LENGTH = 200;
 export const CONTACT_PAGE_SIZE = 5;
 
 export interface ContactMessageRecord {
