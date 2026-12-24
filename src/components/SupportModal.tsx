@@ -350,19 +350,19 @@ export const SupportModal: React.FC<SupportModalProps> = ({
             </ul>
           </div>
 
-          {/* 2. Hướng dẫn điều khiển đầy đủ: Bàn phím PC, Cảm ứng Mobile, Cảm ứng Tablet */}
+          {/* 2. Hướng dẫn điều khiển đầy đủ: Bàn phím PC, Cảm ứng Mobile, Cảm ứng Tablet & Tay cầm */}
           <div className="bg-[#050510]/85 border border-neutral-800 rounded-lg p-3.5 space-y-3">
             <div className="font-btn flex items-center gap-2 text-[#FFB800] font-black uppercase tracking-wider">
               <Gamepad2 className="w-4 h-4 shrink-0" />
               <span>
                 {t(
-                  '2. Hướng Dẫn Điều Khiển (PC, Điện Thoại & Máy Tính Bảng)',
-                  '2. Controls Guide (PC, Smartphone & Tablet)'
+                  '2. Hướng Dẫn Điều Khiển (PC, Mobile, Tablet & Tay Cầm)',
+                  '2. Controls Guide (PC, Mobile, Tablet & Gamepad)'
                 )}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {/* 2A. Bàn phím PC */}
               <div className="p-3 rounded bg-[#0b0d1e] border border-neutral-800 space-y-1.5">
                 <div className="font-btn flex items-center gap-1.5 text-[#00F0FF] font-bold">
@@ -398,17 +398,17 @@ export const SupportModal: React.FC<SupportModalProps> = ({
                 </div>
                 <ul className="space-y-1 text-[11px] text-neutral-300">
                   <li>
-                    • <strong>{t('Chế độ Dọc:', 'Portrait Mode:')}</strong>{' '}
+                    • <strong>{t('Giao diện dọc liền khối:', 'Unified Portrait Dock:')}</strong>{' '}
                     {t(
-                      'Cụm phím ảo Joystick trái + Nút Khai Hỏa phải tách biệt bên dưới bản đồ.',
-                      'Left Virtual Joystick + Right Single-Shot Fire button positioned below the battlefield.'
+                      'Cụm điều khiển Joystick trái, bảng thông số giữa và nút Bắn phải gắn liền ngay dưới bản đồ.',
+                      'Left Virtual Joystick, center stats card, and right Fire button docked flush beneath the battlefield.'
                     )}
                   </li>
                   <li>
-                    • <strong>{t('Chế độ Ngang:', 'Landscape Mode:')}</strong>{' '}
+                    • <strong>{t('Khóa màn hình dọc:', 'Portrait Lock:')}</strong>{' '}
                     {t(
-                      'Bố cục 3 cột tiện dụng (Joystick bên trái, bản đồ ở giữa, nút Bắn bên phải).',
-                      'Ergonomic 3-column layout (Joystick left, battlefield center, Fire button right).'
+                      'Xoay ngang sẽ tự tạm dừng (chế độ chơi cục bộ) để đảm bảo tầm nhìn tốt nhất.',
+                      'Rotating sideways pauses local matches automatically until returned to portrait orientation.'
                     )}
                   </li>
                 </ul>
@@ -424,16 +424,53 @@ export const SupportModal: React.FC<SupportModalProps> = ({
                   <li>
                     • <strong>{t('Cụm điều khiển lớn:', 'Scaled Controls:')}</strong>{' '}
                     {t(
-                      'Tự động mở rộng kích thước cần gạt Joystick và nút Khai Hỏa phù hợp màn hình lớn.',
-                      'Automatically scales Joystick and Fire button dimensions for tablet screens.'
+                      'Tự động mở rộng kích thước cần gạt Joystick, bảng chỉ số và nút Bắn phù hợp màn hình lớn.',
+                      'Automatically scales Joystick, HUD panel, and Fire button dimensions for tablet screens.'
                     )}
                   </li>
                   <li>
-                    • <strong>{t('Xoay tự động:', 'Auto Orientation:')}</strong>{' '}
+                    • <strong>{t('Chống chạm nhầm:', 'Touch Lock:')}</strong>{' '}
                     {t(
-                      'Tương thích mượt mà cả chiều dọc (Portrait) và chiều ngang (Landscape).',
-                      'Seamlessly supports both Portrait and Landscape orientations.'
+                      'Khóa thao tác kéo/chọn chữ khi nhấn giữ lâu trên cụm Joystick và nút Bắn.',
+                      'Prevents long-press text selection and drag overlays on Joystick and Fire controls.'
                     )}
+                  </li>
+                </ul>
+              </div>
+
+              {/* 2D. Kết nối Tay cầm (Gamepad Bluetooth / USB) */}
+              <div
+                data-testid="support-guide-gamepad"
+                className="p-3 rounded bg-[#0b0d1e] border border-[#00F0FF]/35 space-y-1.5"
+              >
+                <div className="font-btn flex items-center gap-1.5 text-sky-300 font-bold">
+                  <Gamepad2 className="w-3.5 h-3.5 shrink-0 text-[#00F0FF]" />
+                  <span>{t('Tay cầm (Bluetooth / USB)', 'Gamepad (Bluetooth / USB)')}</span>
+                </div>
+                <ul className="space-y-1 text-[11px] text-neutral-300">
+                  <li>
+                    • <strong>{t('Tự động kết nối:', 'Auto-Detect:')}</strong>{' '}
+                    {t(
+                      'Hỗ trợ tay cầm Xbox, PlayStation, MFi và tay cầm Bluetooth/USB chuẩn trên PC, điện thoại và máy tính bảng. Sau khi kết nối, bấm 1 nút bất kỳ trên tay cầm để trình duyệt tự nhận diện.',
+                      'Supports Xbox, PlayStation, MFi, and standard Bluetooth/USB controllers on PC, phone, and tablet. After pairing, press any button once so the browser detects it automatically.'
+                    )}
+                  </li>
+                  <li>
+                    • <strong>{t('Di chuyển:', 'Move:')}</strong>{' '}
+                    {t('Cần Analog trái hoặc phím ', 'Left Analog Stick or ')}
+                    <kbd className="px-1.5 py-0.5 rounded bg-neutral-800 text-[#FFB800] font-mono">D-Pad</kbd>
+                  </li>
+                  <li>
+                    • <strong>{t('Bắn đạn:', 'Fire:')}</strong>{' '}
+                    <kbd className="px-1.5 py-0.5 rounded bg-neutral-800 text-[#FFB800] font-mono">A</kbd>{' '}
+                    {t('(Xbox) / ', '(Xbox) / ')}
+                    <kbd className="px-1.5 py-0.5 rounded bg-neutral-800 text-[#FFB800] font-mono">✕</kbd>{' '}
+                    (PlayStation)
+                  </li>
+                  <li>
+                    • <strong>{t('Tạm dừng / Tiếp tục:', 'Pause / Resume:')}</strong>{' '}
+                    <kbd className="px-1.5 py-0.5 rounded bg-neutral-800 text-[#FFB800] font-mono">Start</kbd>{' '}
+                    / Menu / Options {t('(SOLO & CO-OP A.I).', '(SOLO & CO-OP A.I).')}
                   </li>
                 </ul>
               </div>

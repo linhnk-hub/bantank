@@ -177,9 +177,25 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
   const stageProgressionMgr = StageProgressionManager.getInstance();
   const stageMgr = StageManager.getInstance();
+  const [, setStageProgTick] = useState(0);
+
+  useEffect(() => {
+    return stageProgressionMgr.subscribe(() => {
+      setStageProgTick((tick) => tick + 1);
+    });
+  }, [stageProgressionMgr]);
+
   const soloUnlockedStage = effectiveUid
     ? Math.min(10, Math.max(1, stageProgressionMgr.getUnlockedStageForUser(effectiveUid, isSuperAdmin)))
     : 1;
+  const soloCompletedStages = new Set<number>(
+    effectiveUid
+      ? [
+          ...stageProgressionMgr.getUserStageProgressSnapshot(effectiveUid).completedStages,
+          ...stageProgressionMgr.getUserPerModeStageProgressSnapshot(effectiveUid).SOLO.completedStages,
+        ]
+      : []
+  );
   const soloStages = stageMgr.getLiveCampaignStageViews();
 
   const handleSoloStageSelect = (stageId: number) => {
@@ -354,8 +370,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           </div>
         </div>
 
-        {/* NEO-RETRO 3-Card Home Mode Flow (SOLO | CO-OP | VS) — Stationary top alignment, desktop +30% buttons */}
-        <div className="w-full flex-1 min-h-0 overflow-y-auto md:overflow-visible pb-1">
+        {/* NEO-RETRO 3-Card Home Mode Flow (SOLO | CO-OP | VS) — Stationary top alignment, scrollable when expanded */}
+        <div className="w-full flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-3 pr-0.5">
           <div
             data-testid="home-mode-cards-grid"
             className="w-full grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-8 items-start"
@@ -420,10 +436,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               {expandedGroup === 'SOLO' && (
                 <div
                   data-testid="home-solo-stages"
-                  className="relative z-10 px-3.5 pb-3.5 pt-2.5 lg:px-5 lg:pb-4 lg:pt-3 border-t border-[#FFB800]/25 bg-[#050510]/95 grid grid-cols-2 gap-1.5 lg:gap-2.5 animate-neo-expand max-h-[220px] lg:max-h-[clamp(140px,calc(100dvh-535px),320px)] overflow-y-auto"
+                  className="relative z-10 px-3 pb-3 pt-2.5 lg:px-4 lg:pb-4 lg:pt-3 border-t border-[#FFB800]/25 bg-[#050510]/95 grid grid-cols-2 gap-1.5 lg:gap-2 animate-neo-expand"
                 >
                   {soloStages.map((stage) => {
                     const isUnlocked = isSuperAdmin || stage.id <= soloUnlockedStage;
+                    const isCompleted = soloCompletedStages.has(stage.id);
                     return (
                       <button
                         key={stage.id}
@@ -431,24 +448,34 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                         data-testid={`home-solo-stage-btn-${stage.id}`}
                         disabled={isActionDisabled || !isUnlocked}
                         onClick={() => handleSoloStageSelect(stage.id)}
-                        className={`min-h-[42px] lg:min-h-[54px] px-2.5 py-2 lg:px-3.5 lg:py-2.5 rounded-lg border flex items-center justify-between gap-1.5 text-left transition-colors ${
-                          isUnlocked
-                            ? 'bg-[#0b0d1e] hover:bg-[#FFB800]/18 border-[#FFB800]/45 hover:border-[#FFB800] text-white cursor-pointer active:scale-[0.99]'
-                            : 'bg-[#080a16] border-neutral-800/90 text-neutral-500 cursor-not-allowed opacity-65'
+                        className={`min-h-[42px] lg:min-h-[48px] px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg border flex items-center justify-between gap-1.5 text-left transition-all ${
+                          !isUnlocked
+                            ? 'bg-[#05060c] border-neutral-800/80 text-neutral-500 cursor-not-allowed opacity-40'
+                            : isCompleted
+                              ? 'bg-[#11162a] hover:bg-[#FFB800]/20 border-[#FFB800]/65 hover:border-[#FFB800] text-white cursor-pointer active:scale-[0.99] shadow-[inset_0_0_0_1px_rgba(255,184,0,0.08)]'
+                              : 'bg-[#070912] hover:bg-[#111526] border-[#FFB800]/25 hover:border-[#FFB800]/65 text-neutral-300 opacity-60 hover:opacity-95 cursor-pointer active:scale-[0.99]'
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="font-btn text-xs lg:text-base font-black uppercase truncate">
+                          <div className="font-btn text-xs lg:text-sm font-black uppercase truncate">
                             {t(`Màn ${stage.id}`, `Stage ${stage.id}`)}
                           </div>
-                          <div className="text-[10px] lg:text-xs text-neutral-400 truncate">
+                          <div
+                            className={`text-[10px] lg:text-xs truncate ${
+                              isCompleted ? 'text-neutral-300' : 'text-neutral-500'
+                            }`}
+                          >
                             {stage.name}
                           </div>
                         </div>
                         {isUnlocked ? (
-                          <ArrowRight className="w-3.5 h-3.5 lg:w-5 lg:h-5 text-[#FFB800] shrink-0" />
+                          <ArrowRight
+                            className={`w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 ${
+                              isCompleted ? 'text-[#FFB800]' : 'text-[#FFB800]/55'
+                            }`}
+                          />
                         ) : (
-                          <Lock className="w-3.5 h-3.5 lg:w-5 lg:h-5 text-neutral-600 shrink-0" />
+                          <Lock className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-neutral-600 shrink-0" />
                         )}
                       </button>
                     );
@@ -536,7 +563,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       <Bot className="w-4 h-4 lg:w-5 lg:h-5 text-[#00F0FF] shrink-0" />
                       <div className="min-w-0">
                         <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase">
-                          CO-OP A.I
+                          CO-OP P1 + A.I
                         </div>
                       </div>
                     </div>
@@ -554,7 +581,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       <Globe className="w-4 h-4 lg:w-5 lg:h-5 text-emerald-400 shrink-0" />
                       <div className="min-w-0">
                         <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase">
-                          CO-OP ONLINE
+                          CO-OP P1 + P2 ONLINE
                         </div>
                       </div>
                     </div>

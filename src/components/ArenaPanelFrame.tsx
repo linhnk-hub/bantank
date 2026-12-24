@@ -9,14 +9,16 @@ export interface ArenaPanelFrameProps {
   children: React.ReactNode;
   /** Bezel thickness in pixels around the square inner viewport. */
   bezelPx?: number;
+  /** When true, flattens the bottom seam so TouchControls docks flush beneath as one unified console. */
+  dockedBottom?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
 
 /**
  * Chamfered dark-steel tactical frame matching the battle reference panel
- * and the redesigned mobile/tablet console dock:
- * - Octagonal beveled metallic armor chassis
+ * and the redesigned console dock:
+ * - Octagonal beveled metallic armor chassis (or flat-bottom seamless unit when dockedBottom=true)
  * - Corner armor brackets with rivets & diagonal vent notches
  * - Mid-edge steel clamps on all 4 sides
  * - Soft glowing cyan energy strips recessed along the outer channels
@@ -25,23 +27,33 @@ export interface ArenaPanelFrameProps {
 export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
   children,
   bezelPx = 14,
+  dockedBottom = false,
   className = '',
   style,
 }) => {
   const outerCut = Math.max(12, Math.round(bezelPx * 1.45));
   const innerRadius = Math.max(4, Math.round(bezelPx * 0.4));
+  const bottomPad = dockedBottom ? Math.max(8, bezelPx - 2) : bezelPx;
 
   return (
     <div
       data-testid="arena-panel-frame"
+      data-docked-bottom={dockedBottom ? 'true' : 'false'}
       className={`relative box-border select-none ${className}`}
       style={{
-        padding: `${bezelPx}px`,
-        clipPath: `polygon(${outerCut}px 0, calc(100% - ${outerCut}px) 0, 100% ${outerCut}px, 100% calc(100% - ${outerCut}px), calc(100% - ${outerCut}px) 100%, ${outerCut}px 100%, 0 calc(100% - ${outerCut}px), 0 ${outerCut}px)`,
-        background:
-          'linear-gradient(145deg, #2d3c4d 0%, #1d2835 38%, #151d27 68%, #253242 100%)',
-        boxShadow:
-          'inset 0 0 0 1px rgba(120, 165, 200, 0.35), 0 12px 32px rgba(0, 0, 0, 0.7)',
+        paddingTop: `${bezelPx}px`,
+        paddingRight: `${bezelPx}px`,
+        paddingBottom: `${bottomPad}px`,
+        paddingLeft: `${bezelPx}px`,
+        clipPath: dockedBottom
+          ? `polygon(${outerCut}px 0, calc(100% - ${outerCut}px) 0, 100% ${outerCut}px, 100% 100%, 0 100%, 0 ${outerCut}px)`
+          : `polygon(${outerCut}px 0, calc(100% - ${outerCut}px) 0, 100% ${outerCut}px, 100% calc(100% - ${outerCut}px), calc(100% - ${outerCut}px) 100%, ${outerCut}px 100%, 0 calc(100% - ${outerCut}px), 0 ${outerCut}px)`,
+        background: dockedBottom
+          ? 'linear-gradient(180deg, #2b3a4b 0%, #1d2835 38%, #162230 78%, #122031 100%)'
+          : 'linear-gradient(145deg, #2d3c4d 0%, #1d2835 38%, #151d27 68%, #253242 100%)',
+        boxShadow: dockedBottom
+          ? 'inset 0 1px 0 rgba(130, 175, 212, 0.38), inset 1px 0 0 rgba(105, 152, 190, 0.34), inset -1px 0 0 rgba(105, 152, 190, 0.34)'
+          : 'inset 0 0 0 1px rgba(120, 165, 200, 0.35), 0 12px 32px rgba(0, 0, 0, 0.7)',
         ...style,
       }}
     >
@@ -70,13 +82,23 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
         </defs>
 
         {/* Outer metallic bevel perimeter line */}
-        <polygon
-          points="14,1.5 386,1.5 398.5,14 398.5,386 386,398.5 14,398.5 1.5,386 1.5,14"
-          fill="none"
-          stroke="#5c7894"
-          strokeWidth="1.6"
-          strokeOpacity="0.82"
-        />
+        {dockedBottom ? (
+          <polyline
+            points="1.5,400 1.5,14 14,1.5 386,1.5 398.5,14 398.5,400"
+            fill="none"
+            stroke="#5c7894"
+            strokeWidth="1.6"
+            strokeOpacity="0.82"
+          />
+        ) : (
+          <polygon
+            points="14,1.5 386,1.5 398.5,14 398.5,386 386,398.5 14,398.5 1.5,386 1.5,14"
+            fill="none"
+            stroke="#5c7894"
+            strokeWidth="1.6"
+            strokeOpacity="0.82"
+          />
+        )}
 
         {/* Secondary recessed groove frame */}
         <rect
@@ -117,8 +139,17 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
         <g fill="#2c3b4c" stroke="#607e9a" strokeWidth="1" strokeOpacity="0.8">
           <polygon points="13,1 66,1 58,8 17,8 8,17 8,58 1,66 1,13" />
           <polygon points="387,1 334,1 342,8 383,8 392,17 392,58 399,66 399,13" />
-          <polygon points="13,399 66,399 58,392 17,392 8,383 8,342 1,334 1,387" />
-          <polygon points="387,399 334,399 342,392 383,392 392,383 392,342 399,334 399,387" />
+          {dockedBottom ? (
+            <>
+              <polygon points="1,399 66,399 58,392 17,392 8,383 8,342 1,334" />
+              <polygon points="399,399 334,399 342,392 383,392 392,383 392,342 399,334" />
+            </>
+          ) : (
+            <>
+              <polygon points="13,399 66,399 58,392 17,392 8,383 8,342 1,334 1,387" />
+              <polygon points="387,399 334,399 342,392 383,392 392,383 392,342 399,334 399,387" />
+            </>
+          )}
         </g>
 
         {/* Recessed rivets */}
@@ -178,6 +209,18 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
           <polyline points="10.5,368 10.5,382 18,389.5 32,389.5" />
           <polyline points="389.5,368 389.5,382 382,389.5 368,389.5" />
         </g>
+
+        {/* Flush docking seam accent bridging directly into TouchControls */}
+        {dockedBottom && (
+          <line
+            x1="1"
+            y1="399"
+            x2="399"
+            y2="399"
+            stroke="#0b141f"
+            strokeWidth="2"
+          />
+        )}
       </svg>
 
       {/* Inner Dark-Slate Recessed Canvas Viewport (unobstructed square area) */}

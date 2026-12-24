@@ -1975,14 +1975,19 @@ export default function App() {
         >
           {/* Main Content Stack: Canvas -> Controls (VS lives displayed inside TouchControls center HUD) */}
           <div className="flex-1 flex flex-col items-center justify-start w-full overflow-x-hidden px-2 pt-1 pb-2">
+            {/* Unified Seamless Game Screen + Controls Console Chassis */}
             <main
               style={{
                 width: '100%',
                 maxWidth: `${layout.canvasSizePx + (layout.isTablet ? 28 : 20)}px`,
               }}
-              className="shrink-0 mx-auto mt-0.5 sm:mt-1"
+              className="shrink-0 mx-auto mt-0.5 sm:mt-1 flex flex-col drop-shadow-[0_14px_30px_rgba(0,0,0,0.75)]"
             >
-              <ArenaPanelFrame bezelPx={layout.isTablet ? 14 : 10} className="w-full">
+              <ArenaPanelFrame
+                bezelPx={layout.isTablet ? 14 : 10}
+                dockedBottom
+                className="w-full"
+              >
                 <PhaserGame
                   mode="battle"
                   engine={gameEngine}
@@ -2020,6 +2025,25 @@ export default function App() {
                   </div>
                 )}
               </ArenaPanelFrame>
+
+              {/* Docked Controls Console flush directly underneath ArenaPanelFrame */}
+              <div
+                className={`w-full shrink-0 z-20 flex justify-center ${
+                  isLocalSpectator ? 'pointer-events-none opacity-40' : ''
+                }`}
+              >
+                <TouchControls
+                  onInputChange={handleTouchInput}
+                  onPauseClick={isPaused ? handleResume : handlePause}
+                  isPaused={isPaused || isLocalSpectator}
+                  controlType="joystick"
+                  disablePause={isOnlineBattleMode}
+                  gameState={gameState}
+                  difficulty={difficulty}
+                  localOnlineRole={localOnlineRole}
+                  dockedTop
+                />
+              </div>
             </main>
 
             {isLocalSpectator && (
@@ -2031,29 +2055,6 @@ export default function App() {
                 <span>{t('Đã hết mạng — Đang xem đồng đội', 'Out of lives — Spectating teammate')}</span>
               </div>
             )}
-
-            {/* Controls Cluster with Center Battle HUD Stats between Joystick and Shoot Button, above Pause */}
-            <div
-              style={{
-                width: '100%',
-                maxWidth: layout.isTablet ? '640px' : '430px',
-                marginTop: isLocalSpectator ? '10px' : '12px',
-              }}
-              className={`w-full shrink-0 mx-auto z-20 flex justify-center ${
-                isLocalSpectator ? 'pointer-events-none opacity-40' : ''
-              }`}
-            >
-              <TouchControls
-                onInputChange={handleTouchInput}
-                onPauseClick={isPaused ? handleResume : handlePause}
-                isPaused={isPaused || isLocalSpectator}
-                controlType="joystick"
-                disablePause={isOnlineBattleMode}
-                gameState={gameState}
-                difficulty={difficulty}
-                localOnlineRole={localOnlineRole}
-              />
-            </div>
           </div>
         </div>
       ) : (
@@ -2121,22 +2122,52 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Canvas Container - Top Aligned */}
-                <div className="p-3 sm:p-4 lg:p-5 bg-[#050510]/90 flex items-start justify-center relative">
-                  <ArenaPanelFrame
-                    bezelPx={14}
-                    className="w-full max-w-[min(calc(100dvh-140px),832px)] mx-auto"
+                {/* Unified Seamless Canvas + Controls Console Container - Top Aligned */}
+                <div className="p-3 sm:p-4 lg:p-5 bg-[#050510]/90 flex flex-col items-center justify-start relative">
+                  <div
+                    className={`w-full mx-auto flex flex-col ${
+                      showTouchControls
+                        ? 'max-w-[min(calc(100dvh-270px),760px)] drop-shadow-[0_14px_32px_rgba(0,0,0,0.78)]'
+                        : 'max-w-[min(calc(100dvh-140px),832px)]'
+                    }`}
                   >
-                    <PhaserGame
-                      mode="battle"
-                      engine={gameEngine}
-                      onStateUpdate={setGameState}
-                      onFpsUpdate={setFps}
-                      onPause={handlePause}
-                      onResume={handleResume}
-                      canvasSizePx={layout.canvasSizePx}
-                    />
-                  </ArenaPanelFrame>
+                    <ArenaPanelFrame
+                      bezelPx={14}
+                      dockedBottom={showTouchControls}
+                      className="w-full"
+                    >
+                      <PhaserGame
+                        mode="battle"
+                        engine={gameEngine}
+                        onStateUpdate={setGameState}
+                        onFpsUpdate={setFps}
+                        onPause={handlePause}
+                        onResume={handleResume}
+                        canvasSizePx={layout.canvasSizePx}
+                      />
+                    </ArenaPanelFrame>
+
+                    {showTouchControls && (
+                      <div
+                        className={`w-full shrink-0 z-20 ${
+                          isLocalSpectator ? 'pointer-events-none opacity-40' : ''
+                        }`}
+                      >
+                        <TouchControls
+                          onInputChange={handleTouchInput}
+                          onPauseClick={isPaused ? handleResume : handlePause}
+                          isPaused={isPaused || isLocalSpectator}
+                          controlType="joystick"
+                          disablePause={isOnlineBattleMode}
+                          gameState={gameState}
+                          difficulty={difficulty}
+                          localOnlineRole={localOnlineRole}
+                          showKeyboardHint={true}
+                          dockedTop
+                        />
+                      </div>
+                    )}
+                  </div>
 
                   {/* In MENU state: Overlay allowing immediate match start */}
                   {gameState?.matchState === 'MENU' && (
@@ -2180,22 +2211,6 @@ export default function App() {
                   </div>
                 </div>
               </div>
-
-              {showTouchControls && (
-                <div className={isLocalSpectator ? 'pointer-events-none opacity-40' : ''}>
-                  <TouchControls
-                    onInputChange={handleTouchInput}
-                    onPauseClick={isPaused ? handleResume : handlePause}
-                    isPaused={isPaused || isLocalSpectator}
-                    controlType="joystick"
-                    disablePause={isOnlineBattleMode}
-                    gameState={gameState}
-                    difficulty={difficulty}
-                    localOnlineRole={localOnlineRole}
-                    showKeyboardHint={true}
-                  />
-                </div>
-              )}
             </section>
 
             {/* Right Column: Live Combat HUD & Quick Stats (4 Cols on PC) */}

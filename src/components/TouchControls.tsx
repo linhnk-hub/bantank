@@ -764,6 +764,8 @@ export interface TouchControlsProps {
   difficulty?: 'DEFAULT' | 'EXTREME';
   localOnlineRole?: 'HOST' | 'GUEST' | null;
   showKeyboardHint?: boolean;
+  /** When true, joins flush under ArenaPanelFrame as one continuous armored console chassis. */
+  dockedTop?: boolean;
 }
 
 export const TouchControls: React.FC<TouchControlsProps> = ({
@@ -776,6 +778,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   difficulty = 'DEFAULT',
   localOnlineRole = null,
   showKeyboardHint = false,
+  dockedTop = false,
 }) => {
   const { t } = useLanguage();
   const [activeDirection, setActiveDirection] = useState<ActiveDirection>(null);
@@ -834,36 +837,65 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     <div
       translate="no"
       draggable={false}
+      data-docked-top={dockedTop ? 'true' : 'false'}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
       style={{
         WebkitTouchCallout: 'none',
         WebkitUserSelect: 'none',
+        ...(dockedTop
+          ? {
+              clipPath:
+                'polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px))',
+            }
+          : {}),
       }}
-      className="battle-touch-lock notranslate relative w-full rounded-2xl border border-[#3a6282]/65 bg-gradient-to-b from-[#0d1c2e] via-[#091422] to-[#060e18] shadow-[inset_0_1px_0_rgba(170,215,255,0.14),0_10px_28px_rgba(0,0,0,0.65)] px-2.5 sm:px-5 pt-5 pb-3.5 select-none overflow-hidden"
+      className={`battle-touch-lock notranslate relative w-full bg-gradient-to-b select-none overflow-hidden px-2.5 sm:px-5 pt-5 pb-3.5 ${
+        dockedTop
+          ? 'from-[#101e30] via-[#0a1524] to-[#060e18] border-0 shadow-[inset_0_1px_0_rgba(120,175,220,0.16)]'
+          : 'rounded-2xl border border-[#3a6282]/65 from-[#0d1c2e] via-[#091422] to-[#060e18] shadow-[inset_0_1px_0_rgba(170,215,255,0.14),0_10px_28px_rgba(0,0,0,0.65)]'
+      }`}
     >
       {/* Top Tactical Bevel Bracket Trim */}
       <svg
         viewBox="0 0 400 18"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[18px] w-full opacity-80"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[18px] w-full opacity-85"
         aria-hidden="true"
       >
         <path
           d="M0 1 L122 1 L132 10 L268 10 L278 1 L400 1"
           fill="none"
-          stroke="rgba(76, 128, 168, 0.55)"
-          strokeWidth="1.5"
+          stroke={dockedTop ? 'rgba(92, 134, 170, 0.72)' : 'rgba(76, 128, 168, 0.55)'}
+          strokeWidth={dockedTop ? '2' : '1.5'}
         />
         <path
           d="M124 4 L134 14 L144 14 L138 6 Z"
-          fill="rgba(68, 118, 158, 0.42)"
+          fill="rgba(68, 118, 158, 0.48)"
         />
         <path
           d="M276 4 L266 14 L256 14 L262 6 Z"
-          fill="rgba(68, 118, 158, 0.42)"
+          fill="rgba(68, 118, 158, 0.48)"
         />
       </svg>
+
+      {/* Bottom Chamfered Steel Perimeter Line (when docked as one unified console) */}
+      {dockedTop && (
+        <svg
+          viewBox="0 0 400 140"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full z-20"
+          aria-hidden="true"
+        >
+          <polyline
+            points="1,0 1,126 14,139 386,139 399,126 399,0"
+            fill="none"
+            stroke="#547490"
+            strokeWidth="1.5"
+            strokeOpacity="0.65"
+          />
+        </svg>
+      )}
 
       {/* Top-Right Compact Chamfered (Bo Chéo) Tactical Pause Corner Button */}
       {!disablePause && (
@@ -875,7 +907,9 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           style={{
             clipPath: 'polygon(0 0, 100% 0, 100% 100%, 11px 100%, 0 calc(100% - 11px))',
           }}
-          className="group absolute top-0 right-0 z-30 w-10 h-8 flex items-center justify-center pl-1 pb-0.5 bg-gradient-to-bl from-[#1b4666] via-[#102b40] to-[#091826] hover:from-[#225880] hover:to-[#0d2336] rounded-tr-2xl shadow-[0_0_12px_rgba(56,208,255,0.26)] active:scale-95 transition-all cursor-pointer"
+          className={`group absolute top-0 right-0 z-30 w-10 h-8 flex items-center justify-center pl-1 pb-0.5 bg-gradient-to-bl from-[#1b4666] via-[#102b40] to-[#091826] hover:from-[#225880] hover:to-[#0d2336] shadow-[0_0_12px_rgba(56,208,255,0.26)] active:scale-95 transition-all cursor-pointer ${
+            dockedTop ? 'rounded-tr-none' : 'rounded-tr-2xl'
+          }`}
           aria-label={t('Tạm dừng', 'Pause')}
         >
           {/* Crisp Cyan Chamfered Border Accent */}
