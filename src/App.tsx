@@ -13,13 +13,8 @@ import { VsResultModal } from './components/VsResultModal.tsx';
 import { PauseModal } from './components/PauseModal.tsx';
 import { GameOverModal } from './components/GameOverModal.tsx';
 import { StageClearModal } from './components/StageClearModal.tsx';
-import {
-  TouchControls,
-  BattleCenterHudStats,
-  VirtualJoystick,
-  VirtualShootButton,
-  type ActiveDirection,
-} from './components/TouchControls.tsx';
+import { TouchControls } from './components/TouchControls.tsx';
+import { PortraitLockOverlay } from './components/PortraitLockOverlay.tsx';
 import { DevToolsDrawer } from './components/DevToolsDrawer.tsx';
 import { SettingsModal, type SettingsTabId } from './components/SettingsModal.tsx';
 import { SupportModal } from './components/SupportModal.tsx';
@@ -272,10 +267,8 @@ export default function App() {
   const [, setIsMenuExpanded] = useState<boolean>(false);
   const [isDevDrawerOpen, setIsDevDrawerOpen] = useState<boolean>(false);
 
-  // Virtual Controls state for Landscape 3-Column Layout
-  const [landscapeDirection, setLandscapeDirection] = useState<ActiveDirection>(null);
-  const [landscapeShooting, setLandscapeShooting] = useState<boolean>(false);
-  const landscapeDirRef = useRef<ActiveDirection>(null);
+  // Tracks whether an active local match was auto-paused by rotating a phone/tablet sideways
+  const pausedByOrientationRef = useRef<boolean>(false);
 
   // Screen layout metrics (landscape, phone, tablet, desktop scaling)
   const layout = useViewportLayout();
@@ -284,9 +277,6 @@ export default function App() {
   const validation = useMemo(() => validateStageMap(STAGE_1_MAP), []);
 
   const clearVirtualTouchInputs = useCallback(() => {
-    landscapeDirRef.current = null;
-    setLandscapeDirection(null);
-    setLandscapeShooting(false);
     gameEngine.clearAllInputs();
   }, [gameEngine]);
 
@@ -1171,71 +1161,12 @@ export default function App() {
     [gameEngine, coopManager]
   );
 
-  // Landscape specific multi-touch handlers with independent release
-  const handleLandscapeDirectionChange = useCallback(
-    (dir: ActiveDirection) => {
-      SessionManager.getInstance().recordUserActivity();
-      landscapeDirRef.current = dir;
-      setLandscapeDirection(dir);
-      const dirInput: Partial<InputState> = {
-        up: dir === 'UP',
-        down: dir === 'DOWN',
-        left: dir === 'LEFT',
-        right: dir === 'RIGHT',
-      };
-      const gm = gameEngine.getState().gameMode;
-      const isOnlinePeerMode = gm === 'TWO_PLAYERS_ONLINE' || isVsGameMode(gm);
-      if (isOnlinePeerMode && coopManager.getLocalRole() === 'GUEST') {
-        gameEngine.setVirtualTouchInputP2(dirInput);
-        const p2In = gameEngine.getVirtualTouchInputP2();
-        gameEngine.setExternalInputP2(p2In);
-        void coopManager.submitGuestInput(p2In, Date.now());
-      } else {
-        gameEngine.setVirtualTouchInput(dirInput);
-        gameEngine.setExternalInput(dirInput);
-      }
-    },
-    [gameEngine, coopManager]
-  );
-
-  const handleLandscapeShootChange = useCallback(
-    (shooting: boolean) => {
-      SessionManager.getInstance().recordUserActivity();
-      setLandscapeShooting(shooting);
-      const gm = gameEngine.getState().gameMode;
-      const isOnlinePeerMode = gm === 'TWO_PLAYERS_ONLINE' || isVsGameMode(gm);
-      if (isOnlinePeerMode && coopManager.getLocalRole() === 'GUEST') {
-        gameEngine.setVirtualTouchInputP2({ shoot: shooting });
-        const p2In = gameEngine.getVirtualTouchInputP2();
-        gameEngine.setExternalInputP2(p2In);
-        void coopManager.submitGuestInput(p2In, Date.now());
-      } else {
-        gameEngine.setVirtualTouchInput({
-          shoot: shooting,
-        });
-        gameEngine.setExternalInput({
-          shoot: shooting,
-        });
-      }
-    },
-    [gameEngine, coopManager]
-  );
-
   // Auto-collapse menu when match starts/resumes
   useEffect(() => {
     if (gameState?.matchState === 'PLAYING') {
       setIsMenuExpanded(false);
     }
   }, [gameState?.matchState]);
-
-  // When paused, clear landscape controls
-  useEffect(() => {
-    if (isPaused) {
-      landscapeDirRef.current = null;
-      setLandscapeDirection(null);
-      setLandscapeShooting(false);
-    }
-  }, [isPaused]);
 
   // Listen for Space / Enter to start game when in MENU state during BATTLE
   useEffect(() => {
@@ -1254,6 +1185,39 @@ export default function App() {
   const isCoopOnlineMatch = gameState?.gameMode === 'TWO_PLAYERS_ONLINE';
   const isVsMatch = isVsGameMode(gameState?.gameMode);
   const isOnlineBattleMode = isCoopOnlineMatch || isVsMatch;
+
+  // Enforce portrait orientation: clear inputs and auto-pause/auto-resume local matches on rotation
+  useEffect(() => {
+    const shouldLockLandscape = !isDesktop && layout.isLandscape;
+    if (shouldLockLandscape) {
+      clearVirtualTouchInputs();
+      if (
+        appScreen === 'BATTLE' &&
+        !isOnlineBattleMode &&
+        !isPaused &&
+        gameEngine.getState().matchState === 'PLAYING'
+      ) {
+        pausedByOrientationRef.current = true;
+        handlePause();
+      }
+    } else if (pausedByOrientationRef.current) {
+      pausedByOrientationRef.current = false;
+      if (appScreen === 'BATTLE' && !isOnlineBattleMode && isPaused) {
+        handleResume();
+      }
+    }
+  }, [
+    isDesktop,
+    layout.isLandscape,
+    appScreen,
+    isOnlineBattleMode,
+    isPaused,
+    clearVirtualTouchInputs,
+    gameEngine,
+    handlePause,
+    handleResume,
+  ]);
+
   const localOnlineRole = isOnlineBattleMode ? coopManager.getLocalRole() : null;
   const isLocalSpectator = Boolean(
     gameState &&
@@ -1654,6 +1618,7 @@ export default function App() {
         />
         {maintenanceModalOverlay}
         {duplicateDisplayNameModalOverlay}
+        <PortraitLockOverlay isActive={!isDesktop && layout.isLandscape} isTouchDevice={!isDesktop} />
       </div>
     );
   }
@@ -1764,6 +1729,7 @@ export default function App() {
         />
         {maintenanceModalOverlay}
         {duplicateDisplayNameModalOverlay}
+        <PortraitLockOverlay isActive={!isDesktop && layout.isLandscape} isTouchDevice={!isDesktop} />
       </div>
     );
   }
@@ -1848,6 +1814,7 @@ export default function App() {
         />
         {maintenanceModalOverlay}
         {duplicateDisplayNameModalOverlay}
+        <PortraitLockOverlay isActive={!isDesktop && layout.isLandscape} isTouchDevice={!isDesktop} />
       </div>
     );
   }
@@ -1996,140 +1963,17 @@ export default function App() {
       </div>
 
       {/* =========================================================================
-          LANDSCAPE MODE (Mobile / Tablet 3-Column Ergonomic Layout - Top Aligned)
+          MOBILE / TABLET PORTRAIT-LOCKED MODE (Top-to-Bottom Stack)
          ========================================================================= */}
-      {(!isDesktop && layout.isLandscape) ? (
+      {!isDesktop ? (
         <div
           translate="no"
           onContextMenu={(e) => e.preventDefault()}
           onDragStart={(e) => e.preventDefault()}
-          className="battle-touch-lock notranslate flex-1 flex flex-col justify-start w-full overflow-hidden"
-        >
-          {/* Landscape Main 3-Column Combat View */}
-          <main className="flex-1 flex flex-row items-center justify-center w-full px-1 sm:px-2 pt-1 pb-1 overflow-x-hidden overflow-y-auto gap-1.5">
-            {/* Left Column: Virtual Joystick */}
-            <div
-              style={{
-                width: `${layout.leftControlWidthPx}px`,
-                minWidth: '90px',
-              }}
-              className="flex-1 self-stretch flex items-center justify-center"
-            >
-              <VirtualJoystick
-                activeDirection={landscapeDirection}
-                onDirectionChange={handleLandscapeDirectionChange}
-                size={layout.isTabletOrDesktop ? 130 : 100}
-                knobSize={layout.isTabletOrDesktop ? 46 : 36}
-                deadZone={12}
-                disabled={isPaused || isLocalSpectator}
-              />
-            </div>
-
-            {/* Center Column: Game Canvas */}
-            <div className="flex-none flex flex-col items-center justify-center gap-1.5 mx-auto">
-              <div
-                style={{
-                  boxSizing: 'content-box',
-                  width: `${layout.canvasSizePx}px`,
-                  height: `${layout.canvasSizePx}px`,
-                  maxWidth: `${layout.canvasSizePx}px`,
-                  maxHeight: `${layout.canvasSizePx}px`,
-                }}
-                className="flex-none flex items-center justify-center overflow-hidden p-0 relative mx-auto rounded-md border-2 border-[#00F0FF]/35 bg-[#050510]"
-              >
-                <PhaserGame
-                  mode="battle"
-                  engine={gameEngine}
-                  onStateUpdate={setGameState}
-                  onFpsUpdate={setFps}
-                  onPause={handlePause}
-                  onResume={handleResume}
-                  canvasSizePx={layout.canvasSizePx}
-                />
-
-                {isLocalSpectator && (
-                  <div
-                    data-testid="mobile-spectator-banner"
-                    className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1 rounded bg-sky-950/90 border border-[#00F0FF]/60 text-sky-200 text-xs font-bold shadow-lg whitespace-nowrap"
-                  >
-                    <Eye className="w-3.5 h-3.5 text-[#00F0FF] shrink-0" />
-                    <span>{t('Đang xem đồng đội', 'Spectating teammate')}</span>
-                  </div>
-                )}
-
-                {gameState?.matchState === 'MENU' && (
-                  <div className="absolute inset-0 bg-[#050510]/92 flex flex-col items-center justify-start pt-2 px-3 pb-3 text-center z-20 rounded-sm overflow-y-auto">
-                    <GameLogo className="mb-1.5" />
-                    <p className="font-btn text-xs text-[#FFB800] font-bold mb-2">
-                      {centeredStageTitle}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={isMatchAllowed ? handleRestart : undefined}
-                      disabled={!isMatchAllowed}
-                      className={`font-btn py-2 px-5 rounded font-extrabold text-xs shadow-lg transition-transform active:scale-95 flex items-center gap-1.5 shrink-0 ${
-                        isMatchAllowed
-                          ? 'bg-[#FFB800] hover:bg-amber-400 text-[#050510] shadow-[#FFB800]/30 cursor-pointer'
-                          : 'bg-neutral-800 text-neutral-500 border border-neutral-700 cursor-not-allowed'
-                      }`}
-                    >
-                      <Play className={`w-3.5 h-3.5 ${isMatchAllowed ? 'fill-black' : 'fill-neutral-500'}`} />
-                      <span>
-                        {isMatchAllowed
-                          ? t('BẮT ĐẦU TRẬN ĐẤU', 'START BATTLE')
-                          : t('ĐĂNG NHẬP GMAIL ĐỂ BẮT ĐẦU', 'SIGN IN WITH GMAIL TO START')}
-                      </span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Right Column: Battle Center HUD Stats / VS Compact HUD (above Pause) + Virtual Shoot Button */}
-            <div
-              style={{
-                width: `${layout.rightControlWidthPx}px`,
-                minWidth: '110px',
-              }}
-              className={`flex-1 self-stretch flex flex-col items-center justify-center gap-2 ${
-                isLocalSpectator ? 'pointer-events-none opacity-40' : ''
-              }`}
-            >
-              <BattleCenterHudStats
-                gameState={gameState}
-                difficulty={difficulty}
-                localOnlineRole={localOnlineRole}
-              />
-              {!isOnlineBattleMode && (
-                <button
-                  type="button"
-                  onClick={isPaused ? handleResume : handlePause}
-                  className="font-btn px-2.5 py-1 rounded-full bg-[#0b0d1e] hover:bg-neutral-800 border border-[#FFB800]/50 text-[#FFB800] text-[11px] font-black flex items-center gap-1 shadow cursor-pointer"
-                >
-                  {isPaused ? <Play className="w-3 h-3 fill-[#FFB800]" /> : <Pause className="w-3 h-3 fill-[#FFB800]" />}
-                  <span>PAUSE</span>
-                </button>
-              )}
-              <VirtualShootButton
-                isShooting={landscapeShooting}
-                onShootChange={handleLandscapeShootChange}
-                size={layout.isTabletOrDesktop ? 76 : 64}
-              />
-            </div>
-          </main>
-        </div>
-      ) : !isDesktop ? (
-        /* =========================================================================
-            MOBILE / TABLET PORTRAIT MODE (Top-to-Bottom Stack)
-           ========================================================================= */
-        <div
-          translate="no"
-          onContextMenu={(e) => e.preventDefault()}
-          onDragStart={(e) => e.preventDefault()}
-          className="battle-touch-lock notranslate flex-1 flex flex-col justify-start w-full overflow-hidden bg-[#050510]"
+          className="battle-touch-lock notranslate flex-1 flex flex-col justify-start w-full overflow-x-hidden overflow-y-auto bg-[#050510]"
         >
           {/* Main Content Stack: Canvas -> Controls (VS lives displayed inside TouchControls center HUD) */}
-          <div className="flex-1 flex flex-col items-center justify-start w-full overflow-hidden px-2 pt-1 pb-2">
+          <div className="flex-1 flex flex-col items-center justify-start w-full overflow-x-hidden px-2 pt-1 pb-2">
             <main
               style={{
                 boxSizing: 'content-box',
@@ -2191,9 +2035,9 @@ export default function App() {
             {/* Controls Cluster with Center Battle HUD Stats between Joystick and Shoot Button, above Pause */}
             <div
               style={{
-                width: `${layout.canvasSizePx}px`,
-                maxWidth: layout.isTabletOrDesktop ? `${Math.max(layout.canvasSizePx, 680)}px` : '440px',
-                marginTop: isLocalSpectator ? '12px' : '28px',
+                width: '100%',
+                maxWidth: layout.isTablet ? '640px' : '430px',
+                marginTop: isLocalSpectator ? '10px' : '12px',
               }}
               className={`w-full shrink-0 mx-auto z-20 flex justify-center ${
                 isLocalSpectator ? 'pointer-events-none opacity-40' : ''
@@ -2531,6 +2375,7 @@ export default function App() {
       {socialOverlayHubElement}
       {maintenanceModalOverlay}
       {duplicateDisplayNameModalOverlay}
+      <PortraitLockOverlay isActive={!isDesktop && layout.isLandscape} isTouchDevice={!isDesktop} />
     </div>
   );
 }

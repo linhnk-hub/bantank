@@ -10,11 +10,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Crosshair,
-  Pause,
   Heart,
   Skull,
-  ShieldAlert,
-  Trophy,
   Clock,
 } from 'lucide-react';
 import { VirtualJoystick } from './VirtualJoystick.tsx';
@@ -33,6 +30,44 @@ export type ActiveDirection = 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | null;
 
 export { VirtualJoystick } from './VirtualJoystick.tsx';
 
+/**
+ * Shared hook to suppress iOS/iPadOS long-press magnifier, Copy/Translate callout,
+ * and drag&drop ghost overlays via non-passive native DOM touch listeners.
+ */
+function useNativeTouchLock(ref: React.RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const suppress = (ev: Event) => {
+      ev.preventDefault();
+      if (typeof window !== 'undefined') {
+        try {
+          window.getSelection()?.removeAllRanges();
+        } catch {
+          // Ignore
+        }
+      }
+    };
+
+    el.addEventListener('touchstart', suppress, { passive: false });
+    el.addEventListener('touchmove', suppress, { passive: false });
+    el.addEventListener('touchend', suppress, { passive: false });
+    el.addEventListener('touchcancel', suppress, { passive: false });
+    el.addEventListener('gesturestart', suppress, { passive: false });
+    el.addEventListener('selectstart', suppress, { passive: false });
+
+    return () => {
+      el.removeEventListener('touchstart', suppress);
+      el.removeEventListener('touchmove', suppress);
+      el.removeEventListener('touchend', suppress);
+      el.removeEventListener('touchcancel', suppress);
+      el.removeEventListener('gesturestart', suppress);
+      el.removeEventListener('selectstart', suppress);
+    };
+  }, [ref]);
+}
+
 export interface VirtualDPadProps {
   activeDirection: ActiveDirection;
   onDirectionChange: (dir: ActiveDirection) => void;
@@ -42,135 +77,144 @@ export const VirtualDPad: React.FC<VirtualDPadProps> = ({
   activeDirection,
   onDirectionChange,
 }) => {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const activeDirRef = useRef<ActiveDirection>(activeDirection);
   activeDirRef.current = activeDirection;
+  useNativeTouchLock(wrapRef);
 
   return (
     <div
+      ref={wrapRef}
       translate="no"
+      draggable={false}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
-      className="battle-touch-lock notranslate relative w-36 h-36 flex items-center justify-center select-none touch-none shrink-0"
+      style={{
+        touchAction: 'none',
+        WebkitTouchCallout: 'none',
+        WebkitUserSelect: 'none',
+      }}
+      className="battle-touch-lock notranslate relative w-32 h-32 flex items-center justify-center select-none touch-none shrink-0"
     >
       {/* D-Pad Cross Background */}
-      <div className="absolute w-12 h-36 bg-[#0b0d1e] rounded-lg border border-[#00F0FF]/30 pointer-events-none" />
-      <div className="absolute w-36 h-12 bg-[#0b0d1e] rounded-lg border border-[#00F0FF]/30 pointer-events-none" />
+      <div className="absolute w-11 h-32 bg-[#0d1c2e] rounded-lg border border-[#3a6080]/55 pointer-events-none" />
+      <div className="absolute w-32 h-11 bg-[#0d1c2e] rounded-lg border border-[#3a6080]/55 pointer-events-none" />
 
       {/* Center Pivot Indicator */}
-      <div className="absolute w-9 h-9 rounded-full bg-[#050510] border border-[#FFB800]/50 pointer-events-none z-10 flex items-center justify-center shadow-inner">
-        <div className="w-3 h-3 rounded-full bg-[#FFB800] shadow-sm" />
+      <div className="absolute w-8 h-8 rounded-full bg-[#07111e] border border-[#FFB800]/55 pointer-events-none z-10 flex items-center justify-center shadow-inner">
+        <div className="w-2.5 h-2.5 rounded-full bg-[#FFB800] shadow-sm" />
       </div>
 
-      {/* UP Button (48px standard touch target) */}
+      {/* UP */}
       <button
         type="button"
         onPointerDown={(e) => {
           e.preventDefault();
-          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
           onDirectionChange('UP');
         }}
         onPointerUp={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'UP') onDirectionChange(null);
         }}
         onPointerCancel={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'UP') onDirectionChange(null);
         }}
-        className={`absolute top-0 w-12 h-12 rounded-t-lg flex items-center justify-center z-20 transition-all ${
+        className={`absolute top-0 w-11 h-11 rounded-t-lg flex items-center justify-center z-20 transition-all ${
           activeDirection === 'UP'
             ? 'bg-[#FFB800] text-[#050510] shadow-lg scale-95'
-            : 'bg-[#0b0d1e] text-[#EAF4FF] hover:bg-neutral-800 active:bg-[#FFB800] active:text-[#050510]'
+            : 'bg-[#0d1c2e] text-[#EAF4FF]'
         }`}
         aria-label="Di chuyển Lên"
       >
-        <ArrowUp className="w-5 h-5 stroke-[3]" />
+        <ArrowUp className="w-5 h-5 stroke-[2.6]" />
       </button>
 
-      {/* DOWN Button */}
+      {/* DOWN */}
       <button
         type="button"
         onPointerDown={(e) => {
           e.preventDefault();
-          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
           onDirectionChange('DOWN');
         }}
         onPointerUp={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'DOWN') onDirectionChange(null);
         }}
         onPointerCancel={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'DOWN') onDirectionChange(null);
         }}
-        className={`absolute bottom-0 w-12 h-12 rounded-b-lg flex items-center justify-center z-20 transition-all ${
+        className={`absolute bottom-0 w-11 h-11 rounded-b-lg flex items-center justify-center z-20 transition-all ${
           activeDirection === 'DOWN'
             ? 'bg-[#FFB800] text-[#050510] shadow-lg scale-95'
-            : 'bg-[#0b0d1e] text-[#EAF4FF] hover:bg-neutral-800 active:bg-[#FFB800] active:text-[#050510]'
+            : 'bg-[#0d1c2e] text-[#EAF4FF]'
         }`}
         aria-label="Di chuyển Xuống"
       >
-        <ArrowDown className="w-5 h-5 stroke-[3]" />
+        <ArrowDown className="w-5 h-5 stroke-[2.6]" />
       </button>
 
-      {/* LEFT Button */}
+      {/* LEFT */}
       <button
         type="button"
         onPointerDown={(e) => {
           e.preventDefault();
-          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
           onDirectionChange('LEFT');
         }}
         onPointerUp={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'LEFT') onDirectionChange(null);
         }}
         onPointerCancel={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'LEFT') onDirectionChange(null);
         }}
-        className={`absolute left-0 w-12 h-12 rounded-l-lg flex items-center justify-center z-20 transition-all ${
+        className={`absolute left-0 w-11 h-11 rounded-l-lg flex items-center justify-center z-20 transition-all ${
           activeDirection === 'LEFT'
             ? 'bg-[#FFB800] text-[#050510] shadow-lg scale-95'
-            : 'bg-[#0b0d1e] text-[#EAF4FF] hover:bg-neutral-800 active:bg-[#FFB800] active:text-[#050510]'
+            : 'bg-[#0d1c2e] text-[#EAF4FF]'
         }`}
         aria-label="Di chuyển Trái"
       >
-        <ArrowLeft className="w-5 h-5 stroke-[3]" />
+        <ArrowLeft className="w-5 h-5 stroke-[2.6]" />
       </button>
 
-      {/* RIGHT Button */}
+      {/* RIGHT */}
       <button
         type="button"
         onPointerDown={(e) => {
           e.preventDefault();
-          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
           onDirectionChange('RIGHT');
         }}
         onPointerUp={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'RIGHT') onDirectionChange(null);
         }}
         onPointerCancel={(e) => {
           e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
+          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
           if (activeDirRef.current === 'RIGHT') onDirectionChange(null);
         }}
-        className={`absolute right-0 w-12 h-12 rounded-r-lg flex items-center justify-center z-20 transition-all ${
+        className={`absolute right-0 w-11 h-11 rounded-r-lg flex items-center justify-center z-20 transition-all ${
           activeDirection === 'RIGHT'
             ? 'bg-[#FFB800] text-[#050510] shadow-lg scale-95'
-            : 'bg-[#0b0d1e] text-[#EAF4FF] hover:bg-neutral-800 active:bg-[#FFB800] active:text-[#050510]'
+            : 'bg-[#0d1c2e] text-[#EAF4FF]'
         }`}
         aria-label="Di chuyển Phải"
       >
-        <ArrowRight className="w-5 h-5 stroke-[3]" />
+        <ArrowRight className="w-5 h-5 stroke-[2.6]" />
       </button>
     </div>
   );
@@ -186,12 +230,16 @@ export interface VirtualShootButtonProps {
 export const VirtualShootButton: React.FC<VirtualShootButtonProps> = ({
   isShooting,
   onShootChange,
-  size = 76,
+  size = 84,
   showKeyboardHint = false,
 }) => {
   const { t } = useLanguage();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  useNativeTouchLock(wrapRef);
+
   const isCompact = size < 70;
-  const iconSize = isCompact ? 20 : 26;
+  const iconSize = isCompact ? 20 : 28;
+  const outerRingSize = Math.round(size * 1.24);
 
   // Active continuous shoot activity recorder
   useEffect(() => {
@@ -203,7 +251,7 @@ export const VirtualShootButton: React.FC<VirtualShootButtonProps> = ({
     return () => clearInterval(interval);
   }, [isShooting]);
 
-  // Global pointerup fallback in case pointerup fired outside captured target
+  // Global pointerup fallback
   useEffect(() => {
     const handleGlobalPointerUp = () => {
       if (isShooting) {
@@ -220,49 +268,120 @@ export const VirtualShootButton: React.FC<VirtualShootButtonProps> = ({
 
   return (
     <div
+      ref={wrapRef}
       translate="no"
+      draggable={false}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
+      style={{
+        touchAction: 'none',
+        WebkitTouchCallout: 'none',
+        WebkitUserSelect: 'none',
+      }}
       className="battle-touch-lock notranslate flex flex-col items-center gap-1 select-none touch-none shrink-0"
     >
-      <button
-        type="button"
-        style={{
-          width: `${size}px`,
-          height: `${size}px`,
-        }}
-        onPointerDown={(e) => {
-          e.preventDefault();
-          if (typeof window !== 'undefined') {
-            try { window.getSelection()?.removeAllRanges(); } catch (_) {}
-          }
-          SessionManager.getInstance().recordUserActivity();
-          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
-          onShootChange(true);
-        }}
-        onPointerUp={(e) => {
-          e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
-          onShootChange(false);
-        }}
-        onPointerCancel={(e) => {
-          e.preventDefault();
-          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
-          onShootChange(false);
-        }}
-        className={`font-btn rounded-full flex flex-col items-center justify-center gap-0.5 transition-all shadow-xl active:scale-95 ${
-          isShooting
-            ? 'bg-[#FF0055] text-white shadow-[#FF0055]/50 scale-95 border-2 border-amber-300'
-            : 'bg-[#FF0055]/90 hover:bg-[#FF0055] text-white shadow-[#FF0055]/35 border-2 border-rose-300'
-        }`}
-        aria-label={t('Bắn đạn', 'Fire')}
+      <div
+        className="relative flex items-center justify-center"
+        style={{ width: `${outerRingSize}px`, height: `${outerRingSize}px` }}
       >
-        <Crosshair style={{ width: `${iconSize}px`, height: `${iconSize}px` }} />
-        <span className={`${isCompact ? 'text-[10px]' : 'text-xs'} font-black tracking-widest uppercase`}>
-          {t('BẮN', 'FIRE')}
-        </span>
-      </button>
-      {showKeyboardHint && !isCompact && <span className="font-hud text-xs text-neutral-500">SPACE / J</span>}
+        {/* Outer Segmented Targeting Halo Ring matching attached reference */}
+        <svg
+          viewBox="0 0 120 120"
+          className="shoot-ring-spin absolute inset-0 w-full h-full pointer-events-none"
+          aria-hidden="true"
+        >
+          <circle
+            cx="60"
+            cy="60"
+            r="54"
+            fill="none"
+            stroke="rgba(255, 62, 108, 0.28)"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M22 24 A49 49 0 0 1 88 18"
+            fill="none"
+            stroke="rgba(255, 92, 128, 0.65)"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeDasharray="6 3"
+          />
+          <path
+            d="M98 94 A49 49 0 0 1 36 103"
+            fill="none"
+            stroke="rgba(255, 92, 128, 0.6)"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeDasharray="6 3"
+          />
+          <circle
+            cx="60"
+            cy="60"
+            r="46"
+            fill="none"
+            stroke={isShooting ? 'rgba(255, 190, 205, 0.8)' : 'rgba(255, 96, 132, 0.55)'}
+            strokeWidth="1.5"
+          />
+        </svg>
+
+        <button
+          type="button"
+          draggable={false}
+          style={{
+            width: `${size}px`,
+            height: `${size}px`,
+            touchAction: 'none',
+            WebkitTouchCallout: 'none',
+            WebkitUserSelect: 'none',
+            background: isShooting
+              ? 'radial-gradient(circle at 42% 35%, #ff6b91 0%, #f01d59 55%, #b50c3d 100%)'
+              : 'radial-gradient(circle at 42% 35%, #ff4775 0%, #e11d55 58%, #9e0e3a 100%)',
+            boxShadow: isShooting
+              ? '0 0 30px rgba(255, 48, 96, 0.88), inset 0 0 14px rgba(255, 224, 232, 0.55)'
+              : '0 0 24px rgba(255, 32, 86, 0.62), inset 0 2px 10px rgba(255, 180, 198, 0.35)',
+          }}
+          onPointerDown={(e) => {
+            e.preventDefault();
+            if (typeof window !== 'undefined') {
+              try { window.getSelection()?.removeAllRanges(); } catch {}
+            }
+            SessionManager.getInstance().recordUserActivity();
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+            onShootChange(true);
+          }}
+          onPointerUp={(e) => {
+            e.preventDefault();
+            try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+            onShootChange(false);
+          }}
+          onPointerCancel={(e) => {
+            e.preventDefault();
+            try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+            onShootChange(false);
+          }}
+          className={`font-btn relative z-10 rounded-full flex flex-col items-center justify-center gap-0.5 text-white border-2 transition-transform duration-75 ${
+            isShooting
+              ? 'border-[#ffe4ec] scale-[0.93]'
+              : 'border-[#ff9bb6]/85'
+          }`}
+          aria-label={t('Bắn đạn', 'Fire')}
+        >
+          <Crosshair
+            style={{ width: `${iconSize}px`, height: `${iconSize}px` }}
+            className="stroke-[2.2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
+          />
+          <span
+            className={`${
+              isCompact ? 'text-[10px]' : 'text-[13px]'
+            } font-black tracking-widest uppercase leading-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]`}
+          >
+            {t('BẮN', 'FIRE')}
+          </span>
+        </button>
+      </div>
+      {showKeyboardHint && !isCompact && (
+        <span className="font-hud text-[11px] text-[#7ea1bf]">SPACE / J</span>
+      )}
     </div>
   );
 };
@@ -273,7 +392,7 @@ export interface BattleCenterHudStatsProps {
   localOnlineRole?: 'HOST' | 'GUEST' | null;
 }
 
-const EnemyTankHudIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
+const EnemyTankHudIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg
     viewBox="0 0 16 16"
     fill="none"
@@ -281,14 +400,11 @@ const EnemyTankHudIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5
     style={{ shapeRendering: 'crispEdges' }}
     aria-hidden="true"
   >
-    {/* Left & Right Treads */}
-    <rect x="2" y="3" width="2" height="11" fill="#B45309" />
-    <rect x="12" y="3" width="2" height="11" fill="#B45309" />
-    {/* Tank Hull */}
-    <rect x="4" y="4" width="8" height="9" fill="#FFB800" />
-    {/* Turret & Barrel */}
-    <rect x="7" y="1" width="2" height="4" fill="#FEF08A" />
-    <rect x="6" y="6" width="4" height="5" fill="#78350F" />
+    <rect x="2" y="3" width="2" height="11" fill="#c28e34" />
+    <rect x="12" y="3" width="2" height="11" fill="#c28e34" />
+    <rect x="4" y="4" width="8" height="9" fill="#f3be4e" />
+    <rect x="7" y="1" width="2" height="4" fill="#ffe699" />
+    <rect x="6" y="6" width="4" height="5" fill="#704b14" />
   </svg>
 );
 
@@ -341,112 +457,130 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
   const vsAi1 = vsState?.combatants.find((c) => c.role === 'AI_1');
   const vsAi2 = vsState?.combatants.find((c) => c.role === 'AI_2');
 
+  const maxSec = Math.max(
+    1,
+    isVsModeHud
+      ? 120
+      : gameState?.matchDurationSeconds ??
+          getMatchDurationSecondsForDifficulty(gameState?.difficulty ?? difficulty)
+  );
   const remSec = isVsModeHud && vsState
     ? vsState.phase === 'SUDDEN_DEATH'
       ? vsState.suddenDeathElapsedSeconds
       : vsState.normalRemainingSeconds
     : typeof gameState?.remainingSeconds === 'number'
       ? gameState.remainingSeconds
-      : getMatchDurationSecondsForDifficulty(gameState?.difficulty ?? difficulty);
+      : maxSec;
   const isCrit = isVsModeHud && vsState
     ? vsState.phase === 'SUDDEN_DEATH' || vsState.normalRemainingSeconds <= 20
     : remSec <= MATCH_TIMER_CONFIG.CRITICAL_THRESHOLD_S;
   const isWarn = !isCrit && remSec <= MATCH_TIMER_CONFIG.WARNING_THRESHOLD_S;
 
+  const progressPct = isVsModeHud && vsState?.phase === 'SUDDEN_DEATH'
+    ? 100
+    : Math.max(0, Math.min(100, (remSec / maxSec) * 100));
+
   return (
     <div
       data-testid="battle-center-hud"
       translate="no"
-      className="battle-touch-lock notranslate w-full max-w-[236px] sm:max-w-[280px] rounded-md bg-[#0b0d1e]/95 border border-[#00F0FF]/40 px-2 py-1.5 shadow-inner flex flex-col gap-1"
+      className="battle-touch-lock notranslate w-full max-w-[168px] sm:max-w-[230px] rounded-xl bg-gradient-to-b from-[#132236]/95 to-[#0c1828]/95 border border-[#3a6182]/75 px-2 py-2 shadow-[inset_0_1px_0_rgba(160,210,255,0.12),0_4px_14px_rgba(0,0,0,0.45)] flex flex-col gap-1.5"
     >
-      {/* Hidden stage name for test compatibility (Stage name is shown centered above the arena) */}
+      {/* Hidden stage name for test compatibility */}
       <span data-testid="battle-hud-stage-name" className="hidden">
         {stageName}
       </span>
 
-      {/* Top Row: Countdown Timer */}
-      <div className="flex items-center justify-center border-b border-neutral-800 pb-1">
+      {/* Top Row: Cyan Clock + Bold White Time */}
+      <div className="flex flex-col items-center gap-1">
         <span
           data-testid="battle-hud-timer"
-          className={`font-hud inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs sm:text-sm font-bold shrink-0 ${
+          className={`font-hud inline-flex items-center gap-1.5 text-sm sm:text-base font-black tracking-wider tabular-nums leading-none ${
             isCrit
-              ? 'bg-red-950/90 text-red-300 border border-[#FF0055] animate-pulse'
+              ? 'text-[#ff6b8b] animate-pulse'
               : isWarn
-                ? 'bg-amber-950/80 text-[#FFB800]'
-                : 'text-[#00F0FF]'
+                ? 'text-[#ffd064]'
+                : 'text-[#f2f7fc]'
           }`}
         >
-          <Clock className="w-3.5 h-3.5 shrink-0" />
+          <Clock
+            className={`w-4 h-4 shrink-0 ${
+              isCrit
+                ? 'text-[#ff4d79]'
+                : isWarn
+                  ? 'text-[#FFB800]'
+                  : 'text-[#39d5ff]'
+            }`}
+          />
           <span>{formatCountdownMMSS(remSec)}</span>
         </span>
+
+        {/* Thin Glowing Remaining-Time Progress Bar */}
+        <div className="relative w-full h-1.5 rounded-full bg-[#1a2c40] overflow-hidden border border-[#2c4a66]/50">
+          <div
+            className="h-full rounded-full transition-[width] duration-300 ease-linear"
+            style={{
+              width: `${progressPct}%`,
+              background: isCrit
+                ? 'linear-gradient(90deg, #ff2e63 0%, #ff7597 100%)'
+                : 'linear-gradient(90deg, #27b9f5 0%, #6cf3f0 78%, #ffd166 100%)',
+              boxShadow: isCrit
+                ? '0 0 8px rgba(255,46,99,0.75)'
+                : '0 0 8px rgba(56,222,255,0.6)',
+            }}
+          />
+          {progressPct > 2 && progressPct < 99 && (
+            <span
+              className="pointer-events-none absolute top-0 bottom-0 w-1 rounded-full bg-[#ffd670]"
+              style={{ left: `calc(${progressPct}% - 2px)` }}
+            />
+          )}
+        </div>
       </div>
 
       {/* Tactical Metrics Grid */}
       {isVs2v2 && vsState ? (
         <div
           data-testid="battle-hud-vs-2v2"
-          className="grid grid-cols-2 gap-1.5 font-hud text-xs sm:text-sm leading-tight"
+          className="grid grid-cols-2 gap-1 font-hud text-xs leading-tight tabular-nums"
         >
-          {/* Left Column Top: P1 Lives */}
           <div
             data-testid="battle-hud-lives"
-            className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-red-500/45 min-w-0"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/80 border border-[#b03563]/75 min-w-0"
           >
-            <span className="text-red-400 font-black text-[11px] shrink-0">P1</span>
-            <span className="inline-flex items-center gap-1 font-extrabold text-red-400 whitespace-nowrap shrink-0">
-              <Heart
-                className={`w-3 h-3 shrink-0 ${
-                  (vsP1?.lives ?? 0) > 0 ? 'text-red-400 fill-red-400' : 'text-neutral-700'
-                }`}
-              />
+            <span className="text-[#ff7ca3] font-black text-[10px]">P1</span>
+            <span className="inline-flex items-center gap-0.5 font-extrabold text-white whitespace-nowrap">
+              <Heart className={`w-3 h-3 ${(vsP1?.lives ?? 0) > 0 ? 'text-[#ff3f70] fill-[#ff3f70]' : 'text-neutral-600'}`} />
               <span>{vsP1?.lives ?? 0}</span>
             </span>
           </div>
-
-          {/* Right Column Top (replaces Enemy Remaining): P2 Lives */}
           <div
             data-testid="battle-hud-vs-p2-lives"
-            className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-[#FFB800]/45 min-w-0"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#3a2a14]/80 border border-[#a87e35]/75 min-w-0"
           >
-            <span className="text-[#FFB800] font-black text-[11px] shrink-0">P2</span>
-            <span className="inline-flex items-center gap-1 font-extrabold text-[#FFB800] whitespace-nowrap shrink-0">
-              <Heart
-                className={`w-3 h-3 shrink-0 ${
-                  (vsP2?.lives ?? 0) > 0 ? 'text-[#FFB800] fill-[#FFB800]' : 'text-neutral-700'
-                }`}
-              />
+            <span className="text-[#ffd166] font-black text-[10px]">P2</span>
+            <span className="inline-flex items-center gap-0.5 font-extrabold text-[#ffd166] whitespace-nowrap">
+              <Heart className={`w-3 h-3 ${(vsP2?.lives ?? 0) > 0 ? 'text-[#FFB800] fill-[#FFB800]' : 'text-neutral-600'}`} />
               <span>{vsP2?.lives ?? 0}</span>
             </span>
           </div>
-
-          {/* Left Column Bottom (directly under P1): AI 1 Lives */}
           <div
             data-testid="battle-hud-vs-ai1-lives"
-            className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-[#00F0FF]/45 min-w-0"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80 min-w-0"
           >
-            <span className="text-[#00F0FF] font-black text-[11px] shrink-0">AI 1</span>
-            <span className="inline-flex items-center gap-1 font-extrabold text-[#00F0FF] whitespace-nowrap shrink-0">
-              <Heart
-                className={`w-3 h-3 shrink-0 ${
-                  (vsAi1?.lives ?? 0) > 0 ? 'text-[#00F0FF] fill-[#00F0FF]' : 'text-neutral-700'
-                }`}
-              />
+            <span className="text-[#5bd4ff] font-black text-[10px]">AI1</span>
+            <span className="inline-flex items-center gap-0.5 font-extrabold text-[#5bd4ff] whitespace-nowrap">
+              <Heart className={`w-3 h-3 ${(vsAi1?.lives ?? 0) > 0 ? 'text-[#00F0FF] fill-[#00F0FF]' : 'text-neutral-600'}`} />
               <span>{vsAi1?.lives ?? 0}</span>
             </span>
           </div>
-
-          {/* Right Column Bottom (replaces XP): AI 2 Lives */}
           <div
             data-testid="battle-hud-vs-ai2-lives"
-            className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-neutral-500/45 min-w-0"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80 min-w-0"
           >
-            <span className="text-neutral-300 font-black text-[11px] shrink-0">AI 2</span>
-            <span className="inline-flex items-center gap-1 font-extrabold text-neutral-300 whitespace-nowrap shrink-0">
-              <Heart
-                className={`w-3 h-3 shrink-0 ${
-                  (vsAi2?.lives ?? 0) > 0 ? 'text-neutral-300 fill-neutral-300' : 'text-neutral-700'
-                }`}
-              />
+            <span className="text-[#9ee8ef] font-black text-[10px]">AI2</span>
+            <span className="inline-flex items-center gap-0.5 font-extrabold text-[#9ee8ef] whitespace-nowrap">
+              <Heart className={`w-3 h-3 ${(vsAi2?.lives ?? 0) > 0 ? 'text-[#9ee8ef] fill-[#9ee8ef]' : 'text-neutral-600'}`} />
               <span>{vsAi2?.lives ?? 0}</span>
             </span>
           </div>
@@ -454,196 +588,141 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
       ) : isVsP1P2 && vsState ? (
         <div
           data-testid="battle-hud-vs-1v1"
-          className="grid grid-cols-2 gap-1.5 font-hud text-xs sm:text-sm leading-tight"
+          className="grid grid-cols-2 gap-1 font-hud text-xs leading-tight tabular-nums"
         >
-          {/* Slot 1: P1 Remaining Lives */}
           <div
             data-testid="battle-hud-lives"
-            className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-red-500/45 min-w-0"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/80 border border-[#b03563]/75 min-w-0"
           >
-            <span className="text-red-400 font-black text-[11px] shrink-0">P1</span>
-            <span className="inline-flex items-center gap-1 font-extrabold text-red-400 whitespace-nowrap shrink-0">
-              <Heart
-                className={`w-3 h-3 shrink-0 ${
-                  (vsP1?.lives ?? 0) > 0 ? 'text-red-400 fill-red-400' : 'text-neutral-700'
-                }`}
-              />
+            <span className="text-[#ff7ca3] font-black text-[10px]">P1</span>
+            <span className="inline-flex items-center gap-0.5 font-extrabold text-white whitespace-nowrap">
+              <Heart className={`w-3 h-3 ${(vsP1?.lives ?? 0) > 0 ? 'text-[#ff3f70] fill-[#ff3f70]' : 'text-neutral-600'}`} />
               <span>{vsP1?.lives ?? 0}</span>
             </span>
           </div>
-
-          {/* Slot 2 (replaces Enemy Remaining): P2 Remaining Lives */}
           <div
             data-testid="battle-hud-vs-p2-lives"
-            className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-[#FFB800]/45 min-w-0"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#3a2a14]/80 border border-[#a87e35]/75 min-w-0"
           >
-            <span className="text-[#FFB800] font-black text-[11px] shrink-0">P2</span>
-            <span className="inline-flex items-center gap-1 font-extrabold text-[#FFB800] whitespace-nowrap shrink-0">
-              <Heart
-                className={`w-3 h-3 shrink-0 ${
-                  (vsP2?.lives ?? 0) > 0 ? 'text-[#FFB800] fill-[#FFB800]' : 'text-neutral-700'
-                }`}
-              />
+            <span className="text-[#ffd166] font-black text-[10px]">P2</span>
+            <span className="inline-flex items-center gap-0.5 font-extrabold text-[#ffd166] whitespace-nowrap">
+              <Heart className={`w-3 h-3 ${(vsP2?.lives ?? 0) > 0 ? 'text-[#FFB800] fill-[#FFB800]' : 'text-neutral-600'}`} />
               <span>{vsP2?.lives ?? 0}</span>
             </span>
           </div>
-
-          {/* Slot 3: Team 1 Kills */}
           <div
             data-testid="battle-hud-kills"
-            className="flex items-center justify-between gap-1.5 px-2 py-1 rounded bg-[#050510]/90 border border-red-500/35"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80"
           >
-            <Skull className="w-3.5 h-3.5 text-red-400 shrink-0" />
-            <span className="font-extrabold text-red-300 text-right whitespace-nowrap">
-              {vsState.team1.totalKills}
-            </span>
+            <Skull className="w-3.5 h-3.5 text-[#ff6b8b] shrink-0" />
+            <span className="font-extrabold text-[#ff9bb6] whitespace-nowrap">{vsState.team1.totalKills}</span>
           </div>
-
-          {/* Slot 4: Team 2 Kills */}
           <div
             data-testid="battle-hud-vs-p2-kills"
-            className="flex items-center justify-between gap-1.5 px-2 py-1 rounded bg-[#050510]/90 border border-[#FFB800]/35"
+            className="flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80"
           >
-            <Skull className="w-3.5 h-3.5 text-[#FFB800] shrink-0" />
-            <span className="font-extrabold text-[#FFB800] text-right whitespace-nowrap">
-              {vsState.team2.totalKills}
-            </span>
+            <Skull className="w-3.5 h-3.5 text-[#ffd166] shrink-0" />
+            <span className="font-extrabold text-[#ffd166] whitespace-nowrap">{vsState.team2.totalKills}</span>
           </div>
         </div>
       ) : isCoopOnline ? (
-        <div className="flex flex-col gap-1.5 font-hud text-xs sm:text-sm leading-tight">
-          {/* Row 1: Full-width Combined P1/P2 Lives matching 2 upper slots */}
+        <div className="flex flex-col gap-1 font-hud text-xs leading-tight tabular-nums">
           <div
             data-testid="battle-hud-lives"
-            className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded bg-[#050510]/90 border border-[#FF0055]/35"
+            className="w-full flex items-center justify-between gap-1.5 px-2 py-1 rounded-md bg-[#3c1428]/80 border border-[#b03563]/75"
           >
-            <Heart className="w-3.5 h-3.5 text-[#FF0055] fill-[#FF0055] shrink-0" />
-            <div className="flex items-center justify-end gap-3 font-extrabold text-right whitespace-nowrap">
-              <span className="text-[#FF0055]">P1:{p1Lives}</span>
-              <span className="text-emerald-400">P2:{p2Lives}</span>
+            <Heart className="w-3.5 h-3.5 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
+            <div className="flex items-center gap-2 font-extrabold whitespace-nowrap">
+              <span className="text-[#ff85a7]">P1:{p1Lives}</span>
+              <span className="text-[#5eead4]">P2:{p2Lives}</span>
             </div>
           </div>
-
-          {/* Row 2: 3 Columns — Remaining Enemies, Local Player Kills, XP */}
-          <div className="grid grid-cols-3 gap-1.5">
-            {/* Remaining Enemies */}
+          <div className="grid grid-cols-3 gap-1">
             <div
               data-testid="battle-hud-enemies-remaining"
-              className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-[#FFB800]/35 min-w-0"
+              className="flex items-center justify-between gap-0.5 px-1.5 py-1 rounded-md bg-[#3a2a14]/80 border border-[#a87e35]/75 min-w-0"
             >
-              <EnemyTankHudIcon className="w-3.5 h-3.5 shrink-0" />
-              <span className="font-extrabold text-[#FFB800] text-right whitespace-nowrap">
-                {remainingEnemies}
-              </span>
+              <EnemyTankHudIcon className="w-3 h-3 shrink-0" />
+              <span className="font-extrabold text-[#f7c95d] whitespace-nowrap">{remainingEnemies}</span>
             </div>
-
-            {/* Kills */}
             <div
               data-testid="battle-hud-kills"
-              className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-[#00F0FF]/35 min-w-0"
+              className="flex items-center justify-between gap-0.5 px-1.5 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80 min-w-0"
             >
-              <Skull className="w-3.5 h-3.5 text-[#00F0FF] shrink-0" />
-              <span className="font-extrabold text-[#00F0FF] text-right whitespace-nowrap">
-                {enemiesKilled}
-              </span>
+              <Skull className="w-3 h-3 text-[#6cc5f0] shrink-0" />
+              <span className="font-extrabold text-[#7ad4ff] whitespace-nowrap">{enemiesKilled}</span>
             </div>
-
-            {/* XP Score (replaced Trophy icon with XP text) */}
             <div
               data-testid="battle-hud-xp"
-              className="flex items-center justify-between gap-1 px-2 py-1 rounded bg-[#050510]/90 border border-emerald-500/35 min-w-0"
+              className="flex items-center justify-between gap-0.5 px-1.5 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80 min-w-0"
             >
-              <span className="font-black text-emerald-400 shrink-0 text-[11px] sm:text-xs">
-                XP
-              </span>
-              <span className="font-extrabold text-emerald-400 text-right whitespace-nowrap">
-                {xpScore}
-              </span>
+              <span className="font-black text-[#43d5d1] text-[10px]">XP</span>
+              <span className="font-extrabold text-[#43d5d1] whitespace-nowrap">{xpScore}</span>
             </div>
           </div>
         </div>
       ) : isCoopAi ? (
         <div
           data-testid="battle-hud-coop-ai"
-          className="flex flex-col gap-1.5 font-hud text-xs sm:text-sm leading-tight"
+          className="flex flex-col gap-1 font-hud text-xs leading-tight tabular-nums"
         >
-          {/* Unified single frame: P1 remaining lives, AI remaining lives, Remaining Enemies */}
           <div
             data-testid="battle-hud-coop-ai-summary"
-            className="w-full flex items-center justify-between gap-1.5 px-2 py-1 rounded bg-[#050510]/90 border border-[#00F0FF]/40 font-extrabold whitespace-nowrap"
+            className="w-full flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/75 border border-[#b03563]/70 font-extrabold whitespace-nowrap text-[11px]"
           >
-            <span
-              data-testid="battle-hud-lives"
-              className="inline-flex items-center gap-2 shrink-0"
-            >
-              <span className="inline-flex items-center gap-1 text-[#FF0055]">
-                <Heart className="w-3 h-3 text-[#FF0055] fill-[#FF0055] shrink-0" />
+            <span data-testid="battle-hud-lives" className="inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-0.5 text-[#ff85a7]">
+                <Heart className="w-3 h-3 text-[#ff3f70] fill-[#ff3f70]" />
                 <span>P1:{p1Lives}</span>
               </span>
-              <span className="inline-flex items-center gap-1 text-emerald-400">
-                <Heart className="w-3 h-3 text-emerald-400 fill-emerald-400 shrink-0" />
+              <span className="inline-flex items-center gap-0.5 text-[#5eead4]">
+                <Heart className="w-3 h-3 text-[#2dd4bf] fill-[#2dd4bf]" />
                 <span>AI:{p2Lives}</span>
               </span>
             </span>
-            <span
-              data-testid="battle-hud-enemies-remaining"
-              className="inline-flex items-center gap-1 text-[#FFB800] shrink-0"
-            >
-              <EnemyTankHudIcon className="w-3.5 h-3.5 shrink-0" />
+            <span data-testid="battle-hud-enemies-remaining" className="inline-flex items-center gap-0.5 text-[#f7c95d]">
+              <EnemyTankHudIcon className="w-3 h-3" />
               <span>{remainingEnemies}</span>
             </span>
           </div>
-
-          {/* Row 2: Kills & XP */}
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-2 gap-1">
             <div
               data-testid="battle-hud-kills"
-              className="flex items-center justify-between gap-1.5 px-2 py-1 rounded bg-[#050510]/90 border border-[#00F0FF]/35 min-w-0"
+              className="flex items-center justify-between gap-1 px-2 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80"
             >
-              <Skull className="w-3.5 h-3.5 text-[#00F0FF] shrink-0" />
-              <span className="font-extrabold text-[#00F0FF] text-right whitespace-nowrap">
-                {enemiesKilled}
-              </span>
+              <Skull className="w-3.5 h-3.5 text-[#6cc5f0] shrink-0" />
+              <span className="font-extrabold text-[#7ad4ff] whitespace-nowrap">{enemiesKilled}</span>
             </div>
-
             <div
               data-testid="battle-hud-xp"
-              className="flex items-center justify-between gap-1.5 px-2 py-1 rounded bg-[#050510]/90 border border-emerald-500/35 min-w-0"
+              className="flex items-center justify-between gap-1 px-2 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80"
             >
-              <Trophy className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span className="font-extrabold text-emerald-400 text-right whitespace-nowrap">
-                {xpScore}
-              </span>
+              <span className="font-black text-[#43d5d1] text-[11px]">XP</span>
+              <span className="font-extrabold text-[#43d5d1] whitespace-nowrap">{xpScore}</span>
             </div>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-1.5 font-hud text-xs sm:text-sm leading-tight">
-          {/* Lives / Health */}
+        /* Solo / Standard 2×2 tinted tiles matching reference screenshot */
+        <div className="grid grid-cols-2 gap-1.5 font-hud text-xs sm:text-sm leading-tight tabular-nums">
+          {/* Lives */}
           <div
             data-testid="battle-hud-lives"
-            className="flex items-center justify-between gap-2 px-2.5 py-1 rounded bg-[#050510]/90 border border-[#FF0055]/35"
+            className="flex items-center justify-between gap-1 px-2 py-1.5 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80"
           >
-            <Heart className="w-3.5 h-3.5 text-[#FF0055] fill-[#FF0055] shrink-0" />
-            <div className="flex items-center justify-end gap-1.5 font-extrabold text-right whitespace-nowrap">
-              {isTwoPlayer ? (
-                <>
-                  <span className="text-[#FF0055]">P1:{p1Lives}</span>
-                  <span className="text-emerald-400">P2:{p2Lives}</span>
-                </>
-              ) : (
-                <span className="text-[#FF0055]">×{p1Lives}</span>
-              )}
-            </div>
+            <Heart className="w-3.5 h-3.5 text-[#ff3b6b] fill-[#ff3b6b] shrink-0" />
+            <span className="font-black text-white text-right whitespace-nowrap">
+              {isTwoPlayer ? `${p1Lives}/${p2Lives}` : `×${p1Lives}`}
+            </span>
           </div>
 
-          {/* Remaining Enemies (Tank Icon) */}
+          {/* Remaining Enemies */}
           <div
             data-testid="battle-hud-enemies-remaining"
-            className="flex items-center justify-between gap-2 px-2.5 py-1 rounded bg-[#050510]/90 border border-[#FFB800]/35"
+            className="flex items-center justify-between gap-1 px-2 py-1.5 rounded-md bg-[#3a2a14]/85 border border-[#a87e35]/80"
           >
             <EnemyTankHudIcon className="w-3.5 h-3.5 shrink-0" />
-            <span className="font-extrabold text-[#FFB800] text-right whitespace-nowrap">
+            <span className="font-black text-[#f5c451] text-right whitespace-nowrap">
               {remainingEnemies}
             </span>
           </div>
@@ -651,19 +730,23 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
           {/* Kills */}
           <div
             data-testid="battle-hud-kills"
-            className="flex items-center justify-between gap-2 px-2.5 py-1 rounded bg-[#050510]/90 border border-[#00F0FF]/35"
+            className="flex items-center justify-between gap-1 px-2 py-1.5 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80"
           >
-            <Skull className="w-3.5 h-3.5 text-[#00F0FF] shrink-0" />
-            <span className="font-extrabold text-[#00F0FF] text-right whitespace-nowrap">{enemiesKilled}</span>
+            <Skull className="w-3.5 h-3.5 text-[#6fc6f0] shrink-0" />
+            <span className="font-black text-[#6fd0ff] text-right whitespace-nowrap">
+              {enemiesKilled}
+            </span>
           </div>
 
-          {/* XP Score */}
+          {/* XP */}
           <div
             data-testid="battle-hud-xp"
-            className="flex items-center justify-between gap-2 px-2.5 py-1 rounded bg-[#050510]/90 border border-emerald-500/35"
+            className="flex items-center justify-between gap-1 px-2 py-1.5 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80"
           >
-            <Trophy className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-            <span className="font-extrabold text-emerald-400 text-right whitespace-nowrap">{xpScore}</span>
+            <span className="font-black text-[#3dd1cd] text-[11px] sm:text-xs shrink-0">XP</span>
+            <span className="font-black text-[#3dd1cd] text-right whitespace-nowrap">
+              {xpScore}
+            </span>
           </div>
         </div>
       )}
@@ -698,11 +781,10 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   const [activeDirection, setActiveDirection] = useState<ActiveDirection>(null);
   const [isShooting, setIsShooting] = useState<boolean>(false);
 
-  // References to preserve state across multi-touch callbacks
   const activeDirRef = useRef<ActiveDirection>(null);
   const isShootingRef = useRef<boolean>(false);
 
-  // When paused or window blurs, immediately release all inputs
+  // Release all inputs when paused or window blurs
   useEffect(() => {
     if (isPaused) {
       activeDirRef.current = null;
@@ -729,7 +811,6 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     (dir: ActiveDirection) => {
       activeDirRef.current = dir;
       setActiveDirection(dir);
-      // Strictly prevent diagonal movement: exactly one direction or none
       onInputChange({
         up: dir === 'UP',
         down: dir === 'DOWN',
@@ -744,10 +825,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
     (shooting: boolean) => {
       isShootingRef.current = shooting;
       setIsShooting(shooting);
-      // Releasing or pressing shooting NEVER affects active movement direction
-      onInputChange({
-        shoot: shooting,
-      });
+      onInputChange({ shoot: shooting });
     },
     [onInputChange]
   );
@@ -755,59 +833,94 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   return (
     <div
       translate="no"
+      draggable={false}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
-      className="battle-touch-lock notranslate w-full flex items-center justify-between gap-1.5 sm:gap-3 select-none touch-none py-2 px-2.5 sm:px-6 md:px-8 bg-[#050510]/90 rounded-lg border border-[#00F0FF]/30 shadow-xl"
+      style={{
+        WebkitTouchCallout: 'none',
+        WebkitUserSelect: 'none',
+      }}
+      className="battle-touch-lock notranslate relative w-full rounded-2xl border border-[#3a6282]/65 bg-gradient-to-b from-[#0d1c2e] via-[#091422] to-[#060e18] shadow-[inset_0_1px_0_rgba(170,215,255,0.14),0_10px_28px_rgba(0,0,0,0.65)] px-2.5 sm:px-5 pt-5 pb-3.5 select-none overflow-hidden"
     >
-      {/* Left Column: Virtual Joystick aligned to left hand zone */}
-      <div className="flex items-center justify-start shrink-0">
-        {controlType === 'joystick' ? (
-          <VirtualJoystick
-            activeDirection={activeDirection}
-            onDirectionChange={handleDirectionChange}
-            size={112}
-            knobSize={42}
-            deadZone={14}
-            disabled={isPaused}
-          />
-        ) : (
-          <VirtualDPad
-            activeDirection={activeDirection}
-            onDirectionChange={handleDirectionChange}
-          />
-        )}
-      </div>
-
-      {/* Center Column: Battle Stats HUD (Stage Name, Lives, Enemies, Kills, XP) stacked ABOVE the Pause Button */}
-      <div className="flex-1 flex flex-col items-center justify-center gap-1.5 min-w-0">
-        <BattleCenterHudStats
-          gameState={gameState}
-          difficulty={difficulty}
-          localOnlineRole={localOnlineRole}
+      {/* Top Tactical Bevel Bracket Trim */}
+      <svg
+        viewBox="0 0 400 18"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[18px] w-full opacity-80"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 1 L122 1 L132 10 L268 10 L278 1 L400 1"
+          fill="none"
+          stroke="rgba(76, 128, 168, 0.55)"
+          strokeWidth="1.5"
         />
-
-        {!disablePause && (
-          <button
-            type="button"
-            data-testid="battle-center-pause-btn"
-            onClick={onPauseClick}
-            className="font-btn px-3 py-1 rounded-full bg-[#0b0d1e] border border-[#FFB800]/50 hover:bg-neutral-800 text-[#FFB800] flex items-center justify-center gap-1.5 transition-transform active:scale-95 shadow text-[11px] font-black uppercase tracking-wider cursor-pointer"
-            aria-label={t('Tạm dừng', 'Pause')}
-          >
-            <Pause className="w-3.5 h-3.5 fill-[#FFB800]" />
-            <span>PAUSE</span>
-          </button>
-        )}
-      </div>
-
-      {/* Right Column: Shoot Action Button aligned to right hand zone */}
-      <div className="flex items-center justify-end shrink-0">
-        <VirtualShootButton
-          isShooting={isShooting}
-          onShootChange={handleShootChange}
-          size={76}
-          showKeyboardHint={showKeyboardHint}
+        <path
+          d="M124 4 L134 14 L144 14 L138 6 Z"
+          fill="rgba(68, 118, 158, 0.42)"
         />
+        <path
+          d="M276 4 L266 14 L256 14 L262 6 Z"
+          fill="rgba(68, 118, 158, 0.42)"
+        />
+      </svg>
+
+      {/* Top-Right Circular Cyan Pause Button */}
+      {!disablePause && (
+        <button
+          type="button"
+          data-testid="battle-center-pause-btn"
+          onClick={onPauseClick}
+          onContextMenu={(e) => e.preventDefault()}
+          className="absolute top-2.5 right-2.5 z-30 w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-b from-[#173a54] to-[#0b1f30] border border-[#56c8f5]/80 shadow-[0_0_16px_rgba(56,208,255,0.42),inset_0_1px_4px_rgba(180,240,255,0.3)] active:scale-95 transition-transform cursor-pointer"
+          aria-label={t('Tạm dừng', 'Pause')}
+        >
+          <span className="flex items-center justify-center gap-1" aria-hidden="true">
+            <span className="w-1.5 h-3.5 rounded-[2px] bg-[#9ae8ff] shadow-[0_0_6px_rgba(120,232,255,0.85)]" />
+            <span className="w-1.5 h-3.5 rounded-[2px] bg-[#9ae8ff] shadow-[0_0_6px_rgba(120,232,255,0.85)]" />
+          </span>
+        </button>
+      )}
+
+      {/* Main 3-Column Console Layout */}
+      <div className="relative z-10 w-full flex items-center justify-between gap-2 sm:gap-4 mt-1">
+        {/* Left: Glowing Radar Joystick */}
+        <div className="flex items-center justify-start shrink-0">
+          {controlType === 'joystick' ? (
+            <VirtualJoystick
+              activeDirection={activeDirection}
+              onDirectionChange={handleDirectionChange}
+              size={112}
+              knobSize={44}
+              deadZone={12}
+              disabled={isPaused}
+            />
+          ) : (
+            <VirtualDPad
+              activeDirection={activeDirection}
+              onDirectionChange={handleDirectionChange}
+            />
+          )}
+        </div>
+
+        {/* Center: Battle Stats Console Card */}
+        <div className="flex-1 flex items-center justify-center min-w-0">
+          <BattleCenterHudStats
+            gameState={gameState}
+            difficulty={difficulty}
+            localOnlineRole={localOnlineRole}
+          />
+        </div>
+
+        {/* Right: Glowing Crimson Shoot Button */}
+        <div className="flex items-center justify-end shrink-0">
+          <VirtualShootButton
+            isShooting={isShooting}
+            onShootChange={handleShootChange}
+            size={80}
+            showKeyboardHint={showKeyboardHint}
+          />
+        </div>
       </div>
     </div>
   );

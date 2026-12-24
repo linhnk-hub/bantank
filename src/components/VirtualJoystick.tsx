@@ -4,25 +4,24 @@
  */
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import type { ActiveDirection } from './TouchControls.tsx';
 import { SessionManager } from '../core/sessionManager.ts';
 
 export interface VirtualJoystickProps {
   activeDirection: ActiveDirection;
   onDirectionChange: (dir: ActiveDirection) => void;
-  size?: number; // Outer base diameter in px (default: 144)
-  knobSize?: number; // Knob diameter in px (default: 52)
-  deadZone?: number; // Dead zone radius in px (default: 14)
+  size?: number; // Outer base diameter in px (default: 120)
+  knobSize?: number; // Knob diameter in px (default: 46)
+  deadZone?: number; // Dead zone radius in px (default: 12)
   disabled?: boolean;
 }
 
 export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
   activeDirection,
   onDirectionChange,
-  size = 144,
-  knobSize = 52,
-  deadZone = 14,
+  size = 120,
+  knobSize = 46,
+  deadZone = 12,
   disabled = false,
 }) => {
   const baseRef = useRef<HTMLDivElement>(null);
@@ -34,7 +33,17 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
   const [knobPos, setKnobPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
-  const maxRadius = (size - knobSize) / 2 + 4; // Max travel radius
+  const maxRadius = (size - knobSize) / 2 + 2;
+
+  const clearTextSelection = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.getSelection()?.removeAllRanges();
+      } catch {
+        // Ignore selection errors in restricted environments
+      }
+    }
+  }, []);
 
   const resetJoystick = useCallback(() => {
     pointerIdRef.current = null;
@@ -46,6 +55,33 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
     }
   }, [onDirectionChange]);
 
+  // Prevent iOS/iPadOS long-press magnifier, copy callout, and drag&drop via non-passive touch listeners
+  useEffect(() => {
+    const el = baseRef.current;
+    if (!el) return;
+
+    const preventNativeTouch = (ev: Event) => {
+      ev.preventDefault();
+      clearTextSelection();
+    };
+
+    el.addEventListener('touchstart', preventNativeTouch, { passive: false });
+    el.addEventListener('touchmove', preventNativeTouch, { passive: false });
+    el.addEventListener('touchend', preventNativeTouch, { passive: false });
+    el.addEventListener('touchcancel', preventNativeTouch, { passive: false });
+    el.addEventListener('gesturestart', preventNativeTouch, { passive: false });
+    el.addEventListener('selectstart', preventNativeTouch, { passive: false });
+
+    return () => {
+      el.removeEventListener('touchstart', preventNativeTouch);
+      el.removeEventListener('touchmove', preventNativeTouch);
+      el.removeEventListener('touchend', preventNativeTouch);
+      el.removeEventListener('touchcancel', preventNativeTouch);
+      el.removeEventListener('gesturestart', preventNativeTouch);
+      el.removeEventListener('selectstart', preventNativeTouch);
+    };
+  }, [clearTextSelection]);
+
   // When disabled or external reset occurs
   useEffect(() => {
     if (disabled) {
@@ -53,7 +89,7 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
     }
   }, [disabled, resetJoystick]);
 
-  // Safety: reset on window blur or visibility change
+  // Safety: reset on window blur
   useEffect(() => {
     const handleBlur = () => resetJoystick();
     window.addEventListener('blur', handleBlur);
@@ -72,7 +108,6 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
       const rawDy = clientY - centerY;
       const distance = Math.sqrt(rawDx * rawDx + rawDy * rawDy);
 
-      // Clamp visual knob position within base boundary
       let visualX = rawDx;
       let visualY = rawDy;
       if (distance > maxRadius) {
@@ -82,7 +117,6 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
       }
       setKnobPos({ x: visualX, y: visualY });
 
-      // Dead-zone check: below threshold, no movement
       if (distance < deadZone) {
         if (activeDirRef.current !== null) {
           activeDirRef.current = null;
@@ -97,9 +131,6 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
       const currentDir = activeDirRef.current;
 
       let newDir: ActiveDirection = null;
-
-      // Hysteresis bias: keep current axis unless perpendicular axis is significantly greater
-      // (prevents rapid jitter when dragging near 45-degree angle)
       const isCurrentlyVertical = currentDir === 'UP' || currentDir === 'DOWN';
       const isCurrentlyHorizontal = currentDir === 'LEFT' || currentDir === 'RIGHT';
 
@@ -128,17 +159,17 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (disabled) return;
       e.preventDefault();
-      if (typeof window !== 'undefined') {
-        try { window.getSelection()?.removeAllRanges(); } catch (_) {}
-      }
+      clearTextSelection();
       pointerIdRef.current = e.pointerId;
       try {
         e.currentTarget.setPointerCapture(e.pointerId);
-      } catch (_) {}
+      } catch {
+        // Ignore capture failure on older WebKit
+      }
       setIsDragging(true);
       processPointerCoords(e.clientX, e.clientY);
     },
-    [disabled, processPointerCoords]
+    [disabled, clearTextSelection, processPointerCoords]
   );
 
   const handlePointerMove = useCallback(
@@ -156,7 +187,9 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
         e.preventDefault();
         try {
           e.currentTarget.releasePointerCapture(e.pointerId);
-        } catch (_) {}
+        } catch {
+          // Ignore
+        }
         resetJoystick();
       }
     },
@@ -169,113 +202,158 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
         e.preventDefault();
         try {
           e.currentTarget.releasePointerCapture(e.pointerId);
-        } catch (_) {}
+        } catch {
+          // Ignore
+        }
         resetJoystick();
       }
     },
     [resetJoystick]
   );
 
+  const ringColor = isDragging ? 'rgba(255, 198, 92, 0.92)' : 'rgba(244, 184, 88, 0.72)';
+
   return (
     <div
       ref={baseRef}
       translate="no"
+      draggable={false}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
-      style={{ width: `${size}px`, height: `${size}px` }}
-      className={`battle-touch-lock notranslate relative rounded-full select-none touch-none shrink-0 flex items-center justify-center transition-all ${
-        isDragging
-          ? 'bg-neutral-900 border-2 border-amber-500/80 shadow-lg shadow-amber-500/20'
-          : 'bg-neutral-900/90 border-2 border-neutral-700/80 hover:border-neutral-600 shadow-md'
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        touchAction: 'none',
+        WebkitTouchCallout: 'none',
+        WebkitUserSelect: 'none',
+      }}
+      className={`battle-touch-lock notranslate relative rounded-full select-none touch-none shrink-0 flex items-center justify-center ${
+        isDragging ? 'brightness-110' : ''
       }`}
       role="group"
       aria-label="Virtual Joystick 4 hướng"
     >
-      {/* Outer Glow Ring & Cross Guides */}
-      <div className="absolute inset-1 rounded-full border border-neutral-800/80 pointer-events-none" />
-      <div className="absolute inset-4 rounded-full border border-dashed border-neutral-800/40 pointer-events-none" />
-
-      {/* Axis cross indicators */}
-      <div className="absolute w-[1px] h-full bg-neutral-800/40 pointer-events-none" />
-      <div className="absolute h-[1px] w-full bg-neutral-800/40 pointer-events-none" />
-
-      {/* Direction Hints with Active State Glow */}
-      {/* UP */}
-      <div
-        className={`absolute top-2 transition-all pointer-events-none ${
-          activeDirection === 'UP'
-            ? 'text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]'
-            : 'text-neutral-500'
-        }`}
+      {/* Concentric Tactical Radar Base SVG matching reference dock */}
+      <svg
+        viewBox="0 0 128 128"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        aria-hidden="true"
       >
-        <ArrowUp className="w-4 h-4 stroke-[2.5]" />
-      </div>
+        <defs>
+          <radialGradient id="joyRadarBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="rgba(16, 30, 48, 0.55)" />
+            <stop offset="68%" stopColor="rgba(26, 44, 64, 0.34)" />
+            <stop offset="100%" stopColor="rgba(12, 24, 38, 0.72)" />
+          </radialGradient>
+        </defs>
 
-      {/* DOWN */}
+        {/* Outer bevel ring */}
+        <circle
+          cx="64"
+          cy="64"
+          r="61"
+          fill="url(#joyRadarBg)"
+          stroke="rgba(130, 158, 186, 0.62)"
+          strokeWidth="1.5"
+        />
+        {/* Secondary recessed ring */}
+        <circle
+          cx="64"
+          cy="64"
+          r="56"
+          fill="none"
+          stroke="rgba(130, 158, 186, 0.45)"
+          strokeWidth="1.2"
+        />
+
+        {/* Faint diagonal & orthogonal radar guides */}
+        <line x1="25" y1="25" x2="103" y2="103" stroke="rgba(130,158,186,0.16)" strokeWidth="1" />
+        <line x1="103" y1="25" x2="25" y2="103" stroke="rgba(130,158,186,0.16)" strokeWidth="1" />
+        <line x1="64" y1="15" x2="64" y2="113" stroke="rgba(130,158,186,0.28)" strokeWidth="1" />
+        <line x1="15" y1="64" x2="113" y2="64" stroke="rgba(130,158,186,0.28)" strokeWidth="1" />
+
+        {/* Directional Chevron Arrows */}
+        {/* UP */}
+        <path
+          d="M58 22 L64 15 L70 22"
+          fill="none"
+          stroke={activeDirection === 'UP' ? '#FFB800' : 'rgba(170,192,214,0.82)'}
+          strokeWidth={activeDirection === 'UP' ? '2.6' : '2'}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* DOWN */}
+        <path
+          d="M58 106 L64 113 L70 106"
+          fill="none"
+          stroke={activeDirection === 'DOWN' ? '#FFB800' : 'rgba(170,192,214,0.82)'}
+          strokeWidth={activeDirection === 'DOWN' ? '2.6' : '2'}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* LEFT */}
+        <path
+          d="M22 58 L15 64 L22 70"
+          fill="none"
+          stroke={activeDirection === 'LEFT' ? '#FFB800' : 'rgba(170,192,214,0.82)'}
+          strokeWidth={activeDirection === 'LEFT' ? '2.6' : '2'}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* RIGHT */}
+        <path
+          d="M106 58 L113 64 L106 70"
+          fill="none"
+          stroke={activeDirection === 'RIGHT' ? '#FFB800' : 'rgba(170,192,214,0.82)'}
+          strokeWidth={activeDirection === 'RIGHT' ? '2.6' : '2'}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      {/* Faint Center Anchor Glow Ring */}
       <div
-        className={`absolute bottom-2 transition-all pointer-events-none ${
-          activeDirection === 'DOWN'
-            ? 'text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]'
-            : 'text-neutral-500'
-        }`}
-      >
-        <ArrowDown className="w-4 h-4 stroke-[2.5]" />
-      </div>
+        className="pointer-events-none absolute rounded-full"
+        style={{
+          width: `${Math.round(knobSize * 1.06)}px`,
+          height: `${Math.round(knobSize * 1.06)}px`,
+          border: '1.5px solid rgba(255, 184, 72, 0.34)',
+          boxShadow:
+            '0 0 18px rgba(255, 168, 48, 0.25), inset 0 0 10px rgba(255, 168, 48, 0.16)',
+        }}
+      />
 
-      {/* LEFT */}
-      <div
-        className={`absolute left-2 transition-all pointer-events-none ${
-          activeDirection === 'LEFT'
-            ? 'text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]'
-            : 'text-neutral-500'
-        }`}
-      >
-        <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
-      </div>
-
-      {/* RIGHT */}
-      <div
-        className={`absolute right-2 transition-all pointer-events-none ${
-          activeDirection === 'RIGHT'
-            ? 'text-amber-400 scale-110 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]'
-            : 'text-neutral-500'
-        }`}
-      >
-        <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-      </div>
-
-      {/* Center Thumbstick Knob */}
+      {/* Active Glowing Amber Ring Thumbstick Knob */}
       <div
         style={{
           width: `${knobSize}px`,
           height: `${knobSize}px`,
-          transform: `translate3d(${knobPos.x}px, ${knobPos.y}px, 0)`,
-          transition: isDragging ? 'none' : 'transform 0.15s cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+          transform: `translate3d(${knobPos.x}px, ${knobPos.y}px, 0) scale(${isDragging ? 0.94 : 1})`,
+          transition: isDragging
+            ? 'none'
+            : 'transform 0.16s cubic-bezier(0.18, 0.89, 0.32, 1.28)',
+          border: `2px solid ${ringColor}`,
+          background: isDragging
+            ? 'radial-gradient(circle, rgba(255,212,112,0.28) 0%, rgba(255,168,42,0.14) 60%, rgba(255,148,28,0.06) 100%)'
+            : 'radial-gradient(circle, rgba(255,198,92,0.16) 0%, rgba(255,160,36,0.08) 65%, rgba(0,0,0,0) 100%)',
+          boxShadow: isDragging
+            ? '0 0 22px rgba(255,176,48,0.72), inset 0 0 12px rgba(255,214,120,0.42)'
+            : '0 0 16px rgba(255,168,42,0.45), inset 0 0 8px rgba(255,196,92,0.22)',
         }}
-        className={`absolute rounded-full flex items-center justify-center pointer-events-none shadow-xl border-2 ${
-          isDragging
-            ? 'bg-gradient-to-b from-amber-400 to-amber-600 border-amber-300 scale-95 shadow-amber-500/40'
-            : 'bg-gradient-to-b from-neutral-700 to-neutral-800 border-neutral-600'
-        }`}
+        className="absolute rounded-full pointer-events-none flex items-center justify-center"
       >
-        {/* Knob Inner Grip Ring */}
         <div
-          className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-            isDragging
-              ? 'border-amber-200 bg-amber-500/60'
-              : 'border-neutral-500 bg-neutral-700/60'
-          }`}
-        >
-          <div
-            className={`w-1.5 h-1.5 rounded-full ${
-              isDragging ? 'bg-black' : 'bg-amber-400/80'
-            }`}
-          />
-        </div>
+          className="rounded-full"
+          style={{
+            width: `${Math.round(knobSize * 0.42)}px`,
+            height: `${Math.round(knobSize * 0.42)}px`,
+            border: `1.5px solid ${isDragging ? 'rgba(255,232,168,0.75)' : 'rgba(255,198,96,0.4)'}`,
+          }}
+        />
       </div>
     </div>
   );

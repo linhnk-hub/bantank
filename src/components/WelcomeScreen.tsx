@@ -67,6 +67,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   const [isAwaitingAudioUnlock, setIsAwaitingAudioUnlock] = useState<boolean>(() =>
     musicManager.isAwaitingAutoplayUnlock() && !SoundManager.getInstance().isHomeBgmMuted()
   );
+  const [hasWelcomeArt, setHasWelcomeArt] = useState<boolean>(true);
 
   // Gate 2C Task 3: Deterministic 5.000s Home intro timeline (mount-scoped, immune to rerenders & slow video load)
   useEffect(() => {
@@ -355,31 +356,146 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         }`}
       >
         <div className="flex flex-col items-center text-center max-w-2xl w-full">
-          {/* 1. Official Game Logo Hero — Gradual Coordinated Fade-In at 5.000s (Zero Y shift) */}
-          <div
-            data-testid="welcome-intro-logo"
-            className={`flex justify-center items-center p-0 m-0 transition-opacity duration-[1500ms] ease-out delay-0 ${
-              isIntroUiVisible ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <GameLogo />
-          </div>
+          {hasWelcomeArt ? (
+            <div
+              data-testid="welcome-art-container"
+              className={`relative inline-block w-full max-w-[360px] sm:max-w-[430px] bg-transparent transition-opacity duration-[1500ms] ease-out ${
+                isIntroUiVisible ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <img
+                src="/welcome.png"
+                alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
+                data-testid="welcome-art-image"
+                draggable={false}
+                onError={() => setHasWelcomeArt(false)}
+                className="block w-full h-auto bg-transparent object-contain select-none pointer-events-none"
+              />
 
-          {/* 2. Slogan Banner Image (/slogan.png) — Gradual Coordinated Fade-In at 5.000s (Zero Y shift) */}
-          <h1
-            data-testid="welcome-intro-slogan"
-            className={`inline-flex items-center justify-center p-0 m-0 leading-none transition-opacity duration-[1500ms] ease-out delay-200 ${
-              isIntroUiVisible ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <img
-              src="/slogan.png"
-              alt={t('Chiến trường huyền thoại', 'Legendary Tank Battlefield')}
-              data-testid="welcome-slogan-image"
-              className="block w-auto max-w-[280px] sm:max-w-[380px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
-              draggable={false}
-            />
-          </h1>
+              {/* Hotspot 1: ĐĂNG NHẬP (Primary button embedded in welcome.png) */}
+              <button
+                type="button"
+                tabIndex={isIntroUiVisible ? 0 : -1}
+                data-testid="welcome-google-signin-btn"
+                aria-label={t('Đăng nhập', 'Sign In')}
+                onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
+                disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
+                style={{ left: '14%', right: '14%', top: '65%', height: '11%' }}
+                className={`welcome-hotspot-btn absolute overflow-hidden rounded-xl bg-transparent transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB800] touch-manipulation ${
+                  isMaintenanceActive
+                    ? 'cursor-not-allowed opacity-35'
+                    : 'cursor-pointer hover:shadow-[0_0_24px_rgba(255,184,0,0.55)] hover:ring-2 hover:ring-[#FFB800]/65'
+                }`}
+              >
+                {isProcessing && (
+                  <span className="absolute inset-0 flex items-center justify-center rounded-xl bg-[#050510]/55">
+                    <span className="w-6 h-6 border-2 border-white/40 border-t-[#FFB800] rounded-full animate-spin" />
+                  </span>
+                )}
+                <span className="sr-only">
+                  {isProcessing ? t('Đang kết nối...', 'Connecting...') : t('Đăng nhập', 'Sign In')}
+                </span>
+              </button>
+
+              {/* Hotspot 2: CHƠI THỬ (Secondary button embedded in welcome.png) */}
+              {onStartTrialMode && (
+                <button
+                  type="button"
+                  tabIndex={isIntroUiVisible ? 0 : -1}
+                  data-testid="welcome-trial-play-btn"
+                  aria-label={t('Chơi thử', 'Trial Play')}
+                  onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
+                  disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
+                  style={{ left: '14%', right: '14%', top: '79%', height: '11%' }}
+                  className={`welcome-hotspot-btn absolute overflow-hidden rounded-xl bg-transparent transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] touch-manipulation ${
+                    isMaintenanceActive
+                      ? 'cursor-not-allowed opacity-35'
+                      : 'cursor-pointer hover:shadow-[0_0_22px_rgba(0,240,255,0.5)] hover:ring-2 hover:ring-[#00F0FF]/65'
+                  }`}
+                >
+                  <span className="sr-only">{t('Chơi thử', 'Trial Play')}</span>
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              {/* Fallback when /welcome.png has not been uploaded to public/ yet */}
+              <div
+                data-testid="welcome-intro-logo"
+                className={`flex justify-center items-center p-0 m-0 transition-opacity duration-[1500ms] ease-out delay-0 ${
+                  isIntroUiVisible ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <GameLogo />
+              </div>
+
+              <h1
+                data-testid="welcome-intro-slogan"
+                className={`inline-flex items-center justify-center p-0 m-0 leading-none transition-opacity duration-[1500ms] ease-out delay-200 ${
+                  isIntroUiVisible ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <img
+                  src="/slogan.png"
+                  alt={t('Chiến trường huyền thoại', 'Legendary Tank Battlefield')}
+                  data-testid="welcome-slogan-image"
+                  className="block w-auto max-w-[280px] sm:max-w-[380px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
+                  draggable={false}
+                />
+              </h1>
+
+              <div
+                data-testid="welcome-intro-actions"
+                className={`w-full max-w-[290px] sm:max-w-[320px] flex flex-col items-center gap-3 px-2 mt-3 mb-4 transition-opacity duration-[1500ms] ease-out delay-[350ms] ${
+                  isIntroUiVisible ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <button
+                  type="button"
+                  tabIndex={isIntroUiVisible ? 0 : -1}
+                  data-testid="welcome-google-signin-btn"
+                  onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
+                  disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
+                  className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner welcome-google-gradient-btn bg-[#FFB800] active:translate-y-[1px] text-white font-btn font-extrabold text-sm sm:text-base whitespace-nowrap shadow-[0_0_22px_rgba(255,94,0,0.55)] hover:shadow-[0_0_28px_rgba(255,0,85,0.75)] transition-all duration-200 flex items-center justify-center gap-2.5 border-2 border-[#EAF4FF]/90 touch-manipulation ${
+                    isMaintenanceActive
+                      ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
+                      : 'disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed'
+                  }`}
+                >
+                  {isProcessing && (
+                    <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin shrink-0" />
+                  )}
+                  <span
+                    data-testid="welcome-signin-gradient-text"
+                    className="tracking-wider uppercase font-black drop-shadow-[0_1px_2px_rgba(5,5,16,0.9)]"
+                  >
+                    {isProcessing
+                      ? t('ĐANG KẾT NỐI...', 'CONNECTING...')
+                      : t('ĐĂNG NHẬP', 'SIGN IN')}
+                  </span>
+                </button>
+
+                {onStartTrialMode && (
+                  <button
+                    type="button"
+                    tabIndex={isIntroUiVisible ? 0 : -1}
+                    data-testid="welcome-trial-play-btn"
+                    onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
+                    disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
+                    className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner bg-[#0b0d1e]/95 hover:bg-[#10142b] active:translate-y-[1px] text-[#00F0FF] hover:text-[#FFB800] font-btn font-extrabold text-sm sm:text-base whitespace-nowrap border-2 border-[#00F0FF]/70 hover:border-[#FFB800] transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,240,255,0.2)] touch-manipulation ${
+                      isMaintenanceActive
+                        ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
+                        : 'cursor-pointer disabled:opacity-50'
+                    }`}
+                  >
+                    <span className="tracking-wider uppercase font-black">
+                      {t('CHƠI THỬ', 'TRIAL PLAY')}
+                    </span>
+                  </button>
+                )}
+              </div>
+            </>
+          )}
 
           {/* Active System Maintenance Notice */}
           {isMaintenanceActive && (
@@ -417,58 +533,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               </div>
             </div>
           )}
-
-          {/* 3 & 4. Login Button(s) & Play Trial Button(s) — Gradual Coordinated Fade-In at 5.000s (Zero Y shift) */}
-          <div
-            data-testid="welcome-intro-actions"
-            className={`w-full max-w-[290px] sm:max-w-[320px] flex flex-col items-center gap-3 px-2 mt-3 mb-4 transition-opacity duration-[1500ms] ease-out delay-[350ms] ${
-              isIntroUiVisible ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <button
-              type="button"
-              tabIndex={isIntroUiVisible ? 0 : -1}
-              data-testid="welcome-google-signin-btn"
-              onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
-              disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-              className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner welcome-google-gradient-btn bg-[#FFB800] active:translate-y-[1px] text-white font-btn font-extrabold text-sm sm:text-base whitespace-nowrap shadow-[0_0_22px_rgba(255,94,0,0.55)] hover:shadow-[0_0_28px_rgba(255,0,85,0.75)] transition-all duration-200 flex items-center justify-center gap-2.5 border-2 border-[#EAF4FF]/90 touch-manipulation ${
-                isMaintenanceActive
-                  ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
-                  : 'disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed'
-              }`}
-            >
-              {isProcessing && (
-                <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin shrink-0" />
-              )}
-              <span
-                data-testid="welcome-signin-gradient-text"
-                className="tracking-wider uppercase font-black drop-shadow-[0_1px_2px_rgba(5,5,16,0.9)]"
-              >
-                {isProcessing
-                  ? t('ĐANG KẾT NỐI...', 'CONNECTING...')
-                  : t('ĐĂNG NHẬP', 'SIGN IN')}
-              </span>
-            </button>
-
-            {onStartTrialMode && (
-              <button
-                type="button"
-                tabIndex={isIntroUiVisible ? 0 : -1}
-                data-testid="welcome-trial-play-btn"
-                onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
-                disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-                className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner bg-[#0b0d1e]/95 hover:bg-[#10142b] active:translate-y-[1px] text-[#00F0FF] hover:text-[#FFB800] font-btn font-extrabold text-sm sm:text-base whitespace-nowrap border-2 border-[#00F0FF]/70 hover:border-[#FFB800] transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,240,255,0.2)] touch-manipulation ${
-                  isMaintenanceActive
-                    ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
-                    : 'cursor-pointer disabled:opacity-50'
-                }`}
-              >
-                <span className="tracking-wider uppercase font-black">
-                  {t('CHƠI THỬ', 'TRIAL PLAY')}
-                </span>
-              </button>
-            )}
-          </div>
         </div>
       </main>
 
