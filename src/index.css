@@ -428,47 +428,246 @@
   will-change: transform;
 }
 
-/* Welcome image hotspot button sweep sheen effect (compositor-only) */
-@keyframes welcomeHotspotSheen {
-  0% {
-    transform: translateX(-140%) skewX(-20deg);
+/* Welcome screen artwork animations (compositor-only, reduced-motion safe) */
+@keyframes welcomeHeroGlowPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(255, 196, 64, 0.36))
+      drop-shadow(0 0 28px rgba(255, 110, 20, 0.24))
+      brightness(1.01);
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(255, 214, 92, 0.62))
+      drop-shadow(0 0 42px rgba(255, 130, 30, 0.42))
+      brightness(1.1);
+  }
+}
+
+@keyframes welcomeHeroAuraPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.78;
+  }
+}
+
+@keyframes welcomeArtworkSheen {
+  0%,
+  15% {
+    transform: translateX(-135%) skewX(-22deg);
     opacity: 0;
   }
-  20% {
-    opacity: 0.45;
+  28% {
+    opacity: 0.75;
   }
-  55% {
-    opacity: 0.15;
+  48% {
+    transform: translateX(145%) skewX(-22deg);
+    opacity: 0;
   }
   100% {
-    transform: translateX(220%) skewX(-20deg);
+    transform: translateX(145%) skewX(-22deg);
     opacity: 0;
   }
 }
 
-.welcome-hotspot-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
+.welcome-hero-glow {
+  animation: welcomeHeroGlowPulse 3.2s ease-in-out infinite;
+  will-change: filter;
+}
+
+.welcome-hero-aura {
+  animation: welcomeHeroAuraPulse 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.welcome-hero-sheen {
   background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.38) 50%,
-    rgba(255, 255, 255, 0) 100%
+    100deg,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 236, 170, 0.55) 48%,
+    rgba(255, 255, 255, 0.85) 52%,
+    rgba(255, 200, 90, 0.42) 56%,
+    rgba(255, 255, 255, 0) 76%
   );
-  transform: translateX(-140%) skewX(-20deg);
+  animation: welcomeArtworkSheen 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Login PNG Button: Blazing Fire Hover Effect (rực lửa) */
+@keyframes welcomeLoginFireFlicker {
+  0%,
+  100% {
+    transform: scale(1.02) translateY(0);
+    opacity: 0.88;
+  }
+  33% {
+    transform: scale(1.06) translateY(-1px);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(1.03) translateY(0.5px);
+    opacity: 0.92;
+  }
+}
+
+@keyframes welcomeLoginEmberRise {
+  0% {
+    transform: translateY(4px) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-14px) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.welcome-login-btn {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-login-btn:hover:not(:disabled),
+.welcome-login-btn:focus-visible:not(:disabled) {
+  transform: scale(1.035);
+}
+
+.welcome-login-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.welcome-login-img {
+  filter: drop-shadow(0 4px 10px rgba(255, 110, 20, 0.35));
+  transition: filter 180ms ease-out;
+}
+
+.welcome-login-btn:hover:not(:disabled) .welcome-login-img,
+.welcome-login-btn:focus-visible:not(:disabled) .welcome-login-img {
+  filter: drop-shadow(0 0 12px rgba(255, 168, 34, 0.95))
+    drop-shadow(0 0 28px rgba(255, 58, 0, 0.88))
+    brightness(1.16)
+    saturate(1.26);
+}
+
+.welcome-login-fire-aura {
   opacity: 0;
-  pointer-events: none;
+  transition: opacity 180ms ease-out;
 }
 
-.welcome-hotspot-btn:hover::after,
-.welcome-hotspot-btn:focus-visible::after {
-  animation: welcomeHotspotSheen 0.85s ease-out forwards;
+.welcome-login-btn:hover:not(:disabled) .welcome-login-fire-aura,
+.welcome-login-btn:focus-visible:not(:disabled) .welcome-login-fire-aura {
+  opacity: 1;
+  animation: welcomeLoginFireFlicker 0.65s ease-in-out infinite;
 }
 
-.welcome-hotspot-btn:active {
-  transform: scale(0.965);
+.welcome-login-btn:hover:not(:disabled) .welcome-login-ember,
+.welcome-login-btn:focus-visible:not(:disabled) .welcome-login-ember {
+  animation: welcomeLoginEmberRise 0.85s ease-out infinite;
+}
+
+.welcome-login-fire-sweep {
+  opacity: 0;
+  transform: translateX(-140%) skewX(-22deg);
+  background: linear-gradient(
+    95deg,
+    rgba(255, 120, 0, 0) 15%,
+    rgba(255, 200, 60, 0.72) 48%,
+    rgba(255, 248, 210, 0.9) 52%,
+    rgba(255, 84, 0, 0.65) 58%,
+    rgba(255, 84, 0, 0) 85%
+  );
+}
+
+.welcome-login-btn:hover:not(:disabled) .welcome-login-fire-sweep,
+.welcome-login-btn:focus-visible:not(:disabled) .welcome-login-fire-sweep {
+  animation: welcomeFlashSweep 0.72s ease-out forwards;
+}
+
+/* Trial PNG Button: Bright Cyan/White Light Flash on Hover (ánh sáng lóe lên) */
+@keyframes welcomeTrialFlashBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  25% {
+    opacity: 0.96;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.48;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes welcomeFlashSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateX(150%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.welcome-trial-btn {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-trial-btn:hover:not(:disabled),
+.welcome-trial-btn:focus-visible:not(:disabled) {
+  transform: scale(1.035);
+}
+
+.welcome-trial-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.welcome-trial-img {
+  filter: drop-shadow(0 4px 10px rgba(0, 210, 255, 0.32));
+  transition: filter 160ms ease-out;
+}
+
+.welcome-trial-btn:hover:not(:disabled) .welcome-trial-img,
+.welcome-trial-btn:focus-visible:not(:disabled) .welcome-trial-img {
+  filter: drop-shadow(0 0 14px rgba(80, 245, 255, 0.95))
+    drop-shadow(0 0 30px rgba(190, 252, 255, 0.78))
+    brightness(1.22);
+}
+
+.welcome-trial-flash-aura {
+  opacity: 0;
+}
+
+.welcome-trial-btn:hover:not(:disabled) .welcome-trial-flash-aura,
+.welcome-trial-btn:focus-visible:not(:disabled) .welcome-trial-flash-aura {
+  animation: welcomeTrialFlashBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.welcome-trial-flash-sweep {
+  opacity: 0;
+  transform: translateX(-140%) skewX(-22deg);
+  background: linear-gradient(
+    95deg,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(110, 246, 255, 0.75) 45%,
+    rgba(255, 255, 255, 0.98) 51%,
+    rgba(110, 246, 255, 0.65) 58%,
+    rgba(255, 255, 255, 0) 85%
+  );
+}
+
+.welcome-trial-btn:hover:not(:disabled) .welcome-trial-flash-sweep,
+.welcome-trial-btn:focus-visible:not(:disabled) .welcome-trial-flash-sweep {
+  animation: welcomeFlashSweep 0.62s ease-out forwards;
 }
 
 /* Tactical dock shoot outer ring subtle rotation */
@@ -489,8 +688,14 @@
 @media (prefers-reduced-motion: reduce) {
   .portrait-lock-icon-wrap svg,
   .shoot-ring-spin,
-  .welcome-hotspot-btn:hover::after,
-  .welcome-hotspot-btn:focus-visible::after {
+  .welcome-hero-glow,
+  .welcome-hero-aura,
+  .welcome-hero-sheen,
+  .welcome-login-fire-aura,
+  .welcome-login-ember,
+  .welcome-login-fire-sweep,
+  .welcome-trial-flash-aura,
+  .welcome-trial-flash-sweep {
     animation: none !important;
   }
 }

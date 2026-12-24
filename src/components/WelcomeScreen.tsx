@@ -68,6 +68,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
     musicManager.isAwaitingAutoplayUnlock() && !SoundManager.getInstance().isHomeBgmMuted()
   );
   const [hasWelcomeArt, setHasWelcomeArt] = useState<boolean>(true);
+  const [hasLoginBtnArt, setHasLoginBtnArt] = useState<boolean>(true);
+  const [hasTrialBtnArt, setHasTrialBtnArt] = useState<boolean>(true);
 
   // Gate 2C Task 3: Deterministic 5.000s Home intro timeline (mount-scoped, immune to rerenders & slow video load)
   useEffect(() => {
@@ -351,75 +353,58 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       <main
         data-testid="welcome-foreground-ui"
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-10 flex-1 flex flex-col items-center justify-start px-2 sm:px-4 pt-1 sm:pt-2 pb-4 max-w-4xl mx-auto w-full shrink-0 ${
+        className={`relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 pt-1 sm:pt-2 pb-4 max-w-5xl mx-auto w-full shrink-0 ${
           isIntroUiVisible ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
-        <div className="flex flex-col items-center text-center max-w-2xl w-full">
+        <div className="flex flex-col items-center text-center max-w-3xl w-full">
+          {/* Top Hero Artwork: public/welcome.png with luminous glow + masked shimmer */}
           {hasWelcomeArt ? (
             <div
               data-testid="welcome-art-container"
-              className={`relative inline-block w-full max-w-[360px] sm:max-w-[430px] bg-transparent transition-opacity duration-[1500ms] ease-out ${
+              style={{
+                width: 'clamp(285px, min(92vw, 50dvh), 560px)',
+              }}
+              className={`relative inline-block max-w-full bg-transparent transition-opacity duration-[1500ms] ease-out ${
                 isIntroUiVisible ? 'opacity-100' : 'opacity-0'
               }`}
             >
+              {/* Soft radiant glow behind transparent welcome artwork */}
+              <div
+                aria-hidden="true"
+                className="welcome-hero-aura pointer-events-none absolute inset-x-[12%] inset-y-[10%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,184,48,0.28)_0%,rgba(255,90,20,0.12)_52%,rgba(5,5,16,0)_76%)] blur-xl"
+              />
+
               <img
                 src="/welcome.png"
                 alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
                 data-testid="welcome-art-image"
+                referrerPolicy="no-referrer"
                 draggable={false}
                 onError={() => setHasWelcomeArt(false)}
-                className="block w-full h-auto bg-transparent object-contain select-none pointer-events-none"
+                className="welcome-hero-glow relative z-10 block w-full h-auto bg-transparent object-contain select-none pointer-events-none"
               />
 
-              {/* Hotspot 1: ĐĂNG NHẬP (Primary button embedded in welcome.png) */}
-              <button
-                type="button"
-                tabIndex={isIntroUiVisible ? 0 : -1}
-                data-testid="welcome-google-signin-btn"
-                aria-label={t('Đăng nhập', 'Sign In')}
-                onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
-                disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-                style={{ left: '14%', right: '14%', top: '65%', height: '11%' }}
-                className={`welcome-hotspot-btn absolute overflow-hidden rounded-xl bg-transparent transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB800] touch-manipulation ${
-                  isMaintenanceActive
-                    ? 'cursor-not-allowed opacity-35'
-                    : 'cursor-pointer hover:shadow-[0_0_24px_rgba(255,184,0,0.55)] hover:ring-2 hover:ring-[#FFB800]/65'
-                }`}
+              {/* Luminous shimmer sweep masked strictly to opaque artwork pixels */}
+              <div
+                aria-hidden="true"
+                style={{
+                  WebkitMaskImage: "url('/welcome.png')",
+                  maskImage: "url('/welcome.png')",
+                  WebkitMaskSize: 'contain',
+                  maskSize: 'contain',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskRepeat: 'no-repeat',
+                  WebkitMaskPosition: 'center',
+                  maskPosition: 'center',
+                }}
+                className="pointer-events-none absolute inset-0 z-20 overflow-hidden mix-blend-screen"
               >
-                {isProcessing && (
-                  <span className="absolute inset-0 flex items-center justify-center rounded-xl bg-[#050510]/55">
-                    <span className="w-6 h-6 border-2 border-white/40 border-t-[#FFB800] rounded-full animate-spin" />
-                  </span>
-                )}
-                <span className="sr-only">
-                  {isProcessing ? t('Đang kết nối...', 'Connecting...') : t('Đăng nhập', 'Sign In')}
-                </span>
-              </button>
-
-              {/* Hotspot 2: CHƠI THỬ (Secondary button embedded in welcome.png) */}
-              {onStartTrialMode && (
-                <button
-                  type="button"
-                  tabIndex={isIntroUiVisible ? 0 : -1}
-                  data-testid="welcome-trial-play-btn"
-                  aria-label={t('Chơi thử', 'Trial Play')}
-                  onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
-                  disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-                  style={{ left: '14%', right: '14%', top: '79%', height: '11%' }}
-                  className={`welcome-hotspot-btn absolute overflow-hidden rounded-xl bg-transparent transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] touch-manipulation ${
-                    isMaintenanceActive
-                      ? 'cursor-not-allowed opacity-35'
-                      : 'cursor-pointer hover:shadow-[0_0_22px_rgba(0,240,255,0.5)] hover:ring-2 hover:ring-[#00F0FF]/65'
-                  }`}
-                >
-                  <span className="sr-only">{t('Chơi thử', 'Trial Play')}</span>
-                </button>
-              )}
+                <div className="welcome-hero-sheen absolute -inset-y-6 left-0 w-[55%]" />
+              </div>
             </div>
           ) : (
             <>
-              {/* Fallback when /welcome.png has not been uploaded to public/ yet */}
               <div
                 data-testid="welcome-intro-logo"
                 className={`flex justify-center items-center p-0 m-0 transition-opacity duration-[1500ms] ease-out delay-0 ${
@@ -439,63 +424,190 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   src="/slogan.png"
                   alt={t('Chiến trường huyền thoại', 'Legendary Tank Battlefield')}
                   data-testid="welcome-slogan-image"
-                  className="block w-auto max-w-[280px] sm:max-w-[380px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
+                  referrerPolicy="no-referrer"
+                  className="block w-auto max-w-[300px] sm:max-w-[420px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
                   draggable={false}
                 />
               </h1>
+            </>
+          )}
 
-              <div
-                data-testid="welcome-intro-actions"
-                className={`w-full max-w-[290px] sm:max-w-[320px] flex flex-col items-center gap-3 px-2 mt-3 mb-4 transition-opacity duration-[1500ms] ease-out delay-[350ms] ${
-                  isIntroUiVisible ? 'opacity-100' : 'opacity-0'
+          {/* Action Buttons Placed Below welcome.png: public/login.png & public/trial.png */}
+          <div
+            data-testid="welcome-intro-actions"
+            style={{
+              width: 'clamp(305px, min(95vw, 54dvh), 520px)',
+            }}
+            className={`relative z-20 max-w-full flex flex-col items-center px-1 ${
+              hasWelcomeArt ? '-mt-[3%] mb-2' : 'mt-3 mb-4 gap-3'
+            } ${!hasLoginBtnArt || !hasTrialBtnArt ? 'gap-3' : ''} transition-opacity duration-[1500ms] ease-out delay-[350ms] ${
+              isIntroUiVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {hasLoginBtnArt ? (
+              <button
+                type="button"
+                tabIndex={isIntroUiVisible ? 0 : -1}
+                data-testid="welcome-google-signin-btn"
+                aria-label={isProcessing ? t('Đang kết nối...', 'Connecting...') : t('Đăng nhập', 'Sign In')}
+                onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
+                disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
+                className={`welcome-login-btn group relative w-full min-h-[48px] flex items-center justify-center bg-transparent p-0 border-0 focus-visible:outline-none touch-manipulation ${
+                  isMaintenanceActive
+                    ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
+                    : 'disabled:opacity-65 cursor-pointer disabled:cursor-not-allowed'
                 }`}
               >
+                {/* Blazing Fire Hover Aura behind login.png */}
+                <span
+                  aria-hidden="true"
+                  className="welcome-login-fire-aura pointer-events-none absolute inset-x-[10%] inset-y-[22%] rounded-xl bg-[radial-gradient(ellipse_at_center,rgba(255,190,45,0.85)_0%,rgba(255,82,0,0.65)_48%,rgba(255,20,0,0)_80%)] blur-lg"
+                />
+                {/* Rising fire sparks on hover */}
+                <span
+                  aria-hidden="true"
+                  className="welcome-login-ember pointer-events-none absolute left-[12%] top-[24%] w-2 h-2 rounded-full bg-[#ffd166] opacity-0 blur-[1px]"
+                />
+                <span
+                  aria-hidden="true"
+                  style={{ animationDelay: '0.28s' }}
+                  className="welcome-login-ember pointer-events-none absolute right-[12%] top-[26%] w-2 h-2 rounded-full bg-[#ff7b00] opacity-0 blur-[1px]"
+                />
+
+                <img
+                  src="/login.png"
+                  alt={t('Đăng nhập', 'Sign In')}
+                  data-testid="welcome-login-btn-image"
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  onError={() => setHasLoginBtnArt(false)}
+                  className="welcome-login-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
+                />
+
+                {/* Fiery glare sweep masked cleanly to opaque login.png pixels */}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    WebkitMaskImage: "url('/login.png')",
+                    maskImage: "url('/login.png')",
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskPosition: 'center',
+                    maskPosition: 'center',
+                  }}
+                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden mix-blend-screen"
+                >
+                  <span className="welcome-login-fire-sweep absolute -inset-y-4 left-0 w-[52%]" />
+                </span>
+
+                {isProcessing && (
+                  <span className="absolute inset-x-[18%] inset-y-[26%] z-30 flex items-center justify-center gap-2 rounded-lg bg-[#050510]/75 border border-[#FFB800]/60">
+                    <span className="w-4 h-4 border-2 border-white/40 border-t-[#FFB800] rounded-full animate-spin shrink-0" />
+                    <span className="font-btn text-xs font-extrabold text-[#FFB800] uppercase tracking-wider">
+                      {t('Đang kết nối...', 'Connecting...')}
+                    </span>
+                  </span>
+                )}
+              </button>
+            ) : (
+              <button
+                type="button"
+                tabIndex={isIntroUiVisible ? 0 : -1}
+                data-testid="welcome-google-signin-btn"
+                onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
+                disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
+                className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner welcome-google-gradient-btn bg-[#FFB800] active:translate-y-[1px] text-white font-btn font-extrabold text-sm sm:text-base whitespace-nowrap shadow-[0_0_22px_rgba(255,94,0,0.55)] hover:shadow-[0_0_28px_rgba(255,0,85,0.75)] transition-all duration-200 flex items-center justify-center gap-2.5 border-2 border-[#EAF4FF]/90 touch-manipulation ${
+                  isMaintenanceActive
+                    ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
+                    : 'disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed'
+                }`}
+              >
+                {isProcessing && (
+                  <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin shrink-0" />
+                )}
+                <span
+                  data-testid="welcome-signin-gradient-text"
+                  className="tracking-wider uppercase font-black drop-shadow-[0_1px_2px_rgba(5,5,16,0.9)]"
+                >
+                  {isProcessing
+                    ? t('ĐANG KẾT NỐI...', 'CONNECTING...')
+                    : t('ĐĂNG NHẬP', 'SIGN IN')}
+                </span>
+              </button>
+            )}
+
+            {onStartTrialMode &&
+              (hasTrialBtnArt ? (
                 <button
                   type="button"
                   tabIndex={isIntroUiVisible ? 0 : -1}
-                  data-testid="welcome-google-signin-btn"
-                  onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
+                  data-testid="welcome-trial-play-btn"
+                  aria-label={t('Chơi thử', 'Trial Play')}
+                  onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
                   disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-                  className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner welcome-google-gradient-btn bg-[#FFB800] active:translate-y-[1px] text-white font-btn font-extrabold text-sm sm:text-base whitespace-nowrap shadow-[0_0_22px_rgba(255,94,0,0.55)] hover:shadow-[0_0_28px_rgba(255,0,85,0.75)] transition-all duration-200 flex items-center justify-center gap-2.5 border-2 border-[#EAF4FF]/90 touch-manipulation ${
+                  className={`welcome-trial-btn group relative w-full min-h-[48px] flex items-center justify-center bg-transparent p-0 border-0 focus-visible:outline-none touch-manipulation ${
+                    hasLoginBtnArt ? '-mt-[10%]' : ''
+                  } ${
                     isMaintenanceActive
                       ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
-                      : 'disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed'
+                      : 'cursor-pointer disabled:opacity-50'
                   }`}
                 >
-                  {isProcessing && (
-                    <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin shrink-0" />
-                  )}
+                  {/* Electric Cyan/White Light Flash Burst on Hover */}
                   <span
-                    data-testid="welcome-signin-gradient-text"
-                    className="tracking-wider uppercase font-black drop-shadow-[0_1px_2px_rgba(5,5,16,0.9)]"
+                    aria-hidden="true"
+                    className="welcome-trial-flash-aura pointer-events-none absolute inset-x-[10%] inset-y-[22%] rounded-xl bg-[radial-gradient(ellipse_at_center,rgba(220,253,255,0.92)_0%,rgba(0,240,255,0.68)_48%,rgba(0,240,255,0)_80%)] blur-lg"
+                  />
+
+                  <img
+                    src="/trial.png"
+                    alt={t('Chơi thử', 'Trial Play')}
+                    data-testid="welcome-trial-btn-image"
+                    referrerPolicy="no-referrer"
+                    draggable={false}
+                    onError={() => setHasTrialBtnArt(false)}
+                    className="welcome-trial-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
+                  />
+
+                  {/* Bright flash sweep masked strictly to opaque trial.png pixels */}
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      WebkitMaskImage: "url('/trial.png')",
+                      maskImage: "url('/trial.png')",
+                      WebkitMaskSize: 'contain',
+                      maskSize: 'contain',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskPosition: 'center',
+                      maskPosition: 'center',
+                    }}
+                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden mix-blend-screen"
                   >
-                    {isProcessing
-                      ? t('ĐANG KẾT NỐI...', 'CONNECTING...')
-                      : t('ĐĂNG NHẬP', 'SIGN IN')}
+                    <span className="welcome-trial-flash-sweep absolute -inset-y-4 left-0 w-[52%]" />
                   </span>
                 </button>
-
-                {onStartTrialMode && (
-                  <button
-                    type="button"
-                    tabIndex={isIntroUiVisible ? 0 : -1}
-                    data-testid="welcome-trial-play-btn"
-                    onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
-                    disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-                    className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner bg-[#0b0d1e]/95 hover:bg-[#10142b] active:translate-y-[1px] text-[#00F0FF] hover:text-[#FFB800] font-btn font-extrabold text-sm sm:text-base whitespace-nowrap border-2 border-[#00F0FF]/70 hover:border-[#FFB800] transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,240,255,0.2)] touch-manipulation ${
-                      isMaintenanceActive
-                        ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
-                        : 'cursor-pointer disabled:opacity-50'
-                    }`}
-                  >
-                    <span className="tracking-wider uppercase font-black">
-                      {t('CHƠI THỬ', 'TRIAL PLAY')}
-                    </span>
-                  </button>
-                )}
-              </div>
-            </>
-          )}
+              ) : (
+                <button
+                  type="button"
+                  tabIndex={isIntroUiVisible ? 0 : -1}
+                  data-testid="welcome-trial-play-btn"
+                  onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
+                  disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
+                  className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner bg-[#0b0d1e]/95 hover:bg-[#10142b] active:translate-y-[1px] text-[#00F0FF] hover:text-[#FFB800] font-btn font-extrabold text-sm sm:text-base whitespace-nowrap border-2 border-[#00F0FF]/70 hover:border-[#FFB800] transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,240,255,0.2)] touch-manipulation ${
+                    isMaintenanceActive
+                      ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
+                      : 'cursor-pointer disabled:opacity-50'
+                  }`}
+                >
+                  <span className="tracking-wider uppercase font-black">
+                    {t('CHƠI THỬ', 'TRIAL PLAY')}
+                  </span>
+                </button>
+              ))}
+          </div>
 
           {/* Active System Maintenance Notice */}
           {isMaintenanceActive && (
