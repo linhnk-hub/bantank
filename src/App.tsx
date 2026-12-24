@@ -954,22 +954,32 @@ export default function App() {
     [gameEngine, handlePause]
   );
 
-  const handleReturnToLobby = useCallback(async () => {
+  const handleReturnToLobby = useCallback(async (explicitGameMode?: GameCoreState['gameMode']) => {
     if (!currentUser) {
       setReturnToLobbyError('Vui lòng đăng nhập lại để quay về phòng chờ.');
       return;
     }
-    const prevMode = gameEngine.getState().gameMode;
+    const prevMode = explicitGameMode ?? gameState?.gameMode ?? gameEngine.getState().gameMode;
+    const expectedRoomMode: 'VS_P1_P2' | 'VS_P1_AI_P2_AI' | 'COOP_ONLINE' | undefined =
+      prevMode === 'VS_P1_P2' || prevMode === 'VS_P1_AI_P2_AI'
+        ? prevMode
+        : prevMode === 'TWO_PLAYERS_ONLINE'
+          ? 'COOP_ONLINE'
+          : undefined;
     setIsReturningToLobby(true);
     setReturnToLobbyError(null);
     try {
-      const res = await coopManager.returnToLobbyFromMatch({
-        uid: currentUser.uid,
-        displayName: currentUser.displayName,
-        email: currentUser.email,
-        emailVerified: currentUser.emailVerified,
-        photoURL: currentUser.photoURL,
-      });
+      const res = await coopManager.returnToLobbyFromMatch(
+        {
+          uid: currentUser.uid,
+          displayName: currentUser.displayName,
+          email: currentUser.email,
+          emailVerified: currentUser.emailVerified,
+          photoURL: currentUser.photoURL,
+        },
+        Date.now(),
+        expectedRoomMode
+      );
       if (!res.success) {
         // Fallback for VS matches where opponent forfeited / closed the room
         if (prevMode === 'VS_P1_P2' || prevMode === 'VS_P1_AI_P2_AI') {
@@ -988,6 +998,12 @@ export default function App() {
         setReturnToLobbyError(res.message || 'Không thể quay về phòng chờ chung.');
         return;
       }
+      const targetRoomMode =
+        prevMode === 'VS_P1_P2' || prevMode === 'VS_P1_AI_P2_AI'
+          ? prevMode
+          : res.room?.roomMode && res.room.roomMode !== 'COOP_ONLINE'
+            ? res.room.roomMode
+            : 'COOP_ONLINE';
       setOnlineDisconnectMsg(null);
       clearVirtualTouchInputs();
       coopManager.clearPostStageReadyState();
@@ -996,8 +1012,8 @@ export default function App() {
       setIsPaused(false);
       MusicManager.getInstance().exitBattlePlayback();
       setGameState({ ...gameEngine.getState() });
-      if (prevMode === 'VS_P1_P2' || prevMode === 'VS_P1_AI_P2_AI') {
-        setModeSelectionInitialCard(prevMode);
+      if (targetRoomMode === 'VS_P1_P2' || targetRoomMode === 'VS_P1_AI_P2_AI') {
+        setModeSelectionInitialCard(targetRoomMode);
         setModeSelectionInitialStep('COOP_ONLINE_LOBBY');
       } else {
         setSelectedMode('TWO_PLAYERS');
@@ -1011,7 +1027,7 @@ export default function App() {
     } finally {
       setIsReturningToLobby(false);
     }
-  }, [currentUser, coopManager, clearVirtualTouchInputs, gameEngine, handleOpenVsOnlineLobby]);
+  }, [currentUser, coopManager, clearVirtualTouchInputs, gameEngine, gameState?.gameMode, handleOpenVsOnlineLobby]);
 
   const handleSignIn = useCallback(async () => {
     setAuthProcessing(true);
@@ -2350,7 +2366,7 @@ export default function App() {
         state={gameState}
         onRestart={handleRestart}
         onQuitToMenu={handleQuitToMenu}
-        onReturnToLobby={isCoopOnlineMatch ? handleReturnToLobby : undefined}
+        onReturnToLobby={isCoopOnlineMatch ? () => handleReturnToLobby(gameState?.gameMode) : undefined}
         isReturningToLobby={isReturningToLobby}
         returnToLobbyError={returnToLobbyError}
         onDismissReturnError={() => setReturnToLobbyError(null)}
@@ -2367,7 +2383,7 @@ export default function App() {
         state={gameState}
         onNextStageOrReplay={handleNextStageOrReplay}
         onQuitToMenu={handleQuitToMenu}
-        onReturnToLobby={isCoopOnlineMatch ? handleReturnToLobby : undefined}
+        onReturnToLobby={isCoopOnlineMatch ? () => handleReturnToLobby(gameState?.gameMode) : undefined}
         isReturningToLobby={isReturningToLobby}
         returnToLobbyError={returnToLobbyError}
         onDismissReturnError={() => setReturnToLobbyError(null)}
@@ -2382,7 +2398,7 @@ export default function App() {
         isOpen={isVsResultModalOpen}
         state={gameState}
         onReplay={() => {
-          void handleReturnToLobby();
+          void handleReturnToLobby(gameState?.gameMode);
         }}
         isReturningToLobby={isReturningToLobby}
         returnToLobbyError={returnToLobbyError}

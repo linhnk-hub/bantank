@@ -230,7 +230,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       <div className="fixed inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
 
       {/* Top Header Bar */}
-      <header className="sticky top-0 z-40 w-full border-b border-[#00F0FF]/25 bg-[#050510]/96 px-2.5 sm:px-4 lg:px-6 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2 lg:py-3 shrink-0 shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
+      <header className="sticky top-0 z-40 w-full border-b border-[#00F0FF]/25 bg-[#050510]/96 px-2.5 sm:px-4 lg:px-6 pt-[max(0.45rem,env(safe-area-inset-top))] pb-1.5 lg:py-2 shrink-0 shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
         <div className="max-w-6xl lg:max-w-[1440px] mx-auto flex items-center justify-between gap-2 min-w-0">
           {/* Left: Player Avatar, Display Name, Military Rank */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 min-w-0">
@@ -313,13 +313,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </header>
 
       {/* Main Content Area — Top-anchored so clicking any mode card never shifts logo or buttons */}
-      <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-start overflow-hidden px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 lg:pt-5 pb-2 sm:pb-3 max-w-5xl lg:max-w-[1440px] mx-auto w-full animate-neo-fade-in">
+      <main className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-start overflow-hidden px-3 sm:px-6 lg:px-8 pt-2 sm:pt-3 lg:pt-3 pb-1.5 sm:pb-2 max-w-5xl lg:max-w-[1440px] mx-auto w-full animate-neo-fade-in">
         {/* Hero Brand & Clean Header Progression Stats (Fixed Top Anchor) */}
         <div
           data-testid="mode-selection-hero"
-          className="w-full shrink-0 flex flex-col items-center text-center mb-4 sm:mb-6 lg:mb-6"
+          className="w-full shrink-0 flex flex-col items-center text-center mb-2 sm:mb-3 lg:mb-3"
         >
-          <div className="flex items-center justify-center gap-2.5 sm:gap-4 lg:gap-6 mb-2 lg:mb-3 max-w-full">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-4 lg:gap-5 mb-1 lg:mb-1.5 max-w-full">
             <GameLogo className="unified-game-logo logo-inline-row mode-select-logo" />
             <div className="text-left min-w-0">
               <div className="text-[10px] sm:text-[11px] lg:text-sm font-hud font-bold uppercase tracking-[0.2em] text-[#00F0FF]">
@@ -338,18 +338,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           {/* Stacked Progression Bar: Rank below Quân hàm, XP below Kinh nghiệm, Stars + Star icon below Sao */}
           <div
             data-testid="home-header-stats-bar"
-            className="mt-1.5 lg:mt-2.5 inline-grid grid-cols-3 divide-x divide-neutral-800 rounded-lg lg:rounded-xl neo-bevel-card border border-[#00F0FF]/30 text-xs sm:text-sm lg:text-lg overflow-hidden"
+            className="mt-1 lg:mt-1.5 inline-grid grid-cols-3 divide-x divide-neutral-800 rounded-lg lg:rounded-xl neo-bevel-card border border-[#00F0FF]/30 text-xs sm:text-sm lg:text-base overflow-hidden"
           >
-            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-8 py-1.5 lg:py-2.5 gap-0.5 lg:gap-1">
-              <span className="text-[11px] sm:text-xs lg:text-sm text-neutral-400 font-semibold leading-tight">
+            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-7 py-1 lg:py-1.5 gap-0.5">
+              <span className="text-[10px] sm:text-xs lg:text-xs text-neutral-400 font-semibold leading-tight">
                 {t('Quân hàm', 'Rank')}
               </span>
               <span className="font-btn font-black text-[#FFB800] leading-tight">
                 {rankDisplayLabel}
               </span>
             </div>
-            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-8 py-1.5 lg:py-2.5 gap-0.5 lg:gap-1">
-              <span className="text-[11px] sm:text-xs lg:text-sm text-neutral-400 font-semibold leading-tight">
+            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-7 py-1 lg:py-1.5 gap-0.5">
+              <span className="text-[10px] sm:text-xs lg:text-xs text-neutral-400 font-semibold leading-tight">
                 {t('Kinh nghiệm', 'Experience')}
               </span>
               <span className="font-hud font-bold text-[#00F0FF] leading-tight">
@@ -358,23 +358,23 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   : '--'}
               </span>
             </div>
-            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-8 py-1.5 lg:py-2.5 gap-0.5 lg:gap-1">
-              <span className="text-[11px] sm:text-xs lg:text-sm text-neutral-400 font-semibold leading-tight">
+            <div className="flex flex-col items-center justify-center px-3 sm:px-5 lg:px-7 py-1 lg:py-1.5 gap-0.5">
+              <span className="text-[10px] sm:text-xs lg:text-xs text-neutral-400 font-semibold leading-tight">
                 {t('Sao', 'Stars')}
               </span>
               <span className="font-hud font-black text-yellow-300 inline-flex items-center gap-1 lg:gap-1.5 leading-tight">
                 <span>{levelProgress.starBalance}</span>
-                <Star className="w-3.5 h-3.5 lg:w-5 lg:h-5 text-[#FFB800] fill-[#FFB800] shrink-0" aria-hidden="true" />
+                <Star className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#FFB800] fill-[#FFB800] shrink-0" aria-hidden="true" />
               </span>
             </div>
           </div>
         </div>
 
-        {/* NEO-RETRO 3-Card Home Mode Flow (SOLO | CO-OP | VS) — Stationary top alignment, scrollable when expanded */}
-        <div className="w-full flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-3 pr-0.5">
+        {/* NEO-RETRO 3-Card Home Mode Flow (SOLO | CO-OP | VS) — Hard height limit, no outer scroll */}
+        <div className="w-full flex-1 min-h-0 overflow-hidden">
           <div
             data-testid="home-mode-cards-grid"
-            className="w-full grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-8 items-start"
+            className="w-full h-full grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3.5 lg:gap-6 items-start content-start overflow-hidden"
           >
             {/* 1. SOLO — Expands Campaign Stage List (Màn 1–10) */}
             <div
@@ -393,7 +393,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 onClick={() =>
                   setExpandedGroup((prev) => (prev === 'SOLO' ? null : 'SOLO'))
                 }
-                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[93px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
+                className="group relative w-full shrink-0 text-left px-3.5 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-4 flex flex-col justify-end h-[66px] sm:h-[76px] md:h-[104px] lg:h-[clamp(112px,17.5dvh,164px)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
               >
                 {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -436,7 +436,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               {expandedGroup === 'SOLO' && (
                 <div
                   data-testid="home-solo-stages"
-                  className="relative z-10 px-3 pb-3 pt-2.5 lg:px-4 lg:pb-4 lg:pt-3 border-t border-[#FFB800]/25 bg-[#050510]/95 grid grid-cols-2 gap-1.5 lg:gap-2 animate-neo-expand"
+                  className="relative z-10 px-2 py-1.5 sm:px-2.5 sm:py-2 lg:px-3 lg:py-2 border-t border-[#FFB800]/25 bg-[#050510]/95 grid grid-cols-2 gap-1.5 lg:gap-1.5 overflow-hidden max-h-[270px] lg:max-h-[clamp(210px,calc(100dvh-420px),275px)] animate-neo-expand"
                 >
                   {soloStages.map((stage) => {
                     const isUnlocked = isSuperAdmin || stage.id <= soloUnlockedStage;
@@ -448,21 +448,33 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                         data-testid={`home-solo-stage-btn-${stage.id}`}
                         disabled={isActionDisabled || !isUnlocked}
                         onClick={() => handleSoloStageSelect(stage.id)}
-                        className={`min-h-[42px] lg:min-h-[48px] px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg border flex items-center justify-between gap-1.5 text-left transition-all ${
+                        className={`h-[37px] sm:h-[40px] lg:h-[clamp(36px,5.2dvh,45px)] px-2 py-1 lg:px-2.5 lg:py-1 rounded-lg border flex items-center justify-between gap-1 text-left transition-colors ${
                           !isUnlocked
-                            ? 'bg-[#05060c] border-neutral-800/80 text-neutral-500 cursor-not-allowed opacity-40'
+                            ? 'bg-[#060710] border-neutral-800/80 text-neutral-600 cursor-not-allowed opacity-50'
                             : isCompleted
-                              ? 'bg-[#11162a] hover:bg-[#FFB800]/20 border-[#FFB800]/65 hover:border-[#FFB800] text-white cursor-pointer active:scale-[0.99] shadow-[inset_0_0_0_1px_rgba(255,184,0,0.08)]'
-                              : 'bg-[#070912] hover:bg-[#111526] border-[#FFB800]/25 hover:border-[#FFB800]/65 text-neutral-300 opacity-60 hover:opacity-95 cursor-pointer active:scale-[0.99]'
+                              ? 'bg-[#11162a] hover:bg-[#FFB800]/20 border-[#FFB800]/70 hover:border-[#FFB800] text-white cursor-pointer active:scale-[0.99]'
+                              : 'bg-[#0b0d1e] hover:bg-[#FFB800]/15 border-[#FFB800]/45 hover:border-[#FFB800] text-neutral-300 cursor-pointer active:scale-[0.99]'
                         }`}
                       >
-                        <div className="min-w-0">
-                          <div className="font-btn text-xs lg:text-sm font-black uppercase truncate">
+                        <div className="min-w-0 leading-tight">
+                          <div
+                            className={`font-btn text-[11px] lg:text-xs font-black uppercase truncate ${
+                              !isUnlocked
+                                ? 'text-neutral-600'
+                                : isCompleted
+                                  ? 'text-white'
+                                  : 'text-neutral-300'
+                            }`}
+                          >
                             {t(`Màn ${stage.id}`, `Stage ${stage.id}`)}
                           </div>
                           <div
-                            className={`text-[10px] lg:text-xs truncate ${
-                              isCompleted ? 'text-neutral-300' : 'text-neutral-500'
+                            className={`text-[9px] lg:text-[10px] truncate ${
+                              !isUnlocked
+                                ? 'text-neutral-600'
+                                : isCompleted
+                                  ? 'text-neutral-200'
+                                  : 'text-neutral-400'
                             }`}
                           >
                             {stage.name}
@@ -470,12 +482,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                         </div>
                         {isUnlocked ? (
                           <ArrowRight
-                            className={`w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 ${
-                              isCompleted ? 'text-[#FFB800]' : 'text-[#FFB800]/55'
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isCompleted ? 'text-[#FFB800]' : 'text-[#FFB800]/75'
                             }`}
                           />
                         ) : (
-                          <Lock className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-neutral-600 shrink-0" />
+                          <Lock className="w-3 h-3 text-neutral-600 shrink-0" />
                         )}
                       </button>
                     );
@@ -501,7 +513,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 onClick={() =>
                   setExpandedGroup((prev) => (prev === 'COOP' ? null : 'COOP'))
                 }
-                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[93px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
+                className="group relative w-full shrink-0 text-left px-3.5 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-4 flex flex-col justify-end h-[66px] sm:h-[76px] md:h-[104px] lg:h-[clamp(112px,17.5dvh,164px)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
               >
                 {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -550,14 +562,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               {expandedGroup === 'COOP' && (
                 <div
                   data-testid="home-coop-submodes"
-                  className="relative z-10 px-4 pb-4 pt-2 lg:px-5 lg:pb-4 lg:pt-3 border-t border-[#00F0FF]/25 bg-[#050510]/95 grid grid-cols-1 gap-2 lg:gap-2.5 animate-neo-expand lg:max-h-[clamp(140px,calc(100dvh-535px),260px)] overflow-y-auto"
+                  className="relative z-10 px-2.5 py-2 lg:px-3.5 lg:py-2.5 border-t border-[#00F0FF]/25 bg-[#050510]/95 grid grid-cols-1 gap-1.5 lg:gap-2 overflow-hidden animate-neo-expand"
                 >
                   <button
                     type="button"
                     data-testid="home-mode-card-coop-ai"
                     disabled={isActionDisabled}
                     onClick={() => handleCoopSubSelect('COOP_AI')}
-                    className="w-full min-h-[46px] lg:min-h-[58px] px-3.5 py-2.5 lg:px-4 lg:py-3 rounded-lg bg-[#0b0d1e] hover:bg-[#00F0FF]/15 border border-[#00F0FF]/45 hover:border-[#00F0FF] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer active:scale-[0.99]"
+                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-[#00F0FF]/15 border border-[#00F0FF]/45 hover:border-[#00F0FF] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer active:scale-[0.99]"
                   >
                     <div className="flex items-center gap-2 lg:gap-3 min-w-0">
                       <Bot className="w-4 h-4 lg:w-5 lg:h-5 text-[#00F0FF] shrink-0" />
@@ -575,7 +587,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                     data-testid="home-mode-card-coop-online"
                     disabled={isActionDisabled}
                     onClick={() => handleCoopSubSelect('COOP_ONLINE')}
-                    className="w-full min-h-[46px] lg:min-h-[58px] px-3.5 py-2.5 lg:px-4 lg:py-3 rounded-lg bg-[#0b0d1e] hover:bg-emerald-500/15 border border-emerald-400/45 hover:border-emerald-400 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer active:scale-[0.99]"
+                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-emerald-500/15 border border-emerald-400/45 hover:border-emerald-400 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer active:scale-[0.99]"
                   >
                     <div className="flex items-center gap-2 lg:gap-3 min-w-0">
                       <Globe className="w-4 h-4 lg:w-5 lg:h-5 text-emerald-400 shrink-0" />
@@ -608,7 +620,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 onClick={() =>
                   setExpandedGroup((prev) => (prev === 'VS' ? null : 'VS'))
                 }
-                className="group relative w-full shrink-0 text-left px-4 py-2.5 sm:px-4 sm:py-3 lg:px-8 lg:py-5 flex flex-col justify-end h-[93px] md:h-[112px] lg:h-[190px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
+                className="group relative w-full shrink-0 text-left px-3.5 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-4 flex flex-col justify-end h-[66px] sm:h-[76px] md:h-[104px] lg:h-[clamp(112px,17.5dvh,164px)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition-transform overflow-hidden"
               >
                 {/* Full-Bleed Static Background (30% Reduced Brightness) + TV Signal Layer */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -657,14 +669,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               {expandedGroup === 'VS' && (
                 <div
                   data-testid="home-vs-submodes"
-                  className="relative z-10 px-4 pb-4 pt-2 lg:px-5 lg:pb-4 lg:pt-3 border-t border-[#FF0055]/25 bg-[#050510]/95 grid grid-cols-1 gap-2 lg:gap-2.5 animate-neo-expand lg:max-h-[clamp(140px,calc(100dvh-535px),260px)] overflow-y-auto"
+                  className="relative z-10 px-2.5 py-2 lg:px-3.5 lg:py-2.5 border-t border-[#FF0055]/25 bg-[#050510]/95 grid grid-cols-1 gap-1.5 lg:gap-2 overflow-hidden animate-neo-expand"
                 >
                   <button
                     type="button"
                     data-testid="lobby-vs-p1-p2-btn"
                     disabled={isActionDisabled || !onStartVsMatch}
                     onClick={() => handleVsSubSelect('VS_P1_P2')}
-                    className="w-full min-h-[46px] lg:min-h-[58px] px-3.5 py-2.5 lg:px-4 lg:py-3 rounded-lg bg-[#0b0d1e] hover:bg-[#FF0055]/15 border border-[#FF0055]/45 hover:border-[#FF0055] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer disabled:opacity-50 active:scale-[0.99]"
+                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-[#FF0055]/15 border border-[#FF0055]/45 hover:border-[#FF0055] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer disabled:opacity-50 active:scale-[0.99]"
                   >
                     <div className="min-w-0">
                       <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase flex items-center gap-1.5">
@@ -687,7 +699,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                     data-testid="lobby-vs-ai-btn"
                     disabled={isActionDisabled || !onStartVsMatch}
                     onClick={() => handleVsSubSelect('VS_P1_AI_P2_AI')}
-                    className="w-full min-h-[46px] lg:min-h-[58px] px-3.5 py-2.5 lg:px-4 lg:py-3 rounded-lg bg-[#0b0d1e] hover:bg-[#FF0055]/15 border border-[#FF0055]/45 hover:border-[#FF0055] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer disabled:opacity-50 active:scale-[0.99]"
+                    className="w-full min-h-[40px] lg:min-h-[48px] px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-lg bg-[#0b0d1e] hover:bg-[#FF0055]/15 border border-[#FF0055]/45 hover:border-[#FF0055] flex items-center justify-between gap-2 text-left transition-colors cursor-pointer disabled:opacity-50 active:scale-[0.99]"
                   >
                     <div className="min-w-0">
                       <div className="font-btn text-xs sm:text-sm lg:text-base font-black text-white uppercase flex items-center gap-1.5 flex-wrap">
@@ -720,7 +732,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 w-full border-t border-neutral-800 bg-[#050510]/90 px-4 py-2.5 text-center text-xs text-[#687386] shrink-0">
+      <footer className="relative z-10 w-full border-t border-neutral-800 bg-[#050510]/90 px-4 py-1.5 text-center text-xs text-[#687386] shrink-0">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
           <span>© 2026 Bắn Tank Online</span>
         </div>

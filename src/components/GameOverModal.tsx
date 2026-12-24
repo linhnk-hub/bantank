@@ -118,16 +118,16 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
         {!isTrialMode && (
           <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-4 mb-5 space-y-2.5 text-xs sm:text-sm">
             <div className="flex justify-between items-center">
-              <span className="text-neutral-400">
-                {t('XP tiêu diệt địch màn này:', 'Stage Combat XP:')}
+              <span className="font-bold text-neutral-300">
+                {t('Tổng điểm kinh nghiệm:', 'Total Experience:')}
               </span>
-              <span className="font-hud font-bold text-neutral-200">+{stageTotalXp} XP</span>
+              <span className="font-hud font-bold text-[#FFB800]">+{stageTotalXp} XP</span>
             </div>
 
             <div className="border-t border-neutral-800 pt-2.5 grid grid-cols-2 gap-2 text-xs">
               <div className="bg-[#0b0d1e] border border-neutral-800 rounded-lg p-2.5">
                 <div className="text-[10px] uppercase font-bold text-neutral-400">
-                  <span>{t('Tổng Sao hiện có', 'Total Stars')}</span>
+                  <span>{t('Tổng sao hiện tại', 'Current Stars')}</span>
                 </div>
                 <div className="mt-1 flex items-baseline">
                   <span className="font-hud font-black text-yellow-300 text-sm">
@@ -138,7 +138,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
               <div className="bg-[#0b0d1e] border border-neutral-800 rounded-lg p-2.5">
                 <div className="text-[10px] uppercase font-bold text-neutral-400">
-                  <span>{t('Quân hàm', 'Rank')}</span>
+                  <span>{t('Quân hàm hiện tại', 'Current Rank')}</span>
                 </div>
                 <div className="mt-1 font-btn font-black text-[#FFB800] text-sm truncate">
                   {rankLabel}

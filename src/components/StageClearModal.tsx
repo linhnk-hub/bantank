@@ -191,7 +191,7 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
             <div className="border-t border-neutral-800 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="bg-[#0b0d1e] border border-neutral-800 rounded-lg p-2.5">
                 <div className="text-[10px] uppercase font-bold text-neutral-400">
-                  <span>{t('Tổng Sao hiện có', 'Total Stars')}</span>
+                  <span>{t('Tổng sao hiện tại', 'Current Stars')}</span>
                 </div>
                 <div className="mt-1 flex items-baseline">
                   <span className="text-yellow-300 font-black font-hud text-sm">

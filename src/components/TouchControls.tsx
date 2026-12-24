@@ -626,37 +626,43 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
           </div>
         </div>
       ) : isCoopOnline ? (
-        <div className="flex flex-col gap-1 font-hud text-xs leading-tight tabular-nums">
+        <div
+          data-testid="battle-hud-coop-online"
+          className="flex flex-col gap-1 font-hud text-[11px] leading-tight tabular-nums min-w-0 overflow-hidden"
+        >
           <div
             data-testid="battle-hud-lives"
-            className="w-full flex items-center justify-between gap-1.5 px-2 py-1 rounded-md bg-[#3c1428]/80 border border-[#b03563]/75"
+            className="grid grid-cols-2 gap-1 w-full min-w-0"
           >
-            <Heart className="w-3.5 h-3.5 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
-            <div className="flex items-center gap-2 font-extrabold whitespace-nowrap">
-              <span className="text-[#ff85a7]">P1:{p1Lives}</span>
-              <span className="text-[#5eead4]">P2:{p2Lives}</span>
+            <div className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80 min-w-0 overflow-hidden">
+              <Heart className="w-3 h-3 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
+              <span className="font-extrabold text-[#ff85a7] whitespace-nowrap truncate">P1:{p1Lives}</span>
+            </div>
+            <div className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#112e34]/85 border border-[#2d8a86]/80 min-w-0 overflow-hidden">
+              <Heart className="w-3 h-3 text-[#2dd4bf] fill-[#2dd4bf] shrink-0" />
+              <span className="font-extrabold text-[#5eead4] whitespace-nowrap truncate">P2:{p2Lives}</span>
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-3 gap-1 w-full min-w-0">
             <div
               data-testid="battle-hud-enemies-remaining"
-              className="flex items-center justify-between gap-0.5 px-1.5 py-1 rounded-md bg-[#3a2a14]/80 border border-[#a87e35]/75 min-w-0"
+              className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#3a2a14]/85 border border-[#a87e35]/80 min-w-0 overflow-hidden"
             >
               <EnemyTankHudIcon className="w-3 h-3 shrink-0" />
               <span className="font-extrabold text-[#f7c95d] whitespace-nowrap">{remainingEnemies}</span>
             </div>
             <div
               data-testid="battle-hud-kills"
-              className="flex items-center justify-between gap-0.5 px-1.5 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80 min-w-0"
+              className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80 min-w-0 overflow-hidden"
             >
               <Skull className="w-3 h-3 text-[#6cc5f0] shrink-0" />
               <span className="font-extrabold text-[#7ad4ff] whitespace-nowrap">{enemiesKilled}</span>
             </div>
             <div
               data-testid="battle-hud-xp"
-              className="flex items-center justify-between gap-0.5 px-1.5 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80 min-w-0"
+              className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80 min-w-0 overflow-hidden"
             >
-              <span className="font-black text-[#43d5d1] text-[10px]">XP</span>
+              <span className="font-black text-[#43d5d1] text-[9px] shrink-0">XP</span>
               <span className="font-extrabold text-[#43d5d1] whitespace-nowrap">{xpScore}</span>
             </div>
           </div>
@@ -664,40 +670,44 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
       ) : isCoopAi ? (
         <div
           data-testid="battle-hud-coop-ai"
-          className="flex flex-col gap-1 font-hud text-xs leading-tight tabular-nums"
+          className="flex flex-col gap-1 font-hud text-[11px] leading-tight tabular-nums min-w-0 overflow-hidden"
         >
           <div
             data-testid="battle-hud-coop-ai-summary"
-            className="w-full flex items-center justify-between gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/75 border border-[#b03563]/70 font-extrabold whitespace-nowrap text-[11px]"
+            className="grid grid-cols-2 gap-1 w-full min-w-0"
           >
-            <span data-testid="battle-hud-lives" className="inline-flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-0.5 text-[#ff85a7]">
-                <Heart className="w-3 h-3 text-[#ff3f70] fill-[#ff3f70]" />
-                <span>P1:{p1Lives}</span>
-              </span>
-              <span className="inline-flex items-center gap-0.5 text-[#5eead4]">
-                <Heart className="w-3 h-3 text-[#2dd4bf] fill-[#2dd4bf]" />
-                <span>AI:{p2Lives}</span>
-              </span>
-            </span>
-            <span data-testid="battle-hud-enemies-remaining" className="inline-flex items-center gap-0.5 text-[#f7c95d]">
-              <EnemyTankHudIcon className="w-3 h-3" />
-              <span>{remainingEnemies}</span>
-            </span>
+            <div
+              data-testid="battle-hud-lives"
+              className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80 min-w-0 overflow-hidden"
+            >
+              <Heart className="w-3 h-3 text-[#ff3f70] fill-[#ff3f70] shrink-0" />
+              <span className="font-extrabold text-[#ff85a7] whitespace-nowrap truncate">P1:{p1Lives}</span>
+            </div>
+            <div className="flex items-center justify-center gap-1 px-1.5 py-1 rounded-md bg-[#112e34]/85 border border-[#2d8a86]/80 min-w-0 overflow-hidden">
+              <Heart className="w-3 h-3 text-[#2dd4bf] fill-[#2dd4bf] shrink-0" />
+              <span className="font-extrabold text-[#5eead4] whitespace-nowrap truncate">AI:{p2Lives}</span>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-1">
+          <div className="grid grid-cols-3 gap-1 w-full min-w-0">
+            <div
+              data-testid="battle-hud-enemies-remaining"
+              className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#3a2a14]/85 border border-[#a87e35]/80 min-w-0 overflow-hidden"
+            >
+              <EnemyTankHudIcon className="w-3 h-3 shrink-0" />
+              <span className="font-extrabold text-[#f7c95d] whitespace-nowrap">{remainingEnemies}</span>
+            </div>
             <div
               data-testid="battle-hud-kills"
-              className="flex items-center justify-between gap-1 px-2 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80"
+              className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80 min-w-0 overflow-hidden"
             >
-              <Skull className="w-3.5 h-3.5 text-[#6cc5f0] shrink-0" />
+              <Skull className="w-3 h-3 text-[#6cc5f0] shrink-0" />
               <span className="font-extrabold text-[#7ad4ff] whitespace-nowrap">{enemiesKilled}</span>
             </div>
             <div
               data-testid="battle-hud-xp"
-              className="flex items-center justify-between gap-1 px-2 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80"
+              className="flex items-center justify-center gap-0.5 px-1 py-1 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80 min-w-0 overflow-hidden"
             >
-              <span className="font-black text-[#43d5d1] text-[11px]">XP</span>
+              <span className="font-black text-[#43d5d1] text-[9px] shrink-0">XP</span>
               <span className="font-extrabold text-[#43d5d1] whitespace-nowrap">{xpScore}</span>
             </div>
           </div>

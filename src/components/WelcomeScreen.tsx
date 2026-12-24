@@ -358,7 +358,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         }`}
       >
         <div className="flex flex-col items-center text-center max-w-3xl w-full">
-          {/* Top Hero Artwork: public/welcome.png with luminous glow + masked shimmer */}
+          {/* Top Hero Artwork: public/welcome.png (static transparent, +10% visual scale on mobile without pushing buttons) */}
           {hasWelcomeArt ? (
             <div
               data-testid="welcome-art-container"
@@ -369,12 +369,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 isIntroUiVisible ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              {/* Soft radiant glow behind transparent welcome artwork (pure radial gradient, no CSS blur cost) */}
-              <div
-                aria-hidden="true"
-                className="welcome-hero-aura pointer-events-none absolute inset-x-[6%] inset-y-[4%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,196,64,0.34)_0%,rgba(255,104,24,0.16)_42%,rgba(5,5,16,0)_74%)]"
-              />
-
               <img
                 src="/welcome.png"
                 alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
@@ -383,26 +377,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 referrerPolicy="no-referrer"
                 draggable={false}
                 onError={() => setHasWelcomeArt(false)}
-                className="welcome-hero-glow relative z-10 block w-full h-auto bg-transparent object-contain select-none pointer-events-none"
+                className="relative z-10 block w-full h-auto bg-transparent object-contain select-none pointer-events-none scale-[1.10] origin-bottom sm:scale-100"
               />
-
-              {/* Luminous shimmer sweep masked strictly to opaque artwork pixels (no mix-blend readback) */}
-              <div
-                aria-hidden="true"
-                style={{
-                  WebkitMaskImage: "url('/welcome.png')",
-                  maskImage: "url('/welcome.png')",
-                  WebkitMaskSize: 'contain',
-                  maskSize: 'contain',
-                  WebkitMaskRepeat: 'no-repeat',
-                  maskRepeat: 'no-repeat',
-                  WebkitMaskPosition: 'center',
-                  maskPosition: 'center',
-                }}
-                className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-              >
-                <div className="welcome-hero-sheen absolute -inset-y-6 left-0 w-[55%]" />
-              </div>
             </div>
           ) : (
             <>
@@ -460,22 +436,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     : 'disabled:opacity-65 cursor-pointer disabled:cursor-not-allowed'
                 }`}
               >
-                {/* Blazing Fire Hover Aura behind login.png (zero CSS blur shader cost) */}
-                <span
-                  aria-hidden="true"
-                  className="welcome-login-fire-aura pointer-events-none absolute inset-x-[4%] inset-y-[12%] rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(255,202,60,0.85)_0%,rgba(255,82,0,0.58)_44%,rgba(255,20,0,0)_76%)]"
-                />
-                {/* Rising fire sparks on hover */}
-                <span
-                  aria-hidden="true"
-                  className="welcome-login-ember pointer-events-none absolute left-[12%] top-[24%] w-2 h-2 rounded-full bg-[#ffd166] opacity-0"
-                />
-                <span
-                  aria-hidden="true"
-                  style={{ animationDelay: '0.28s' }}
-                  className="welcome-login-ember pointer-events-none absolute right-[12%] top-[26%] w-2 h-2 rounded-full bg-[#ff7b00] opacity-0"
-                />
-
                 <img
                   src="/login.png"
                   alt=""
@@ -486,24 +446,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   onError={() => setHasLoginBtnArt(false)}
                   className="welcome-login-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                 />
-
-                {/* Fiery glare sweep masked cleanly to opaque login.png pixels */}
-                <span
-                  aria-hidden="true"
-                  style={{
-                    WebkitMaskImage: "url('/login.png')",
-                    maskImage: "url('/login.png')",
-                    WebkitMaskSize: 'contain',
-                    maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskRepeat: 'no-repeat',
-                    WebkitMaskPosition: 'center',
-                    maskPosition: 'center',
-                  }}
-                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-                >
-                  <span className="welcome-login-fire-sweep absolute -inset-y-4 left-0 w-[52%]" />
-                </span>
 
                 {/* Localized System Label Centered Inside Blank Button Bar */}
                 <span
@@ -564,12 +506,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                       : 'cursor-pointer disabled:opacity-50'
                   }`}
                 >
-                  {/* Electric Cyan/White Light Flash Burst on Hover (zero CSS blur shader cost) */}
-                  <span
-                    aria-hidden="true"
-                    className="welcome-trial-flash-aura pointer-events-none absolute inset-x-[4%] inset-y-[12%] rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(220,253,255,0.88)_0%,rgba(0,240,255,0.58)_44%,rgba(0,240,255,0)_76%)]"
-                  />
-
                   <img
                     src="/trial.png"
                     alt=""
@@ -580,24 +516,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     onError={() => setHasTrialBtnArt(false)}
                     className="welcome-trial-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                   />
-
-                  {/* Bright flash sweep masked strictly to opaque trial.png pixels */}
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      WebkitMaskImage: "url('/trial.png')",
-                      maskImage: "url('/trial.png')",
-                      WebkitMaskSize: 'contain',
-                      maskSize: 'contain',
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskPosition: 'center',
-                      maskPosition: 'center',
-                    }}
-                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-                  >
-                    <span className="welcome-trial-flash-sweep absolute -inset-y-4 left-0 w-[52%]" />
-                  </span>
 
                   {/* Localized System Label Centered Inside Blank Button Bar */}
                   <span

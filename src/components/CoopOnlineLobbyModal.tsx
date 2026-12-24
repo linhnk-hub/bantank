@@ -884,76 +884,79 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
   return (
     <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/95 border border-sky-500/40 space-y-4 shadow-2xl">
       {/* Room Header & Code */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-neutral-800">
-        <div className="flex items-start gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400 shrink-0 mt-0.5">
-            <Globe className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center flex-wrap gap-1.5">
-              <div className="text-xs sm:text-sm font-black uppercase tracking-wider text-white">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 pb-3 border-b border-neutral-800">
+        <div className="flex flex-col gap-2 w-full sm:w-auto sm:flex-row sm:items-start sm:gap-2.5 min-w-0">
+          {/* Row 1 (Mobile): Globe + Title on left, Room Code badge pinned right */}
+          <div className="flex items-center justify-between gap-2 w-full sm:w-auto min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400 shrink-0">
+                <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <div className="text-xs sm:text-sm font-black uppercase tracking-wider text-white truncate">
                 {room.roomMode && room.roomMode !== 'COOP_ONLINE'
                   ? t('PHÒNG CHỜ', 'WAITING ROOM')
-                  : t('PHÒNG CHỜ CO-OP ONLINE', 'CO-OP ONLINE WAITING ROOM')}
+                  : t('PHÒNG CHỜ CO-OP', 'CO-OP LOBBY')}
               </div>
-
-              {/* Mobile Room Code Badge — inline beside the title */}
-              <button
-                type="button"
-                data-testid="mobile-room-code-badge"
-                onClick={handleCopyCode}
-                title={t('Copy mã phòng', 'Copy room code')}
-                className="sm:hidden text-[10px] font-black uppercase px-2 py-0.5 rounded border bg-sky-950/80 text-sky-300 border-sky-500/45 inline-flex items-center gap-1 cursor-pointer active:scale-95 transition-transform"
-              >
-                <span>{t('MÃ PHÒNG:', 'CODE:')}</span>
-                <span className="font-mono tracking-wider">{room.roomCode}</span>
-                {copied ? (
-                  <Check className="w-3 h-3 text-emerald-400 shrink-0" />
-                ) : (
-                  <Copy className="w-3 h-3 text-sky-300 shrink-0" />
-                )}
-              </button>
             </div>
-            <div className="flex items-center flex-wrap gap-1.5 mt-1">
-              <span
-                className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border flex items-center ${
-                  room.hasPassword
-                    ? 'bg-sky-950/80 text-sky-300 border-sky-500/40'
-                    : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
-                }`}
-              >
-                {room.hasPassword
-                  ? t('CÓ MẬT KHẨU', 'PASSWORD PROTECTED')
-                  : t('PHÒNG CÔNG KHAI', 'PUBLIC ROOM')}
-              </span>
 
-              {room.roomMode && room.roomMode !== 'COOP_ONLINE' ? (
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded border bg-rose-950/80 text-rose-300 border-rose-500/45 flex items-center gap-1">
-                  {room.roomMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1 + A.I VS P2 + A.I'}
-                </span>
+            {/* Mobile Room Code Badge — right-aligned on row 1 */}
+            <button
+              type="button"
+              data-testid="mobile-room-code-badge"
+              onClick={handleCopyCode}
+              title={t('Copy mã phòng', 'Copy room code')}
+              className="sm:hidden text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border bg-sky-950/80 text-sky-300 border-sky-500/45 inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform shrink-0 whitespace-nowrap"
+            >
+              <span>{t('MÃ PHÒNG:', 'CODE:')}</span>
+              <span className="font-mono tracking-wider text-sky-200">{room.roomCode}</span>
+              {copied ? (
+                <Check className="w-3 h-3 text-emerald-400 shrink-0" />
               ) : (
-                <span
-                  className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border flex items-center ${
-                    room.difficulty === 'EXTREME'
-                      ? 'bg-rose-950/80 text-rose-300 border-rose-500/40'
-                      : 'bg-amber-950/80 text-amber-300 border-amber-500/40'
-                  }`}
-                  title={t(
-                    'Độ khó phòng do Chủ phòng (P1) thiết lập',
-                    'Room difficulty configured by Host (P1)'
-                  )}
-                >
-                  {room.difficulty === 'EXTREME'
-                    ? t('Độ khó: Thử thách', 'Difficulty: Challenge')
-                    : t('Độ khó: Giải trí', 'Difficulty: Casual')}
-                </span>
+                <Copy className="w-3 h-3 text-sky-300 shrink-0" />
               )}
-            </div>
+            </button>
+          </div>
+
+          {/* Row 2 (Mobile): Evenly aligned room status pills; on Desktop sits under title */}
+          <div className="grid grid-cols-2 sm:flex sm:items-center sm:flex-wrap gap-1.5 w-full sm:w-auto sm:mt-0.5">
+            <span
+              className={`text-[10px] font-black uppercase px-2 py-1 sm:py-0.5 rounded-lg sm:rounded border flex items-center justify-center text-center whitespace-nowrap ${
+                room.hasPassword
+                  ? 'bg-sky-950/80 text-sky-300 border-sky-500/40'
+                  : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
+              }`}
+            >
+              {room.hasPassword
+                ? t('CÓ MẬT KHẨU', 'LOCKED ROOM')
+                : t('PHÒNG CÔNG KHAI', 'PUBLIC ROOM')}
+            </span>
+
+            {room.roomMode && room.roomMode !== 'COOP_ONLINE' ? (
+              <span className="text-[10px] font-black uppercase px-2 py-1 sm:py-0.5 rounded-lg sm:rounded border bg-rose-950/80 text-rose-300 border-rose-500/45 flex items-center justify-center text-center whitespace-nowrap">
+                {room.roomMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1 + A.I VS P2 + A.I'}
+              </span>
+            ) : (
+              <span
+                className={`text-[10px] font-black uppercase px-2 py-1 sm:py-0.5 rounded-lg sm:rounded border flex items-center justify-center text-center whitespace-nowrap ${
+                  room.difficulty === 'EXTREME'
+                    ? 'bg-rose-950/80 text-rose-300 border-rose-500/40'
+                    : 'bg-amber-950/80 text-amber-300 border-amber-500/40'
+                }`}
+                title={t(
+                  'Độ khó phòng do Chủ phòng (P1) thiết lập',
+                  'Room difficulty configured by Host (P1)'
+                )}
+              >
+                {room.difficulty === 'EXTREME'
+                  ? t('Độ khó: Thử thách', 'Challenge')
+                  : t('Độ khó: Giải trí', 'Casual')}
+              </span>
+            )}
           </div>
         </div>
 
         {/* Desktop Room Code Box */}
-        <div className="hidden sm:flex items-center gap-2 bg-neutral-950 border border-sky-500/40 rounded-xl px-3 py-1.5">
+        <div className="hidden sm:flex items-center gap-2 bg-neutral-950 border border-sky-500/40 rounded-xl px-3 py-1.5 shrink-0">
           <div>
             <div className="text-[9px] uppercase tracking-wider text-neutral-500 font-bold">
               {t('Mã phòng', 'Room Code')}

@@ -2222,6 +2222,7 @@ export class CoopOnlineManager {
   } | null = null;
   private lastCreatedRoomHasPassword: boolean = false;
   private lastCreatedRoomPassword: string = '';
+  private lastCreatedRoomMode: CoopRoomMode = 'COOP_ONLINE';
   private pendingRematchInvite: {
     nextRoomCode: string;
     hasPassword: boolean;
@@ -3227,6 +3228,7 @@ export class CoopOnlineManager {
       this.lastHostUser = user;
       this.lastCreatedRoomHasPassword = usePassword;
       this.lastCreatedRoomPassword = normalizedPassword;
+      this.lastCreatedRoomMode = roomMode;
       this.pendingRematchInvite = null;
       this.currentSignaling = verifiedSig;
       this.currentRoom = this.applySelectedStageToRoom(mergeLobbyAndSignaling(newLobby, verifiedSig));
@@ -3431,6 +3433,7 @@ export class CoopOnlineManager {
         options && typeof (options as any).stageId === 'number' ? (options as any).stageId : 1;
       this.selectedLobbyStageName = getCampaignStageSpec(this.selectedLobbyStageId).name;
       this.currentRoom = this.applySelectedStageToRoom(updatedRoom);
+      this.lastCreatedRoomMode = updatedRoom.roomMode ?? options?.expectedRoomMode ?? 'COOP_ONLINE';
       this.role = 'GUEST';
       this.rtcState = 'CONNECTING';
       this.lastPeerP2PActiveAt = nowMs;
@@ -4642,6 +4645,7 @@ export class CoopOnlineManager {
       this.lastHostUser = user;
       this.lastCreatedRoomHasPassword = usePassword;
       this.lastCreatedRoomPassword = normalizedPassword;
+      this.lastCreatedRoomMode = roomMode;
       this.pendingRematchInvite = null;
       this.currentSignaling = verifiedSig;
       this.currentRoom = this.applySelectedStageToRoom(mergeLobbyAndSignaling(newLobby, verifiedSig));
@@ -4767,7 +4771,9 @@ export class CoopOnlineManager {
     this.selectedLobbyStageId =
       options && typeof (options as any).stageId === 'number' ? (options as any).stageId : 1;
     this.selectedLobbyStageName = getCampaignStageSpec(this.selectedLobbyStageId).name;
-    this.currentRoom = this.applySelectedStageToRoom(mergeLobbyAndSignaling(mergedLobby, syncedSig));
+    const mergedRoom = this.applySelectedStageToRoom(mergeLobbyAndSignaling(mergedLobby, syncedSig));
+    this.currentRoom = mergedRoom;
+    this.lastCreatedRoomMode = mergedRoom.roomMode ?? options?.expectedRoomMode ?? 'COOP_ONLINE';
     this.role = 'GUEST';
     this.resetSyncCounters();
     this.listenToRoom(normalized);
@@ -5090,6 +5096,7 @@ export class CoopOnlineManager {
     this.lastHostUser = null;
     this.lastCreatedRoomHasPassword = false;
     this.lastCreatedRoomPassword = '';
+    this.lastCreatedRoomMode = 'COOP_ONLINE';
     this.pendingRematchInvite = null;
     this.cleanupSubscription();
     this.closeWebRTC();
@@ -5920,7 +5927,8 @@ export class CoopOnlineManager {
       emailVerified?: boolean;
       photoURL?: string | null;
     } | null,
-    explicitNowMs: number = Date.now()
+    explicitNowMs: number = Date.now(),
+    expectedRoomMode?: CoopRoomMode
   ): Promise<CoopActionResult> {
     if (!user || !user.uid) {
       return {
@@ -5930,11 +5938,19 @@ export class CoopOnlineManager {
       };
     }
 
+    const resolvedExpectedMode: CoopRoomMode | undefined =
+      expectedRoomMode ??
+      (this.currentRoom?.roomMode && this.currentRoom.roomMode !== 'COOP_ONLINE'
+        ? this.currentRoom.roomMode
+        : undefined) ??
+      (this.lastCreatedRoomMode !== 'COOP_ONLINE' ? this.lastCreatedRoomMode : undefined);
+
     if (
       this.role === 'HOST' &&
       this.currentRoom &&
       this.currentRoom.status === 'WAITING' &&
-      this.currentRoom.hostUid === user.uid
+      this.currentRoom.hostUid === user.uid &&
+      (!resolvedExpectedMode || this.currentRoom.roomMode === resolvedExpectedMode)
     ) {
       return { success: true, room: this.currentRoom };
     }
@@ -5943,7 +5959,7 @@ export class CoopOnlineManager {
       return this.inFlightRematchPromise;
     }
 
-    const work = this.executeProvisionSharedRematchRoom(user, explicitNowMs);
+    const work = this.executeProvisionSharedRematchRoom(user, explicitNowMs, expectedRoomMode);
     this.inFlightRematchPromise = work;
     try {
       return await work;
@@ -5962,7 +5978,8 @@ export class CoopOnlineManager {
       emailVerified?: boolean;
       photoURL?: string | null;
     },
-    explicitNowMs: number = Date.now()
+    explicitNowMs: number = Date.now(),
+    expectedRoomMode?: CoopRoomMode
   ): Promise<CoopActionResult> {
     const prevRoom = this.currentRoom;
     const difficulty = prevRoom?.difficulty ?? 'DEFAULT';
@@ -5999,7 +6016,13 @@ export class CoopOnlineManager {
 
       const safeTtlMs =
         COOP_ONLINE_CONFIG.ROOM_TTL_MS - COOP_ONLINE_CONFIG.CLOCK_SKEW_BUFFER_MS;
-      const roomMode: CoopRoomMode = prevRoom?.roomMode ?? 'COOP_ONLINE';
+      const roomMode: CoopRoomMode =
+        expectedRoomMode ??
+        (prevRoom?.roomMode && prevRoom.roomMode !== 'COOP_ONLINE' ? prevRoom.roomMode : undefined) ??
+        this.lastCreatedRoomMode ??
+        prevRoom?.roomMode ??
+        'COOP_ONLINE';
+      this.lastCreatedRoomMode = roomMode;
       const cleanHostName = (getUserDisplayLabel(user) || 'Commander').trim().slice(0, 80);
       const encodedHostDisplayName = encodeHostDisplayNameWithLock(
         cleanHostName,
@@ -6151,7 +6174,8 @@ export class CoopOnlineManager {
       emailVerified?: boolean;
       photoURL?: string | null;
     } | null,
-    nowMs: number = Date.now()
+    nowMs: number = Date.now(),
+    expectedRoomMode?: CoopRoomMode
   ): Promise<CoopActionResult> {
     if (!user || !user.uid) {
       return {
@@ -6162,12 +6186,19 @@ export class CoopOnlineManager {
     }
 
     if (this.role === 'HOST') {
-      return this.provisionSharedRematchRoom(user, nowMs);
+      return this.provisionSharedRematchRoom(user, nowMs, expectedRoomMode);
     }
 
     if (this.role === 'GUEST') {
       const prevRoomCode = this.currentRoom?.roomCode ?? null;
-      const prevRoomMode: CoopRoomMode = this.currentRoom?.roomMode ?? 'COOP_ONLINE';
+      const prevRoomMode: CoopRoomMode =
+        expectedRoomMode ??
+        (this.currentRoom?.roomMode && this.currentRoom.roomMode !== 'COOP_ONLINE'
+          ? this.currentRoom.roomMode
+          : undefined) ??
+        this.lastCreatedRoomMode ??
+        this.currentRoom?.roomMode ??
+        'COOP_ONLINE';
       const prevDifficulty = this.currentRoom?.difficulty ?? 'DEFAULT';
       const prevHostUid = this.currentRoom?.hostUid ?? '';
 
@@ -6301,7 +6332,14 @@ export class CoopOnlineManager {
       const nextRoomCode = explicitNextRoomCode || generateRoomCode();
       const safeTtlMs =
         COOP_ONLINE_CONFIG.ROOM_TTL_MS - COOP_ONLINE_CONFIG.CLOCK_SKEW_BUFFER_MS;
-      const roomMode: CoopRoomMode = this.currentRoom?.roomMode ?? 'COOP_ONLINE';
+      const roomMode: CoopRoomMode =
+        (this.currentRoom?.roomMode && this.currentRoom.roomMode !== 'COOP_ONLINE'
+          ? this.currentRoom.roomMode
+          : undefined) ??
+        this.lastCreatedRoomMode ??
+        this.currentRoom?.roomMode ??
+        'COOP_ONLINE';
+      this.lastCreatedRoomMode = roomMode;
       const cleanHostName = (getUserDisplayLabel(user) || 'Commander').trim().slice(0, 80);
       const encodedHostDisplayName = encodeHostDisplayNameWithLock(
         cleanHostName,
@@ -6608,6 +6646,7 @@ export class CoopOnlineManager {
     this.lastHostUser = null;
     this.lastCreatedRoomHasPassword = false;
     this.lastCreatedRoomPassword = '';
+    this.lastCreatedRoomMode = 'COOP_ONLINE';
     this.pendingRematchInvite = null;
     this.cleanupSubscription();
     this.closeWebRTC();
