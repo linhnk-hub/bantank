@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
+import { TacticalButton } from './TacticalButton.tsx';
 import {
   X,
   Volume2,
@@ -1186,14 +1187,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       placeholder={t('(tối đa 32 ký tự)', '(max 32 characters)')}
                       className="flex-1 px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-white text-xs focus:outline-none focus:border-amber-500"
                     />
-                    <button
+                    <TacticalButton
                       type="submit"
+                      variant="primary"
+                      size="sm"
                       disabled={isSavingDisplayName}
-                      className="px-3 py-2 rounded bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs flex items-center gap-1 shadow active:scale-95 disabled:opacity-50 cursor-pointer shrink-0"
+                      className="shrink-0"
                     >
-                      <Save className="w-3.5 h-3.5" />
+                      <Save className="w-3.5 h-3.5 shrink-0" />
                       <span>{t('LƯU', 'SAVE')}</span>
-                    </button>
+                    </TacticalButton>
                   </div>
                 </div>
 
@@ -3054,13 +3057,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
         {/* Footer */}
         <div className="bg-[#050510]/95 px-4 sm:px-5 py-3 border-t border-neutral-800 flex items-center justify-end shrink-0">
-          <button
-            type="button"
-            onClick={onClose}
-            className="font-btn min-h-[42px] py-2 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-xs uppercase tracking-wider transition-all active:scale-95 shadow cursor-pointer"
-          >
+          <TacticalButton variant="primary" size="md" onClick={onClose}>
             {t('Đóng', 'Close')}
-          </button>
+          </TacticalButton>
         </div>
       </div>
     </div>

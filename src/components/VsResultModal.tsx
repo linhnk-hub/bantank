@@ -8,6 +8,7 @@ import { Crown, Heart, Shuffle, X } from 'lucide-react';
 import type { GameCoreState } from '../core/types.ts';
 import { VS_TANK_COLOR_SPEC } from '../core/vsTypes.ts';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 
 interface VsResultModalProps {
   isOpen: boolean;
@@ -238,27 +239,30 @@ export const VsResultModal: React.FC<VsResultModalProps> = ({
 
           {/* Action Buttons */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <button
-              type="button"
+            <TacticalButton
               data-testid="vs-result-replay-btn"
+              variant="primary"
+              size="md"
+              fullWidth
+              showChevron
               disabled={isReturningToLobby}
               onClick={onReplay}
-              className="font-btn min-h-[46px] py-2.5 px-4 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center shadow-lg cursor-pointer transition-transform active:scale-95 disabled:opacity-50"
             >
               <span>
                 {isReturningToLobby
                   ? t('ĐANG VỀ PHÒNG...', 'RETURNING...')
                   : t('VỀ LẠI PHÒNG', 'RETURN TO ROOM')}
               </span>
-            </button>
-            <button
-              type="button"
+            </TacticalButton>
+            <TacticalButton
               data-testid="vs-result-menu-btn"
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={onQuitToMenu}
-              className="font-btn min-h-[46px] py-2.5 px-4 rounded-lg bg-[#050510] hover:bg-neutral-800 border border-neutral-700 text-neutral-200 font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center cursor-pointer transition-transform active:scale-95"
             >
               <span>{t('VỀ TRANG CHỦ', 'RETURN HOME')}</span>
-            </button>
+            </TacticalButton>
           </div>
         </div>
       </div>

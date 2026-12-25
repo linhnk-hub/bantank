@@ -16,6 +16,7 @@ import {
   normalizeDisplayName,
 } from '../core/displayNameRegistry.ts';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 
 export interface DuplicateDisplayNameModalProps {
   isOpen: boolean;
@@ -200,35 +201,39 @@ export const DuplicateDisplayNameModal: React.FC<DuplicateDisplayNameModalProps>
             </div>
           )}
 
-          <div className="pt-1 flex flex-col gap-2">
-            <button
+          <div className="pt-1 flex flex-col gap-2.5">
+            <TacticalButton
               type="submit"
               data-testid="forced-display-name-submit"
+              variant="primary"
+              size="lg"
+              fullWidth
+              showChevron
               disabled={isSubmitting || normalizeDisplayName(newName).length < DISPLAY_NAME_MIN_LENGTH}
-              className="font-btn w-full min-h-[46px] py-2.5 px-4 rounded-lg bg-[#FFB800] hover:bg-amber-400 disabled:opacity-45 disabled:cursor-not-allowed text-[#050510] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer"
             >
               {isSubmitting ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 animate-pulse" />
+                  <CheckCircle2 className="w-4 h-4 animate-pulse shrink-0" />
                   <span>{t('Đang kiểm tra & lưu...', 'Checking & Saving...')}</span>
                 </>
               ) : (
                 <>
-                  <UserCheck className="w-4 h-4" />
+                  <UserCheck className="w-4 h-4 shrink-0" />
                   <span>{t('Đổi tên & Tiếp tục', 'Rename & Continue')}</span>
                 </>
               )}
-            </button>
+            </TacticalButton>
 
-            <button
-              type="button"
+            <TacticalButton
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={onSignOut}
               disabled={isSubmitting}
-              className="font-btn w-full py-2 px-4 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
               <span>{t('Đăng xuất tài khoản khác', 'Sign Out')}</span>
-            </button>
+            </TacticalButton>
           </div>
         </form>
       </div>

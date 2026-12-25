@@ -1,0 +1,154 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useEffect, useState, type RefObject } from 'react';
+
+export type PanelAssetId = '9-16' | '3-4' | '1-1' | '4-3' | '16-9';
+
+export interface PanelAssetSpec {
+  id: PanelAssetId;
+  src: string;
+  width: number;
+  height: number;
+  ratio: number;
+  /** Safe inner inset (% of container width) clearing left/right steel armor rails. */
+  insetXPercent: number;
+  /** Safe inner inset (% of container height) clearing top/bottom steel armor rails. */
+  insetYPercent: number;
+}
+
+export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
+  {
+    id: '9-16',
+    src: '/panel/panel_9-16.png',
+    width: 756,
+    height: 1344,
+    ratio: 9 / 16,
+    insetXPercent: 4.5,
+    insetYPercent: 2.7,
+  },
+  {
+    id: '3-4',
+    src: '/panel/panel_3-4.png',
+    width: 864,
+    height: 1152,
+    ratio: 3 / 4,
+    insetXPercent: 4.3,
+    insetYPercent: 3.2,
+  },
+  {
+    id: '1-1',
+    src: '/panel/panel_1-1.png',
+    width: 1024,
+    height: 1024,
+    ratio: 1,
+    insetXPercent: 3.8,
+    insetYPercent: 3.8,
+  },
+  {
+    id: '4-3',
+    src: '/panel/panel_4-3.png',
+    width: 1152,
+    height: 864,
+    ratio: 4 / 3,
+    insetXPercent: 3.4,
+    insetYPercent: 4.4,
+  },
+  {
+    id: '16-9',
+    src: '/panel/panel_16-9.png',
+    width: 1344,
+    height: 756,
+    ratio: 16 / 9,
+    insetXPercent: 2.6,
+    insetYPercent: 4.6,
+  },
+] as const;
+
+export const SQUARE_PANEL_ASSET: PanelAssetSpec = PANEL_ASSET_SPECS[2];
+
+/**
+ * Selects the panel asset whose natural aspect ratio is closest (via symmetric log-ratio distance)
+ * to the given container width and height so armored borders stay crisp with minimal distortion.
+ */
+export function selectPanelAssetForSize(width: number, height: number): PanelAssetSpec {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return SQUARE_PANEL_ASSET;
+  }
+
+  const targetRatio = width / height;
+  const logTarget = Math.log(targetRatio);
+
+  let best = PANEL_ASSET_SPECS[0];
+  let bestDistance = Math.abs(logTarget - Math.log(best.ratio));
+
+  for (let i = 1; i < PANEL_ASSET_SPECS.length; i += 1) {
+    const candidate = PANEL_ASSET_SPECS[i];
+    const distance = Math.abs(logTarget - Math.log(candidate.ratio));
+    if (distance < bestDistance) {
+      best = candidate;
+      bestDistance = distance;
+    }
+  }
+
+  return best;
+}
+
+export function selectPanelAssetForViewport(): PanelAssetSpec {
+  if (typeof window === 'undefined') {
+    return SQUARE_PANEL_ASSET;
+  }
+  return selectPanelAssetForSize(window.innerWidth, window.innerHeight);
+}
+
+/**
+ * Tracks a container element's live size (falling back to window viewport dimensions)
+ * and returns the best-matching armored panel asset from `public/panel/`.
+ */
+export function useResponsivePanelAsset(
+  containerRef?: RefObject<HTMLElement | null>
+): PanelAssetSpec {
+  const [asset, setAsset] = useState<PanelAssetSpec>(() => selectPanelAssetForViewport());
+
+  useEffect(() => {
+    const update = () => {
+      const el = containerRef?.current;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const next = selectPanelAssetForSize(rect.width, rect.height);
+          setAsset((prev) => (prev.id === next.id ? prev : next));
+          return;
+        }
+      }
+      const next = selectPanelAssetForViewport();
+      setAsset((prev) => (prev.id === next.id ? prev : next));
+    };
+
+    update();
+
+    const el = containerRef?.current;
+    if (typeof ResizeObserver !== 'undefined' && el) {
+      const observer = new ResizeObserver(update);
+      observer.observe(el);
+      window.addEventListener('resize', update);
+      window.addEventListener('orientationchange', update);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener('resize', update);
+        window.removeEventListener('orientationchange', update);
+      };
+    }
+
+    window.addEventListener('resize', update);
+    window.addEventListener('orientationchange', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.removeEventListener('orientationchange', update);
+    };
+  }, [containerRef]);
+
+  return asset;
+}

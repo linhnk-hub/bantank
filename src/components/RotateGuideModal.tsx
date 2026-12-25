@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { Smartphone, RotateCw, X, Check } from 'lucide-react';
+import { TacticalButton } from './TacticalButton.tsx';
 
 interface RotateGuideModalProps {
   isOpen: boolean;
@@ -46,14 +47,15 @@ export const RotateGuideModal: React.FC<RotateGuideModalProps> = ({ isOpen, onCl
 
         {/* Action buttons */}
         <div className="flex w-full gap-2 pt-1">
-          <button
-            type="button"
+          <TacticalButton
+            variant="primary"
+            size="md"
+            className="flex-1"
             onClick={onClose}
-            className="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 active:scale-95 transition-all"
           >
-            <Check className="w-4 h-4 stroke-[3]" />
+            <Check className="w-4 h-4 stroke-[3] shrink-0" />
             <span>Đã hiểu</span>
-          </button>
+          </TacticalButton>
           <button
             type="button"
             onClick={onClose}

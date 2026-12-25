@@ -14,6 +14,7 @@ import {
   type PlayerLevelProgressInfo,
 } from '../core/playerLevelSystem.ts';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 
 export interface GameOverModalProps {
   isOpen: boolean;
@@ -160,20 +161,23 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
         {/* Action Buttons */}
         {isTrialMode ? (
           <div className="space-y-2.5">
-            <button
-              type="button"
+            <TacticalButton
+              variant="primary"
+              size="lg"
+              fullWidth
+              showChevron
               onClick={onRestart}
-              className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/20 active:scale-95 cursor-pointer flex items-center justify-center"
             >
               <span>{t('CHƠI LẠI', 'PLAY AGAIN')}</span>
-            </button>
-            <button
-              type="button"
+            </TacticalButton>
+            <TacticalButton
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={onQuitToMenu}
-              className="font-btn w-full min-h-[46px] py-2.5 px-5 rounded-lg bg-[#050510] hover:bg-neutral-800 text-[#EAF4FF] border border-neutral-700 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center"
             >
               <span>{t('VỀ TRANG CHỦ', 'RETURN HOME')}</span>
-            </button>
+            </TacticalButton>
           </div>
         ) : (
           <div className="space-y-2.5">
@@ -231,22 +235,19 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 {onToggleRematchReady && (() => {
                   const myReady = isOnlineGuest ? rematchReady.guestReady : rematchReady.hostReady;
                   return (
-                    <button
-                      type="button"
+                    <TacticalButton
                       data-testid="coop-gameover-rematch-ready-btn"
+                      variant={myReady ? 'secondary' : 'emerald'}
+                      size="md"
+                      fullWidth
                       onClick={onToggleRematchReady}
-                      className={`font-btn w-full min-h-[46px] py-2.5 px-4 rounded-lg font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
-                        myReady
-                          ? 'bg-neutral-800 hover:bg-neutral-700 text-[#FFB800] border border-[#FFB800]/50'
-                          : 'bg-emerald-500 hover:bg-emerald-400 text-[#050510] shadow-lg shadow-emerald-500/20'
-                      }`}
                     >
                       <span>
                         {myReady
                           ? t('HỦY SẴN SÀNG', 'CANCEL READY')
                           : t('SẴN SÀNG CHƠI LẠI', 'READY TO REPLAY')}
                       </span>
-                    </button>
+                    </TacticalButton>
                   );
                 })()}
               </div>
@@ -258,40 +259,44 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 )}
               </div>
             ) : (
-              <button
-                type="button"
+              <TacticalButton
                 data-testid="gameover-restart-btn"
+                variant="primary"
+                size="lg"
+                fullWidth
+                showChevron
                 onClick={
                   isCoopOnline && !hasTeammateLeft && onRequestRematchPrompt
                     ? onRequestRematchPrompt
                     : onRestart
                 }
-                className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/20 active:scale-95 cursor-pointer flex items-center justify-center"
               >
                 <span>{t('CHƠI LẠI', 'PLAY AGAIN')}</span>
-              </button>
+              </TacticalButton>
             )}
 
             {isCoopOnline && onReturnToLobby && (
-              <button
-                type="button"
+              <TacticalButton
+                variant="cyan"
+                size="md"
+                fullWidth
                 onClick={onReturnToLobby}
                 disabled={isReturningToLobby}
-                className="font-btn w-full min-h-[46px] py-2.5 px-5 rounded-lg bg-[#050510] hover:bg-neutral-800 text-[#00F0FF] border border-[#00F0FF]/40 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {isReturningToLobby
                   ? t('Đang về phòng Co-op...', 'Returning to Lobby...')
                   : t('VỀ PHÒNG CHỜ CO-OP', 'RETURN TO CO-OP LOBBY')}
-              </button>
+              </TacticalButton>
             )}
 
-            <button
-              type="button"
+            <TacticalButton
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={onQuitToMenu}
-              className="font-btn w-full min-h-[46px] py-2.5 px-5 rounded-lg bg-[#050510] hover:bg-neutral-800 text-neutral-300 border border-neutral-700 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center"
             >
               <span>{t('VỀ TRANG CHỦ', 'RETURN HOME')}</span>
-            </button>
+            </TacticalButton>
           </div>
         )}
       </div>

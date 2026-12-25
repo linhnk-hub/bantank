@@ -7,6 +7,7 @@ import React, { useEffect } from 'react';
 import { CheckCircle2, AlertTriangle, Info, X } from 'lucide-react';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 
 export interface ConfirmationPopupModalProps {
   isOpen: boolean;
@@ -60,12 +61,8 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
         ? 'bg-sky-950/85 border-[#00F0FF]/40 text-sky-200'
         : 'bg-amber-950/85 border-[#FFB800]/40 text-amber-200';
 
-  const buttonClass =
-    type === 'error'
-      ? 'bg-[#FF0055] hover:bg-rose-500 text-white'
-      : type === 'info'
-        ? 'bg-[#00F0FF] hover:bg-cyan-300 text-[#050510]'
-        : 'bg-[#FFB800] hover:bg-amber-400 text-[#050510]';
+  const buttonVariant =
+    type === 'error' ? 'danger' : type === 'info' ? 'cyan' : 'primary';
 
   return (
     <div
@@ -127,14 +124,14 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
         </div>
 
         <div className="px-4 py-3 bg-[#050510] border-t border-neutral-800 flex items-center justify-end">
-          <button
-            type="button"
+          <TacticalButton
             data-testid="confirmation-popup-close-btn"
+            variant={buttonVariant}
+            size="md"
             onClick={onClose}
-            className={`font-btn min-h-[44px] px-5 py-2 rounded font-extrabold text-xs shadow transition-all active:scale-95 cursor-pointer ${buttonClass}`}
           >
             {t('ĐÃ HIỂU / ĐÓNG', 'GOT IT / CLOSE')}
-          </button>
+          </TacticalButton>
         </div>
       </div>
     </div>

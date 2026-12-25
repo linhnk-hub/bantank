@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { X, MessageSquare, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 import {
   CONTACT_CONTENT_MAX_LENGTH,
   CONTACT_TITLE_MAX_LENGTH,
@@ -114,14 +115,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 )}
               </p>
             </div>
-            <button
-              type="button"
+            <TacticalButton
               data-testid="contact-success-close-btn"
+              variant="emerald"
+              size="md"
+              fullWidth
               onClick={handleCloseAll}
-              className="font-btn w-full min-h-[42px] px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#050510] font-black text-xs uppercase tracking-wider transition-all cursor-pointer"
             >
               {t('Đóng', 'Close')}
-            </button>
+            </TacticalButton>
           </div>
         </div>
       )}
@@ -263,23 +265,24 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           </div>
 
           {/* Submit Footer */}
-          <div className="pt-1 flex items-center justify-end gap-2">
-            <button
-              type="button"
+          <div className="pt-1 flex items-center justify-end gap-2.5">
+            <TacticalButton
+              variant="secondary"
+              size="md"
               onClick={handleCloseAll}
-              className="font-btn min-h-[42px] px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-bold text-xs uppercase tracking-wider cursor-pointer"
             >
               {t('Hủy', 'Cancel')}
-            </button>
-            <button
+            </TacticalButton>
+            <TacticalButton
               type="submit"
               data-testid="contact-submit-btn"
+              variant="primary"
+              size="md"
               disabled={!isAuthenticated || isSubmitting || !title.trim() || !content.trim()}
-              className="font-btn min-h-[42px] px-5 py-2 rounded-lg bg-[#FFB800] hover:bg-amber-400 disabled:opacity-45 disabled:cursor-not-allowed text-[#050510] font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow cursor-pointer transition-all"
             >
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-3.5 h-3.5 shrink-0" />
               <span>{isSubmitting ? t('Đang gửi...', 'Sending...') : t('Gửi', 'Send')}</span>
-            </button>
+            </TacticalButton>
           </div>
         </form>
       </div>

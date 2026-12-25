@@ -978,35 +978,366 @@
   -webkit-mask-image: radial-gradient(ellipse 86% 80% at 50% 48%, #000 58%, transparent 98%);
 }
 
+/* ============================================================================
+   Armored Steel Chamfered Button System (matching reference button art)
+   Pure CSS / SVG, GPU-compositor hover/press transitions <= 160ms
+   ============================================================================ */
+.tactical-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease, filter 160ms ease, opacity 140ms ease;
+  isolation: isolate;
+}
+
+.tactical-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: saturate(0.55);
+}
+
+.tactical-btn:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+  filter: brightness(1.1);
+}
+
+.tactical-btn:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale(0.975);
+  filter: brightness(0.96);
+}
+
+.tactical-btn:focus-visible {
+  outline: 2px solid #5eeeff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Heavy brushed gunmetal outer octagonal housing */
+.tactical-btn-frame,
 .tactical-cta-bezel {
-  background: linear-gradient(180deg, #627a92 0%, #2c3c4d 48%, #1a2531 100%);
-  border: 1.5px solid #88a2bc;
-  box-shadow:
-    inset 0 1px 0 rgba(226, 240, 255, 0.48),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.72),
-    0 8px 24px rgba(0, 0, 0, 0.72),
-    0 0 26px rgba(235, 84, 18, 0.36);
-  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
-}
-
-.tactical-cta-plate {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  padding: 4px 5px;
   background:
-    radial-gradient(circle at 22% 30%, rgba(255, 224, 148, 0.34) 0%, transparent 45%),
-    radial-gradient(circle at 78% 72%, rgba(255, 192, 92, 0.26) 0%, transparent 42%),
-    linear-gradient(180deg, #ff8d3f 0%, #ec4b12 48%, #b32b06 100%);
+    linear-gradient(
+      180deg,
+      #8da2b5 0%,
+      #596d80 14%,
+      #2d3a47 48%,
+      #1b2530 82%,
+      #4a5c6d 96%,
+      #27333f 100%
+    );
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 232, 182, 0.68),
-    inset 0 -3px 6px rgba(74, 10, 0, 0.65);
-  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
-  transition: filter 160ms ease, transform 140ms ease;
+    inset 0 1px 0 rgba(235, 245, 255, 0.58),
+    inset 0 -1.5px 0 rgba(10, 16, 24, 0.92),
+    0 4px 14px rgba(0, 0, 0, 0.72),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+  clip-path: polygon(
+    11px 0,
+    calc(100% - 11px) 0,
+    100% 11px,
+    100% calc(100% - 11px),
+    calc(100% - 11px) 100%,
+    11px 100%,
+    0 calc(100% - 11px),
+    0 11px
+  );
 }
 
+.tactical-btn-sm .tactical-btn-frame {
+  padding: 3px 4px;
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+.tactical-btn-lg .tactical-btn-frame {
+  padding: 5px 6px;
+  clip-path: polygon(
+    13px 0,
+    calc(100% - 13px) 0,
+    100% 13px,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    13px 100%,
+    0 calc(100% - 13px),
+    0 13px
+  );
+}
+
+/* Raised outer dark outline halo around the chamfered steel frame */
+.tactical-btn-shadow-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.78));
+}
+
+.tactical-btn-primary .tactical-btn-shadow-wrap {
+  filter: drop-shadow(0 3px 12px rgba(226, 72, 12, 0.34)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+}
+
+.tactical-btn-cyan .tactical-btn-shadow-wrap {
+  filter: drop-shadow(0 3px 10px rgba(0, 198, 255, 0.28)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+}
+
+.tactical-btn-emerald .tactical-btn-shadow-wrap {
+  filter: drop-shadow(0 3px 10px rgba(28, 210, 138, 0.26)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+}
+
+.tactical-btn-danger .tactical-btn-shadow-wrap {
+  filter: drop-shadow(0 3px 10px rgba(235, 36, 86, 0.32)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+}
+
+/* Left & right armored metallic end-cap brackets (wrapping chamfer edges) */
+.tactical-btn-cap {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 16px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tactical-btn-sm .tactical-btn-cap {
+  width: 12px;
+}
+
+.tactical-btn-lg .tactical-btn-cap {
+  width: 20px;
+}
+
+.tactical-btn-cap-left {
+  left: -1px;
+}
+
+.tactical-btn-cap-right {
+  right: -1px;
+  transform: scaleX(-1);
+}
+
+/* Dark recessed inner seam wrapping the colored core plate */
+.tactical-btn-groove {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 1.5px;
+  background: linear-gradient(180deg, #0b1118 0%, #161f29 50%, #090e14 100%);
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    0 calc(100% - 9px),
+    0 9px
+  );
+}
+
+.tactical-btn-sm .tactical-btn-groove {
+  padding: 1px;
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px),
+    0 6px
+  );
+}
+
+.tactical-btn-lg .tactical-btn-groove {
+  padding: 2px;
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+/* Inner glowing core plate */
+.tactical-btn-core,
+.tactical-cta-plate {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 900;
+  line-height: 1.1;
+  overflow: hidden;
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+.tactical-btn-sm .tactical-btn-core {
+  clip-path: polygon(
+    5px 0,
+    calc(100% - 5px) 0,
+    100% 5px,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    5px 100%,
+    0 calc(100% - 5px),
+    0 5px
+  );
+}
+
+.tactical-btn-lg .tactical-btn-core {
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    0 calc(100% - 9px),
+    0 9px
+  );
+}
+
+/* Inner luminous rim border stroke effect */
+.tactical-btn-core::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1.5px solid transparent;
+  opacity: 0.9;
+}
+
+/* Variant: PRIMARY (Molten Fiery Orange-Red — matches reference button art) */
+.tactical-btn-core-primary,
+.tactical-cta-plate {
+  color: #fff4d6;
+  text-shadow: 0 2px 2px rgba(68, 12, 0, 0.92), 0 0 8px rgba(255, 162, 54, 0.35);
+  background:
+    radial-gradient(circle at 12% 38%, rgba(255, 224, 126, 0.65) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 20% 74%, rgba(255, 206, 92, 0.55) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 79% 68%, rgba(255, 228, 146, 0.62) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 87% 32%, rgba(255, 214, 110, 0.55) 0 1px, transparent 1.8px),
+    radial-gradient(ellipse 68% 36% at 50% 100%, rgba(255, 198, 72, 0.45) 0%, transparent 72%),
+    radial-gradient(ellipse 76% 40% at 50% 0%, rgba(255, 212, 108, 0.38) 0%, transparent 68%),
+    radial-gradient(ellipse 95% 88% at 50% 50%, #e6490e 0%, #c93306 58%, #9d1e04 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 226, 132, 0.92),
+    inset 0 -2px 0 rgba(255, 194, 72, 0.78),
+    inset 2px 0 6px rgba(255, 178, 56, 0.46),
+    inset -2px 0 6px rgba(255, 178, 56, 0.46),
+    inset 0 0 18px rgba(255, 128, 28, 0.42);
+}
+
+/* Variant: SECONDARY (Brushed Gunmetal Slate Steel) */
+.tactical-btn-core-secondary {
+  color: #eaf4ff;
+  text-shadow: 0 1.5px 2px rgba(4, 10, 18, 0.95);
+  background:
+    radial-gradient(ellipse 72% 38% at 50% 0%, rgba(164, 198, 232, 0.24) 0%, transparent 70%),
+    linear-gradient(180deg, #3c5064 0%, #263544 48%, #18232f 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(182, 210, 238, 0.56),
+    inset 0 -2px 0 rgba(10, 16, 24, 0.8),
+    inset 2px 0 5px rgba(132, 168, 204, 0.18),
+    inset -2px 0 5px rgba(132, 168, 204, 0.18);
+}
+
+/* Variant: CYAN (Armored Cyan-Blue Energy Core) */
+.tactical-btn-core-cyan {
+  color: #e8fcff;
+  text-shadow: 0 1.5px 2px rgba(2, 28, 42, 0.94), 0 0 8px rgba(64, 232, 255, 0.3);
+  background:
+    radial-gradient(ellipse 68% 36% at 50% 100%, rgba(78, 236, 255, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 76% 40% at 50% 0%, rgba(142, 246, 255, 0.32) 0%, transparent 68%),
+    linear-gradient(180deg, #1b9ec4 0%, #0f6989 50%, #093e54 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(154, 246, 255, 0.86),
+    inset 0 -2px 0 rgba(56, 214, 245, 0.62),
+    inset 2px 0 6px rgba(72, 224, 255, 0.35),
+    inset -2px 0 6px rgba(72, 224, 255, 0.35);
+}
+
+/* Variant: EMERALD (Armored Emerald Core) */
+.tactical-btn-core-emerald {
+  color: #ebfff6;
+  text-shadow: 0 1.5px 2px rgba(4, 34, 22, 0.92), 0 0 8px rgba(72, 245, 174, 0.28);
+  background:
+    radial-gradient(ellipse 68% 36% at 50% 100%, rgba(86, 248, 178, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 76% 40% at 50% 0%, rgba(146, 255, 208, 0.32) 0%, transparent 68%),
+    linear-gradient(180deg, #1db880 0%, #107d56 50%, #084d35 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(158, 255, 212, 0.84),
+    inset 0 -2px 0 rgba(62, 228, 162, 0.62),
+    inset 2px 0 6px rgba(74, 238, 172, 0.32),
+    inset -2px 0 6px rgba(74, 238, 172, 0.32);
+}
+
+/* Variant: DANGER (Armored Crimson Core) */
+.tactical-btn-core-danger {
+  color: #fff0f4;
+  text-shadow: 0 1.5px 2px rgba(58, 4, 20, 0.94), 0 0 8px rgba(255, 86, 128, 0.32);
+  background:
+    radial-gradient(ellipse 68% 36% at 50% 100%, rgba(255, 108, 144, 0.36) 0%, transparent 72%),
+    radial-gradient(ellipse 76% 40% at 50% 0%, rgba(255, 164, 188, 0.3) 0%, transparent 68%),
+    linear-gradient(180deg, #e02e5e 0%, #ab173f 52%, #720b28 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 178, 198, 0.84),
+    inset 0 -2px 0 rgba(255, 96, 136, 0.64),
+    inset 2px 0 6px rgba(255, 92, 134, 0.34),
+    inset -2px 0 6px rgba(255, 92, 134, 0.34);
+}
+
+/* Backward compatibility for existing class usage */
 .tactical-cta-bezel:hover:not(:disabled) .tactical-cta-plate {
-  filter: brightness(1.12);
+  filter: brightness(1.1);
 }
 
 .tactical-cta-bezel:active:not(:disabled) {
   transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactical-btn,
+  .tactical-cta-bezel,
+  .tactical-cta-plate {
+    transition: none;
+  }
 }
 
 .tactical-rivet {

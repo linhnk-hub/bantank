@@ -18,6 +18,7 @@ import {
   type PlayerLevelProgressInfo,
 } from '../core/playerLevelSystem.ts';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 
 export interface StageClearModalProps {
   isOpen: boolean;
@@ -236,22 +237,19 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
               </span>
             </div>
             {onTogglePostStageReady && (
-              <button
-                type="button"
+              <TacticalButton
+                variant={localReady ? 'emerald' : 'cyan'}
+                size="md"
+                fullWidth
                 onClick={onTogglePostStageReady}
-                className={`font-btn w-full min-h-[44px] py-2.5 px-4 rounded-lg font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  localReady
-                    ? 'bg-emerald-500 hover:bg-emerald-400 text-[#050510]'
-                    : 'bg-[#00F0FF] hover:bg-cyan-300 text-[#050510]'
-                }`}
               >
-                <CheckCircle2 className="w-4 h-4" />
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>
                   {localReady
                     ? t('ĐÃ SẴN SÀNG MÀN TIẾP THEO', 'READY FOR NEXT STAGE')
                     : t('SẴN SÀNG MÀN TIẾP THEO', 'READY FOR NEXT STAGE')}
                 </span>
-              </button>
+              </TacticalButton>
             )}
           </div>
         )}
@@ -283,55 +281,62 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
                 'Please register an account to continue exploring other exciting modes.'
               )}
             </div>
-            <button
-              type="button"
+            <TacticalButton
+              variant="primary"
+              size="lg"
+              fullWidth
+              showChevron
               onClick={onNextStageOrReplay}
-              className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/25 active:scale-95 cursor-pointer flex items-center justify-center"
             >
               <span>{t('CHƠI LẠI', 'PLAY AGAIN')}</span>
-            </button>
-            <button
-              type="button"
+            </TacticalButton>
+            <TacticalButton
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={onQuitToMenu}
-              className="font-btn w-full min-h-[46px] py-2.5 px-5 rounded-lg bg-[#050510] hover:bg-neutral-800 text-[#EAF4FF] border border-neutral-700 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center"
             >
               <span>{t('VỀ TRANG CHỦ', 'RETURN HOME')}</span>
-            </button>
+            </TacticalButton>
           </div>
         ) : (
           <div className="space-y-2.5">
             {(!isCoopOnline || isFinalStage || !isOnlineGuest) && (
-              <button
-                type="button"
+              <TacticalButton
+                variant="primary"
+                size="lg"
+                fullWidth
+                showChevron
                 onClick={onNextStageOrReplay}
-                className="font-btn w-full min-h-[48px] py-3 px-5 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FFB800]/25 active:scale-95 cursor-pointer"
               >
                 {isFinalStage
                   ? t('CHƠI LẠI TỪ MÀN 1', 'PLAY AGAIN FROM STAGE 1')
-                  : t('TIẾP TỤC MÀN TIẾP THEO →', 'NEXT STAGE →')}
-              </button>
+                  : t('TIẾP TỤC MÀN TIẾP THEO', 'NEXT STAGE')}
+              </TacticalButton>
             )}
 
             {isCoopOnline && onReturnToLobby && (
-              <button
-                type="button"
+              <TacticalButton
+                variant="cyan"
+                size="md"
+                fullWidth
                 onClick={onReturnToLobby}
                 disabled={isReturningToLobby}
-                className="font-btn w-full min-h-[46px] py-2.5 px-5 rounded-lg bg-[#050510] hover:bg-neutral-800 text-[#00F0FF] border border-[#00F0FF]/40 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {isReturningToLobby
                   ? t('Đang về phòng Co-op...', 'Returning to Lobby...')
                   : t('VỀ PHÒNG CHỜ CO-OP', 'RETURN TO CO-OP LOBBY')}
-              </button>
+              </TacticalButton>
             )}
 
-            <button
-              type="button"
+            <TacticalButton
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={onQuitToMenu}
-              className="font-btn w-full min-h-[46px] py-2.5 px-5 rounded-lg bg-[#050510] hover:bg-neutral-800 text-neutral-300 border border-neutral-700 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center"
             >
               <span>{t('VỀ TRANG CHỦ', 'RETURN HOME')}</span>
-            </button>
+            </TacticalButton>
           </div>
         )}
       </div>

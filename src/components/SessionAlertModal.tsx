@@ -9,6 +9,7 @@ import { formatAccountStatusMessage } from './AuthSessionBanner.tsx';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
 import { ShieldAlert, WifiOff, RefreshCw, LogOut, Clock, Play } from 'lucide-react';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 
 export interface SessionAlertModalProps {
   session: SessionStateSnapshot;
@@ -108,51 +109,57 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
           )}
         </div>
 
-        <div className="flex flex-col gap-2 pt-2">
+        <div className="flex flex-col gap-2.5 pt-2">
           {isIdleWarning && (
-            <button
-              type="button"
-              onClick={handleContinue}
+            <TacticalButton
               data-testid="btn-continue-session"
-              className="font-btn w-full min-h-[48px] flex items-center justify-center gap-2 py-2.5 rounded bg-[#FFB800] hover:bg-amber-400 text-[#050510] text-xs font-extrabold transition-all shadow cursor-pointer"
+              variant="primary"
+              size="lg"
+              fullWidth
+              onClick={handleContinue}
             >
-              <Play className="w-4 h-4 fill-current" />
+              <Play className="w-4 h-4 fill-current shrink-0" />
               <span>{t('Tiếp tục phiên', 'Continue Session')}</span>
-            </button>
+            </TacticalButton>
           )}
 
           {!isIdleWarning && session.status === 'HEARTBEAT_REJECTED_UNCLASSIFIED' && (
-            <button
+            <TacticalButton
+              variant="primary"
+              size="lg"
+              fullWidth
               onClick={onReauth}
               disabled={isProcessing}
-              className="font-btn w-full min-h-[48px] flex items-center justify-center gap-2 py-2.5 rounded bg-[#FFB800] hover:bg-amber-400 text-[#050510] text-xs font-bold transition-all shadow disabled:opacity-50 cursor-pointer"
             >
-              <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 shrink-0 ${isProcessing ? 'animate-spin' : ''}`} />
               <span>{isProcessing ? t('Đang kiểm tra...', 'Verifying...') : t('Xác thực lại', 'Re-authenticate')}</span>
-            </button>
+            </TacticalButton>
           )}
 
           {!isIdleWarning && session.status === 'CONNECTION_LOST_UNVERIFIED' && (
-            <button
+            <TacticalButton
+              variant="cyan"
+              size="lg"
+              fullWidth
               onClick={onReauth}
               disabled={isProcessing}
-              className="font-btn w-full min-h-[48px] flex items-center justify-center gap-2 py-2.5 rounded bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] text-xs font-bold transition-all shadow disabled:opacity-50 cursor-pointer"
             >
-              <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 shrink-0 ${isProcessing ? 'animate-spin' : ''}`} />
               <span>{isProcessing ? t('Đang kết nối lại...', 'Reconnecting...') : t('Kết nối lại', 'Reconnect')}</span>
-            </button>
+            </TacticalButton>
           )}
 
-          <button
-            type="button"
+          <TacticalButton
             data-testid="session-alert-signout-btn"
+            variant="danger"
+            size="md"
+            fullWidth
             onClick={onSignOut}
             disabled={isProcessing}
-            className="font-btn w-full min-h-[48px] flex items-center justify-center gap-2 py-2.5 rounded bg-[#050510] hover:bg-neutral-800 text-[#EAF4FF] text-xs font-semibold transition-all border border-[#FF0055]/50 disabled:opacity-50 cursor-pointer"
           >
-            <LogOut className="w-4 h-4 text-[#FF0055]" />
+            <LogOut className="w-4 h-4 shrink-0" />
             <span>{t('Đăng xuất tài khoản', 'Sign Out')}</span>
-          </button>
+          </TacticalButton>
         </div>
       </div>
     </div>

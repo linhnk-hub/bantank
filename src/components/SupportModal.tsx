@@ -23,6 +23,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
+import { TacticalButton } from './TacticalButton.tsx';
 import { useLanguage } from '../core/i18n.ts';
 
 export type SupportTabId = 'ABOUT' | 'POLICY' | 'GUIDE';
@@ -608,13 +609,9 @@ export const SupportModal: React.FC<SupportModalProps> = ({
 
         {/* Footer */}
         <div className="px-4 sm:px-5 py-3 border-t border-neutral-800 bg-[#050510]/95 flex items-center justify-end shrink-0">
-          <button
-            type="button"
-            onClick={onClose}
-            className="font-btn min-h-[42px] px-5 py-2 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-xs uppercase tracking-wider transition-all shadow active:scale-95 cursor-pointer"
-          >
+          <TacticalButton variant="primary" size="md" onClick={onClose}>
             {t('Đóng', 'Close')}
-          </button>
+          </TacticalButton>
         </div>
       </div>
     </div>

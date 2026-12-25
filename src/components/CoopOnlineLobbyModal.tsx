@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import { TacticalButton } from './TacticalButton.tsx';
 import {
   CoopOnlineManager,
   getRoomModeLabelVi,
@@ -426,18 +427,19 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   </p>
                 </div>
 
-                <button
-                  type="button"
+                <TacticalButton
                   data-testid="coop-lobby-open-create-btn"
+                  variant="cyan"
+                  size="lg"
+                  fullWidth
                   onClick={() => {
                     setErrorMsg(null);
                     setSubView('CREATE');
                   }}
-                  className="font-btn w-full min-h-[48px] py-3 px-4 neo-clip-corner bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg active:scale-[0.99] cursor-pointer touch-manipulation"
                 >
-                  <PlusCircle className="w-4 h-4" />
+                  <PlusCircle className="w-4 h-4 shrink-0" />
                   <span>{t('TẠO PHÒNG', 'CREATE ROOM')}</span>
-                </button>
+                </TacticalButton>
               </div>
 
               {/* 2. THAM GIA PHÒNG */}
@@ -469,18 +471,20 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   </p>
                 </div>
 
-                <button
-                  type="button"
+                <TacticalButton
                   data-testid="coop-lobby-open-join-btn"
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  showChevron
                   onClick={() => {
                     setErrorMsg(null);
                     setSubView('JOIN');
                   }}
-                  className="font-btn w-full min-h-[48px] py-3 px-4 neo-clip-corner bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg active:scale-[0.99] cursor-pointer touch-manipulation"
                 >
-                  <LogIn className="w-4 h-4" />
+                  <LogIn className="w-4 h-4 shrink-0" />
                   <span>{t('THAM GIA PHÒNG', 'JOIN ROOM')}</span>
-                </button>
+                </TacticalButton>
               </div>
             </div>
           </>
@@ -725,18 +729,21 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             })()}
 
             <div className="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-neutral-800">
-              <button
+              <TacticalButton
                 type="submit"
+                variant="cyan"
+                size="lg"
+                showChevron
                 disabled={isBusy}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="w-full sm:w-auto"
               >
                 {isBusy ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                 ) : (
-                  <PlusCircle className="w-4 h-4" />
+                  <PlusCircle className="w-4 h-4 shrink-0" />
                 )}
                 <span>{t('XÁC NHẬN TẠO PHÒNG', 'CONFIRM CREATE ROOM')}</span>
-              </button>
+              </TacticalButton>
             </div>
           </form>
         )}
@@ -805,18 +812,21 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 </div>
               </div>
 
-              <button
+              <TacticalButton
                 type="submit"
+                variant="cyan"
+                size="lg"
+                fullWidth
+                showChevron
                 disabled={isBusy || !/^[0-9]{4}$/.test(joinCodeInput.trim())}
-                className="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg active:scale-[0.99] disabled:opacity-50 cursor-pointer"
               >
                 {isBusy ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                 ) : (
-                  <LogIn className="w-4 h-4" />
+                  <LogIn className="w-4 h-4 shrink-0" />
                 )}
                 <span>{t('XÁC NHẬN VÀO PHÒNG', 'CONFIRM JOIN ROOM')}</span>
-              </button>
+              </TacticalButton>
             </form>
           </div>
         )}
@@ -1295,19 +1305,21 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                         : t('Chưa sẵn sàng', 'Not Ready')}
                     </span>
                     {role === 'HOST' && room.status === 'WAITING' && (
-                      <button
-                        type="button"
+                      <TacticalButton
                         data-testid="coop-lobby-kick-guest-btn"
+                        variant="danger"
+                        size="sm"
                         disabled={isBusy}
                         onClick={handleKickGuest}
                         title={t(
                           'Mời người chơi P2 ra khỏi phòng',
                           'Remove P2 from the room'
                         )}
-                        className="w-[112px] h-[28px] px-2 rounded bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 font-black text-[10px] uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                        className="w-[112px] shrink-0"
+                        innerClassName="text-[10px] py-1 px-2 whitespace-nowrap"
                       >
                         <span>{t('Mời ra', 'Kick')}</span>
-                      </button>
+                      </TacticalButton>
                     )}
                   </div>
                 </>
@@ -1327,30 +1339,27 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
       {/* Action Buttons — aligned left on mobile so Ready/Unready is never blocked by bottom-right Online button */}
       <div className="flex flex-wrap items-center justify-start sm:justify-end gap-3 pt-2 border-t border-neutral-800">
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
+          <TacticalButton
+            variant={myReady ? 'secondary' : 'emerald'}
+            size="md"
             onClick={handleToggleReady}
             disabled={isBusy || (role === 'GUEST' && !room.guestUid)}
-            className={`px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 ${
-              myReady
-                ? 'bg-neutral-800 hover:bg-neutral-700 text-amber-300 border border-amber-500/40'
-                : 'bg-emerald-500 hover:bg-emerald-400 text-black shadow-lg'
-            }`}
           >
-            <ShieldCheck className="w-4 h-4" />
+            <ShieldCheck className="w-4 h-4 shrink-0" />
             <span>{myReady ? t('Hủy sẵn sàng', 'Unready') : t('Sẵn sàng', 'Ready')}</span>
-          </button>
+          </TacticalButton>
 
           {role === 'HOST' && (
-            <button
-              type="button"
+            <TacticalButton
+              variant="primary"
+              size="md"
+              showChevron
               onClick={handleHostStartMatch}
               disabled={isBusy || !bothReady}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-500 hover:to-yellow-300 text-black font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
-              <Play className="w-4 h-4 fill-black" />
+              <Play className="w-4 h-4 fill-current shrink-0" />
               <span>{t('Vào trận', 'Start Match')}</span>
-            </button>
+            </TacticalButton>
           )}
         </div>
       </div>

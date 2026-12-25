@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { Maximize, Share, PlusSquare, X } from 'lucide-react';
+import { TacticalButton } from './TacticalButton.tsx';
 
 interface FullscreenGuideModalProps {
   isOpen: boolean;
@@ -70,12 +71,14 @@ export const FullscreenGuideModal: React.FC<FullscreenGuideModalProps> = ({
           </div>
         </div>
 
-        <button
+        <TacticalButton
+          variant="primary"
+          size="md"
+          fullWidth
           onClick={onClose}
-          className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs transition-colors shadow-lg shadow-amber-500/20"
         >
           ĐÃ HIỂU, TIẾP TỤC CHƠI
-        </button>
+        </TacticalButton>
       </div>
     </div>
   );

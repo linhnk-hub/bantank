@@ -38,6 +38,7 @@ import { TopMenuActionDrawer } from './TopMenuActionDrawer.tsx';
 import { GameLogo } from './GameLogo.tsx';
 import { TacticalConsoleFrame } from './TacticalConsoleFrame.tsx';
 import { StageMapMiniPreview } from './StageMapMiniPreview.tsx';
+import { TacticalButton } from './TacticalButton.tsx';
 import { VS_TANK_COLOR_SPEC, type VsMode } from '../core/vsTypes.ts';
 import tankShowcaseSoloImg from '../assets/images/tank_showcase_solo_1798128158461.jpg';
 import tankShowcaseCoopImg from '../assets/images/tank_showcase_coop_1798128159550.jpg';
@@ -452,15 +453,16 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </div>
 
               {session.status === 'NO_SESSION' && onRetryAcquire && (
-                <button
-                  type="button"
+                <TacticalButton
+                  variant="primary"
+                  size="sm"
                   onClick={onRetryAcquire}
                   disabled={isProcessing}
-                  className="flex items-center gap-1 px-2 py-1 rounded bg-[#ffb82e] hover:bg-amber-400 text-[#050510] transition-colors font-bold text-xs active:scale-95 disabled:opacity-50 cursor-pointer shrink-0"
+                  className="shrink-0"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isProcessing ? 'animate-spin' : ''}`} />
                   <span>{t('Kết nối', 'Connect')}</span>
-                </button>
+                </TacticalButton>
               )}
             </div>
 
@@ -837,18 +839,19 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
           {/* 5. Primary Molten Orange-Red CTA Button */}
           <div className="w-full shrink-0 flex items-center justify-center">
-            <button
-              type="button"
+            <TacticalButton
               data-testid="home-deploy-btn"
+              variant="primary"
+              size="lg"
+              fullWidth
+              showChevron
               disabled={!canLaunch}
               onClick={handleLaunchBattle}
-              className="tactical-cta-bezel p-[4px] w-full max-w-[240px] sm:max-w-[280px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-transform"
+              className="max-w-[248px] sm:max-w-[288px]"
+              innerClassName="text-base sm:text-lg"
             >
-              <span className="tactical-cta-plate flex items-center justify-center gap-2 py-2 sm:py-2.5 px-6 font-btn text-base sm:text-lg font-black uppercase tracking-wider text-white drop-shadow-[0_2px_2px_rgba(68,14,0,0.85)]">
-                <span>{t('VÀO TRẬN', 'DEPLOY')}</span>
-                <span aria-hidden="true" className="text-lg sm:text-xl leading-none -mt-0.5">»</span>
-              </span>
-            </button>
+              <span>{t('VÀO TRẬN', 'DEPLOY')}</span>
+            </TacticalButton>
           </div>
         </main>
 

@@ -24,6 +24,8 @@ import { StageProgressionManager } from '../core/stageProgression.ts';
 import { StageManager } from '../core/stageManager.ts';
 import { DifficultyConfigManager } from '../core/difficultyManager.ts';
 import { StageMapMiniPreview } from './StageMapMiniPreview.tsx';
+import { TacticalButton } from './TacticalButton.tsx';
+import { useResponsivePanelAsset } from '../core/responsivePanel.ts';
 import type { VsMode } from '../core/vsTypes.ts';
 import {
   ArrowLeft,
@@ -213,6 +215,8 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
   const [signalingReady, setSignalingReady] = useState<boolean>(() =>
     CoopOnlineManager.getInstance().isRoomSignalingReady()
   );
+  const panelAsset = useResponsivePanelAsset();
+  const [hasPanelError, setHasPanelError] = useState(false);
   const avatarManager = AvatarManager.getInstance();
   const playerStatsMgr = PlayerStatsManager.getInstance();
   const effectiveUid = user.uid || firebaseUser?.uid || '';
@@ -457,10 +461,28 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
   };
 
   return (
-    <div className="relative min-h-[100dvh] w-full flex flex-col justify-between bg-[#050510] text-[#EAF4FF] select-none overflow-x-hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-      {/* Background Ambience */}
-      <div className="fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,184,0,0.16),rgba(0,240,255,0.05),rgba(5,5,16,0))] pointer-events-none" />
-      <div className="fixed inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
+    <div
+      data-panel-asset={panelAsset.id}
+      className="relative min-h-[100dvh] w-full flex flex-col justify-between bg-[#0c141d] text-[#EAF4FF] select-none overflow-x-hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+    >
+      {/* Aspect-Matched Armored Panel Artwork (`public/panel/panel_*.png`) */}
+      {!hasPanelError ? (
+        <img
+          src={panelAsset.src}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          draggable={false}
+          onError={() => setHasPanelError(true)}
+          className="fixed inset-0 w-full h-full object-fill pointer-events-none select-none opacity-85"
+        />
+      ) : (
+        <>
+          <div className="fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,184,0,0.16),rgba(0,240,255,0.05),rgba(5,5,16,0))] pointer-events-none" />
+          <div className="fixed inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
+        </>
+      )}
+      <div className="fixed inset-0 bg-[#070e17]/38 pointer-events-none" />
 
       {/* Top Header Bar — Frameless Player Name & Horizontal Slide-Out Menu */}
       <header className="sticky top-0 z-40 w-full border-b border-[#00F0FF]/25 bg-[#050510]/96 px-2.5 sm:px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2 shrink-0 shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
@@ -615,11 +637,13 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
 
               {/* Primary Confirm / Accept Selected Mode Button */}
               <div className="w-full max-w-md mb-4">
-                <button
-                  type="button"
+                <TacticalButton
                   data-testid="mode-select-primary-confirm-btn"
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  showChevron
                   onClick={(e) => handleConfirmCardMode(cardMode, e)}
-                  className="font-btn w-full min-h-[48px] py-3 px-5 neo-clip-corner bg-[#FFB800] hover:bg-[#ffc933] active:translate-y-[1px] text-[#050510] font-black text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_0_20px_rgba(255,184,0,0.4)] border-2 border-[#EAF4FF]/85 touch-manipulation"
                 >
                   <span>
                     {cardMode === 'SOLO'
@@ -628,8 +652,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                         ? t('Xác nhận: CO-OP A.I', 'Confirm: CO-OP A.I')
                         : t('Xác nhận: CO-OP ONLINE', 'Confirm: CO-OP ONLINE')}
                   </span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
+                </TacticalButton>
               </div>
 
               {/* 3 Mode Cards */}
@@ -681,19 +704,16 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   </div>
 
                   <div className="mt-3.5 pt-3 border-t border-neutral-800/80">
-                    <button
-                      type="button"
+                    <TacticalButton
                       data-testid="mode-confirm-solo-btn"
+                      variant={cardMode === 'SOLO' ? 'primary' : 'secondary'}
+                      size="md"
+                      fullWidth
+                      showChevron
                       onClick={(e) => handleConfirmCardMode('SOLO', e)}
-                      className={`font-btn w-full min-h-[48px] py-2.5 px-4 rounded font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer touch-manipulation shadow ${
-                        cardMode === 'SOLO'
-                          ? 'bg-[#FFB800] hover:bg-amber-400 text-[#050510] shadow-[#FFB800]/25'
-                          : 'bg-[#050510] hover:bg-[#FFB800]/20 text-[#FFB800] border border-[#FFB800]/40'
-                      }`}
                     >
                       <span>{t('Xác nhận', 'Confirm')}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </TacticalButton>
                   </div>
                 </div>
 
@@ -745,19 +765,16 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   </div>
 
                   <div className="mt-3.5 pt-3 border-t border-neutral-800/80">
-                    <button
-                      type="button"
+                    <TacticalButton
                       data-testid="mode-confirm-coop-ai-btn"
+                      variant={cardMode === 'COOP_AI' ? 'cyan' : 'secondary'}
+                      size="md"
+                      fullWidth
+                      showChevron
                       onClick={(e) => handleConfirmCardMode('COOP_AI', e)}
-                      className={`font-btn w-full min-h-[48px] py-2.5 px-4 rounded font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer touch-manipulation shadow ${
-                        cardMode === 'COOP_AI'
-                          ? 'bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] shadow-[#00F0FF]/25'
-                          : 'bg-[#050510] hover:bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40'
-                      }`}
                     >
                       <span>{t('Xác nhận', 'Confirm')}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </TacticalButton>
                   </div>
                 </div>
 
@@ -809,19 +826,16 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   </div>
 
                   <div className="mt-3.5 pt-3 border-t border-neutral-800/80">
-                    <button
-                      type="button"
+                    <TacticalButton
                       data-testid="mode-confirm-coop-online-btn"
+                      variant={cardMode === 'COOP_ONLINE' ? 'cyan' : 'secondary'}
+                      size="md"
+                      fullWidth
+                      showChevron
                       onClick={(e) => handleConfirmCardMode('COOP_ONLINE', e)}
-                      className={`font-btn w-full min-h-[48px] py-2.5 px-4 rounded font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer touch-manipulation shadow ${
-                        cardMode === 'COOP_ONLINE'
-                          ? 'bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] shadow-[#00F0FF]/25'
-                          : 'bg-[#050510] hover:bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40'
-                      }`}
                     >
                       <span>{t('Xác nhận', 'Confirm')}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </TacticalButton>
                   </div>
                 </div>
               </div>
@@ -1079,21 +1093,16 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   </div>
 
                   <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-neutral-800/80">
-                    <button
-                      type="button"
+                    <TacticalButton
+                      variant={difficulty === 'DEFAULT' ? 'primary' : 'secondary'}
+                      size="md"
+                      fullWidth
+                      showChevron
                       disabled={!isSessionActive || isProcessing}
                       onClick={(e) => handleConfirmDifficulty('DEFAULT', e)}
-                      className={`font-btn w-full min-h-[44px] sm:min-h-[48px] py-2 sm:py-2.5 px-2 sm:px-4 rounded font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-95 touch-manipulation shadow ${
-                        !isSessionActive || isProcessing
-                          ? 'bg-neutral-800 text-neutral-500 border border-neutral-700 cursor-not-allowed'
-                          : difficulty === 'DEFAULT'
-                          ? 'bg-[#FFB800] hover:bg-amber-400 text-[#050510] shadow-[#FFB800]/25 cursor-pointer'
-                          : 'bg-[#050510] hover:bg-[#FFB800]/20 text-[#FFB800] border border-[#FFB800]/40 cursor-pointer'
-                      }`}
                     >
                       <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
-                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                    </button>
+                    </TacticalButton>
                   </div>
                 </div>
 
@@ -1125,21 +1134,16 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   </div>
 
                   <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-neutral-800/80">
-                    <button
-                      type="button"
+                    <TacticalButton
+                      variant={difficulty === 'EXTREME' ? 'danger' : 'secondary'}
+                      size="md"
+                      fullWidth
+                      showChevron
                       disabled={!isSessionActive || isProcessing}
                       onClick={(e) => handleConfirmDifficulty('EXTREME', e)}
-                      className={`font-btn w-full min-h-[44px] sm:min-h-[48px] py-2 sm:py-2.5 px-2 sm:px-4 rounded font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-95 touch-manipulation shadow ${
-                        !isSessionActive || isProcessing
-                          ? 'bg-neutral-800 text-neutral-500 border border-neutral-700 cursor-not-allowed'
-                          : difficulty === 'EXTREME'
-                          ? 'bg-[#FF0055] hover:bg-rose-500 text-white shadow-[#FF0055]/25 cursor-pointer'
-                          : 'bg-[#050510] hover:bg-[#FF0055]/20 text-rose-300 border border-[#FF0055]/40 cursor-pointer'
-                      }`}
                     >
                       <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
-                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                    </button>
+                    </TacticalButton>
                   </div>
                 </div>
               </div>
