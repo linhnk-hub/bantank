@@ -26,8 +26,8 @@ export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
     width: 756,
     height: 1344,
     ratio: 9 / 16,
-    insetXPercent: 4.5,
-    insetYPercent: 2.7,
+    insetXPercent: 4.8,
+    insetYPercent: 3.1,
   },
   {
     id: '3-4',
@@ -35,8 +35,8 @@ export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
     width: 864,
     height: 1152,
     ratio: 3 / 4,
-    insetXPercent: 4.3,
-    insetYPercent: 3.2,
+    insetXPercent: 4.6,
+    insetYPercent: 3.8,
   },
   {
     id: '1-1',
@@ -45,7 +45,7 @@ export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
     height: 1024,
     ratio: 1,
     insetXPercent: 3.8,
-    insetYPercent: 3.8,
+    insetYPercent: 3.9,
   },
   {
     id: '4-3',
@@ -53,8 +53,8 @@ export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
     width: 1152,
     height: 864,
     ratio: 4 / 3,
-    insetXPercent: 3.4,
-    insetYPercent: 4.4,
+    insetXPercent: 3.6,
+    insetYPercent: 4.6,
   },
   {
     id: '16-9',
@@ -62,8 +62,8 @@ export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
     width: 1344,
     height: 756,
     ratio: 16 / 9,
-    insetXPercent: 2.6,
-    insetYPercent: 4.6,
+    insetXPercent: 3.2,
+    insetYPercent: 5.1,
   },
 ] as const;
 

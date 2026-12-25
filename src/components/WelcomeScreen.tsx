@@ -8,6 +8,7 @@ import { AlertCircle, CheckCircle2, Loader2, Music, ShieldAlert, Wrench } from '
 import { GameLogo } from './GameLogo.tsx';
 import { LanguageSelector } from './LanguageSelector.tsx';
 import { QuickAudioToggleButton } from './QuickAudioToggleButton.tsx';
+import { TacticalConsoleFrame } from './TacticalConsoleFrame.tsx';
 import { SoundManager } from '../core/audio.ts';
 import { MusicManager, type HomeBackgroundVideoConfig } from '../core/musicManager.ts';
 import {
@@ -173,15 +174,16 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   const effectiveVideoSrc = musicManager.getHomeVideoPlaybackSrc() || homeVideoUrl;
 
   return (
-    <div
-      data-testid="welcome-screen-root"
-      data-intro-phase={isIntroUiVisible ? 'revealed' : 'intro-only'}
-      className="relative min-h-[100dvh] w-full flex flex-col justify-between bg-[#050510] text-[#EAF4FF] font-body select-none overflow-x-hidden pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.25rem,env(safe-area-inset-bottom))]"
-    >
-      {/* Intro Background Video (0.000s-4.999s full intro clip focus; loops smoothly behind UI from 5.000s onward) */}
-      {homeVideoConfig?.isEnabled && effectiveVideoSrc && (
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-          <video
+    <TacticalConsoleFrame>
+      <div
+        data-testid="welcome-screen-root"
+        data-intro-phase={isIntroUiVisible ? 'revealed' : 'intro-only'}
+        className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] font-body select-none overflow-hidden"
+      >
+        {/* Intro Background Video (0.000s-4.999s full intro clip focus; loops smoothly behind UI from 5.000s onward) */}
+        {homeVideoConfig?.isEnabled && effectiveVideoSrc && (
+          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[2px]">
+            <video
             ref={videoRef}
             key={homeVideoConfig.videoId || 'intro-bantank'}
             src={effectiveVideoSrc}
@@ -241,19 +243,19 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
       {/* Background Ambience: Neo-Retro tactical grid and radial glow (fades in gradually with foreground UI at 5.000s) */}
       <div
-        className={`fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,184,0,0.16),rgba(5,5,16,0))] pointer-events-none transition-opacity duration-[1400ms] ease-out ${
+        className={`absolute inset-0 z-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,184,0,0.16),rgba(5,5,16,0))] pointer-events-none transition-opacity duration-[1400ms] ease-out ${
           isIntroUiVisible ? 'opacity-100' : 'opacity-0'
         }`}
       />
       <div
-        className={`fixed inset-0 bg-grid-pattern pointer-events-none transition-opacity duration-[1400ms] ease-out ${
+        className={`absolute inset-0 z-0 bg-grid-pattern pointer-events-none transition-opacity duration-[1400ms] ease-out ${
           isIntroUiVisible ? 'opacity-20' : 'opacity-0'
         }`}
       />
 
       {/* iOS/iPadOS Safari Autoplay Unlock Prompt during 0-5s intro (shown only while browser policy holds unmuted audio) */}
       {!isIntroUiVisible && isAwaitingAudioUnlock && (
-        <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3 sm:right-4 z-30 pointer-events-auto">
+        <div className="absolute top-2 right-4 sm:right-8 z-30 pointer-events-auto">
           <button
             type="button"
             data-testid="welcome-ios-audio-unlock-btn"
@@ -269,11 +271,11 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         </div>
       )}
 
-      {/* Top Controls Bar: Home-only Music Toggle + Language Selector (VI | EN) */}
+      {/* Top Controls Bar: Home-only Music Toggle + Language Selector (tucked inside panel chamber clearing corner cyan brackets) */}
       <div
         data-testid="welcome-top-controls"
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-20 max-w-4xl mx-auto w-full px-3 sm:px-4 pt-1 flex items-center justify-end gap-2 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
+        className={`relative z-20 mx-3 sm:mx-8 border-b border-[#5b87ab]/25 bg-[#08121d]/30 px-2 sm:px-3 py-1.5 flex items-center justify-end gap-2 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
@@ -353,7 +355,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       <main
         data-testid="welcome-foreground-ui"
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 pt-1 sm:pt-2 pb-4 max-w-5xl mx-auto w-full shrink-0 ${
+        className={`relative z-10 flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center px-3 sm:px-6 py-2 max-w-5xl mx-auto w-full ${
           isIntroUiVisible ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
@@ -722,10 +724,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           </div>
         )}
 
-      {/* Footer — Gradual fade-in cleanly at 5.000s at final layout position */}
+      {/* Footer — Gradual fade-in cleanly at 5.000s tucked inside panel chamber clearing bottom corner cyan brackets */}
       <footer
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-10 w-full border-t border-[#687386]/30 bg-[#050510]/85 px-4 py-3 text-center text-xs text-[#687386] shrink-0 transition-opacity duration-[1400ms] ease-out delay-[350ms] ${
+        className={`relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab] transition-opacity duration-[1400ms] ease-out delay-[350ms] ${
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
@@ -733,6 +735,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           <span className="text-[#EAF4FF]/80">© 2026 Bắn Tank Online</span>
         </div>
       </footer>
-    </div>
+      </div>
+    </TacticalConsoleFrame>
   );
 };

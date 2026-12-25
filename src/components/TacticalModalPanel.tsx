@@ -52,8 +52,8 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
   const isImageFailed = Boolean(failedSrcs[panelAsset.src]);
 
   // Add subtle inner cushion beyond the steel rail inset so text never crowds painted bevels.
-  const padX = Math.max(4.5, panelAsset.insetXPercent + (compact ? 1.2 : 2.0));
-  const padY = Math.max(4.5, panelAsset.insetYPercent + (compact ? 1.2 : 2.2));
+  const padX = Math.max(4.5, panelAsset.insetXPercent + (compact ? 0.5 : 1.0));
+  const padY = Math.max(4.5, panelAsset.insetYPercent + (compact ? 0.5 : 1.0));
 
   return (
     <div

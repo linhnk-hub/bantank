@@ -9,6 +9,10 @@ import { useResponsivePanelAsset } from '../core/responsivePanel.ts';
 export interface TacticalConsoleFrameProps {
   children: React.ReactNode;
   className?: string;
+  /** When true, outer container expands vertically with page scroll while keeping the armored panel fixed behind it. */
+  allowScroll?: boolean;
+  /** Optional class applied to the inner safe chamber wrapper (inside the steel rails). */
+  innerClassName?: string;
 }
 
 /**
@@ -21,6 +25,8 @@ export interface TacticalConsoleFrameProps {
 export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
   children,
   className = '',
+  allowScroll = false,
+  innerClassName = '',
 }) => {
   const panelAsset = useResponsivePanelAsset();
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
@@ -29,7 +35,9 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
   return (
     <div
       data-panel-asset={panelAsset.id}
-      className={`relative h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col select-none ${
+      className={`relative w-full flex flex-col select-none ${
+        allowScroll ? 'min-h-[100dvh] overflow-x-hidden' : 'h-[100dvh] max-h-[100dvh] overflow-hidden'
+      } ${
         isImageFailed ? 'tactical-chassis-shell p-[6px] sm:p-[8px]' : 'bg-[#0c141d]'
       } ${className}`}
     >
@@ -47,23 +55,25 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
               [panelAsset.src]: true,
             }))
           }
-          className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+          className={`pointer-events-none select-none ${
+            allowScroll ? 'fixed' : 'absolute'
+          } inset-0 z-0 w-full h-full object-fill`}
         />
       )}
 
       {/* Inner Safe Content Chamber clearing the painted steel rails & cyan lights */}
       <div
-        className={`relative z-10 flex-1 min-h-0 flex flex-col overflow-hidden ${
-          isImageFailed ? 'border border-[#3d566f]/85 bg-[#0c1724]' : ''
-        }`}
+        className={`relative z-10 flex-1 min-h-0 flex flex-col ${
+          allowScroll ? '' : 'overflow-hidden'
+        } ${isImageFailed ? 'border border-[#3d566f]/85 bg-[#0c1724]' : ''}`}
         style={
           isImageFailed
             ? undefined
             : {
-                paddingTop: `${panelAsset.insetYPercent}%`,
-                paddingBottom: `${panelAsset.insetYPercent}%`,
-                paddingLeft: `${panelAsset.insetXPercent}%`,
-                paddingRight: `${panelAsset.insetXPercent}%`,
+                paddingTop: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-top))`,
+                paddingBottom: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-bottom))`,
+                paddingLeft: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-left))`,
+                paddingRight: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-right))`,
               }
         }
       >
@@ -81,7 +91,11 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
         )}
 
         {/* Main Console Content */}
-        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-between overflow-hidden rounded-[2px]">
+        <div
+          className={`relative z-10 flex-1 min-h-0 flex flex-col justify-between rounded-[2px] ${
+            allowScroll ? 'overflow-x-hidden' : 'overflow-hidden'
+          } ${innerClassName}`}
+        >
           {children}
         </div>
       </div>

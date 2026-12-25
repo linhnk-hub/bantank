@@ -413,8 +413,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         data-testid="mode-selection-root"
         className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden pb-[max(0.15rem,env(safe-area-inset-bottom))]"
       >
-        {/* Top Armored Header Bar */}
-        <header className="relative z-40 w-full border-b border-[#4c6985]/70 bg-gradient-to-b from-[#253546]/95 via-[#182534]/95 to-[#101a26]/95 px-3 sm:px-4 pt-[max(0.35rem,env(safe-area-inset-top))] pb-1.5 sm:py-2 shrink-0 shadow-[0_3px_12px_rgba(0,0,0,0.6)]">
+        {/* Top Armored Header Bar — tucked inside panel chamber clearing corner cyan brackets */}
+        <header className="relative z-40 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 py-1.5 sm:py-2">
           <div className="w-full flex items-center justify-between gap-2 min-w-0">
             {/* Left: Avatar Ring + Display Name + Rank Tag */}
             <div className="flex items-center gap-2 min-w-0">
@@ -476,7 +476,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   size="sm"
                   onClick={onRetryAcquire}
                   disabled={isProcessing}
-                  className="shrink-0"
+                  className="shrink-0 w-[108px]"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isProcessing ? 'animate-spin' : ''}`} />
                   <span>{t('Kết nối', 'Connect')}</span>
@@ -523,13 +523,13 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </h1>
             </div>
 
-            {/* Riveted 3-Column Armored Stats Plaque (/panel/info.png) */}
+            {/* Riveted 3-Column Armored Stats Plaque (/panel/info.png — natural 1029:309 ratio) */}
             <div
               data-testid="home-header-stats-bar"
-              className={`relative w-full max-w-[340px] sm:max-w-[420px] flex items-center justify-center ${
+              className={`relative w-full max-w-[264px] sm:max-w-[316px] flex items-center justify-center ${
                 panelImgError.info
-                  ? 'tactical-stats-plaque px-2.5 sm:px-4 py-1 sm:py-1.5'
-                  : 'h-[62px] sm:h-[74px]'
+                  ? 'tactical-stats-plaque px-2.5 sm:px-4 py-1.5'
+                  : 'aspect-[1029/309]'
               }`}
             >
               {!panelImgError.info ? (
@@ -540,7 +540,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   decoding="async"
                   draggable={false}
                   onError={() => markPanelError('info')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill drop-shadow-[0_6px_14px_rgba(0,0,0,0.62)]"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.62)]"
                 />
               ) : (
                 <>
@@ -553,44 +553,44 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
               <div
                 className={`relative z-10 w-full grid grid-cols-3 divide-x divide-[#5a738d]/45 ${
-                  panelImgError.info ? '' : 'px-[7.5%] py-[7%]'
+                  panelImgError.info ? '' : 'px-[7%] py-[6%]'
                 }`}
               >
-                <div className="flex flex-col items-center justify-center px-1 sm:px-2.5 gap-0.5">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-300 leading-none">
+                <div className="flex flex-col items-center justify-center px-0.5 sm:px-2 gap-0.5">
+                  <span className="text-[9px] sm:text-[10px] font-semibold text-slate-300 leading-none whitespace-nowrap">
                     {t('Quân hàm', 'Rank')}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-btn font-black text-[11px] sm:text-sm text-[#ffcb66] leading-tight whitespace-nowrap">
-                    <Shield className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#f09e28] fill-[#f09e28]/25 shrink-0" aria-hidden="true" />
-                    <span className="truncate max-w-[78px] sm:max-w-none">{rankDisplayLabel}</span>
+                  <span className="inline-flex items-center gap-0.5 sm:gap-1 font-btn font-black text-[10px] sm:text-xs text-[#ffcb66] leading-tight whitespace-nowrap">
+                    <Shield className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#f09e28] fill-[#f09e28]/25 shrink-0" aria-hidden="true" />
+                    <span className="truncate max-w-[66px] sm:max-w-none">{rankDisplayLabel}</span>
                   </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-center px-1 sm:px-2.5 gap-0.5">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-300 leading-none">
+                <div className="flex flex-col items-center justify-center px-0.5 sm:px-2 gap-0.5">
+                  <span className="text-[9px] sm:text-[10px] font-semibold text-slate-300 leading-none whitespace-nowrap">
                     {t('Kinh nghiệm', 'Experience')}
                   </span>
-                  <span className="font-hud font-black text-[11px] sm:text-sm text-[#54ecff] tabular-nums leading-tight whitespace-nowrap">
+                  <span className="font-hud font-black text-[10px] sm:text-xs text-[#54ecff] tabular-nums leading-tight whitespace-nowrap">
                     {levelProgress.xpVerificationStatus === 'VERIFIED' && levelProgress.totalXp !== null
                       ? `${levelProgress.totalXp} XP`
                       : '--'}
                   </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-center px-1 sm:px-2.5 gap-0.5">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-300 leading-none">
+                <div className="flex flex-col items-center justify-center px-0.5 sm:px-2 gap-0.5">
+                  <span className="text-[9px] sm:text-[10px] font-semibold text-slate-300 leading-none whitespace-nowrap">
                     {t('Sao', 'Stars')}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-hud font-black text-[11px] sm:text-sm text-[#ffeaad] tabular-nums leading-tight">
+                  <span className="inline-flex items-center gap-0.5 sm:gap-1 font-hud font-black text-[10px] sm:text-xs text-[#ffeaad] tabular-nums leading-tight">
                     <span>{levelProgress.starBalance}</span>
-                    <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ffb82e] fill-[#ffb82e] shrink-0" aria-hidden="true" />
+                    <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#ffb82e] fill-[#ffb82e] shrink-0" aria-hidden="true" />
                   </span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* 3. 3-Tab Mode Selector Bar (no outer wrapper box; switches select-on.png / select-off.png) */}
+          {/* 3. 3-Tab Mode Selector Bar (no outer wrapper box; exact natural 4:1 ratio for select-on/off.png) */}
           <div
             role="tablist"
             aria-label={t('Chế độ chơi', 'Game modes')}
@@ -603,7 +603,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-solo-btn"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('SOLO')}
-              className={`relative h-10 sm:h-12 flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+              className={`relative w-full ${
+                activeTab !== 'SOLO' && selectOff.isFallback
+                  ? 'aspect-[1029/309]'
+                  : 'aspect-[4/1]'
+              } flex items-center justify-center gap-1 sm:gap-2 px-[8%] font-btn text-[10px] xs:text-[11px] sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'SOLO'
                   ? panelImgError.selectOn
                     ? 'rounded-sm border border-[#54ecff] tactical-tab-active-cyan text-white'
@@ -621,7 +625,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   decoding="async"
                   draggable={false}
                   onError={() => markPanelError('selectOn')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                 />
               )}
               {activeTab !== 'SOLO' && !panelImgError.selectOff && (
@@ -639,11 +643,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       ? { filter: 'saturate(0.32) brightness(0.92)' }
                       : undefined
                   }
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                 />
               )}
-              <SingleTankIcon className={`relative z-10 w-5 h-3.5 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
-              <span className="relative z-10">SOLO</span>
+              <SingleTankIcon className={`relative z-10 w-3.5 h-2.5 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
+              <span className="relative z-10 leading-none">SOLO</span>
             </button>
 
             <button
@@ -653,7 +657,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-coop-toggle"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('COOP')}
-              className={`relative h-10 sm:h-12 flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+              className={`relative w-full ${
+                activeTab !== 'COOP' && selectOff.isFallback
+                  ? 'aspect-[1029/309]'
+                  : 'aspect-[4/1]'
+              } flex items-center justify-center gap-1 sm:gap-2 px-[8%] font-btn text-[10px] xs:text-[11px] sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'COOP'
                   ? panelImgError.selectOn
                     ? 'rounded-sm border border-[#54ecff] tactical-tab-active-cyan text-white'
@@ -671,7 +679,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   decoding="async"
                   draggable={false}
                   onError={() => markPanelError('selectOn')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                 />
               )}
               {activeTab !== 'COOP' && !panelImgError.selectOff && (
@@ -689,11 +697,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       ? { filter: 'saturate(0.32) brightness(0.92)' }
                       : undefined
                   }
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                 />
               )}
-              <DualTankIcon className={`relative z-10 w-6 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
-              <span className="relative z-10">CO-OP</span>
+              <DualTankIcon className={`relative z-10 w-4 h-2.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
+              <span className="relative z-10 leading-none">CO-OP</span>
             </button>
 
             <button
@@ -703,7 +711,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-vs-toggle"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('VS')}
-              className={`relative h-10 sm:h-12 flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+              className={`relative w-full ${
+                activeTab !== 'VS' && selectOff.isFallback
+                  ? 'aspect-[1029/309]'
+                  : 'aspect-[4/1]'
+              } flex items-center justify-center gap-1 sm:gap-2 px-[8%] font-btn text-[10px] xs:text-[11px] sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'VS'
                   ? panelImgError.selectOn
                     ? 'rounded-sm border border-[#ff5682] tactical-tab-active-red text-white'
@@ -721,7 +733,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   decoding="async"
                   draggable={false}
                   onError={() => markPanelError('selectOn')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                   style={{ filter: 'hue-rotate(148deg) saturate(1.3)' }}
                 />
               )}
@@ -740,20 +752,20 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       ? { filter: 'saturate(0.32) brightness(0.92)' }
                       : undefined
                   }
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                 />
               )}
-              <CrossedSwordsIcon className={`relative z-10 w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff85a4]' : 'text-slate-400'}`} />
-              <span className="relative z-10">VS</span>
+              <CrossedSwordsIcon className={`relative z-10 w-3 h-3 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff85a4]' : 'text-slate-400'}`} />
+              <span className="relative z-10 leading-none">VS</span>
             </button>
           </div>
 
           {/* 4. Armored Detail Panels (/panel/detail-map.png & /panel/detail-tank.png) */}
-          <div className="relative w-full min-h-0 flex-1 max-h-[340px] sm:max-h-[365px] grid grid-cols-2 gap-2 sm:gap-3 items-stretch">
+          <div className="relative w-full min-h-0 flex-1 max-h-[340px] sm:max-h-[365px] grid grid-cols-2 gap-2 sm:gap-3 items-center justify-items-center">
             {/* LEFT PANEL: BẢN ĐỒ */}
             <section
               aria-label={t('Bản đồ', 'Map')}
-              className={`relative flex flex-col w-full h-full min-h-0 ${
+              className={`relative flex flex-col w-full h-full max-w-full max-h-full aspect-[779/828] min-h-0 ${
                 panelImgError.detailMap
                   ? 'rounded-sm overflow-hidden tactical-panel-frame border border-[#3ee6ff]/55'
                   : ''
@@ -767,7 +779,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   decoding="async"
                   draggable={false}
                   onError={() => markPanelError('detailMap')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"
                 />
               )}
 
@@ -876,7 +888,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             {/* RIGHT PANEL: XE ĐANG CHỌN (no Tấn công / Giáp stars) */}
             <section
               aria-label={t('Xe đang chọn', 'Selected tank')}
-              className={`relative flex flex-col w-full h-full min-h-0 ${
+              className={`relative flex flex-col w-full h-full max-w-full max-h-full aspect-[864/907] min-h-0 ${
                 panelImgError.detailTank
                   ? 'rounded-sm overflow-hidden tactical-panel-frame border border-[#f5a623]/60'
                   : ''
@@ -890,7 +902,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   decoding="async"
                   draggable={false}
                   onError={() => markPanelError('detailTank')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"
                 />
               )}
 
@@ -1128,8 +1140,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           </div>
         </main>
 
-        {/* Quiet Footer */}
-        <footer className="relative z-10 w-full border-t border-[#435e78]/50 bg-[#0d1724]/92 px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab] shrink-0">
+        {/* Quiet Footer — tucked inside panel chamber clearing bottom corner cyan brackets */}
+        <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
           <span>© 2026 Bắn Tank Online</span>
         </footer>
       </div>

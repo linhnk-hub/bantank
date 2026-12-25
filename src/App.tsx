@@ -62,6 +62,7 @@ import {
 } from './components/ModeSelectionScreen.tsx';
 import { SessionAlertModal } from './components/SessionAlertModal.tsx';
 import { GameLogo } from './components/GameLogo.tsx';
+import { TacticalConsoleFrame } from './components/TacticalConsoleFrame.tsx';
 import {
   getShowOnlineNetStatsPreference,
   ONLINE_NET_STATS_PREF_EVENT,
@@ -1620,7 +1621,7 @@ export default function App() {
     ((!currentUser && (!isTrialMode || appScreen !== 'BATTLE')) || appScreen === 'WELCOME')
   ) {
     return (
-      <div className="min-h-[100dvh] bg-[#050510] text-[#EAF4FF] flex flex-col justify-start font-sans select-none overflow-x-hidden selection:bg-[#FFB800] selection:text-black">
+      <div className="h-[100dvh] max-h-[100dvh] bg-[#050510] text-[#EAF4FF] flex flex-col justify-start font-sans select-none overflow-hidden selection:bg-[#FFB800] selection:text-black">
         <WelcomeScreen
           onSignIn={handleSignIn}
           onStartTrialMode={handleStartTrialMode}
@@ -1754,7 +1755,7 @@ export default function App() {
   // View 2.5: Mode Selection Screen (Select SOLO vs CO-OP AI vs CO-OP ONLINE)
   if (appScreen === 'MODE_SELECTION' && currentUser) {
     return (
-      <div className="min-h-[100dvh] bg-[#050510] text-[#EAF4FF] flex flex-col justify-start font-sans select-none overflow-x-hidden selection:bg-[#FFB800] selection:text-black">
+      <div className="h-[100dvh] max-h-[100dvh] bg-[#050510] text-[#EAF4FF] flex flex-col justify-start font-sans select-none overflow-hidden selection:bg-[#FFB800] selection:text-black">
         {isSuperAdmin && (
           <DevToolsDrawer
             isOpen={isDevDrawerOpen}
@@ -1845,12 +1846,13 @@ export default function App() {
       : t('ĐẤU ĐỐI KHÁNG VS: P1 + A.I vs P2 + A.I', 'VERSUS ARENA: P1 + A.I vs P2 + A.I')
     : `${t('MÀN', 'STAGE')} ${currentBattleStageSpec.id}: ${currentBattleStageSpec.shortTitle.toUpperCase()}`;
 
-  // View 3: Battle Arena with Canvas (Only mounted when player clicked "Chơi ngay")
+  // View 3: Battle Arena with Canvas (Unified Responsive Armored Panel Frame)
   return (
-    <div
-      translate="no"
-      className="notranslate min-h-[100dvh] bg-[#050510] text-[#EAF4FF] flex flex-col justify-between font-sans select-none overflow-x-hidden selection:bg-[#FFB800] selection:text-black"
-    >
+    <TacticalConsoleFrame allowScroll>
+      <div
+        translate="no"
+        className="notranslate flex-1 min-h-0 text-[#EAF4FF] flex flex-col justify-between font-sans select-none overflow-x-hidden selection:bg-[#FFB800] selection:text-black"
+      >
       {/* Developer & QA Test Suite Drawer (Admin Only) */}
       {isSuperAdmin && (
         <DevToolsDrawer
@@ -1942,7 +1944,7 @@ export default function App() {
       {/* Centered Stage Headline Across All Battle Views + VS Status Line + Ping/FPS in Co-op Online & VS Online */}
       <div
         data-testid="battle-stage-center-banner"
-        className="w-full py-1.5 px-2.5 sm:px-4 bg-[#050510]/90 border-b border-[#00F0FF]/15 flex flex-col items-center justify-center gap-1 shrink-0 z-30"
+        className="mx-3 sm:mx-8 py-1.5 px-2.5 sm:px-4 bg-transparent border-b border-[#5b87ab]/20 flex flex-col items-center justify-center gap-1 shrink-0 z-30"
       >
         <div className="flex items-center justify-center gap-2 min-w-0 max-w-full">
           <span className={`w-2 h-2 rounded-full shrink-0 ${isPaused ? 'bg-[#FFB800]' : 'bg-emerald-500 animate-pulse'}`} />
@@ -1987,7 +1989,7 @@ export default function App() {
           translate="no"
           onContextMenu={(e) => e.preventDefault()}
           onDragStart={(e) => e.preventDefault()}
-          className="battle-touch-lock notranslate flex-1 flex flex-col justify-start w-full overflow-x-hidden overflow-y-auto bg-[#050510]"
+          className="battle-touch-lock notranslate flex-1 flex flex-col justify-start w-full overflow-x-hidden overflow-y-auto bg-transparent"
         >
           {/* Main Content Stack: Canvas -> Controls (VS lives displayed inside TouchControls center HUD) */}
           <div className="flex-1 flex flex-col items-center justify-start w-full overflow-x-hidden px-2 pt-1 pb-2">
@@ -2283,8 +2285,8 @@ export default function App() {
         </div>
       )}
 
-      {/* Universal Battle Footer across all screens (Landscape, Portrait, Desktop) */}
-      <footer className="relative z-10 w-full border-t border-neutral-800 bg-[#050510]/90 px-4 py-2.5 text-center text-xs text-[#687386] shrink-0">
+      {/* Universal Battle Footer across all screens — tucked inside panel chamber clearing corner cyan brackets */}
+      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
           <span>© 2026 Bắn Tank Online</span>
         </div>
@@ -2410,6 +2412,7 @@ export default function App() {
       {maintenanceModalOverlay}
       {duplicateDisplayNameModalOverlay}
       <PortraitLockOverlay isActive={!isDesktop && layout.isLandscape} isTouchDevice={!isDesktop} />
-    </div>
+      </div>
+    </TacticalConsoleFrame>
   );
 }

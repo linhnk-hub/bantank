@@ -25,7 +25,7 @@ import { StageManager } from '../core/stageManager.ts';
 import { DifficultyConfigManager } from '../core/difficultyManager.ts';
 import { StageMapMiniPreview } from './StageMapMiniPreview.tsx';
 import { TacticalButton } from './TacticalButton.tsx';
-import { useResponsivePanelAsset } from '../core/responsivePanel.ts';
+import { TacticalConsoleFrame } from './TacticalConsoleFrame.tsx';
 import type { VsMode } from '../core/vsTypes.ts';
 import {
   ArrowLeft,
@@ -215,8 +215,6 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
   const [signalingReady, setSignalingReady] = useState<boolean>(() =>
     CoopOnlineManager.getInstance().isRoomSignalingReady()
   );
-  const panelAsset = useResponsivePanelAsset();
-  const [hasPanelError, setHasPanelError] = useState(false);
   const avatarManager = AvatarManager.getInstance();
   const playerStatsMgr = PlayerStatsManager.getInstance();
   const effectiveUid = user.uid || firebaseUser?.uid || '';
@@ -461,32 +459,11 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
   };
 
   return (
-    <div
-      data-panel-asset={panelAsset.id}
-      className="relative min-h-[100dvh] w-full flex flex-col justify-between bg-[#0c141d] text-[#EAF4FF] select-none overflow-x-hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]"
-    >
-      {/* Aspect-Matched Armored Panel Artwork (`public/panel/panel_*.png`) */}
-      {!hasPanelError ? (
-        <img
-          src={panelAsset.src}
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          draggable={false}
-          onError={() => setHasPanelError(true)}
-          className="fixed inset-0 w-full h-full object-fill pointer-events-none select-none opacity-85"
-        />
-      ) : (
-        <>
-          <div className="fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,184,0,0.16),rgba(0,240,255,0.05),rgba(5,5,16,0))] pointer-events-none" />
-          <div className="fixed inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
-        </>
-      )}
-      <div className="fixed inset-0 bg-[#070e17]/38 pointer-events-none" />
-
-      {/* Top Header Bar — Frameless Player Name & Horizontal Slide-Out Menu */}
-      <header className="sticky top-0 z-40 w-full border-b border-[#00F0FF]/25 bg-[#050510]/96 px-2.5 sm:px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2 shrink-0 shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 min-w-0">
+    <TacticalConsoleFrame>
+      <div className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden">
+        {/* Top Header Bar — tucked inside panel chamber clearing corner cyan brackets */}
+        <header className="relative z-40 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 py-1.5 sm:py-2">
+          <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 min-w-0">
           {/* Left: Back Button (Always visible across sub-views including online waiting room) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
@@ -570,8 +547,8 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
         </div>
       </header>
 
-      {/* Main Content Area - Top Aligned */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-start px-3 sm:px-4 pt-3 sm:pt-5 pb-3 sm:pb-4 max-w-5xl mx-auto w-full">
+      {/* Main Content Area — Scrolls cleanly inside armored chamber without touching rails */}
+      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col items-center justify-start px-3 sm:px-5 pt-3 sm:pt-4 pb-3 sm:pb-4 max-w-5xl mx-auto w-full">
         <div className="w-full max-w-4xl flex flex-col items-center text-center">
           {/* ===================================================================
               STEP 1: CHỌN CHẾ ĐỘ CHƠI (SOLO / CO-OP AI / CO-OP ONLINE)
@@ -1193,12 +1170,13 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 w-full border-t border-neutral-800 bg-[#050510]/90 px-4 py-3 text-center text-xs text-[#687386]">
+      {/* Footer — tucked inside panel chamber clearing bottom corner cyan brackets */}
+      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
           <span>© 2026 Bắn Tank Online</span>
         </div>
       </footer>
-    </div>
+      </div>
+    </TacticalConsoleFrame>
   );
 };

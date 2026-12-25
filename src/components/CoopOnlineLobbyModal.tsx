@@ -735,7 +735,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 size="lg"
                 showChevron
                 disabled={isBusy}
-                className="w-full sm:w-auto"
+                className="w-full max-w-[276px]"
               >
                 {isBusy ? (
                   <Loader2 className="w-4 h-4 animate-spin shrink-0" />

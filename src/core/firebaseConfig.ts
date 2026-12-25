@@ -10,8 +10,15 @@ import {
   browserLocalPersistence,
   type Auth,
 } from 'firebase/auth';
-import { getFirestore, type Firestore } from 'firebase/firestore';
+import {
+  enableNetwork,
+  getFirestore,
+  initializeFirestore,
+  type Firestore,
+} from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
+
+const FIRESTORE_DATABASE_ID = '(default)';
 
 export const firebaseConfig = {
   apiKey: "AIzaSyCDYsQ0hZfMEoV7-9KlD6gfgHxjFICGW_g",
@@ -27,6 +34,7 @@ let appInstance: FirebaseApp;
 let authInstance: Auth;
 let dbInstance: Firestore;
 let storageInstance: FirebaseStorage;
+let onlineListenerBound = false;
 
 export function getFirebaseApp(): FirebaseApp {
   if (!appInstance) {
@@ -54,8 +62,32 @@ export function getFirebaseAuth(): Auth {
 
 export function getFirebaseDb(): Firestore {
   if (!dbInstance) {
-    // Zero-offline: direct network Firestore instance
-    dbInstance = getFirestore(getFirebaseApp(), '(default)');
+    const app = getFirebaseApp();
+    try {
+      // Auto-detect long polling so preview iframes, proxies, and mobile networks
+      // do not hang on blocked WebChannel streams and trigger the 10s offline timeout.
+      dbInstance = initializeFirestore(
+        app,
+        {
+          experimentalAutoDetectLongPolling: true,
+        },
+        FIRESTORE_DATABASE_ID
+      );
+    } catch {
+      // Fallback if Firestore was already initialized on this app instance
+      dbInstance = getFirestore(app, FIRESTORE_DATABASE_ID);
+    }
+
+    if (typeof window !== 'undefined' && !onlineListenerBound) {
+      onlineListenerBound = true;
+      window.addEventListener('online', () => {
+        if (dbInstance) {
+          void enableNetwork(dbInstance).catch(() => {
+            // Ignore transient reconnect errors
+          });
+        }
+      });
+    }
   }
   return dbInstance;
 }

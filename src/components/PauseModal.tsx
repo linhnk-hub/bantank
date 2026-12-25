@@ -116,7 +116,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
                 size="md"
                 className="flex-1"
                 onClick={() => setShowQuitConfirm(false)}
-                innerClassName="px-2 text-[11px] sm:text-xs"
+                innerClassName="text-[10px] sm:text-[11px]"
               >
                 {t('TIẾP TỤC CHƠI', 'KEEP PLAYING')}
               </TacticalButton>
@@ -128,7 +128,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
                   setShowQuitConfirm(false);
                   onQuitToMenu();
                 }}
-                innerClassName="px-2 text-[11px] sm:text-xs"
+                innerClassName="text-[10px] sm:text-[11px]"
               >
                 {t('VỀ TRANG CHỦ', 'RETURN HOME')}
               </TacticalButton>
