@@ -9,6 +9,7 @@ import type { GameCoreState } from '../core/types.ts';
 import { VS_TANK_COLOR_SPEC } from '../core/vsTypes.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 interface VsResultModalProps {
   isOpen: boolean;
@@ -43,7 +44,12 @@ export const VsResultModal: React.FC<VsResultModalProps> = ({
       data-testid="vs-result-modal"
       className="fixed inset-0 z-[110] flex items-center justify-center bg-[#050510]/92 p-3 sm:p-4 select-none overflow-y-auto"
     >
-      <div className="w-full max-w-lg rounded-xl border-2 border-[#FFB800] bg-[#0b0d1e] shadow-2xl overflow-hidden my-auto">
+      <TacticalModalPanel
+        tone="amber"
+        compact
+        className="w-full max-w-lg max-h-[calc(100dvh-2rem)] my-auto"
+        innerClassName="overflow-y-auto"
+      >
         {/* Top Banner */}
         <div
           className={`px-5 py-4 border-b border-neutral-800 text-center flex flex-col items-center gap-1.5 ${
@@ -265,7 +271,7 @@ export const VsResultModal: React.FC<VsResultModalProps> = ({
             </TacticalButton>
           </div>
         </div>
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

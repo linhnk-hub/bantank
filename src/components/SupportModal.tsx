@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 import { useLanguage } from '../core/i18n.ts';
 
 export type SupportTabId = 'ABOUT' | 'POLICY' | 'GUIDE';
@@ -57,7 +58,12 @@ export const SupportModal: React.FC<SupportModalProps> = ({
       aria-modal="true"
       aria-labelledby="support-modal-title"
     >
-      <div className="bg-[#0b0d1e] border-2 border-[#00F0FF]/50 rounded-xl w-full max-w-2xl shadow-[0_0_32px_rgba(0,0,0,0.85)] overflow-hidden max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col animate-neo-fade-in">
+      <TacticalModalPanel
+        tone="cyan"
+        compact
+        className="w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] animate-neo-fade-in"
+        innerClassName="overflow-hidden"
+      >
         {/* Header */}
         <div className="px-4 sm:px-5 py-3 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 bg-[#050510]/95 shrink-0">
           <div className="flex items-center gap-2.5">
@@ -613,7 +619,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({
             {t('Đóng', 'Close')}
           </TacticalButton>
         </div>
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

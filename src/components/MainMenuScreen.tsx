@@ -40,9 +40,10 @@ import { TacticalConsoleFrame } from './TacticalConsoleFrame.tsx';
 import { StageMapMiniPreview } from './StageMapMiniPreview.tsx';
 import { TacticalButton } from './TacticalButton.tsx';
 import { VS_TANK_COLOR_SPEC, type VsMode } from '../core/vsTypes.ts';
-import tankShowcaseSoloImg from '../assets/images/tank_showcase_solo_1798128158461.jpg';
-import tankShowcaseCoopImg from '../assets/images/tank_showcase_coop_1798128159550.jpg';
-import tankShowcaseVsImg from '../assets/images/tank_showcase_vs_1798128159162.jpg';
+import {
+  SELECT_ON_ASSET,
+  useSelectOffAsset,
+} from '../core/responsivePanel.ts';
 
 export type LobbyCardMode = 'SOLO' | 'COOP_AI' | 'COOP_ONLINE';
 type ModeTab = 'SOLO' | 'COOP' | 'VS';
@@ -118,49 +119,62 @@ const CrossedSwordsIcon: React.FC<{ className?: string }> = ({ className = 'w-5 
   </svg>
 );
 
+interface TankSpriteEntry {
+  src: string;
+  label: string;
+  labelColorClass: string;
+}
+
 interface ShowcaseProfile {
-  img: string;
-  altVi: string;
-  altEn: string;
+  sprites: TankSpriteEntry[];
+  isVsFormation?: boolean;
   unitLabelVi: string;
   unitLabelEn: string;
 }
 
 const SHOWCASE_PROFILES: Record<'SOLO' | 'COOP_AI' | 'COOP_ONLINE' | 'VS_P1_P2' | 'VS_P1_AI_P2_AI', ShowcaseProfile> = {
   SOLO: {
-    img: tankShowcaseSoloImg,
-    altVi: 'Xe tăng chiến đấu đơn độc màu xanh rêu',
-    altEn: 'Olive-green solo battle tank',
-    unitLabelVi: 'Chiến Xa Đơn',
-    unitLabelEn: 'Solo Tank',
+    sprites: [
+      { src: '/assets/tanks/p1/p1_up.png', label: 'P1', labelColorClass: 'text-[#ff7070]' },
+    ],
+    unitLabelVi: 'Xe tăng P1',
+    unitLabelEn: 'Player 1 Tank',
   },
   COOP_AI: {
-    img: tankShowcaseCoopImg,
-    altVi: 'Cặp xe tăng phối hợp cùng A.I',
-    altEn: 'Allied tanks teaming up with A.I',
-    unitLabelVi: 'Song Xa P1 + A.I',
-    unitLabelEn: 'Duo P1 + A.I',
+    sprites: [
+      { src: '/assets/tanks/p1/p1_up.png', label: 'P1', labelColorClass: 'text-[#ff7070]' },
+      { src: '/assets/tanks/ai-p1/ai_p1_up.png', label: 'A.I', labelColorClass: 'text-[#6ee7ff]' },
+    ],
+    unitLabelVi: 'P1 + A.I',
+    unitLabelEn: 'P1 + A.I',
   },
   COOP_ONLINE: {
-    img: tankShowcaseCoopImg,
-    altVi: 'Cặp xe tăng phối hợp trực tuyến P1 và P2',
-    altEn: 'Online co-op allied tanks P1 and P2',
-    unitLabelVi: 'Song Xa Online',
-    unitLabelEn: 'Online Co-op Duo',
+    sprites: [
+      { src: '/assets/tanks/p1/p1_up.png', label: 'P1', labelColorClass: 'text-[#ff7070]' },
+      { src: '/assets/tanks/p2/p2_up.png', label: 'P2', labelColorClass: 'text-[#ffd84d]' },
+    ],
+    unitLabelVi: 'P1 + P2 Online',
+    unitLabelEn: 'P1 + P2 Online',
   },
   VS_P1_P2: {
-    img: tankShowcaseVsImg,
-    altVi: 'Hai xe tăng đỏ và vàng đối đầu trực tiếp',
-    altEn: 'Red and gold rival tanks facing off',
-    unitLabelVi: 'Đối Kháng 1v1',
-    unitLabelEn: '1v1 Duel',
+    sprites: [
+      { src: '/assets/tanks/p1/p1_right.png', label: 'P1', labelColorClass: 'text-[#ff7070]' },
+      { src: '/assets/tanks/p2/p2_left.png', label: 'P2', labelColorClass: 'text-[#ffd84d]' },
+    ],
+    isVsFormation: true,
+    unitLabelVi: 'P1 vs P2',
+    unitLabelEn: 'P1 vs P2',
   },
   VS_P1_AI_P2_AI: {
-    img: tankShowcaseVsImg,
-    altVi: 'Đội hình hai phe đối kháng 2v2 cùng A.I',
-    altEn: '2v2 rival tank squads with A.I',
-    unitLabelVi: 'Đại Chiến 2v2',
-    unitLabelEn: '2v2 Squad Duel',
+    sprites: [
+      { src: '/assets/tanks/p1/p1_right.png', label: 'P1', labelColorClass: 'text-[#ff7070]' },
+      { src: '/assets/tanks/ai-p1/ai_p1_right.png', label: 'AI 1', labelColorClass: 'text-[#6ee7ff]' },
+      { src: '/assets/tanks/p2/p2_left.png', label: 'P2', labelColorClass: 'text-[#ffd84d]' },
+      { src: '/assets/tanks/ai-p2/ai_p2_left.png', label: 'AI 2', labelColorClass: 'text-[#ffd84d]' },
+    ],
+    isVsFormation: true,
+    unitLabelVi: 'P1 + A.I vs P2 + A.I',
+    unitLabelEn: 'P1 + A.I vs P2 + A.I',
   },
 };
 
@@ -194,6 +208,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [panelImgError, setPanelImgError] = useState<Record<string, boolean>>({});
   const markPanelError = (key: string) =>
     setPanelImgError((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+  const selectOff = useSelectOffAsset();
   const [isTopMenuOpen, setIsTopMenuOpen] = useState(false);
   const [, setAvatarTick] = useState(0);
   const [playerStats, setPlayerStats] = useState(() =>
@@ -575,11 +590,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </div>
           </div>
 
-          {/* 3. Segmented 3-Tab Mode Selector Bar (select.png ONLY on active tab; zero cyan/blue border when unselected) */}
+          {/* 3. 3-Tab Mode Selector Bar (no outer wrapper box; switches select-on.png / select-off.png) */}
           <div
             role="tablist"
             aria-label={t('Chế độ chơi', 'Game modes')}
-            className="w-full shrink-0 rounded-sm bg-[#101822]/90 border border-[#4a6075]/65 p-[3px] grid grid-cols-3 gap-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.72),0_4px_14px_rgba(0,0,0,0.5)]"
+            className="w-full shrink-0 grid grid-cols-3 gap-1.5 sm:gap-2"
           >
             <button
               type="button"
@@ -588,22 +603,42 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-solo-btn"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('SOLO')}
-              className={`relative overflow-hidden h-9 sm:h-11 rounded-sm flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 ${
+              className={`relative h-10 sm:h-12 flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'SOLO'
-                  ? panelImgError.select
-                    ? 'border border-[#54ecff] tactical-tab-active-cyan text-white'
-                    : 'border-0 bg-transparent text-white'
-                  : 'border border-transparent bg-[#15202d]/55 text-slate-300 hover:text-white hover:bg-[#1b2938]/80'
+                  ? panelImgError.selectOn
+                    ? 'rounded-sm border border-[#54ecff] tactical-tab-active-cyan text-white'
+                    : 'bg-transparent text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.62)]'
+                  : panelImgError.selectOff
+                    ? 'rounded-sm border border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
+                    : 'bg-transparent text-slate-300 hover:text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]'
               }`}
             >
-              {activeTab === 'SOLO' && !panelImgError.select && (
+              {activeTab === 'SOLO' && !panelImgError.selectOn && (
                 <img
-                  src="/panel/select.png"
+                  src={SELECT_ON_ASSET}
                   alt=""
                   aria-hidden="true"
                   decoding="async"
                   draggable={false}
-                  onError={() => markPanelError('select')}
+                  onError={() => markPanelError('selectOn')}
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                />
+              )}
+              {activeTab !== 'SOLO' && !panelImgError.selectOff && (
+                <img
+                  src={selectOff.src}
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  draggable={false}
+                  onError={() =>
+                    selectOff.isFallback ? markPanelError('selectOff') : selectOff.markError()
+                  }
+                  style={
+                    selectOff.isFallback
+                      ? { filter: 'saturate(0.32) brightness(0.92)' }
+                      : undefined
+                  }
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
                 />
               )}
@@ -618,22 +653,42 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-coop-toggle"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('COOP')}
-              className={`relative overflow-hidden h-9 sm:h-11 rounded-sm flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 ${
+              className={`relative h-10 sm:h-12 flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'COOP'
-                  ? panelImgError.select
-                    ? 'border border-[#54ecff] tactical-tab-active-cyan text-white'
-                    : 'border-0 bg-transparent text-white'
-                  : 'border border-transparent bg-[#15202d]/55 text-slate-300 hover:text-white hover:bg-[#1b2938]/80'
+                  ? panelImgError.selectOn
+                    ? 'rounded-sm border border-[#54ecff] tactical-tab-active-cyan text-white'
+                    : 'bg-transparent text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.62)]'
+                  : panelImgError.selectOff
+                    ? 'rounded-sm border border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
+                    : 'bg-transparent text-slate-300 hover:text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]'
               }`}
             >
-              {activeTab === 'COOP' && !panelImgError.select && (
+              {activeTab === 'COOP' && !panelImgError.selectOn && (
                 <img
-                  src="/panel/select.png"
+                  src={SELECT_ON_ASSET}
                   alt=""
                   aria-hidden="true"
                   decoding="async"
                   draggable={false}
-                  onError={() => markPanelError('select')}
+                  onError={() => markPanelError('selectOn')}
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
+                />
+              )}
+              {activeTab !== 'COOP' && !panelImgError.selectOff && (
+                <img
+                  src={selectOff.src}
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  draggable={false}
+                  onError={() =>
+                    selectOff.isFallback ? markPanelError('selectOff') : selectOff.markError()
+                  }
+                  style={
+                    selectOff.isFallback
+                      ? { filter: 'saturate(0.32) brightness(0.92)' }
+                      : undefined
+                  }
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
                 />
               )}
@@ -648,24 +703,44 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-vs-toggle"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('VS')}
-              className={`relative overflow-hidden h-9 sm:h-11 rounded-sm flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 ${
+              className={`relative h-10 sm:h-12 flex items-center justify-center gap-1.5 sm:gap-2 font-btn text-xs sm:text-sm font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'VS'
-                  ? panelImgError.select
-                    ? 'border border-[#ff5682] tactical-tab-active-red text-white'
-                    : 'border-0 bg-transparent text-white'
-                  : 'border border-transparent bg-[#15202d]/55 text-slate-300 hover:text-white hover:bg-[#1b2938]/80'
+                  ? panelImgError.selectOn
+                    ? 'rounded-sm border border-[#ff5682] tactical-tab-active-red text-white'
+                    : 'bg-transparent text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.62)]'
+                  : panelImgError.selectOff
+                    ? 'rounded-sm border border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
+                    : 'bg-transparent text-slate-300 hover:text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]'
               }`}
             >
-              {activeTab === 'VS' && !panelImgError.select && (
+              {activeTab === 'VS' && !panelImgError.selectOn && (
                 <img
-                  src="/panel/select.png"
+                  src={SELECT_ON_ASSET}
                   alt=""
                   aria-hidden="true"
                   decoding="async"
                   draggable={false}
-                  onError={() => markPanelError('select')}
+                  onError={() => markPanelError('selectOn')}
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
                   style={{ filter: 'hue-rotate(148deg) saturate(1.3)' }}
+                />
+              )}
+              {activeTab !== 'VS' && !panelImgError.selectOff && (
+                <img
+                  src={selectOff.src}
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  draggable={false}
+                  onError={() =>
+                    selectOff.isFallback ? markPanelError('selectOff') : selectOff.markError()
+                  }
+                  style={
+                    selectOff.isFallback
+                      ? { filter: 'saturate(0.32) brightness(0.92)' }
+                      : undefined
+                  }
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
                 />
               )}
               <CrossedSwordsIcon className={`relative z-10 w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff85a4]' : 'text-slate-400'}`} />
@@ -847,19 +922,104 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   />
 
                   {!activeImgBroken ? (
-                    <img
-                      src={showcaseProfile.img}
-                      alt={lang === 'en' ? showcaseProfile.altEn : showcaseProfile.altVi}
-                      referrerPolicy="no-referrer"
-                      decoding="async"
-                      onError={() =>
-                        setShowcaseImgError((prev) => ({
-                          ...prev,
-                          [activeShowcaseKey]: true,
-                        }))
-                      }
-                      className="relative z-10 w-full h-full object-contain scale-[1.06] mix-blend-lighten tactical-tank-blend drop-shadow-[0_10px_16px_rgba(0,0,0,0.85)]"
-                    />
+                    activeShowcaseKey === 'VS_P1_AI_P2_AI' ? (
+                      <div className="relative z-10 w-full h-full flex items-center justify-center gap-2 sm:gap-3.5 px-1">
+                        <div className="flex flex-col items-center gap-1.5">
+                          <div className="flex flex-col items-center">
+                            <img
+                              src={showcaseProfile.sprites[0].src}
+                              alt="P1"
+                              decoding="async"
+                              onError={() =>
+                                setShowcaseImgError((prev) => ({
+                                  ...prev,
+                                  [activeShowcaseKey]: true,
+                                }))
+                              }
+                              className="w-11 h-11 sm:w-14 sm:h-14 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                            />
+                            <span className={`font-hud text-[9px] sm:text-[10px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[0].labelColorClass}`}>
+                              {showcaseProfile.sprites[0].label}
+                            </span>
+                          </div>
+                          <div className="flex flex-col items-center">
+                            <img
+                              src={showcaseProfile.sprites[1].src}
+                              alt="AI 1"
+                              decoding="async"
+                              className="w-10 h-10 sm:w-12 sm:h-12 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                            />
+                            <span className={`font-hud text-[9px] sm:text-[10px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[1].labelColorClass}`}>
+                              {showcaseProfile.sprites[1].label}
+                            </span>
+                          </div>
+                        </div>
+
+                        <span className="font-btn text-xs sm:text-sm font-black text-[#ff7a9e] drop-shadow-[0_0_8px_rgba(255,79,125,0.6)]">
+                          VS
+                        </span>
+
+                        <div className="flex flex-col items-center gap-1.5">
+                          <div className="flex flex-col items-center">
+                            <img
+                              src={showcaseProfile.sprites[2].src}
+                              alt="P2"
+                              decoding="async"
+                              className="w-11 h-11 sm:w-14 sm:h-14 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                            />
+                            <span className={`font-hud text-[9px] sm:text-[10px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[2].labelColorClass}`}>
+                              {showcaseProfile.sprites[2].label}
+                            </span>
+                          </div>
+                          <div className="flex flex-col items-center">
+                            <img
+                              src={showcaseProfile.sprites[3].src}
+                              alt="AI 2"
+                              decoding="async"
+                              className="w-10 h-10 sm:w-12 sm:h-12 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                            />
+                            <span className={`font-hud text-[9px] sm:text-[10px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[3].labelColorClass}`}>
+                              {showcaseProfile.sprites[3].label}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="relative z-10 w-full h-full flex items-center justify-center gap-2 sm:gap-4 px-1">
+                        {showcaseProfile.sprites.map((sp, idx) => (
+                          <React.Fragment key={sp.src}>
+                            {idx === 1 && showcaseProfile.isVsFormation && (
+                              <span className="font-btn text-xs sm:text-sm font-black text-[#ff7a9e] drop-shadow-[0_0_8px_rgba(255,79,125,0.6)]">
+                                VS
+                              </span>
+                            )}
+                            <div className="flex flex-col items-center justify-center gap-1">
+                              <img
+                                src={sp.src}
+                                alt={sp.label}
+                                decoding="async"
+                                onError={() =>
+                                  setShowcaseImgError((prev) => ({
+                                    ...prev,
+                                    [activeShowcaseKey]: true,
+                                  }))
+                                }
+                                className={`${
+                                  showcaseProfile.sprites.length === 1
+                                    ? 'w-24 h-24 sm:w-32 sm:h-32'
+                                    : 'w-14 h-14 sm:w-20 sm:h-20'
+                                } object-contain [image-rendering:pixelated] drop-shadow-[0_10px_16px_rgba(0,0,0,0.9)]`}
+                              />
+                              <span
+                                className={`font-hud text-[10px] sm:text-xs font-black tracking-wider leading-none ${sp.labelColorClass} drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]`}
+                              >
+                                {sp.label}
+                              </span>
+                            </div>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    )
                   ) : (
                     <div className="relative z-10 flex flex-col items-center justify-center gap-1 text-center p-2">
                       <SingleTankIcon className="w-16 h-10 text-[#ffb82e]" />

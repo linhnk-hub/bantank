@@ -516,6 +516,28 @@
   transform: translate3d(0, 0, 0) scale(0.975);
 }
 
+/* Icon-only glow overlays on hover/focus (keeps button background unchanged) */
+.welcome-icon-glow {
+  opacity: 0;
+  transition: opacity 180ms ease;
+  will-change: opacity;
+}
+
+.welcome-icon-glow-warm {
+  filter: brightness(1.7) contrast(1.12) saturate(1.25) drop-shadow(0 0 8px rgba(255, 224, 118, 0.95));
+}
+
+.welcome-icon-glow-cyan {
+  filter: brightness(1.7) contrast(1.12) saturate(1.25) drop-shadow(0 0 8px rgba(130, 248, 255, 0.95));
+}
+
+.welcome-login-btn:hover:not(:disabled) .welcome-icon-glow,
+.welcome-login-btn:focus-visible:not(:disabled) .welcome-icon-glow,
+.welcome-trial-btn:hover:not(:disabled) .welcome-icon-glow,
+.welcome-trial-btn:focus-visible:not(:disabled) .welcome-icon-glow {
+  opacity: 1;
+}
+
 /* Tactical dock shoot outer ring subtle rotation */
 @keyframes shootRingSlowSpin {
   from {

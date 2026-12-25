@@ -8,6 +8,7 @@ import { AlertTriangle } from 'lucide-react';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 interface PauseModalProps {
   isOpen: boolean;
@@ -44,7 +45,11 @@ export const PauseModal: React.FC<PauseModalProps> = ({
       data-testid="pause-modal-overlay"
       className="fixed inset-0 z-[35] flex items-start justify-center overflow-y-auto bg-[#050510]/90 pt-16 sm:pt-20 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-3 sm:px-4 select-none animate-neo-fade-in"
     >
-      <div className="bg-[#0b0d1e] border-2 border-[#00F0FF]/50 rounded-lg max-w-sm w-full max-h-[calc(100dvh-5.5rem)] overflow-y-auto p-5 sm:p-6 shadow-2xl text-center space-y-4 sm:space-y-5 scrollbar-thin">
+      <TacticalModalPanel
+        tone={showQuitConfirm ? 'danger' : 'cyan'}
+        className="max-w-sm w-full max-h-[calc(100dvh-5.5rem)]"
+        innerClassName="overflow-y-auto p-3 sm:p-4 text-center space-y-4 sm:space-y-5 scrollbar-thin"
+      >
         {!showQuitConfirm ? (
           <>
             <div>
@@ -130,7 +135,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
             </div>
           </div>
         )}
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

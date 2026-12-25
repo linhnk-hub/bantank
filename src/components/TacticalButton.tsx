@@ -4,6 +4,10 @@
  */
 
 import React from 'react';
+import {
+  SELECT_ON_ASSET,
+  useSelectOffAsset,
+} from '../core/responsivePanel.ts';
 
 export type TacticalButtonVariant = 'primary' | 'secondary' | 'cyan' | 'emerald' | 'danger';
 export type TacticalButtonSize = 'sm' | 'md' | 'lg';
@@ -22,9 +26,28 @@ const SIZE_CORE_CLASSES: Record<TacticalButtonSize, string> = {
   lg: 'min-h-[44px] sm:min-h-[48px] px-6 py-2 sm:py-2.5 text-sm sm:text-base font-btn tracking-wider',
 };
 
+const SIZE_ACTION_CLASSES: Record<TacticalButtonSize, string> = {
+  sm: 'min-h-[34px] px-5 py-1.5 text-[11px] sm:text-xs font-btn tracking-wide',
+  md: 'min-h-[42px] sm:min-h-[46px] px-6 py-2 text-xs sm:text-sm font-btn tracking-wider',
+  lg: 'min-h-[50px] sm:min-h-[56px] px-7 sm:px-9 py-2.5 text-sm sm:text-base font-btn tracking-wider',
+};
+
+const SELECT_ON_FILTER_BY_VARIANT: Record<Exclude<TacticalButtonVariant, 'primary' | 'secondary'>, string | undefined> = {
+  cyan: undefined,
+  emerald: 'hue-rotate(-52deg) saturate(1.18) brightness(1.02)',
+  danger: 'hue-rotate(148deg) saturate(1.38) brightness(1.02)',
+};
+
+const TEXT_COLOR_BY_VARIANT: Record<TacticalButtonVariant, string> = {
+  primary: 'text-[#fff5db] drop-shadow-[0_2px_2px_rgba(68,12,0,0.92)]',
+  secondary: 'text-[#eaf4ff] drop-shadow-[0_1.5px_2px_rgba(4,10,18,0.95)]',
+  cyan: 'text-[#e8fcff] drop-shadow-[0_1.5px_2px_rgba(2,28,42,0.95)]',
+  emerald: 'text-[#ebfff6] drop-shadow-[0_1.5px_2px_rgba(4,34,22,0.94)]',
+  danger: 'text-[#fff0f4] drop-shadow-[0_1.5px_2px_rgba(58,4,20,0.95)]',
+};
+
 /**
- * Heavy beveled metallic end-cap bracket rendered on both left and right edges
- * (mirrored horizontally on the right) to match the armored reference button silhouette.
+ * Heavy beveled metallic end-cap bracket kept strictly as fallback if panel PNG artwork fails to load.
  */
 const ArmoredEndCap: React.FC<{ side: 'left' | 'right'; uid: string }> = ({ side, uid }) => {
   const gradId = `tactical-cap-${uid}`;
@@ -50,29 +73,20 @@ const ArmoredEndCap: React.FC<{ side: 'left' | 'right'; uid: string }> = ({ side
           <stop offset="100%" stopColor="#0b1118" stopOpacity="0.88" />
         </linearGradient>
       </defs>
-      {/* Main chamfered armor clamp silhouette */}
       <path
         d="M22,0 L12,0 L0,12 L0,36 L12,48 L22,48 L22,42 L14,42 L6,34 L6,14 L14,6 L22,6 Z"
         fill={`url(#${gradId})`}
         stroke="#0e161f"
         strokeWidth="1.2"
       />
-      {/* Inner metallic highlight strip */}
       <path
         d="M20.5,2 L12.8,2 L2,12.8 L2,35.2 L12.8,46 L20.5,46 L20.5,43 L13.6,43 L4.5,33.9 L4.5,14.1 L13.6,5 L20.5,5 Z"
         fill={`url(#${bevelId})`}
       />
-      {/* Crisp vertical recessed notch separating cap from straight steel rail */}
       <line x1="21" y1="0" x2="21" y2="6.5" stroke="#0c131b" strokeWidth="1.6" />
       <line x1="21" y1="41.5" x2="21" y2="48" stroke="#0c131b" strokeWidth="1.6" />
     </svg>
   );
-};
-
-const SIZE_ACTION_CLASSES: Record<TacticalButtonSize, string> = {
-  sm: 'min-h-[34px] px-6 py-1.5 text-[11px] sm:text-xs font-btn tracking-wide',
-  md: 'min-h-[42px] sm:min-h-[46px] px-7 py-2 text-xs sm:text-sm font-btn tracking-wider',
-  lg: 'min-h-[52px] sm:min-h-[60px] px-8 sm:px-10 py-2.5 text-sm sm:text-base font-btn tracking-wider',
 };
 
 export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButtonProps>(
@@ -91,9 +105,15 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
     ref
   ) => {
     const reactId = React.useId().replace(/[^a-zA-Z0-9]/g, '');
-    const [actionImgFailed, setActionImgFailed] = React.useState(false);
+    const [artFailed, setArtFailed] = React.useState<Record<string, boolean>>({});
+    const selectOff = useSelectOffAsset();
 
-    if (variant === 'primary' && !actionImgFailed) {
+    const markArtFailed = (key: string) => {
+      setArtFailed((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+    };
+
+    // Primary button uses /panel/action.png
+    if (variant === 'primary' && !artFailed.action) {
       return (
         <button
           ref={ref}
@@ -110,11 +130,81 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
               aria-hidden="true"
               decoding="async"
               draggable={false}
-              onError={() => setActionImgFailed(true)}
+              onError={() => markArtFailed('action')}
               className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
             />
             <span
-              className={`relative z-10 w-full flex items-center justify-center gap-1.5 font-black uppercase text-[#fff5db] whitespace-nowrap drop-shadow-[0_2px_2px_rgba(68,12,0,0.92)] ${SIZE_ACTION_CLASSES[size]} ${innerClassName}`}
+              className={`relative z-10 w-full flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap ${TEXT_COLOR_BY_VARIANT.primary} ${SIZE_ACTION_CLASSES[size]} ${innerClassName}`}
+            >
+              {children}
+              {showChevron && (
+                <span
+                  aria-hidden="true"
+                  className="inline-block leading-none -mt-[1px] text-[1.15em] opacity-95"
+                >
+                  »
+                </span>
+              )}
+            </span>
+          </span>
+        </button>
+      );
+    }
+
+    // Secondary uses select-off (with neutral-steel fallback),
+    // Cyan / Emerald / Danger use select-on (with crisp hue match for emerald/danger)
+    const isSecondary = variant === 'secondary';
+    const artKey = isSecondary ? 'selectOff' : 'selectOn';
+    const useSelectArtwork = !artFailed[artKey];
+
+    if (useSelectArtwork) {
+      const filterStyle = isSecondary
+        ? selectOff.isFallback
+          ? 'saturate(0.32) brightness(0.92)'
+          : undefined
+        : variant === 'primary'
+          ? 'hue-rotate(176deg) saturate(1.45) brightness(1.06)'
+          : SELECT_ON_FILTER_BY_VARIANT[variant];
+
+      return (
+        <button
+          ref={ref}
+          type={type}
+          className={`group tactical-btn tactical-btn-${variant} tactical-btn-select-art tactical-btn-${size} ${
+            fullWidth ? 'w-full' : ''
+          } ${className}`}
+          {...rest}
+        >
+          <span className="relative flex w-full h-full items-center justify-center drop-shadow-[0_5px_14px_rgba(0,0,0,0.68)]">
+            <img
+              src={isSecondary ? selectOff.src : SELECT_ON_ASSET}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              draggable={false}
+              onError={() => {
+                if (isSecondary && !selectOff.isFallback) {
+                  selectOff.markError();
+                } else {
+                  markArtFailed(artKey);
+                }
+              }}
+              style={filterStyle ? { filter: filterStyle } : undefined}
+              className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill transition-opacity duration-150"
+            />
+            {isSecondary && !artFailed.selectOn && (
+              <img
+                src={SELECT_ON_ASSET}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                draggable={false}
+                onError={() => markArtFailed('selectOn')}
+                className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill opacity-0 group-hover:opacity-90 group-focus-visible:opacity-90 transition-opacity duration-150"
+              />
+            )}
+            <span
+              className={`relative z-10 w-full flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap ${TEXT_COLOR_BY_VARIANT[variant]} ${SIZE_ACTION_CLASSES[size]} ${innerClassName}`}
             >
               {children}
               {showChevron && (

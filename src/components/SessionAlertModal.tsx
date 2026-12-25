@@ -10,6 +10,7 @@ import { formatSentenceLineBreaks } from '../core/textFormat.ts';
 import { ShieldAlert, WifiOff, RefreshCw, LogOut, Clock, Play } from 'lucide-react';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 export interface SessionAlertModalProps {
   session: SessionStateSnapshot;
@@ -50,8 +51,12 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-4 bg-[#050510]/88 backdrop-blur-md animate-fade-in select-none">
-      <div className="bg-[#0b0d1e] border-2 border-[#FFB800]/60 rounded-lg max-w-md w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto p-5 sm:p-6 shadow-2xl flex flex-col gap-4 text-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-4 bg-[#050510]/88 backdrop-blur-md animate-fade-in select-none">
+      <TacticalModalPanel
+        tone={isIdleWarning ? 'amber' : 'danger'}
+        className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] my-auto"
+        innerClassName="overflow-y-auto p-3 sm:p-4 gap-4 text-center"
+      >
         <div className="w-14 h-14 rounded mx-auto flex items-center justify-center bg-[#FFB800]/15 border border-[#FFB800]/40 text-[#FFB800]">
           {isIdleWarning ? (
             <Clock className="w-7 h-7 text-[#FFB800] animate-pulse" />
@@ -161,7 +166,7 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
             <span>{t('Đăng xuất tài khoản', 'Sign Out')}</span>
           </TacticalButton>
         </div>
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

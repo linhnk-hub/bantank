@@ -8,6 +8,7 @@ import { CheckCircle2, AlertTriangle, Info, X } from 'lucide-react';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 export interface ConfirmationPopupModalProps {
   isOpen: boolean;
@@ -47,12 +48,8 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
         ? t('THÔNG BÁO HỆ THỐNG', 'SYSTEM NOTICE')
         : t('XÁC NHẬN THAY ĐỔI THÀNH CÔNG', 'CHANGES SAVED SUCCESSFULLY');
 
-  const borderClass =
-    type === 'error'
-      ? 'border-[#FF0055] shadow-[#FF0055]/30'
-      : type === 'info'
-        ? 'border-[#00F0FF] shadow-[#00F0FF]/30'
-        : 'border-[#FFB800] shadow-[#FFB800]/30';
+  const modalTone =
+    type === 'error' ? 'danger' : type === 'info' ? 'cyan' : 'amber';
 
   const headerBgClass =
     type === 'error'
@@ -76,8 +73,11 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
       }}
       className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[#050510]/80 backdrop-blur-sm animate-fade-in select-none"
     >
-      <div
-        className={`w-full max-w-md rounded-lg bg-[#0b0d1e] border-2 ${borderClass} shadow-2xl overflow-hidden`}
+      <TacticalModalPanel
+        tone={modalTone}
+        compact
+        className="w-full max-w-md max-h-[calc(100dvh-2rem)]"
+        innerClassName="overflow-hidden"
       >
         <div
           className={`px-4 py-3 border-b flex items-center justify-between gap-2 ${headerBgClass}`}
@@ -133,7 +133,7 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
             {t('ĐÃ HIỂU / ĐÓNG', 'GOT IT / CLOSE')}
           </TacticalButton>
         </div>
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

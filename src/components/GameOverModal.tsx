@@ -15,6 +15,7 @@ import {
 } from '../core/playerLevelSystem.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 export interface GameOverModalProps {
   isOpen: boolean;
@@ -94,7 +95,11 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#050510]/92 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-3 sm:px-4 select-none animate-in fade-in duration-150">
-      <div className="w-full max-w-md bg-[#0b0d1e] border-2 border-[#FF0055]/80 rounded-xl p-5 sm:p-6 shadow-2xl text-[#EAF4FF] my-auto">
+      <TacticalModalPanel
+        tone="danger"
+        className="w-full max-w-md max-h-[calc(100dvh-2rem)] my-auto"
+        innerClassName="overflow-y-auto p-3 sm:p-4 text-[#EAF4FF]"
+      >
         {/* Header */}
         <div className="text-center border-b border-neutral-800 pb-4 mb-4">
           <div className="font-hud text-xs font-bold tracking-widest uppercase text-[#FF0055]">
@@ -299,7 +304,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             </TacticalButton>
           </div>
         )}
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

@@ -17,6 +17,7 @@ import {
 } from '../core/displayNameRegistry.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 export interface DuplicateDisplayNameModalProps {
   isOpen: boolean;
@@ -114,7 +115,12 @@ export const DuplicateDisplayNameModal: React.FC<DuplicateDisplayNameModalProps>
       aria-modal="true"
       aria-labelledby="duplicate-name-modal-title"
     >
-      <div className="w-full max-w-md bg-[#0b0d1e] border-2 border-[#FF0055] rounded-xl shadow-[0_0_40px_rgba(255,0,85,0.35)] overflow-hidden animate-neo-fade-in">
+      <TacticalModalPanel
+        tone="danger"
+        compact
+        className="w-full max-w-md max-h-[calc(100dvh-2rem)] animate-neo-fade-in"
+        innerClassName="overflow-y-auto"
+      >
         {/* Header */}
         <div className="px-5 py-4 bg-rose-950/55 border-b border-[#FF0055]/45 flex items-center gap-3">
           <div className="w-10 h-10 rounded-lg bg-[#FF0055]/20 border border-[#FF0055] flex items-center justify-center text-[#FF0055] shrink-0">
@@ -236,7 +242,7 @@ export const DuplicateDisplayNameModal: React.FC<DuplicateDisplayNameModalProps>
             </TacticalButton>
           </div>
         </form>
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

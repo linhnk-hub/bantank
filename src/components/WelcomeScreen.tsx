@@ -465,6 +465,40 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   className="welcome-login-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                 />
 
+                {/* Shield Icon Hover Glow Overlay (pixel-aligned to login.png shield at 18.8%-24.4%, 40.6%-58.3%) */}
+                <img
+                  src="/login.png"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  style={{
+                    WebkitMaskImage:
+                      'radial-gradient(ellipse 4.2% 13.5% at 21.6% 49.5%, #000 58%, transparent 100%)',
+                    maskImage:
+                      'radial-gradient(ellipse 4.2% 13.5% at 21.6% 49.5%, #000 58%, transparent 100%)',
+                  }}
+                  className="welcome-icon-glow welcome-icon-glow-warm pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
+                />
+
+                {/* Arrow Icon Hover Glow Overlay (pixel-aligned to login.png >> at 77.5%-83.4%, 38.9%-56.6%) */}
+                <img
+                  src="/login.png"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  style={{
+                    WebkitMaskImage:
+                      'radial-gradient(ellipse 4.2% 13.5% at 80.5% 48.5%, #000 58%, transparent 100%)',
+                    maskImage:
+                      'radial-gradient(ellipse 4.2% 13.5% at 80.5% 48.5%, #000 58%, transparent 100%)',
+                  }}
+                  className="welcome-icon-glow welcome-icon-glow-warm pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
+                />
+
                 {/* Masked Back-and-forth Light Sheen */}
                 <span
                   aria-hidden="true"
@@ -551,6 +585,40 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     draggable={false}
                     onError={() => setHasTrialBtnArt(false)}
                     className="welcome-trial-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
+                  />
+
+                  {/* Gamepad Icon Hover Glow Overlay (pixel-aligned to trial.png gamepad at 18.3%-25.0%, 43.4%-56.8%) */}
+                  <img
+                    src="/trial.png"
+                    alt=""
+                    aria-hidden="true"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    draggable={false}
+                    style={{
+                      WebkitMaskImage:
+                        'radial-gradient(ellipse 4.8% 12.5% at 21.7% 50.0%, #000 58%, transparent 100%)',
+                      maskImage:
+                        'radial-gradient(ellipse 4.8% 12.5% at 21.7% 50.0%, #000 58%, transparent 100%)',
+                    }}
+                    className="welcome-icon-glow welcome-icon-glow-cyan pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
+                  />
+
+                  {/* Arrow Icon Hover Glow Overlay (pixel-aligned to trial.png >> at 77.5%-83.4%, 38.9%-56.6%) */}
+                  <img
+                    src="/trial.png"
+                    alt=""
+                    aria-hidden="true"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    draggable={false}
+                    style={{
+                      WebkitMaskImage:
+                        'radial-gradient(ellipse 4.2% 13.5% at 80.5% 48.5%, #000 58%, transparent 100%)',
+                      maskImage:
+                        'radial-gradient(ellipse 4.2% 13.5% at 80.5% 48.5%, #000 58%, transparent 100%)',
+                    }}
+                    className="welcome-icon-glow welcome-icon-glow-cyan pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
                   />
 
                   {/* Masked Hover/Touch Color Tint & Back-and-forth Light Sheen */}

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { X, MessageSquare, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 import {
   CONTACT_CONTENT_MAX_LENGTH,
   CONTACT_TITLE_MAX_LENGTH,
@@ -100,7 +101,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           role="alertdialog"
           aria-modal="true"
         >
-          <div className="bg-[#0b0d1e] border-2 border-emerald-400/70 rounded-xl w-full max-w-sm p-5 shadow-2xl text-center space-y-4">
+          <TacticalModalPanel
+            tone="emerald"
+            className="w-full max-w-sm"
+            innerClassName="p-3 sm:p-4 text-center space-y-4"
+          >
             <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400/60 mx-auto flex items-center justify-center text-emerald-300">
               <CheckCircle2 className="w-7 h-7" />
             </div>
@@ -124,11 +129,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             >
               {t('Đóng', 'Close')}
             </TacticalButton>
-          </div>
+          </TacticalModalPanel>
         </div>
       )}
 
-      <div className="bg-[#0b0d1e] border-2 border-[#00F0FF]/50 rounded-xl w-full max-w-lg shadow-[0_0_32px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col animate-neo-fade-in">
+      <TacticalModalPanel
+        tone="cyan"
+        compact
+        className="w-full max-w-lg max-h-[calc(100dvh-2rem)] animate-neo-fade-in"
+        innerClassName="overflow-y-auto"
+      >
         {/* Header */}
         <div className="px-4 sm:px-5 py-3 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 bg-[#050510]/95 shrink-0">
           <div className="flex items-center gap-2.5">
@@ -285,7 +295,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             </TacticalButton>
           </div>
         </form>
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

@@ -6,6 +6,7 @@
 import React from 'react';
 import { Smartphone, RotateCw, X, Check } from 'lucide-react';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 interface RotateGuideModalProps {
   isOpen: boolean;
@@ -17,7 +18,11 @@ export const RotateGuideModal: React.FC<RotateGuideModalProps> = ({ isOpen, onCl
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-4 bg-black/85 backdrop-blur-sm animate-fade-in select-none">
-      <div className="bg-neutral-900 border-2 border-amber-500/80 rounded-2xl p-6 max-w-sm w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto shadow-2xl text-center flex flex-col items-center gap-4">
+      <TacticalModalPanel
+        tone="amber"
+        className="max-w-sm w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] my-auto"
+        innerClassName="overflow-y-auto p-3 sm:p-4 text-center flex flex-col items-center gap-4"
+      >
         {/* Animated Rotating Phone Graphic */}
         <div className="relative w-24 h-24 flex items-center justify-center bg-neutral-950 rounded-2xl border border-neutral-800 shadow-inner">
           <Smartphone className="w-12 h-12 text-amber-400 animate-pulse" />
@@ -65,7 +70,7 @@ export const RotateGuideModal: React.FC<RotateGuideModalProps> = ({ isOpen, onCl
             <X className="w-4 h-4" />
           </button>
         </div>
-      </div>
+      </TacticalModalPanel>
     </div>
   );
 };

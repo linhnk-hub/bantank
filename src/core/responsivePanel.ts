@@ -152,3 +152,38 @@ export function useResponsivePanelAsset(
 
   return asset;
 }
+
+export const SELECT_ON_ASSET = '/panel/select-on.png';
+export const SELECT_OFF_ASSET = '/panel/select-off.png';
+export const SELECT_OFF_FALLBACK_ASSET = '/panel/info.png';
+
+let cachedSelectOffStatus: 'unknown' | 'ok' | 'missing' = 'unknown';
+
+/**
+ * Resolves the unselected button/tab asset from `public/panel/select-off.png`,
+ * caching availability across components and falling back to a desaturated
+ * neutral-steel `/panel/info.png` plate if `select-off.png` is absent.
+ */
+export function useSelectOffAsset(): { src: string; isFallback: boolean; markError: () => void } {
+  const [status, setStatus] = useState<'unknown' | 'ok' | 'missing'>(cachedSelectOffStatus);
+
+  const markError = () => {
+    cachedSelectOffStatus = 'missing';
+    setStatus('missing');
+  };
+
+  if (status === 'missing') {
+    return {
+      src: SELECT_OFF_FALLBACK_ASSET,
+      isFallback: true,
+      markError,
+    };
+  }
+
+  return {
+    src: SELECT_OFF_ASSET,
+    isFallback: false,
+    markError,
+  };
+}
+
