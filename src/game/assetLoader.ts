@@ -141,7 +141,7 @@ export function isValidRelativeAssetPath(assetPath: unknown): assetPath is strin
   if (trimmed.startsWith('/') || trimmed.startsWith('\\')) return false;
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return false;
   if (trimmed.includes('..') || trimmed.includes('\\')) return false;
-  return /^assets\/[a-zA-Z0-9._/-]+\.(png|json)$/.test(trimmed);
+  return /^(assets|panel)\/[a-zA-Z0-9._/-]+\.(png|json)$/.test(trimmed);
 }
 
 /**

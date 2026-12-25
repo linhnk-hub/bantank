@@ -131,10 +131,14 @@ export const StageMapMiniPreview: React.FC<StageMapMiniPreviewProps> = ({
                       )}
                       {tile === TILE_TYPES.BASE && (
                         <g>
-                          <rect x={c + 0.12} y={r + 0.12} width={0.76} height={0.76} fill="#3d2608" opacity={0.55} />
-                          <polygon
-                            points={`${c + 0.5},${r + 0.18} ${c + 0.82},${r + 0.5} ${c + 0.5},${r + 0.82} ${c + 0.18},${r + 0.5}`}
-                            fill="#ffe082"
+                          <rect x={c} y={r} width={1} height={1} fill="#18222e" />
+                          <image
+                            href="/panel/eagle.png"
+                            x={c + 0.04}
+                            y={r + 0.04}
+                            width={0.92}
+                            height={0.92}
+                            preserveAspectRatio="xMidYMid meet"
                           />
                         </g>
                       )}

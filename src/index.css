@@ -500,90 +500,20 @@
 
 .welcome-login-btn {
   transform: translate3d(0, 0, 0);
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.welcome-login-img,
-.welcome-trial-img {
-  transition: filter 180ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: filter, transform;
-}
-
-.welcome-login-tint {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 48, 96, 0.34) 0%,
-    rgba(214, 14, 62, 0.44) 52%,
-    rgba(148, 8, 44, 0.46) 100%
-  );
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-.welcome-login-btn:not(:disabled):hover .welcome-login-img,
-.welcome-login-btn:not(:disabled):active .welcome-login-img,
-.welcome-login-btn:not(:disabled).is-hovered .welcome-login-img {
-  filter: hue-rotate(-26deg) saturate(1.5) brightness(1.14)
-    drop-shadow(0 0 16px rgba(255, 42, 88, 0.78));
-}
-
-.welcome-login-btn:not(:disabled):hover .welcome-login-tint,
-.welcome-login-btn:not(:disabled):active .welcome-login-tint,
-.welcome-login-btn:not(:disabled).is-hovered .welcome-login-tint {
-  opacity: 1;
-}
-
-.welcome-login-btn:active:not(:disabled),
-.welcome-login-btn.is-hovered:not(:disabled) {
-  transform: translate3d(0, -1px, 0) scale(1.015);
+  transition: transform 140ms ease;
 }
 
 .welcome-login-btn:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.97);
+  transform: translate3d(0, 0, 0) scale(0.975);
 }
 
 .welcome-trial-btn {
   transform: translate3d(0, 0, 0);
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.welcome-trial-tint {
-  background: linear-gradient(
-    180deg,
-    rgba(64, 255, 186, 0.3) 0%,
-    rgba(14, 208, 144, 0.4) 52%,
-    rgba(6, 138, 102, 0.42) 100%
-  );
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-
-.welcome-trial-btn:not(:disabled):hover .welcome-trial-img,
-.welcome-trial-btn:not(:disabled):active .welcome-trial-img,
-.welcome-trial-btn:not(:disabled).is-hovered .welcome-trial-img {
-  filter: hue-rotate(-46deg) saturate(1.45) brightness(1.22)
-    drop-shadow(0 0 16px rgba(24, 245, 170, 0.76));
-}
-
-.welcome-trial-btn:not(:disabled):hover .welcome-trial-tint,
-.welcome-trial-btn:not(:disabled):active .welcome-trial-tint,
-.welcome-trial-btn:not(:disabled).is-hovered .welcome-trial-tint {
-  opacity: 1;
-}
-
-.welcome-trial-btn:not(:disabled):hover [data-testid='welcome-trial-label-text'],
-.welcome-trial-btn:not(:disabled):active [data-testid='welcome-trial-label-text'],
-.welcome-trial-btn:not(:disabled).is-hovered [data-testid='welcome-trial-label-text'] {
-  color: #e4fff4;
-}
-
-.welcome-trial-btn:active:not(:disabled),
-.welcome-trial-btn.is-hovered:not(:disabled) {
-  transform: translate3d(0, -1px, 0) scale(1.015);
+  transition: transform 140ms ease;
 }
 
 .welcome-trial-btn:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.97);
+  transform: translate3d(0, 0, 0) scale(0.975);
 }
 
 /* Tactical dock shoot outer ring subtle rotation */
