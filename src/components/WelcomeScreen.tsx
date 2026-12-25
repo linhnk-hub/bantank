@@ -70,6 +70,30 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   const [hasWelcomeArt, setHasWelcomeArt] = useState<boolean>(true);
   const [hasLoginBtnArt, setHasLoginBtnArt] = useState<boolean>(true);
   const [hasTrialBtnArt, setHasTrialBtnArt] = useState<boolean>(true);
+  const [hoveredBtn, setHoveredBtn] = useState<'login' | 'trial' | null>(null);
+  const loginBtnRef = useRef<HTMLButtonElement | null>(null);
+  const trialBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleActionTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isIntroUiVisible || isProcessing || isMaintenanceActive) {
+      if (hoveredBtn !== null) setHoveredBtn(null);
+      return;
+    }
+    const touch = e.touches[0];
+    if (!touch) return;
+    const target = document.elementFromPoint(touch.clientX, touch.clientY);
+    if (!target) {
+      if (hoveredBtn !== null) setHoveredBtn(null);
+      return;
+    }
+    if (loginBtnRef.current && loginBtnRef.current.contains(target)) {
+      if (hoveredBtn !== 'login') setHoveredBtn('login');
+    } else if (trialBtnRef.current && trialBtnRef.current.contains(target)) {
+      if (hoveredBtn !== 'trial') setHoveredBtn('trial');
+    } else if (hoveredBtn !== null) {
+      setHoveredBtn(null);
+    }
+  };
 
   // Gate 2C Task 3: Deterministic 5.000s Home intro timeline (mount-scoped, immune to rerenders & slow video load)
   useEffect(() => {
@@ -434,6 +458,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             style={{
               width: 'clamp(260px, min(82vw, 44dvh), 410px)',
             }}
+            onTouchMove={handleActionTouchMove}
+            onTouchEnd={() => setHoveredBtn(null)}
+            onTouchCancel={() => setHoveredBtn(null)}
             className={`relative z-20 max-w-full flex flex-col items-center px-1 ${
               hasWelcomeArt ? '-mt-[2%] mb-2' : 'mt-3 mb-4 gap-3'
             } ${!hasLoginBtnArt || !hasTrialBtnArt ? 'gap-3' : ''} transition-opacity duration-[1500ms] ease-out delay-[350ms] ${
@@ -442,13 +469,22 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           >
             {hasLoginBtnArt ? (
               <button
+                ref={loginBtnRef}
                 type="button"
                 tabIndex={isIntroUiVisible ? 0 : -1}
                 data-testid="welcome-google-signin-btn"
                 aria-label={isProcessing ? t('Đang kết nối...', 'Connecting...') : t('Đăng nhập', 'Sign In')}
                 onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
+                onPointerEnter={() => setHoveredBtn('login')}
+                onPointerLeave={() => setHoveredBtn((prev) => (prev === 'login' ? null : prev))}
+                onPointerDown={() => setHoveredBtn('login')}
+                onPointerUp={() => setHoveredBtn((prev) => (prev === 'login' ? null : prev))}
+                onPointerCancel={() => setHoveredBtn((prev) => (prev === 'login' ? null : prev))}
+                onTouchStart={() => setHoveredBtn('login')}
                 disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
                 className={`welcome-login-btn group relative w-full min-h-[48px] flex items-center justify-center bg-transparent p-0 border-0 focus-visible:outline-none touch-manipulation ${
+                  hoveredBtn === 'login' ? 'is-hovered' : ''
+                } ${
                   isMaintenanceActive
                     ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
                     : 'disabled:opacity-65 cursor-pointer disabled:cursor-not-allowed'
@@ -465,7 +501,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   className="welcome-login-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                 />
 
-                {/* Back-and-forth light sheen masked to opaque login.png pixels */}
+                {/* Masked Hover/Touch Color Tint & Back-and-forth Light Sheen */}
                 <span
                   aria-hidden="true"
                   style={{
@@ -480,6 +516,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   }}
                   className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
                 >
+                  <span className="welcome-login-tint absolute inset-0" />
                   <span className="welcome-light-sweep welcome-light-sweep-warm absolute -inset-y-4 left-0 w-[38%]" />
                 </span>
 
@@ -500,12 +537,20 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               </button>
             ) : (
               <button
+                ref={loginBtnRef}
                 type="button"
                 tabIndex={isIntroUiVisible ? 0 : -1}
                 data-testid="welcome-google-signin-btn"
                 onClick={isIntroUiVisible && !isMaintenanceActive ? onSignIn : undefined}
+                onPointerEnter={() => setHoveredBtn('login')}
+                onPointerLeave={() => setHoveredBtn((prev) => (prev === 'login' ? null : prev))}
+                onTouchStart={() => setHoveredBtn('login')}
                 disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-                className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner welcome-google-gradient-btn bg-[#FFB800] active:translate-y-[1px] text-white font-btn font-extrabold text-sm sm:text-base whitespace-nowrap shadow-[0_0_22px_rgba(255,94,0,0.55)] hover:shadow-[0_0_28px_rgba(255,0,85,0.75)] transition-all duration-200 flex items-center justify-center gap-2.5 border-2 border-[#EAF4FF]/90 touch-manipulation ${
+                className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner welcome-google-gradient-btn active:translate-y-[1px] text-white font-btn font-extrabold text-sm sm:text-base whitespace-nowrap shadow-[0_0_22px_rgba(255,94,0,0.55)] hover:shadow-[0_0_28px_rgba(255,0,85,0.75)] transition-all duration-200 flex items-center justify-center gap-2.5 border-2 border-[#EAF4FF]/90 touch-manipulation ${
+                  hoveredBtn === 'login'
+                    ? 'bg-[#d81b60] shadow-[0_0_28px_rgba(255,0,85,0.75)]'
+                    : 'bg-[#FFB800] hover:bg-[#d81b60]'
+                } ${
                   isMaintenanceActive
                     ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
                     : 'disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed'
@@ -528,13 +573,22 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             {onStartTrialMode &&
               (hasTrialBtnArt ? (
                 <button
+                  ref={trialBtnRef}
                   type="button"
                   tabIndex={isIntroUiVisible ? 0 : -1}
                   data-testid="welcome-trial-play-btn"
                   aria-label={t('Chơi thử', 'Trial Play')}
                   onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
+                  onPointerEnter={() => setHoveredBtn('trial')}
+                  onPointerLeave={() => setHoveredBtn((prev) => (prev === 'trial' ? null : prev))}
+                  onPointerDown={() => setHoveredBtn('trial')}
+                  onPointerUp={() => setHoveredBtn((prev) => (prev === 'trial' ? null : prev))}
+                  onPointerCancel={() => setHoveredBtn((prev) => (prev === 'trial' ? null : prev))}
+                  onTouchStart={() => setHoveredBtn('trial')}
                   disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
                   className={`welcome-trial-btn group relative w-full min-h-[48px] flex items-center justify-center bg-transparent p-0 border-0 focus-visible:outline-none touch-manipulation ${
+                    hoveredBtn === 'trial' ? 'is-hovered' : ''
+                  } ${
                     hasLoginBtnArt ? '-mt-[11%]' : ''
                   } ${
                     isMaintenanceActive
@@ -553,7 +607,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     className="welcome-trial-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                   />
 
-                  {/* Back-and-forth light sheen masked to opaque trial.png pixels */}
+                  {/* Masked Hover/Touch Color Tint & Back-and-forth Light Sheen */}
                   <span
                     aria-hidden="true"
                     style={{
@@ -568,25 +622,34 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     }}
                     className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
                   >
+                    <span className="welcome-trial-tint absolute inset-0" />
                     <span className="welcome-light-sweep welcome-light-sweep-cyan absolute -inset-y-4 left-0 w-[38%]" />
                   </span>
 
                   {/* Localized System Label Centered Inside Blank Button Bar */}
                   <span
                     data-testid="welcome-trial-label-text"
-                    className="pointer-events-none absolute inset-y-0 left-[25%] right-[22%] z-30 flex items-center justify-center font-btn font-black uppercase tracking-wider text-[#B6FAFF] whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,28,38,0.95)] text-[clamp(0.84rem,3.6vw,1.15rem)] sm:text-[clamp(0.95rem,2.2vw,1.2rem)]"
+                    className="pointer-events-none absolute inset-y-0 left-[25%] right-[22%] z-30 flex items-center justify-center font-btn font-black uppercase tracking-wider text-[#B6FAFF] whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,28,38,0.95)] text-[clamp(0.84rem,3.6vw,1.15rem)] sm:text-[clamp(0.95rem,2.2vw,1.2rem)] transition-colors duration-150"
                   >
                     {t('CHƠI THỬ', 'TRIAL PLAY')}
                   </span>
                 </button>
               ) : (
                 <button
+                  ref={trialBtnRef}
                   type="button"
                   tabIndex={isIntroUiVisible ? 0 : -1}
                   data-testid="welcome-trial-play-btn"
                   onClick={isIntroUiVisible && !isMaintenanceActive ? onStartTrialMode : undefined}
+                  onPointerEnter={() => setHoveredBtn('trial')}
+                  onPointerLeave={() => setHoveredBtn((prev) => (prev === 'trial' ? null : prev))}
+                  onTouchStart={() => setHoveredBtn('trial')}
                   disabled={!isIntroUiVisible || isProcessing || isMaintenanceActive}
-                  className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner bg-[#0b0d1e]/95 hover:bg-[#10142b] active:translate-y-[1px] text-[#00F0FF] hover:text-[#FFB800] font-btn font-extrabold text-sm sm:text-base whitespace-nowrap border-2 border-[#00F0FF]/70 hover:border-[#FFB800] transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,240,255,0.2)] touch-manipulation ${
+                  className={`w-full min-h-[50px] py-3 px-4 neo-clip-corner active:translate-y-[1px] font-btn font-extrabold text-sm sm:text-base whitespace-nowrap border-2 transition-all duration-200 flex items-center justify-center gap-2 touch-manipulation ${
+                    hoveredBtn === 'trial'
+                      ? 'bg-[#0a4b3d] text-[#d9fff1] border-[#34d399] shadow-[0_0_20px_rgba(52,211,153,0.4)]'
+                      : 'bg-[#0b0d1e]/95 hover:bg-[#0a4b3d] text-[#00F0FF] hover:text-[#d9fff1] border-[#00F0FF]/70 hover:border-[#34d399] shadow-[0_0_16px_rgba(0,240,255,0.2)]'
+                  } ${
                     isMaintenanceActive
                       ? 'opacity-35 grayscale pointer-events-none cursor-not-allowed'
                       : 'cursor-pointer disabled:opacity-50'
