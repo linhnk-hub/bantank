@@ -58,8 +58,7 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
         ? 'bg-sky-950/85 border-[#00F0FF]/40 text-sky-200'
         : 'bg-amber-950/85 border-[#FFB800]/40 text-amber-200';
 
-  const buttonVariant =
-    type === 'error' ? 'danger' : type === 'info' ? 'cyan' : 'primary';
+  const buttonVariant = 'primary' as const;
 
   return (
     <div

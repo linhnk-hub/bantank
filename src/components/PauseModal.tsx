@@ -74,7 +74,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
 
               {!isTrialMode && (
                 <TacticalButton
-                  variant="cyan"
+                  variant="danger"
                   size="md"
                   fullWidth
                   onClick={onRestart}
@@ -84,7 +84,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
               )}
 
               <TacticalButton
-                variant="danger"
+                variant={isTrialMode ? 'danger' : 'cyan'}
                 size="md"
                 fullWidth
                 onClick={() => (isTrialMode ? onQuitToMenu() : setShowQuitConfirm(true))}
@@ -112,7 +112,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
 
             <div className="flex gap-2">
               <TacticalButton
-                variant="secondary"
+                variant="primary"
                 size="md"
                 className="flex-1"
                 onClick={() => setShowQuitConfirm(false)}

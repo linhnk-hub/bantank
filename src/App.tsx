@@ -259,8 +259,15 @@ export default function App() {
     };
   }, []);
 
-  // Default touch controls & center battle HUD to visible across devices
-  const [showTouchControls, setShowTouchControls] = useState<boolean>(true);
+  // Default touch controls visible on touch/mobile devices, off by default on desktop PC (toggleable anytime)
+  const [showTouchControls, setShowTouchControls] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const isDesktopViewport =
+      window.innerWidth >= 1024 &&
+      window.matchMedia('(pointer: fine)').matches &&
+      (navigator.maxTouchPoints || 0) <= 2;
+    return !isDesktopViewport;
+  });
 
   // Passive orientation detection hook (responds to physical OS rotation only)
   useOrientation();
@@ -274,6 +281,53 @@ export default function App() {
 
   // Screen layout metrics (landscape, phone, tablet, desktop scaling)
   const layout = useViewportLayout();
+
+  // Desktop zero-scroll dynamic arena sizing refs & state
+  const desktopBattleMainRef = useRef<HTMLElement | null>(null);
+  const desktopToolbarRef = useRef<HTMLDivElement | null>(null);
+  const desktopTouchRef = useRef<HTMLDivElement | null>(null);
+  const [desktopArenaSizePx, setDesktopArenaSizePx] = useState<number>(560);
+
+  useEffect(() => {
+    if (appScreen !== 'BATTLE' || !isDesktop) return;
+
+    const recalc = () => {
+      const mainEl = desktopBattleMainRef.current;
+      if (!mainEl) return;
+      const styles = window.getComputedStyle(mainEl);
+      const padX = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+      const padY = (parseFloat(styles.paddingTop) || 0) + (parseFloat(styles.paddingBottom) || 0);
+      const innerW = Math.max(0, mainEl.clientWidth - padX);
+      const innerH = Math.max(0, mainEl.clientHeight - padY);
+      if (innerW <= 0 || innerH <= 0) return;
+
+      const toolbarH = desktopToolbarRef.current?.offsetHeight ?? 36;
+      const touchH = showTouchControls ? (desktopTouchRef.current?.offsetHeight || 156) : 0;
+      const availH = innerH - toolbarH - touchH - 4;
+
+      const isXl = window.innerWidth >= 1280;
+      const hudReserveW = isXl ? 310 + 20 : (window.innerWidth >= 1024 ? 296 : 276) + 16;
+      const availW = isXl ? innerW - hudReserveW * 2 : innerW - hudReserveW;
+
+      const nextSize = Math.max(240, Math.min(832, Math.floor(Math.min(availH, availW))));
+      setDesktopArenaSizePx((prev) => (prev === nextSize ? prev : nextSize));
+    };
+
+    const rafId = requestAnimationFrame(recalc);
+    const mainEl = desktopBattleMainRef.current;
+    const ro = typeof ResizeObserver !== 'undefined' && mainEl ? new ResizeObserver(recalc) : null;
+    if (ro && mainEl) {
+      ro.observe(mainEl);
+      if (desktopToolbarRef.current) ro.observe(desktopToolbarRef.current);
+      if (desktopTouchRef.current) ro.observe(desktopTouchRef.current);
+    }
+    window.addEventListener('resize', recalc, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('resize', recalc);
+    };
+  }, [appScreen, isDesktop, showTouchControls, onlineDisconnectMsg, layout.width, layout.height]);
 
   // Validate the official Stage 1 map using pure Game Core validator (M1)
   const validation = useMemo(() => validateStageMap(STAGE_1_MAP), []);
@@ -1848,10 +1902,12 @@ export default function App() {
 
   // View 3: Battle Arena with Canvas (Unified Responsive Armored Panel Frame)
   return (
-    <TacticalConsoleFrame allowScroll>
+    <TacticalConsoleFrame allowScroll={!isDesktop}>
       <div
         translate="no"
-        className="notranslate flex-1 min-h-0 text-[#EAF4FF] flex flex-col justify-between font-sans select-none overflow-x-hidden selection:bg-[#FFB800] selection:text-black"
+        className={`notranslate flex-1 min-h-0 text-[#EAF4FF] flex flex-col justify-between font-sans select-none selection:bg-[#FFB800] selection:text-black ${
+          isDesktop ? 'h-full overflow-hidden' : 'overflow-x-hidden'
+        }`}
       >
       {/* Developer & QA Test Suite Drawer (Admin Only) */}
       {isSuperAdmin && (
@@ -2077,212 +2133,185 @@ export default function App() {
         </div>
       ) : (
         /* =========================================================================
-            ENLARGED DESKTOP PC MODE (8/4 Grid Layout with Top Alignment)
+            ENLARGED DESKTOP PC MODE (Zero-Scroll, Mathematically Centered Battlefield)
            ========================================================================= */
-        <div className="flex-1 flex flex-col justify-start w-full">
-          {/* Main Content Area - Top Aligned */}
-          <main className="max-w-[1560px] mx-auto w-full px-3 sm:px-4 lg:px-6 pt-3 sm:pt-4 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-            {/* Left Column: Enlarged Phaser Game Canvas */}
-            <section className="lg:col-span-8 flex flex-col justify-start gap-3">
-              <div className="bg-[#0b0d1e] border border-[#00F0FF]/30 rounded-lg overflow-hidden shadow-2xl flex flex-col justify-start">
-                {/* Viewport Header */}
-                <div className="bg-[#050510] px-4 py-2.5 border-b border-neutral-800 flex items-center justify-between text-xs">
-                  <div className="flex flex-col items-start gap-1">
-                    <div className="flex items-center gap-2.5">
-                      <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-[#FFB800]' : 'bg-emerald-500 animate-pulse'}`} />
-                      <span className="font-btn font-semibold text-[#FFB800]">
-                        {centeredStageTitle} {isPaused ? '(PAUSED)' : ''}
-                      </span>
-                    </div>
-                    {isVsMatch && <VsTitleStatusLine state={gameState} />}
-                    {(isCoopOnlineMatch || isVsMatch) && showOnlineNetStats && (
-                      <span
-                        data-testid="desktop-online-net-stats"
-                        className="font-hud px-2 py-0.5 rounded bg-sky-950/75 border border-[#00F0FF]/50 text-[#00F0FF] text-xs font-bold"
-                      >
-                        Ping: {peerPingMs != null ? `${Math.round(peerPingMs)} ms` : '-- ms'} • {Math.round(fps)} FPS
-                      </span>
-                    )}
-                  </div>
+        <main
+          ref={desktopBattleMainRef}
+          className="flex-1 min-h-0 w-full max-w-[1720px] mx-auto px-3 lg:px-5 py-1.5 overflow-hidden flex items-center justify-center gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-5"
+        >
+          {/* Left balanced spacer on XL desktop so the square battlefield sits dead-center */}
+          <div aria-hidden="true" className="hidden xl:block" />
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => setShowTouchControls((v) => !v)}
-                      className={`font-btn flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium border transition-colors cursor-pointer ${
-                        showTouchControls
-                          ? 'bg-[#0b0d1e] text-[#FFB800] border-[#FFB800]/50'
-                          : 'text-neutral-400 border-neutral-800 hover:text-neutral-200'
-                      }`}
-                    >
-                      <Smartphone className="w-3 h-3" />
-                      <span>Joystick: {showTouchControls ? t('Bật', 'On') : t('Tắt', 'Off')}</span>
-                    </button>
+          {/* Center Column: Compact Toolbar + Centered Square Arena (+ Optional Docked Joystick) */}
+          <section className="h-full min-h-0 min-w-0 flex flex-col items-center justify-center">
+            {/* Compact Single-Row Control Bar */}
+            <div
+              ref={desktopToolbarRef}
+              className="w-full shrink-0 flex flex-wrap items-center justify-center gap-1.5 pb-1.5 text-[11px]"
+            >
+              <button
+                type="button"
+                onClick={() => setShowTouchControls((v) => !v)}
+                className={`font-btn flex items-center gap-1 px-2.5 py-1 rounded font-medium border transition-colors cursor-pointer ${
+                  showTouchControls
+                    ? 'bg-[#0b1724]/90 text-[#FFB800] border-[#FFB800]/60'
+                    : 'bg-[#08121d]/75 text-neutral-300 border-[#3d566f]/70 hover:text-white hover:border-[#00F0FF]/60'
+                }`}
+              >
+                <Smartphone className="w-3 h-3" />
+                <span>Joystick: {showTouchControls ? t('Bật', 'On') : t('Tắt', 'Off')}</span>
+              </button>
 
-                    {!isOnlineBattleMode && (
-                      <>
-                        <button
-                          onClick={isPaused ? handleResume : handlePause}
-                          className="font-btn flex items-center gap-1 px-2.5 py-1 rounded bg-[#0b0d1e] hover:bg-neutral-800 border border-[#FFB800]/40 text-neutral-200 text-[11px] font-semibold cursor-pointer"
-                        >
-                          <Pause className="w-3 h-3" />
-                          <span>{isPaused ? t('Tiếp tục', 'Resume') : t('Tạm dừng (P)', 'Pause (P)')}</span>
-                        </button>
-
-                        <button
-                          onClick={handleResetGame}
-                          className="font-btn flex items-center gap-1 px-2.5 py-1 rounded bg-[#0b0d1e] hover:bg-neutral-800 border border-neutral-700 text-neutral-300 text-[11px] cursor-pointer"
-                        >
-                          <RotateCcw className="w-3 h-3" />
-                          <span>{t('Đặt lại', 'Reset')}</span>
-                        </button>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Unified Seamless Canvas + Controls Console Container - Top Aligned */}
-                <div className="p-3 sm:p-4 lg:p-5 bg-[#050510]/90 flex flex-col items-center justify-start relative">
-                  <div
-                    className={`w-full mx-auto flex flex-col ${
-                      showTouchControls
-                        ? 'max-w-[min(calc(100dvh-270px),760px)] drop-shadow-[0_14px_32px_rgba(0,0,0,0.78)]'
-                        : 'max-w-[min(calc(100dvh-140px),832px)]'
-                    }`}
-                  >
-                    <ArenaPanelFrame
-                      bezelPx={14}
-                      dockedBottom={showTouchControls}
-                      className="w-full"
-                    >
-                      <PhaserGame
-                        mode="battle"
-                        engine={gameEngine}
-                        onStateUpdate={setGameState}
-                        onFpsUpdate={setFps}
-                        onPause={handlePause}
-                        onResume={handleResume}
-                        canvasSizePx={layout.canvasSizePx}
-                      />
-                    </ArenaPanelFrame>
-
-                    {showTouchControls && (
-                      <div
-                        className={`w-full shrink-0 z-20 ${
-                          isLocalSpectator ? 'pointer-events-none opacity-40' : ''
-                        }`}
-                      >
-                        <TouchControls
-                          onInputChange={handleTouchInput}
-                          onPauseClick={isPaused ? handleResume : handlePause}
-                          isPaused={isPaused || isLocalSpectator}
-                          controlType="joystick"
-                          disablePause={isOnlineBattleMode}
-                          gameState={gameState}
-                          difficulty={difficulty}
-                          localOnlineRole={localOnlineRole}
-                          showKeyboardHint={true}
-                          dockedTop
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* In MENU state: Overlay allowing immediate match start */}
-                  {gameState?.matchState === 'MENU' && (
-                    <div className="absolute inset-0 bg-[#050510]/92 flex flex-col items-center justify-start pt-4 px-6 pb-4 text-center z-20 rounded-lg overflow-y-auto">
-                      <GameLogo className="mb-2" />
-                      <p className="font-btn text-sm sm:text-base text-[#FFB800] font-bold mb-3">
-                        {centeredStageTitle}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={isMatchAllowed ? handleRestart : undefined}
-                        disabled={!isMatchAllowed}
-                        className={`font-btn py-3 px-8 rounded font-extrabold text-sm shadow-xl transition-transform active:scale-95 flex items-center gap-2.5 shrink-0 ${
-                          isMatchAllowed
-                            ? 'bg-[#FFB800] hover:bg-amber-400 text-[#050510] shadow-[#FFB800]/30 cursor-pointer'
-                            : 'bg-neutral-800 text-neutral-500 border border-neutral-700 cursor-not-allowed'
-                        }`}
-                      >
-                        <Play className={`w-4 h-4 ${isMatchAllowed ? 'fill-black' : 'fill-neutral-500'}`} />
-                        <span>
-                          {isMatchAllowed
-                            ? t('BẮT ĐẦU TRẬN ĐẤU (SPACE / ENTER)', 'START BATTLE (SPACE / ENTER)')
-                            : t('ĐĂNG NHẬP GMAIL ĐỂ BẮT ĐẦU', 'SIGN IN WITH GMAIL TO START')}
-                        </span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Viewport Footer */}
-                <div className="bg-[#050510] px-4 py-2 border-t border-neutral-800 flex flex-wrap items-center justify-between text-xs gap-2">
+              {!isOnlineBattleMode && (
+                <>
                   <button
                     type="button"
-                    onClick={() => setIsSupportOpen(true)}
-                    className="flex items-center gap-1.5 text-neutral-400 hover:text-[#00F0FF] text-[11px] transition-colors cursor-pointer"
+                    onClick={isPaused ? handleResume : handlePause}
+                    className="font-btn flex items-center gap-1 px-2.5 py-1 rounded bg-[#08121d]/80 hover:bg-[#12253a] border border-[#FFB800]/50 text-[#EAF4FF] font-semibold cursor-pointer"
                   >
-                    <span>{t('Xem hướng dẫn điều khiển trong mục Thông tin', 'View controls guide in Information')}</span>
+                    <Pause className="w-3 h-3" />
+                    <span>{isPaused ? t('Tiếp tục', 'Resume') : t('Tạm dừng (P)', 'Pause (P)')}</span>
                   </button>
-                  <div className="font-hud flex items-center gap-2 text-sm">
-                    <span className="text-neutral-500">{Math.round(fps)} FPS</span>
-                  </div>
-                </div>
-              </div>
-            </section>
 
-            {/* Right Column: Live Combat HUD & Quick Stats (4 Cols on PC) */}
-            <section className="lg:col-span-4 flex flex-col gap-4">
-              {isVsMatch ? (
-                <VsHud
-                  state={gameState}
-                  localOnlineRole={localOnlineRole}
-                />
-              ) : (
-                <M3Hud
-                  state={gameState}
-                  onReset={isCoopOnlineMatch ? undefined : handleResetGame}
-                  onSpawnEnemy={handleSpawnNextEnemy}
-                  onPause={isCoopOnlineMatch ? undefined : handlePause}
-                  isSuperAdmin={isSuperAdmin}
-                  localOnlineRole={localOnlineRole}
-                  fps={fps}
-                  peerPingMs={peerPingMs}
-                  showOnlineNetStats={showOnlineNetStats}
-                />
-              )}
-
-              {/* Admin Only: Terrain Legend & QA Quick Access Card */}
-              {isSuperAdmin && (
-                <>
-                  <TerrainLegend tileCounts={validation.tileCounts} />
-
-                  <div className="bg-[#0b0d1e] border border-[#FFB800]/30 rounded-lg p-4 text-xs flex flex-col gap-2.5 shadow">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Wrench className="w-4 h-4 text-[#FFB800]" />
-                        <span className="font-btn font-bold text-white">
-                          {t('Bảng Kiểm Thử & QA (Admin)', 'QA & Test Suite (Admin)')}
-                        </span>
-                      </div>
-                      <span className="font-btn px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">
-                        ADMIN
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setIsDevDrawerOpen(true)}
-                      className="font-btn w-full py-2 px-3 rounded bg-[#050510] hover:bg-neutral-800 border border-[#FFB800]/40 text-neutral-200 font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow cursor-pointer"
-                    >
-                      <Wrench className="w-3.5 h-3.5 text-[#FFB800]" />
-                      <span>{t('Mở Bảng Điều Khiển Kiểm Thử & QA', 'Open QA & Test Suite Console')}</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleResetGame}
+                    className="font-btn flex items-center gap-1 px-2.5 py-1 rounded bg-[#08121d]/80 hover:bg-[#12253a] border border-[#3d566f]/70 text-neutral-200 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>{t('Đặt lại', 'Reset')}</span>
+                  </button>
                 </>
               )}
-            </section>
-          </main>
-        </div>
+
+              <span className="font-hud px-2 py-1 rounded bg-[#08121d]/75 border border-[#3d566f]/50 text-neutral-300">
+                {Math.round(fps)} FPS
+              </span>
+            </div>
+
+            {/* Exact-Fit Square Battlefield + Optional Docked Controls */}
+            <div
+              style={{ width: `${desktopArenaSizePx}px`, maxWidth: '100%' }}
+              className="shrink-0 flex flex-col items-center drop-shadow-[0_14px_32px_rgba(0,0,0,0.8)]"
+            >
+              <ArenaPanelFrame
+                bezelPx={14}
+                dockedBottom={showTouchControls}
+                className="w-full"
+              >
+                <PhaserGame
+                  mode="battle"
+                  engine={gameEngine}
+                  onStateUpdate={setGameState}
+                  onFpsUpdate={setFps}
+                  onPause={handlePause}
+                  onResume={handleResume}
+                  canvasSizePx={desktopArenaSizePx}
+                />
+
+                {/* In MENU state: Overlay allowing immediate match start */}
+                {gameState?.matchState === 'MENU' && (
+                  <div className="absolute inset-0 bg-[#050510]/92 flex flex-col items-center justify-center p-4 text-center z-20 rounded overflow-y-auto">
+                    <GameLogo className="mb-2" />
+                    <p className="font-btn text-sm sm:text-base text-[#FFB800] font-bold mb-3">
+                      {centeredStageTitle}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={isMatchAllowed ? handleRestart : undefined}
+                      disabled={!isMatchAllowed}
+                      className={`font-btn py-2.5 px-6 rounded font-extrabold text-xs sm:text-sm shadow-xl transition-transform active:scale-95 flex items-center gap-2 shrink-0 ${
+                        isMatchAllowed
+                          ? 'bg-[#FFB800] hover:bg-amber-400 text-[#050510] shadow-[#FFB800]/30 cursor-pointer'
+                          : 'bg-neutral-800 text-neutral-500 border border-neutral-700 cursor-not-allowed'
+                      }`}
+                    >
+                      <Play className={`w-4 h-4 ${isMatchAllowed ? 'fill-black' : 'fill-neutral-500'}`} />
+                      <span>
+                        {isMatchAllowed
+                          ? t('BẮT ĐẦU TRẬN ĐẤU (SPACE / ENTER)', 'START BATTLE (SPACE / ENTER)')
+                          : t('ĐĂNG NHẬP GMAIL ĐỂ BẮT ĐẦU', 'SIGN IN WITH GMAIL TO START')}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </ArenaPanelFrame>
+
+              {showTouchControls && (
+                <div
+                  ref={desktopTouchRef}
+                  className={`w-full shrink-0 z-20 ${
+                    isLocalSpectator ? 'pointer-events-none opacity-40' : ''
+                  }`}
+                >
+                  <TouchControls
+                    onInputChange={handleTouchInput}
+                    onPauseClick={isPaused ? handleResume : handlePause}
+                    isPaused={isPaused || isLocalSpectator}
+                    controlType="joystick"
+                    disablePause={isOnlineBattleMode}
+                    gameState={gameState}
+                    difficulty={difficulty}
+                    localOnlineRole={localOnlineRole}
+                    showKeyboardHint={true}
+                    dockedTop
+                  />
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Right Column: Live Combat HUD & Quick Stats (self-scrollable only if extra admin panels exceed viewport) */}
+          <section className="w-[276px] lg:w-[296px] xl:w-[310px] shrink-0 max-h-full overflow-y-auto flex flex-col gap-3 justify-self-end xl:justify-self-start scrollbar-thin pr-0.5">
+            {isVsMatch ? (
+              <VsHud
+                state={gameState}
+                localOnlineRole={localOnlineRole}
+              />
+            ) : (
+              <M3Hud
+                state={gameState}
+                onReset={isCoopOnlineMatch ? undefined : handleResetGame}
+                onSpawnEnemy={handleSpawnNextEnemy}
+                onPause={isCoopOnlineMatch ? undefined : handlePause}
+                isSuperAdmin={isSuperAdmin}
+                localOnlineRole={localOnlineRole}
+                fps={fps}
+                peerPingMs={peerPingMs}
+                showOnlineNetStats={showOnlineNetStats}
+              />
+            )}
+
+            {/* Admin Only: Terrain Legend & QA Quick Access Card */}
+            {isSuperAdmin && (
+              <>
+                <TerrainLegend tileCounts={validation.tileCounts} />
+
+                <div className="bg-[#0b0d1e] border border-[#FFB800]/30 rounded-lg p-3.5 text-xs flex flex-col gap-2 shadow">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Wrench className="w-4 h-4 text-[#FFB800]" />
+                      <span className="font-btn font-bold text-white">
+                        {t('Bảng Kiểm Thử & QA (Admin)', 'QA & Test Suite (Admin)')}
+                      </span>
+                    </div>
+                    <span className="font-btn px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">
+                      ADMIN
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsDevDrawerOpen(true)}
+                    className="font-btn w-full py-2 px-3 rounded bg-[#050510] hover:bg-neutral-800 border border-[#FFB800]/40 text-neutral-200 font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow cursor-pointer"
+                  >
+                    <Wrench className="w-3.5 h-3.5 text-[#FFB800]" />
+                    <span>{t('Mở Bảng Điều Khiển Kiểm Thử & QA', 'Open QA & Test Suite Console')}</span>
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+        </main>
       )}
 
       {/* Universal Battle Footer across all screens — tucked inside panel chamber clearing corner cyan brackets */}

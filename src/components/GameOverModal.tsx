@@ -176,7 +176,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
               <span>{t('CHƠI LẠI', 'PLAY AGAIN')}</span>
             </TacticalButton>
             <TacticalButton
-              variant="secondary"
+              variant="danger"
               size="md"
               fullWidth
               onClick={onQuitToMenu}
@@ -242,7 +242,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                   return (
                     <TacticalButton
                       data-testid="coop-gameover-rematch-ready-btn"
-                      variant={myReady ? 'secondary' : 'emerald'}
+                      variant="primary"
                       size="md"
                       fullWidth
                       onClick={onToggleRematchReady}
@@ -282,7 +282,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
             {isCoopOnline && onReturnToLobby && (
               <TacticalButton
-                variant="cyan"
+                variant={isOnlineGuest && !(rematchReady?.requestedByHost && rematchReady.stageId === stageId && rematchReady.stageRunSeq === state.stageRunSeq) ? 'primary' : 'danger'}
                 size="md"
                 fullWidth
                 onClick={onReturnToLobby}
@@ -295,7 +295,11 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             )}
 
             <TacticalButton
-              variant="secondary"
+              variant={
+                isCoopOnline && onReturnToLobby && !(isOnlineGuest && !(rematchReady?.requestedByHost && rematchReady.stageId === stageId && rematchReady.stageRunSeq === state.stageRunSeq))
+                  ? 'cyan'
+                  : 'danger'
+              }
               size="md"
               fullWidth
               onClick={onQuitToMenu}

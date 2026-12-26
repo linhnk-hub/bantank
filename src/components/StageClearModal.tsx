@@ -243,7 +243,7 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
             </div>
             {onTogglePostStageReady && (
               <TacticalButton
-                variant={localReady ? 'emerald' : 'cyan'}
+                variant="primary"
                 size="md"
                 fullWidth
                 onClick={onTogglePostStageReady}
@@ -277,7 +277,7 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
 
         {/* Action Buttons */}
         {isTrialMode ? (
-          <div className="space-y-2.5">
+          <div className="flex flex-col items-center gap-2.5">
             <div className="w-full py-2.5 px-4 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 text-xs font-semibold text-center leading-relaxed">
               {t('Bạn đã hoàn thành chế độ CHƠI THỬ.', 'You have completed TRIAL MODE.')}
               <br />
@@ -296,7 +296,7 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
               <span>{t('CHƠI LẠI', 'PLAY AGAIN')}</span>
             </TacticalButton>
             <TacticalButton
-              variant="secondary"
+              variant="danger"
               size="md"
               fullWidth
               onClick={onQuitToMenu}
@@ -305,43 +305,57 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
             </TacticalButton>
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {(!isCoopOnline || isFinalStage || !isOnlineGuest) && (
-              <TacticalButton
-                variant="primary"
-                size="lg"
-                fullWidth
-                showChevron
-                onClick={onNextStageOrReplay}
-              >
-                {isFinalStage
-                  ? t('CHƠI LẠI TỪ MÀN 1', 'PLAY AGAIN FROM STAGE 1')
-                  : t('TIẾP TỤC MÀN TIẾP THEO', 'NEXT STAGE')}
-              </TacticalButton>
-            )}
+          <div className="flex flex-col items-center gap-2.5">
+            {(() => {
+              const showSyncReadyAbove = Boolean(isCoopOnline && !isFinalStage && onTogglePostStageReady);
+              const showNextBtn = !isCoopOnline || isFinalStage || !isOnlineGuest;
+              const showLobbyBtn = Boolean(isCoopOnline && onReturnToLobby);
+              const actionOrder = ['primary', 'danger', 'cyan', 'emerald'] as const;
+              let idx = showSyncReadyAbove ? 1 : 0;
+              const nextVariant = showNextBtn ? actionOrder[Math.min(idx++, 3)] : 'primary';
+              const lobbyVariant = showLobbyBtn ? actionOrder[Math.min(idx++, 3)] : 'danger';
+              const homeVariant = actionOrder[Math.min(idx, 3)];
+              return (
+                <>
+                  {showNextBtn && (
+                    <TacticalButton
+                      variant={nextVariant}
+                      size="lg"
+                      fullWidth
+                      showChevron
+                      onClick={onNextStageOrReplay}
+                    >
+                      {isFinalStage
+                        ? t('CHƠI LẠI TỪ MÀN 1', 'PLAY AGAIN FROM STAGE 1')
+                        : t('TIẾP TỤC MÀN TIẾP THEO', 'NEXT STAGE')}
+                    </TacticalButton>
+                  )}
 
-            {isCoopOnline && onReturnToLobby && (
-              <TacticalButton
-                variant="cyan"
-                size="md"
-                fullWidth
-                onClick={onReturnToLobby}
-                disabled={isReturningToLobby}
-              >
-                {isReturningToLobby
-                  ? t('Đang về phòng Co-op...', 'Returning to Lobby...')
-                  : t('VỀ PHÒNG CHỜ CO-OP', 'RETURN TO CO-OP LOBBY')}
-              </TacticalButton>
-            )}
+                  {showLobbyBtn && onReturnToLobby && (
+                    <TacticalButton
+                      variant={lobbyVariant}
+                      size="md"
+                      fullWidth
+                      onClick={onReturnToLobby}
+                      disabled={isReturningToLobby}
+                    >
+                      {isReturningToLobby
+                        ? t('Đang về phòng Co-op...', 'Returning to Lobby...')
+                        : t('VỀ PHÒNG CHỜ CO-OP', 'RETURN TO CO-OP LOBBY')}
+                    </TacticalButton>
+                  )}
 
-            <TacticalButton
-              variant="secondary"
-              size="md"
-              fullWidth
-              onClick={onQuitToMenu}
-            >
-              <span>{t('VỀ TRANG CHỦ', 'RETURN HOME')}</span>
-            </TacticalButton>
+                  <TacticalButton
+                    variant={homeVariant}
+                    size="md"
+                    fullWidth
+                    onClick={onQuitToMenu}
+                  >
+                    <span>{t('VỀ TRANG CHỦ', 'RETURN HOME')}</span>
+                  </TacticalButton>
+                </>
+              );
+            })()}
           </div>
         )}
       </TacticalModalPanel>

@@ -231,7 +231,7 @@ export const DuplicateDisplayNameModal: React.FC<DuplicateDisplayNameModalProps>
             </TacticalButton>
 
             <TacticalButton
-              variant="secondary"
+              variant="danger"
               size="md"
               fullWidth
               onClick={onSignOut}

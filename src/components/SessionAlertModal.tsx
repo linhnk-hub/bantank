@@ -143,7 +143,7 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
 
           {!isIdleWarning && session.status === 'CONNECTION_LOST_UNVERIFIED' && (
             <TacticalButton
-              variant="cyan"
+              variant="primary"
               size="lg"
               fullWidth
               onClick={onReauth}

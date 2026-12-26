@@ -122,7 +122,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             </div>
             <TacticalButton
               data-testid="contact-success-close-btn"
-              variant="emerald"
+              variant="primary"
               size="md"
               fullWidth
               onClick={handleCloseAll}
@@ -277,7 +277,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           {/* Submit Footer */}
           <div className="pt-1 flex items-center justify-center gap-2.5">
             <TacticalButton
-              variant="secondary"
+              variant="primary"
               size="md"
               onClick={handleCloseAll}
             >
@@ -286,7 +286,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             <TacticalButton
               type="submit"
               data-testid="contact-submit-btn"
-              variant="primary"
+              variant="danger"
               size="md"
               disabled={!isAuthenticated || isSubmitting || !title.trim() || !content.trim()}
             >

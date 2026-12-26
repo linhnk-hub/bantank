@@ -262,7 +262,7 @@ export const VsResultModal: React.FC<VsResultModalProps> = ({
             </TacticalButton>
             <TacticalButton
               data-testid="vs-result-menu-btn"
-              variant="secondary"
+              variant="danger"
               size="md"
               fullWidth
               onClick={onQuitToMenu}
