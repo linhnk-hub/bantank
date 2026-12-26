@@ -11,12 +11,14 @@ import { useLanguage } from '../core/i18n.ts';
 export interface EnemyBreakdownTableProps {
   state: GameCoreState;
   isTrialMode?: boolean;
+  hideTotalRow?: boolean;
   className?: string;
 }
 
 export const EnemyBreakdownTable: React.FC<EnemyBreakdownTableProps> = ({
   state,
   isTrialMode = false,
+  hideTotalRow = false,
   className = '',
 }) => {
   const { t } = useLanguage();
@@ -126,19 +128,21 @@ export const EnemyBreakdownTable: React.FC<EnemyBreakdownTableProps> = ({
         ))}
       </div>
 
-      <div className="border-t border-neutral-800 mt-3 pt-3 grid grid-cols-12 items-center text-xs sm:text-sm font-bold">
-        <div className={`${labelColClass} text-neutral-300`}>
-          {t('Điểm kinh nghiệm', 'Experience Points')}
-        </div>
-        <div className={`${primaryColClass} text-right font-hud text-[#FFB800]`}>
-          +{p1StageXp} XP
-        </div>
-        {isTwoPlayers && (
-          <div className="col-span-3 text-right font-hud text-[#00F0FF]">
-            +{p2StageXp} XP
+      {!hideTotalRow && (
+        <div className="border-t border-neutral-800 mt-3 pt-3 grid grid-cols-12 items-center text-xs sm:text-sm font-bold">
+          <div className={`${labelColClass} text-neutral-300`}>
+            {t('Điểm kinh nghiệm', 'Experience Points')}
           </div>
-        )}
-      </div>
+          <div className={`${primaryColClass} text-right font-hud text-[#FFB800]`}>
+            +{p1StageXp} XP
+          </div>
+          {isTwoPlayers && (
+            <div className="col-span-3 text-right font-hud text-[#00F0FF]">
+              +{p2StageXp} XP
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

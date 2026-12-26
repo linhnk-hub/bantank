@@ -931,7 +931,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
           type="button"
           data-testid="floating-online-presence-btn"
           onClick={() => setIsDrawerOpen(true)}
-          className={`fixed bottom-[max(1.85rem,calc(env(safe-area-inset-bottom)+1.35rem))] right-[max(1.45rem,calc(env(safe-area-inset-right)+1.35rem))] sm:bottom-[max(2.05rem,calc(env(safe-area-inset-bottom)+1.5rem))] sm:right-[max(2.35rem,calc(env(safe-area-inset-right)+2rem))] z-40 flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#0b0d1e]/92 hover:bg-[#101833] border text-[#EAF4FF] shadow-[0_0_12px_rgba(0,240,255,0.22)] transition-transform active:scale-95 cursor-pointer ${
+          className={`fixed bottom-[max(2.05rem,calc(env(safe-area-inset-bottom)+1.55rem))] right-[max(2.4rem,calc(env(safe-area-inset-right)+2.15rem))] sm:bottom-[max(0.55rem,calc(env(safe-area-inset-bottom)+0.4rem))] sm:right-[max(2.6rem,calc(env(safe-area-inset-right)+2.3rem))] z-40 flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#0b0d1e]/92 hover:bg-[#101833] border text-[#EAF4FF] shadow-[0_0_12px_rgba(0,240,255,0.22)] transition-transform active:scale-95 cursor-pointer ${
             unreadSenderUids.length > 0 && !isDrawerOpen
               ? 'social-online-btn-blink border-2 border-[#FFB800]'
               : 'border-[#00F0FF]/65 hover:border-[#00F0FF]'
@@ -1834,12 +1834,6 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
               {/* TAB: DELETED FRIENDS (PRIVATE HISTORY) */}
               {friendsTab === 'DELETED' && (
                 <>
-                  <p className="text-[11px] text-neutral-400 pb-1">
-                    {t(
-                      'Danh sách riêng tư chỉ hiển thị với bạn. Bạn có thể gửi lại lời mời kết bạn mới (không tự động khôi phục khi chưa có đồng ý).',
-                      'Private history visible only to you. You may send a new friend request (never auto-restores without consent).'
-                    )}
-                  </p>
                   {deletedFriends.length === 0 ? (
                     <p className="text-center text-xs text-neutral-400 py-8">
                       {t('Chưa có ai trong danh sách đã xóa bạn.', 'No unfriended history.')}

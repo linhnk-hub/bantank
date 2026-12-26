@@ -24,6 +24,7 @@ import { SessionAlertModal } from './SessionAlertModal.tsx';
 import { TopMenuActionDrawer } from './TopMenuActionDrawer.tsx';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
 import { useLanguage, type SupportedLanguage } from '../core/i18n.ts';
+import { PlayerLevelManager } from '../core/playerLevelSystem.ts';
 
 export interface SessionBadgeDisplay {
   label: string;
@@ -185,9 +186,14 @@ export const AuthSessionBanner: React.FC<AuthSessionBannerProps> = ({
   const sessionManager = SessionManager.getInstance();
   const avatarManager = AvatarManager.getInstance();
 
+  const levelMgr = PlayerLevelManager.getInstance();
+
   const [user, setUser] = useState(() => authManager.getCurrentUser());
   const [session, setSession] = useState<SessionStateSnapshot>(() => sessionManager.getSnapshot());
   const [, setAvatarTick] = useState(0);
+  const [levelProgress, setLevelProgress] = useState(() =>
+    levelMgr.getLevelProgressForUid(authManager.getCurrentUser()?.uid ?? null)
+  );
   const [isProcessing, setIsProcessing] = useState(false);
   const [feedbackMsg, setFeedbackMsg] = useState<{ type: 'error' | 'success'; text: string } | null>(
     null
@@ -221,12 +227,19 @@ export const AuthSessionBanner: React.FC<AuthSessionBannerProps> = ({
       setAvatarTick((t) => t + 1);
     });
 
+    const syncRank = () => {
+      setLevelProgress(levelMgr.getLevelProgressForUid(authManager.getCurrentUser()?.uid ?? null));
+    };
+    syncRank();
+    const unsubLevel = levelMgr.subscribeExternalSync(syncRank);
+
     return () => {
       unsubAuth();
       unsubSession();
       unsubAvatar();
+      unsubLevel();
     };
-  }, [authManager, sessionManager, avatarManager, user?.uid, onStartMatchAllowedChange, language]);
+  }, [authManager, sessionManager, avatarManager, levelMgr, user?.uid, onStartMatchAllowedChange, language]);
 
   const handleSignIn = async () => {
     setIsProcessing(true);
@@ -313,7 +326,7 @@ export const AuthSessionBanner: React.FC<AuthSessionBannerProps> = ({
   return (
     <>
       {/* Top Banner Status Bar — tucked inside panel chamber clearing corner cyan brackets */}
-      <div className="relative mx-3 sm:mx-8 bg-[#08121d]/40 border-b border-[#5b87ab]/30 px-2 sm:px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-[#EAF4FF] shrink-0 z-20">
+      <div className="relative mx-3 sm:mx-8 bg-[#08121d]/40 border-b border-[#5b87ab]/30 px-2 sm:px-3 pt-4 pb-2 sm:py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-[#EAF4FF] shrink-0 z-20">
         <div className="flex items-center gap-2 min-w-0">
           {user ? (
             (() => {
@@ -326,20 +339,26 @@ export const AuthSessionBanner: React.FC<AuthSessionBannerProps> = ({
               const userRole = resolveUserRole(user);
               void getRoleNameFrameClasses(userRole);
               const roleTrademarkBadge = getRoleTrademarkBadge(userRole);
+              const rankLabel =
+                levelProgress.xpVerificationStatus === 'VERIFIED'
+                  ? language === 'en'
+                    ? levelProgress.rankNameEn
+                    : levelProgress.rankNameVi
+                  : t('Chưa xác minh', 'Unverified');
               return (
                 <div className="flex items-center gap-1.5 px-1 py-0.5 min-w-0">
                   {effectiveAvatarUrl ? (
                     <img
                       src={effectiveAvatarUrl}
                       alt={displayLabel}
-                      className="w-5 h-5 rounded-full object-cover shrink-0"
+                      className="w-6 h-6 rounded-full object-cover shrink-0 border border-[#7c9eb8]/60"
                       referrerPolicy="no-referrer"
                     />
                   ) : (
                     <UserCheck className="w-4 h-4 text-[#00F0FF] shrink-0" />
                   )}
-                  <span className="inline-flex items-baseline font-bold text-[#FFB800] text-sm min-w-0">
-                    <span className="truncate max-w-[140px] sm:max-w-[220px]">
+                  <span className="inline-flex items-baseline font-bold text-[#FFB800] text-xs sm:text-sm min-w-0">
+                    <span className="truncate max-w-[115px] xs:max-w-[145px] sm:max-w-[220px]">
                       {displayLabel}
                     </span>
                     {roleTrademarkBadge && (
@@ -351,8 +370,14 @@ export const AuthSessionBanner: React.FC<AuthSessionBannerProps> = ({
                       </sup>
                     )}
                   </span>
+                  <span
+                    data-testid="battle-header-player-rank"
+                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#2a1d0b]/90 border border-[#d69128]/75 text-[10px] sm:text-xs font-bold text-[#ffcb66] shrink-0 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,220,145,0.2)]"
+                  >
+                    {rankLabel}
+                  </span>
                   {badgeInfo.label && (
-                    <span className={`text-[11px] px-1.5 py-0.5 rounded font-medium shrink-0 ${badgeInfo.badgeStyle}`}>
+                    <span className={`hidden sm:inline-block text-[11px] px-1.5 py-0.5 rounded font-medium shrink-0 ${badgeInfo.badgeStyle}`}>
                       {badgeInfo.label}
                     </span>
                   )}

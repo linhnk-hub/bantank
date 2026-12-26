@@ -96,7 +96,8 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
           src={panelAsset.src}
           alt=""
           aria-hidden="true"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
           draggable={false}
           onError={() =>
             setFailedSrcs((prev) => ({
@@ -104,9 +105,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
               [panelAsset.src]: true,
             }))
           }
-          className={`pointer-events-none select-none ${
-            allowScroll ? 'fixed' : 'absolute'
-          } inset-0 z-30 w-full h-full object-fill`}
+          className="pointer-events-none select-none fixed inset-0 z-30 w-full h-full object-fill"
         />
       )}
     </div>

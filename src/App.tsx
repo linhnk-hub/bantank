@@ -91,7 +91,9 @@ import {
   Play,
   AlertTriangle,
   Eye,
+  Heart,
   LogOut,
+  Skull,
   X,
 } from 'lucide-react';
 
@@ -2027,6 +2029,88 @@ export default function App() {
           </span>
         )}
         {isVsMatch && <VsTitleStatusLine state={gameState} />}
+        {!isDesktop && !isVsMatch && (() => {
+          const isCoopOnlineRow = gameState?.gameMode === 'TWO_PLAYERS_ONLINE';
+          const isCoopAiRow = gameState?.gameMode === 'TWO_PLAYERS_AI';
+          const p1LivesRow =
+            gameState?.p1State.lives ??
+            getStartingLivesForDifficultyAndMode(
+              gameState?.difficulty ?? difficulty,
+              gameState?.gameMode ?? 'SOLO'
+            );
+          const p2LivesRow = gameState?.p2State?.lives ?? 0;
+          const sumCounts = (counts?: { BASIC: number; FAST: number; POWER: number; ARMOR: number }) =>
+            counts ? counts.BASIC + counts.FAST + counts.POWER + counts.ARMOR : 0;
+          const killsRow =
+            isCoopOnlineRow && localOnlineRole === 'GUEST'
+              ? sumCounts(gameState?.p2Stats?.defeatedCounts)
+              : gameState?.totalDefeatedEnemies ?? sumCounts(gameState?.p1Stats?.defeatedCounts);
+          const remainingRow = Math.max(
+            0,
+            ENEMY_CONFIG.TOTAL_COUNT - (gameState?.totalDefeatedEnemies ?? 0)
+          );
+          const xpRow =
+            isCoopOnlineRow && localOnlineRole === 'GUEST'
+              ? gameState?.p2Stats?.score ?? 0
+              : gameState?.p1Stats?.score ?? gameState?.score ?? 0;
+
+          return (
+            <div
+              data-testid="mobile-battle-inline-metrics"
+              className="w-full max-w-[390px] grid grid-cols-4 gap-1.5 mt-0.5 font-hud text-[11px] leading-none tabular-nums"
+            >
+              <div
+                data-testid="battle-hud-lives"
+                className="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-md bg-[#3c1428]/85 border border-[#b03563]/80 min-w-0"
+              >
+                <Heart className="w-3 h-3 text-[#ff3b6b] fill-[#ff3b6b] shrink-0" />
+                <span className="font-black text-white whitespace-nowrap truncate">
+                  {isCoopOnlineRow
+                    ? `${p1LivesRow}/${p2LivesRow}`
+                    : isCoopAiRow
+                      ? `${p1LivesRow}/${p2LivesRow}`
+                      : `×${p1LivesRow}`}
+                </span>
+              </div>
+
+              <div
+                data-testid="battle-hud-enemies-remaining"
+                className="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-md bg-[#3a2a14]/85 border border-[#a87e35]/80 min-w-0"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  className="w-3 h-3 shrink-0"
+                  style={{ shapeRendering: 'crispEdges' }}
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="3" width="2" height="11" fill="#c28e34" />
+                  <rect x="12" y="3" width="2" height="11" fill="#c28e34" />
+                  <rect x="4" y="4" width="8" height="9" fill="#f3be4e" />
+                  <rect x="7" y="1" width="2" height="4" fill="#ffe699" />
+                  <rect x="6" y="6" width="4" height="5" fill="#704b14" />
+                </svg>
+                <span className="font-black text-[#f5c451] whitespace-nowrap">{remainingRow}</span>
+              </div>
+
+              <div
+                data-testid="battle-hud-kills"
+                className="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-md bg-[#11273d]/85 border border-[#2d6694]/80 min-w-0"
+              >
+                <Skull className="w-3 h-3 text-[#6fc6f0] shrink-0" />
+                <span className="font-black text-[#6fd0ff] whitespace-nowrap">{killsRow}</span>
+              </div>
+
+              <div
+                data-testid="battle-hud-xp"
+                className="flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-md bg-[#0e2d33]/85 border border-[#227a82]/80 min-w-0"
+              >
+                <span className="font-black text-[#3dd1cd] text-[10px] shrink-0">XP</span>
+                <span className="font-black text-[#3dd1cd] whitespace-nowrap">{xpRow}</span>
+              </div>
+            </div>
+          );
+        })()}
         {(isCoopOnlineMatch || isVsMatch) && showOnlineNetStats && (
           <span
             data-testid={layout.isLandscape ? 'landscape-online-net-stats' : 'portrait-online-net-stats'}
@@ -2116,6 +2200,7 @@ export default function App() {
                   difficulty={difficulty}
                   localOnlineRole={localOnlineRole}
                   dockedTop
+                  hideMetricsRow={!isVsMatch}
                 />
               </div>
             </main>
@@ -2314,8 +2399,8 @@ export default function App() {
         </main>
       )}
 
-      {/* Universal Battle Footer across all screens — tucked inside panel chamber clearing corner cyan brackets */}
-      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
+      {/* Universal Battle Footer across all screens — lifted slightly on mobile to clear bottom steel bezel */}
+      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-4 sm:py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
           <span>© 2026 Bắn Tank Online</span>
         </div>

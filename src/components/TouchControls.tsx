@@ -224,6 +224,7 @@ export interface VirtualShootButtonProps {
   isShooting: boolean;
   onShootChange: (shooting: boolean) => void;
   size?: number;
+  haloSize?: number;
   showKeyboardHint?: boolean;
 }
 
@@ -231,6 +232,7 @@ export const VirtualShootButton: React.FC<VirtualShootButtonProps> = ({
   isShooting,
   onShootChange,
   size = 84,
+  haloSize,
   showKeyboardHint = false,
 }) => {
   const { t } = useLanguage();
@@ -238,8 +240,8 @@ export const VirtualShootButton: React.FC<VirtualShootButtonProps> = ({
   useNativeTouchLock(wrapRef);
 
   const isCompact = size < 70;
-  const iconSize = isCompact ? 20 : 28;
-  const outerRingSize = Math.round(size * 1.24);
+  const iconSize = isCompact ? 20 : size >= 90 ? 30 : 28;
+  const outerRingSize = haloSize ?? Math.round(size * 1.24);
 
   // Active continuous shoot activity recorder
   useEffect(() => {
@@ -390,6 +392,7 @@ export interface BattleCenterHudStatsProps {
   gameState?: GameCoreState | null;
   difficulty?: 'DEFAULT' | 'EXTREME';
   localOnlineRole?: 'HOST' | 'GUEST' | null;
+  hideMetricsRow?: boolean;
 }
 
 const EnemyTankHudIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -412,6 +415,7 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
   gameState,
   difficulty = 'DEFAULT',
   localOnlineRole = null,
+  hideMetricsRow = false,
 }) => {
   const { t } = useLanguage();
   const stageId = gameState?.currentStageId ?? 1;
@@ -484,7 +488,11 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
     <div
       data-testid="battle-center-hud"
       translate="no"
-      className="battle-touch-lock notranslate w-full max-w-[168px] sm:max-w-[230px] rounded-xl bg-gradient-to-b from-[#132236]/95 to-[#0c1828]/95 border border-[#3a6182]/75 px-2 py-2 shadow-[inset_0_1px_0_rgba(160,210,255,0.12),0_4px_14px_rgba(0,0,0,0.45)] flex flex-col gap-1.5"
+      className={`battle-touch-lock notranslate w-full rounded-xl bg-gradient-to-b from-[#132236]/95 to-[#0c1828]/95 border border-[#3a6182]/75 shadow-[inset_0_1px_0_rgba(160,210,255,0.12),0_4px_14px_rgba(0,0,0,0.45)] flex flex-col gap-1.5 ${
+        hideMetricsRow
+          ? 'max-w-[104px] sm:max-w-[160px] px-1.5 py-2'
+          : 'max-w-[168px] sm:max-w-[230px] px-2 py-2'
+      }`}
     >
       {/* Hidden stage name for test compatibility */}
       <span data-testid="battle-hud-stage-name" className="hidden">
@@ -495,7 +503,9 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
       <div className="flex flex-col items-center gap-1">
         <span
           data-testid="battle-hud-timer"
-          className={`font-hud inline-flex items-center gap-1.5 text-sm sm:text-base font-black tracking-wider tabular-nums leading-none ${
+          className={`font-hud inline-flex items-center gap-1 font-black tracking-wider tabular-nums leading-none ${
+            hideMetricsRow ? 'text-xs sm:text-base' : 'text-sm sm:text-base'
+          } ${
             isCrit
               ? 'text-[#ff6b8b] animate-pulse'
               : isWarn
@@ -538,8 +548,8 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
         </div>
       </div>
 
-      {/* Tactical Metrics Grid */}
-      {isVs2v2 && vsState ? (
+      {/* Tactical Metrics Grid (hidden when rendered in the single-row strip beneath stage title on mobile) */}
+      {!hideMetricsRow && (isVs2v2 && vsState ? (
         <div
           data-testid="battle-hud-vs-2v2"
           className="grid grid-cols-2 gap-1 font-hud text-xs leading-tight tabular-nums"
@@ -759,7 +769,7 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
             </span>
           </div>
         </div>
-      )}
+      ))}
     </div>
   );
 };
@@ -776,6 +786,8 @@ export interface TouchControlsProps {
   showKeyboardHint?: boolean;
   /** When true, joins flush under ArenaPanelFrame as one continuous armored console chassis. */
   dockedTop?: boolean;
+  /** When true, displays only timer/progress in center dock so metrics live directly under the stage title on mobile. */
+  hideMetricsRow?: boolean;
 }
 
 export const TouchControls: React.FC<TouchControlsProps> = ({
@@ -789,6 +801,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   localOnlineRole = null,
   showKeyboardHint = false,
   dockedTop = false,
+  hideMetricsRow = false,
 }) => {
   const { t } = useLanguage();
   const [activeDirection, setActiveDirection] = useState<ActiveDirection>(null);
@@ -860,7 +873,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
             }
           : {}),
       }}
-      className={`battle-touch-lock notranslate relative w-full bg-gradient-to-b select-none overflow-hidden px-2.5 sm:px-5 pt-5 pb-3.5 ${
+      className={`battle-touch-lock notranslate relative w-full bg-gradient-to-b select-none overflow-hidden px-1.5 sm:px-5 pt-5 pb-3.5 ${
         dockedTop
           ? 'from-[#101e30] via-[#0a1524] to-[#060e18] border-0 shadow-[inset_0_1px_0_rgba(120,175,220,0.16)]'
           : 'rounded-2xl border border-[#3a6282]/65 from-[#0d1c2e] via-[#091422] to-[#060e18] shadow-[inset_0_1px_0_rgba(170,215,255,0.14),0_10px_28px_rgba(0,0,0,0.65)]'
@@ -944,7 +957,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
       )}
 
       {/* Main 3-Column Console Layout */}
-      <div className="relative z-10 w-full flex items-center justify-between gap-2 sm:gap-4 mt-1">
+      <div className="relative z-10 w-full flex items-center justify-between gap-1.5 sm:gap-4 mt-1">
         {/* Left: Glowing Radar Joystick */}
         <div className="flex items-center justify-start shrink-0">
           {controlType === 'joystick' ? (
@@ -970,15 +983,17 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
             gameState={gameState}
             difficulty={difficulty}
             localOnlineRole={localOnlineRole}
+            hideMetricsRow={hideMetricsRow}
           />
         </div>
 
-        {/* Right: Glowing Crimson Shoot Button */}
+        {/* Right: Glowing Crimson Shoot Button (outer halo matched to 112px joystick) */}
         <div className="flex items-center justify-end shrink-0">
           <VirtualShootButton
             isShooting={isShooting}
             onShootChange={handleShootChange}
-            size={80}
+            size={96}
+            haloSize={112}
             showKeyboardHint={showKeyboardHint}
           />
         </div>

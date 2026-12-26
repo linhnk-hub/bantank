@@ -70,7 +70,7 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
         <div>
           <h3 className="font-btn text-base sm:text-lg font-black text-[#EAF4FF]">
             {isIdleWarning &&
-              t('Cảnh Báo Phiên Sắp Hết Hạn Không Hoạt Động', 'Idle Session Expiration Warning')}
+              t('Cảnh báo tình trạng không hoạt động', 'Idle Session Expiration Warning')}
             {!isIdleWarning &&
               session.status === 'DISPLACED' &&
               t('Tài khoản đang đăng nhập trên thiết bị khác', 'Account Active on Another Device')}
@@ -124,7 +124,7 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
               onClick={handleContinue}
             >
               <Play className="w-4 h-4 fill-current shrink-0" />
-              <span>{t('Tiếp tục phiên', 'Continue Session')}</span>
+              <span>{t('Tiếp tục', 'Continue Session')}</span>
             </TacticalButton>
           )}
 
@@ -160,10 +160,10 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
             size="md"
             fullWidth
             onClick={onSignOut}
-            disabled={isProcessing}
+            disabled={isProcessing} 
           >
             <LogOut className="w-4 h-4 shrink-0" />
-            <span>{t('Đăng xuất tài khoản', 'Sign Out')}</span>
+            <span>{t('Đăng xuất', 'Sign Out')}</span>
           </TacticalButton>
         </div>
       </TacticalModalPanel>

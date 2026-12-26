@@ -146,39 +146,42 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
         className="w-full max-w-lg max-h-[calc(100dvh-2rem)] my-auto"
         innerClassName="overflow-y-auto p-3 sm:p-4 text-[#EAF4FF]"
       >
-        {/* Header */}
-        <div className="text-center border-b border-neutral-800 pb-4 mb-4">
-          <div className="font-hud text-xs font-bold tracking-widest uppercase text-[#FFB800]">
+        {/* Header (aligned with GameOverModal) */}
+        <div className="text-center border-b border-neutral-800 pt-3 sm:pt-4 pb-3.5 mb-3.5">
+          <h2 className="font-btn text-3xl font-black text-[#FFB800] uppercase tracking-wider">
+            {t('CHIẾN THẮNG', 'VICTORY')}
+          </h2>
+          <div className="font-hud text-xs font-bold tracking-widest uppercase text-[#FFB800] mt-1.5">
             {isFinalStage
               ? t(
-                  'HOÀN THÀNH TOÀN BỘ CHIẾN DỊCH 10 STAGE',
+                  `HOÀN THÀNH TOÀN BỘ ${TOTAL_CAMPAIGN_STAGES} MÀN CHIẾN DỊCH`,
                   `COMPLETED ALL ${TOTAL_CAMPAIGN_STAGES} CAMPAIGN STAGES`
                 )
-              : t('HOÀN THÀNH NHIỆM VỤ', 'MISSION ACCOMPLISHED')}
+              : t(
+                  `Hoàn thành màn ${stageId}: ${stageName}`,
+                  `Completed Stage ${stageId}: ${stageName}`
+                )}
           </div>
-          <h2 className="font-btn text-2xl sm:text-3xl font-black text-[#EAF4FF] mt-1 uppercase tracking-wide">
-            {isFinalStage || isTrialMode
-              ? t('CHIẾN THẮNG', 'VICTORY')
-              : `${t('QUA MÀN', 'STAGE CLEAR')} ${stageId}: ${stageName}`}
-          </h2>
         </div>
 
-        {/* Detailed Enemy Breakdown Table */}
-        <EnemyBreakdownTable state={state} isTrialMode={isTrialMode} />
+        {/* Detailed Enemy Breakdown Table (upper Experience row hidden here; total shown below) */}
+        <EnemyBreakdownTable state={state} isTrialMode={isTrialMode} hideTotalRow />
 
-        {/* Achievement Bonus, Stars & Military Rank (Hidden high-score/rank persistence details in Trial Mode) */}
+        {/* Achievement Bonus, Total XP, Stars & Military Rank (Hidden in Trial Mode) */}
         {!isTrialMode && (
-          <div className="bg-[#050510]/90 border border-[#FFB800]/30 rounded-xl p-3.5 sm:p-4 mb-4 space-y-2.5 text-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-400 font-semibold">
+          <div className="bg-[#050510]/90 border border-[#FFB800]/30 rounded-xl p-3.5 sm:p-4 mb-4 space-y-2.5 text-xs sm:text-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-neutral-300 font-bold">
                 {t('XP tiêu diệt địch:', 'Combat Kill XP:')}
               </span>
-              <span className="font-hud font-bold text-[#EAF4FF]">+{localStageXp} XP</span>
+              <span className="font-hud font-bold text-[#EAF4FF] shrink-0">
+                +{localStageXp} XP
+              </span>
             </div>
 
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-neutral-400 font-semibold">
+                <div className="text-neutral-300 font-bold">
                   {t('XP thưởng thành tích màn:', 'Stage Achievement Bonus XP:')}
                 </div>
                 <div className="text-[11px] text-amber-300/90 mt-0.5">
@@ -186,11 +189,20 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
                 </div>
               </div>
               <span
-                className={`font-hud font-black shrink-0 ${
+                className={`font-hud font-bold shrink-0 ${
                   achievementBonus.bonusXp > 0 ? 'text-emerald-400' : 'text-neutral-400'
                 }`}
               >
                 +{achievementBonus.bonusXp} XP
+              </span>
+            </div>
+
+            <div className="border-t border-neutral-800 pt-2.5 flex items-center justify-between gap-2">
+              <span className="text-neutral-200 font-bold">
+                {t('Tổng điểm kinh nghiệm:', 'Total Experience:')}
+              </span>
+              <span className="font-hud font-black text-[#FFB800] shrink-0">
+                +{localStageXp + achievementBonus.bonusXp} XP
               </span>
             </div>
 
