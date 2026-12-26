@@ -244,7 +244,7 @@ export const VsResultModal: React.FC<VsResultModalProps> = ({
           )}
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 justify-items-center gap-2.5 pt-1">
             <TacticalButton
               data-testid="vs-result-replay-btn"
               variant="primary"

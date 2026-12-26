@@ -102,12 +102,12 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
       >
         {/* Header */}
         <div className="text-center border-b border-neutral-800 pb-4 mb-4">
-          <div className="font-hud text-xs font-bold tracking-widest uppercase text-[#FF0055]">
-            {reasonText}
-          </div>
-          <h2 className="font-btn text-3xl font-black text-[#FF0055] mt-1 uppercase tracking-wider">
+          <h2 className="font-btn text-3xl font-black text-[#FF0055] uppercase tracking-wider">
             {t('THẤT BẠI', 'GAME OVER')}
           </h2>
+          <div className="font-hud text-xs font-bold tracking-widest uppercase text-[#FF0055] mt-1.5">
+            {reasonText}
+          </div>
         </div>
 
         {/* Detailed Enemy Breakdown Table (Unified with StageClearModal) */}
@@ -165,7 +165,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
         {/* Action Buttons */}
         {isTrialMode ? (
-          <div className="space-y-2.5">
+          <div className="flex flex-col items-center gap-2.5">
             <TacticalButton
               variant="primary"
               size="lg"
@@ -185,7 +185,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             </TacticalButton>
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="flex flex-col items-center gap-2.5">
             {isCoopOnline && !hasTeammateLeft && rematchReady?.requestedByHost &&
             rematchReady.stageId === stageId &&
             rematchReady.stageRunSeq === state.stageRunSeq ? (

@@ -949,6 +949,12 @@
   isolation: isolate;
 }
 
+.tactical-btn-full {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .tactical-btn:disabled {
   opacity: 0.48;
   cursor: not-allowed;

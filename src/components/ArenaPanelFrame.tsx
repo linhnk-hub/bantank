@@ -18,7 +18,7 @@ export interface ArenaPanelFrameProps {
 
 /**
  * Chamfered dark-steel tactical frame for the always-square (1:1) battle canvas.
- * Uses `public/panel/panel_1-1.png` directly so it stays seamlessly unified with
+ * Uses `public/panel/panel_11.png` directly so it stays seamlessly unified with
  * `TacticalConsoleFrame` and preserves a crisp CSS/SVG fallback if the asset fails to load.
  */
 export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
@@ -58,7 +58,7 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
         ...style,
       }}
     >
-      {/* Square Armored Panel Artwork (`public/panel/panel_1-1.png`) */}
+      {/* Square Armored Panel Artwork Top Overlay (`public/panel/panel_11.png`) */}
       {!hasPanelError ? (
         <img
           src={SQUARE_PANEL_ASSET.src}
@@ -67,7 +67,7 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
           decoding="async"
           draggable={false}
           onError={() => setHasPanelError(true)}
-          className={`pointer-events-none select-none absolute left-0 right-0 top-0 z-0 w-full object-fill ${
+          className={`pointer-events-none select-none absolute left-0 right-0 top-0 z-20 w-full object-fill ${
             dockedBottom ? 'h-[103%]' : 'h-full'
           }`}
         />

@@ -173,17 +173,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
     buildMaintenanceNoticeMessage(maintenanceConfig.startAtMs, maintenanceConfig.endAtMs);
   const effectiveVideoSrc = musicManager.getHomeVideoPlaybackSrc() || homeVideoUrl;
 
-  return (
-    <TacticalConsoleFrame>
-      <div
-        data-testid="welcome-screen-root"
-        data-intro-phase={isIntroUiVisible ? 'revealed' : 'intro-only'}
-        className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] font-body select-none overflow-hidden"
-      >
-        {/* Intro Background Video (0.000s-4.999s full intro clip focus; loops smoothly behind UI from 5.000s onward) */}
-        {homeVideoConfig?.isEnabled && effectiveVideoSrc && (
-          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[2px]">
-            <video
+  const introBackdrop = (
+    <>
+      {/* Full-screen Intro Background Video (edge-to-edge underneath the top-layer armored panel frame) */}
+      {homeVideoConfig?.isEnabled && effectiveVideoSrc && (
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <video
             ref={videoRef}
             key={homeVideoConfig.videoId || 'intro-bantank'}
             src={effectiveVideoSrc}
@@ -252,10 +247,20 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           isIntroUiVisible ? 'opacity-20' : 'opacity-0'
         }`}
       />
+    </>
+  );
+
+  return (
+    <TacticalConsoleFrame backdrop={introBackdrop}>
+      <div
+        data-testid="welcome-screen-root"
+        data-intro-phase={isIntroUiVisible ? 'revealed' : 'intro-only'}
+        className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] font-body select-none overflow-hidden"
+      >
 
       {/* iOS/iPadOS Safari Autoplay Unlock Prompt during 0-5s intro (shown only while browser policy holds unmuted audio) */}
       {!isIntroUiVisible && isAwaitingAudioUnlock && (
-        <div className="absolute top-2 right-4 sm:right-8 z-30 pointer-events-auto">
+        <div className="absolute top-2 right-4 sm:right-8 z-20 pointer-events-auto">
           <button
             type="button"
             data-testid="welcome-ios-audio-unlock-btn"

@@ -13,20 +13,22 @@ export interface TacticalConsoleFrameProps {
   allowScroll?: boolean;
   /** Optional class applied to the inner safe chamber wrapper (inside the steel rails). */
   innerClassName?: string;
+  /** Optional full-bleed background layer rendered edge-to-edge beneath both content and the top-layer armored panel frame. */
+  backdrop?: React.ReactNode;
 }
 
 /**
  * Full-viewport responsive armored dark-steel command console casing backed by
- * aspect-matched artwork in `public/panel/` (`9-16`, `3-4`, `1-1`, `4-3`, `16-9`).
- * Picks the closest panel to the actual device viewport so PC monitors cleanly
- * display `panel_16-9.png` or `panel_4-3.png`, tablets display `3-4`/`4-3`,
- * and phones display `9-16` without distorted borders.
+ * aspect-matched transparent-center artwork in `public/panel/` (`1-1`, `4-3`, `16-9`).
+ * The panel artwork renders as a non-interactive top border overlay above screen
+ * content (while remaining underneath modal dialogs and popups).
  */
 export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
   children,
   className = '',
   allowScroll = false,
   innerClassName = '',
+  backdrop,
 }) => {
   const panelAsset = useResponsivePanelAsset();
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
@@ -41,7 +43,54 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
         isImageFailed ? 'tactical-chassis-shell p-[6px] sm:p-[8px]' : 'bg-[#0c141d]'
       } ${className}`}
     >
-      {/* Aspect-Matched Armored Panel Artwork (`public/panel/panel_*.png`) */}
+      {/* Subtle dark blueprint chamber background visible through the panel's transparent center */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none ${allowScroll ? 'fixed' : 'absolute'} inset-0 z-0 tactical-blueprint-bg`}
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none ${allowScroll ? 'fixed' : 'absolute'} inset-0 z-0 tactical-blueprint-crosshairs opacity-45`}
+      />
+
+      {/* Full-bleed edge-to-edge backdrop layer (sits under UI content & top-layer armored panel frame) */}
+      {backdrop && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none ${allowScroll ? 'fixed' : 'absolute'} inset-0 z-0 overflow-hidden`}
+        >
+          {backdrop}
+        </div>
+      )}
+
+      {/* Inner Safe Content Chamber clearing the painted steel rails & cyan lights.
+          Intentionally has NO z-index stacking context so fixed modals inside children stay above the panel border overlay. */}
+      <div
+        className={`relative flex-1 min-h-0 flex flex-col ${
+          allowScroll ? '' : 'overflow-hidden'
+        } ${isImageFailed ? 'border border-[#3d566f]/85 bg-[#0c1724]' : ''}`}
+        style={
+          isImageFailed
+            ? undefined
+            : {
+                paddingTop: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-top))`,
+                paddingBottom: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-bottom))`,
+                paddingLeft: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-left))`,
+                paddingRight: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-right))`,
+              }
+        }
+      >
+        {/* Main Console Content (below top panel overlay) */}
+        <div
+          className={`relative flex-1 min-h-0 flex flex-col justify-between rounded-[2px] ${
+            allowScroll ? 'overflow-x-hidden' : 'overflow-hidden'
+          } ${innerClassName}`}
+        >
+          {children}
+        </div>
+      </div>
+
+      {/* Top Overlay: Aspect-Matched Armored Panel Frame (`public/panel/panel_*.png`) */}
       {!isImageFailed && (
         <img
           src={panelAsset.src}
@@ -57,48 +106,9 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
           }
           className={`pointer-events-none select-none ${
             allowScroll ? 'fixed' : 'absolute'
-          } inset-0 z-0 w-full h-full object-fill`}
+          } inset-0 z-30 w-full h-full object-fill`}
         />
       )}
-
-      {/* Inner Safe Content Chamber clearing the painted steel rails & cyan lights */}
-      <div
-        className={`relative z-10 flex-1 min-h-0 flex flex-col ${
-          allowScroll ? '' : 'overflow-hidden'
-        } ${isImageFailed ? 'border border-[#3d566f]/85 bg-[#0c1724]' : ''}`}
-        style={
-          isImageFailed
-            ? undefined
-            : {
-                paddingTop: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-top))`,
-                paddingBottom: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-bottom))`,
-                paddingLeft: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-left))`,
-                paddingRight: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-right))`,
-              }
-        }
-      >
-        {isImageFailed && (
-          <>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-0 tactical-blueprint-bg"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-0 tactical-blueprint-crosshairs opacity-55"
-            />
-          </>
-        )}
-
-        {/* Main Console Content */}
-        <div
-          className={`relative z-10 flex-1 min-h-0 flex flex-col justify-between rounded-[2px] ${
-            allowScroll ? 'overflow-x-hidden' : 'overflow-hidden'
-          } ${innerClassName}`}
-        >
-          {children}
-        </div>
-      </div>
     </div>
   );
 };

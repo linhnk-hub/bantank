@@ -1906,7 +1906,7 @@ export default function App() {
 
       {/* Co-op Online Peer Disconnection Banner */}
       {onlineDisconnectMsg && (
-        <div className="bg-red-950/95 border-b border-[#FF0055] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-red-200 z-40">
+        <div className="bg-red-950/95 border-b border-[#FF0055] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-red-200 z-20">
           <div className="flex items-center gap-2 font-bold">
             <AlertTriangle className="w-4 h-4 text-[#FF0055] shrink-0" />
             <span className="whitespace-pre-line">{formatSentenceLineBreaks(onlineDisconnectMsg)}</span>
@@ -1944,7 +1944,7 @@ export default function App() {
       {/* Centered Stage Headline Across All Battle Views + VS Status Line + Ping/FPS in Co-op Online & VS Online */}
       <div
         data-testid="battle-stage-center-banner"
-        className="mx-3 sm:mx-8 py-1.5 px-2.5 sm:px-4 bg-transparent border-b border-[#5b87ab]/20 flex flex-col items-center justify-center gap-1 shrink-0 z-30"
+        className="mx-3 sm:mx-8 py-1.5 px-2.5 sm:px-4 bg-transparent border-b border-[#5b87ab]/20 flex flex-col items-center justify-center gap-1 shrink-0 z-20"
       >
         <div className="flex items-center justify-center gap-2 min-w-0 max-w-full">
           <span className={`w-2 h-2 rounded-full shrink-0 ${isPaused ? 'bg-[#FFB800]' : 'bg-emerald-500 animate-pulse'}`} />

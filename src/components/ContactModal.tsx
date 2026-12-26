@@ -275,7 +275,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           </div>
 
           {/* Submit Footer */}
-          <div className="pt-1 flex items-center justify-end gap-2.5">
+          <div className="pt-1 flex items-center justify-center gap-2.5">
             <TacticalButton
               variant="secondary"
               size="md"

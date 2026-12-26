@@ -614,7 +614,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-4 sm:px-5 py-3 border-t border-neutral-800 bg-[#050510]/95 flex items-center justify-end shrink-0">
+        <div className="px-4 sm:px-5 py-3 border-t border-neutral-800 bg-[#050510]/95 flex items-center justify-center shrink-0">
           <TacticalButton variant="primary" size="md" onClick={onClose}>
             {t('Đóng', 'Close')}
           </TacticalButton>

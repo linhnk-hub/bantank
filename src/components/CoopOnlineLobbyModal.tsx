@@ -728,7 +728,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               );
             })()}
 
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-neutral-800">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-neutral-800">
               <TacticalButton
                 type="submit"
                 variant="cyan"

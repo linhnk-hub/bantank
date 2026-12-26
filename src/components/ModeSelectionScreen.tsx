@@ -462,7 +462,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
     <TacticalConsoleFrame>
       <div className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden">
         {/* Top Header Bar — tucked inside panel chamber clearing corner cyan brackets */}
-        <header className="relative z-40 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 py-1.5 sm:py-2">
+        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 py-1.5 sm:py-2">
           <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 min-w-0">
           {/* Left: Back Button (Always visible across sub-views including online waiting room) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">

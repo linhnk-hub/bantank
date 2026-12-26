@@ -5,6 +5,7 @@
 
 import React from 'react';
 import {
+  BUTTON_ACTION_ASSETS,
   SELECT_ON_ASSET,
   useSelectOffAsset,
 } from '../core/responsivePanel.ts';
@@ -140,51 +141,57 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
     const hasExplicitW = /\bw-/.test(className);
     const hasFlexGrow = /\bflex-1\b/.test(className);
 
-    // Primary button uses /panel/action.png (1558 x 474 natural ratio)
-    if (variant === 'primary' && !artFailed.action) {
-      const sizingClass = fullWidth
-        ? `w-full ${hasExplicitMaxW || hasFlexGrow ? '' : `${ACTION_FULL_MAX_W[size]} mx-auto`}`
-        : hasExplicitW || hasExplicitMaxW || hasFlexGrow
-          ? ''
-          : ACTION_INLINE_W[size];
+    const fullClass = fullWidth ? 'tactical-btn-full' : '';
 
-      return (
-        <button
-          ref={ref}
-          type={type}
-          className={`tactical-btn tactical-btn-primary tactical-btn-action-art tactical-btn-${size} aspect-[1558/474] ${sizingClass} ${className}`}
-          {...rest}
-        >
-          <span className="relative flex w-full h-full items-center justify-center drop-shadow-[0_6px_14px_rgba(0,0,0,0.68)]">
-            <img
-              src="/panel/action.png"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              draggable={false}
-              onError={() => markArtFailed('action')}
-              className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
-            />
-            <span
-              className={`relative z-10 w-full h-full px-[11%] flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap leading-none ${TEXT_COLOR_BY_VARIANT.primary} ${SIZE_LABEL_CLASSES[size]} ${innerClassName}`}
-            >
-              {children}
-              {showChevron && (
-                <span
-                  aria-hidden="true"
-                  className="inline-block leading-none -mt-[1px] text-[1.15em] opacity-95 shrink-0"
-                >
-                  »
-                </span>
-              )}
+    // Primary, Danger, Cyan, Emerald use /button/action1-4.png at their exact natural aspect ratio
+    if (variant !== 'secondary') {
+      const actionAsset = BUTTON_ACTION_ASSETS[variant];
+      const artKey = `action-${variant}`;
+      if (!artFailed[artKey]) {
+        const sizingClass = fullWidth
+          ? `w-full ${hasExplicitMaxW || hasFlexGrow ? '' : `${ACTION_FULL_MAX_W[size]} mx-auto`}`
+          : hasExplicitW || hasExplicitMaxW || hasFlexGrow
+            ? ''
+            : ACTION_INLINE_W[size];
+
+        return (
+          <button
+            ref={ref}
+            type={type}
+            className={`tactical-btn ${fullClass} tactical-btn-${variant} tactical-btn-action-art tactical-btn-${size} ${actionAsset.aspectClass} ${sizingClass} ${className}`}
+            {...rest}
+          >
+            <span className="relative flex w-full h-full items-center justify-center drop-shadow-[0_6px_14px_rgba(0,0,0,0.68)]">
+              <img
+                src={actionAsset.src}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                draggable={false}
+                onError={() => markArtFailed(artKey)}
+                className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
+              />
+              <span
+                className={`relative z-10 w-full h-full px-[11%] flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap leading-none ${TEXT_COLOR_BY_VARIANT[variant]} ${SIZE_LABEL_CLASSES[size]} ${innerClassName}`}
+              >
+                {children}
+                {showChevron && (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block leading-none -mt-[1px] text-[1.15em] opacity-95 shrink-0"
+                  >
+                    »
+                  </span>
+                )}
+              </span>
             </span>
-          </span>
-        </button>
-      );
+          </button>
+        );
+      }
     }
 
     // Secondary uses select-off (2048 x 512, fallback info.png 1029 x 309);
-    // Cyan / Emerald / Danger use select-on (2048 x 512 with crisp hue match for emerald/danger)
+    // Fallback for action1-4.png also routes to select-on with matching hue filter
     const isSecondary = variant === 'secondary';
     const artKey = isSecondary ? 'selectOff' : 'selectOn';
     const useSelectArtwork = !artFailed[artKey];
@@ -210,7 +217,7 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
         <button
           ref={ref}
           type={type}
-          className={`group tactical-btn tactical-btn-${variant} tactical-btn-select-art tactical-btn-${size} ${aspectClass} ${sizingClass} ${className}`}
+          className={`group tactical-btn ${fullClass} tactical-btn-${variant} tactical-btn-select-art tactical-btn-${size} ${aspectClass} ${sizingClass} ${className}`}
           {...rest}
         >
           <span className="relative flex w-full h-full items-center justify-center drop-shadow-[0_5px_14px_rgba(0,0,0,0.68)]">

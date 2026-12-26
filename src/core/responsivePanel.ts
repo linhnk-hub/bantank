@@ -5,7 +5,7 @@
 
 import { useEffect, useState, type RefObject } from 'react';
 
-export type PanelAssetId = '9-16' | '3-4' | '1-1' | '4-3' | '16-9';
+export type PanelAssetId = '1-1' | '4-3' | '16-9';
 
 export interface PanelAssetSpec {
   id: PanelAssetId;
@@ -21,53 +21,54 @@ export interface PanelAssetSpec {
 
 export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
   {
-    id: '9-16',
-    src: '/panel/panel_9-16.png',
-    width: 756,
-    height: 1344,
-    ratio: 9 / 16,
-    insetXPercent: 4.8,
-    insetYPercent: 3.1,
-  },
-  {
-    id: '3-4',
-    src: '/panel/panel_3-4.png',
-    width: 864,
-    height: 1152,
-    ratio: 3 / 4,
-    insetXPercent: 4.6,
-    insetYPercent: 3.8,
-  },
-  {
     id: '1-1',
-    src: '/panel/panel_1-1.png',
+    src: '/panel/panel_11.png',
     width: 1024,
     height: 1024,
     ratio: 1,
-    insetXPercent: 3.8,
-    insetYPercent: 3.9,
+    insetXPercent: 3.6,
+    insetYPercent: 3.6,
   },
   {
     id: '4-3',
-    src: '/panel/panel_4-3.png',
+    src: '/panel/panel_43.png',
     width: 1152,
     height: 864,
     ratio: 4 / 3,
-    insetXPercent: 3.6,
-    insetYPercent: 4.6,
+    insetXPercent: 3.9,
+    insetYPercent: 4.2,
   },
   {
     id: '16-9',
-    src: '/panel/panel_16-9.png',
+    src: '/panel/panel_169.png',
     width: 1344,
     height: 756,
     ratio: 16 / 9,
-    insetXPercent: 3.2,
-    insetYPercent: 5.1,
+    insetXPercent: 3.4,
+    insetYPercent: 4.7,
   },
 ] as const;
 
-export const SQUARE_PANEL_ASSET: PanelAssetSpec = PANEL_ASSET_SPECS[2];
+export const SQUARE_PANEL_ASSET: PanelAssetSpec = PANEL_ASSET_SPECS[0];
+
+export const BUTTON_ACTION_ASSETS = {
+  primary: {
+    src: '/button/action1.png',
+    aspectClass: 'aspect-[1791/544]',
+  },
+  danger: {
+    src: '/button/action2.png',
+    aspectClass: 'aspect-[1789/544]',
+  },
+  cyan: {
+    src: '/button/action3.png',
+    aspectClass: 'aspect-[1791/544]',
+  },
+  emerald: {
+    src: '/button/action4.png',
+    aspectClass: 'aspect-[1791/544]',
+  },
+} as const;
 
 /**
  * Selects the panel asset whose natural aspect ratio is closest (via symmetric log-ratio distance)

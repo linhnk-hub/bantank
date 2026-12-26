@@ -123,7 +123,7 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
           ))}
         </div>
 
-        <div className="px-4 py-3 bg-[#050510] border-t border-neutral-800 flex items-center justify-end">
+        <div className="px-4 py-3 bg-[#050510] border-t border-neutral-800 flex items-center justify-center">
           <TacticalButton
             data-testid="confirmation-popup-close-btn"
             variant={buttonVariant}

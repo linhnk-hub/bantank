@@ -34,10 +34,9 @@ const TONE_FALLBACK_BORDER: Record<TacticalModalTone, string> = {
 };
 
 /**
- * Reusable armored popup/notification frame backed by aspect-matched panel artwork
- * from `public/panel/` (`9-16`, `3-4`, `1-1`, `4-3`, `16-9`).
- * Automatically measures the modal box so tall dialogs pick `3-4`/`9-16`,
- * square dialogs pick `1-1`, and wide dialogs pick `4-3`/`16-9` without border distortion.
+ * Reusable armored popup/notification frame backed by aspect-matched transparent-center
+ * panel artwork from `public/panel/` (`1-1`, `4-3`, `16-9`).
+ * The border frame renders as a non-interactive top overlay above dialog content.
  */
 export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
   children,
@@ -59,33 +58,20 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
     <div
       ref={containerRef}
       data-modal-panel-asset={panelAsset.id}
-      className={`relative flex flex-col min-h-0 overflow-hidden ${
+      className={`relative flex flex-col min-h-0 overflow-hidden bg-[#0c141d] ${
         isImageFailed
-          ? `bg-[#0c1622] border-2 rounded-lg shadow-2xl ${TONE_FALLBACK_BORDER[tone]}`
-          : `bg-transparent rounded-sm ${TONE_SHADOW_CLASSES[tone]}`
+          ? `border-2 rounded-lg shadow-2xl ${TONE_FALLBACK_BORDER[tone]}`
+          : `rounded-sm ${TONE_SHADOW_CLASSES[tone]}`
       } ${className}`}
     >
-      {!isImageFailed && (
-        <img
-          src={panelAsset.src}
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          draggable={false}
-          onError={() =>
-            setFailedSrcs((prev) => ({
-              ...prev,
-              [panelAsset.src]: true,
-            }))
-          }
-          className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
-        />
-      )}
+      {/* Subtle dark blueprint chamber background visible through the panel's transparent center */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 tactical-blueprint-bg"
+      />
 
       <div
-        className={`relative z-10 flex-1 min-h-0 flex flex-col ${
-          isImageFailed ? '' : ''
-        } ${innerClassName}`}
+        className={`relative z-10 flex-1 min-h-0 flex flex-col ${innerClassName}`}
         style={
           isImageFailed
             ? undefined
@@ -99,6 +85,24 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
       >
         {children}
       </div>
+
+      {/* Top Overlay: Armored Panel Border (`public/panel/panel_*.png`) */}
+      {!isImageFailed && (
+        <img
+          src={panelAsset.src}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          draggable={false}
+          onError={() =>
+            setFailedSrcs((prev) => ({
+              ...prev,
+              [panelAsset.src]: true,
+            }))
+          }
+          className="pointer-events-none select-none absolute inset-0 z-20 w-full h-full object-fill"
+        />
+      )}
     </div>
   );
 };

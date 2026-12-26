@@ -313,7 +313,7 @@ export const AuthSessionBanner: React.FC<AuthSessionBannerProps> = ({
   return (
     <>
       {/* Top Banner Status Bar — tucked inside panel chamber clearing corner cyan brackets */}
-      <div className="relative mx-3 sm:mx-8 bg-[#08121d]/40 border-b border-[#5b87ab]/30 px-2 sm:px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-[#EAF4FF] shrink-0 z-40">
+      <div className="relative mx-3 sm:mx-8 bg-[#08121d]/40 border-b border-[#5b87ab]/30 px-2 sm:px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-[#EAF4FF] shrink-0 z-20">
         <div className="flex items-center gap-2 min-w-0">
           {user ? (
             (() => {

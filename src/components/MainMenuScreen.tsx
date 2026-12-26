@@ -414,7 +414,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden pb-[max(0.15rem,env(safe-area-inset-bottom))]"
       >
         {/* Top Armored Header Bar — tucked inside panel chamber clearing corner cyan brackets */}
-        <header className="relative z-40 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 py-1.5 sm:py-2">
+        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 py-1.5 sm:py-2">
           <div className="w-full flex items-center justify-between gap-2 min-w-0">
             {/* Left: Avatar Ring + Display Name + Rank Tag */}
             <div className="flex items-center gap-2 min-w-0">
@@ -1122,7 +1122,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </section>
           </div>
 
-          {/* 5. Primary Action Button (/panel/action.png) */}
+          {/* 5. Primary Action Button (/button/action1.png) */}
           <div className="w-full shrink-0 flex items-center justify-center">
             <TacticalButton
               data-testid="home-deploy-btn"
@@ -1132,7 +1132,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               showChevron
               disabled={!canLaunch}
               onClick={handleLaunchBattle}
-              className="max-w-[232px] sm:max-w-[268px] aspect-[1558/474]"
+              className="max-w-[232px] sm:max-w-[268px]"
               innerClassName="text-base sm:text-lg"
             >
               <span>{t('VÀO TRẬN', 'DEPLOY')}</span>
