@@ -4,8 +4,22 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Info, LogOut, Menu, MessageSquare, Settings, Users, Wrench, X } from 'lucide-react';
+import {
+  Info,
+  LogOut,
+  Menu,
+  MessageSquare,
+  Music,
+  Settings,
+  Users,
+  Volume2,
+  VolumeX,
+  Wrench,
+  X,
+} from 'lucide-react';
 import { useLanguage } from '../core/i18n.ts';
+import { SoundManager } from '../core/audio.ts';
+import { MusicManager } from '../core/musicManager.ts';
 
 export interface TopMenuActionDrawerProps {
   onOpenSettings?: () => void;
@@ -25,8 +39,7 @@ export interface TopMenuActionDrawerProps {
 /**
  * Unified Top Menu Horizontal Slide-Out Action Drawer:
  * - Hamburger 3-line button on the right
- * - Clicking toggles a smooth horizontal slide from right to left revealing Friends, Settings, Info, Contact, (QA), Exit
- * - Excludes audio toggle on authenticated/battle screens per design spec
+ * - Clicking toggles a smooth horizontal slide from right to left revealing BGM, SFX, Friends, Settings, Info, Contact, (QA), Exit
  */
 export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
   onOpenSettings,
@@ -43,8 +56,26 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
   onOpenChange,
 }) => {
   const { t } = useLanguage();
+  const soundManager = SoundManager.getInstance();
+  const musicManager = MusicManager.getInstance();
   const [isOpen, setIsOpen] = useState(false);
+  const [isBgmMuted, setIsBgmMuted] = useState<boolean>(() => soundManager.isBgmMuted());
+  const [isSfxMuted, setIsSfxMuted] = useState<boolean>(() => !soundManager.getSettings().sfxEnabled);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const syncAudio = () => {
+      setIsBgmMuted(soundManager.isBgmMuted());
+      setIsSfxMuted(!soundManager.getSettings().sfxEnabled);
+    };
+    syncAudio();
+    const unsubSound = soundManager.subscribe(syncAudio);
+    const unsubMusic = musicManager.subscribe(syncAudio);
+    return () => {
+      unsubSound();
+      unsubMusic();
+    };
+  }, [soundManager, musicManager]);
 
   useEffect(() => {
     onOpenChange?.(isOpen);
@@ -61,6 +92,21 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
     return () => document.removeEventListener('pointerdown', handleOutsideClick);
   }, [isOpen]);
 
+  const handleToggleBgm = () => {
+    soundManager.unlock();
+    soundManager.toggleBgmMute();
+    musicManager.onVolumeOrToggleChanged();
+    setIsBgmMuted(soundManager.isBgmMuted());
+  };
+
+  const handleToggleSfx = () => {
+    soundManager.unlock();
+    const current = soundManager.getSettings();
+    const nextSfxEnabled = !current.sfxEnabled;
+    soundManager.updateSettings({ sfxEnabled: nextSfxEnabled });
+    setIsSfxMuted(!nextSfxEnabled);
+  };
+
   const resolvedExitLabel = exitLabel || t('Thoát', 'Exit');
 
   return (
@@ -73,12 +119,49 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
       <div
         data-testid="top-menu-slide-tray"
         aria-hidden={!isOpen}
-        className={`flex items-center justify-end gap-1 overflow-hidden transition-all duration-250 ease-out ${
+        className={`flex items-center justify-end gap-0.5 sm:gap-1 overflow-hidden transition-all duration-250 ease-out ${
           isOpen
-            ? 'max-w-[330px] opacity-100 translate-x-0 pointer-events-auto mr-0.5'
+            ? 'max-w-[420px] opacity-100 translate-x-0 pointer-events-auto mr-0.5'
             : 'max-w-0 opacity-0 translate-x-4 pointer-events-none'
         }`}
       >
+        <button
+          type="button"
+          tabIndex={isOpen ? 0 : -1}
+          data-testid="top-menu-drawer-bgm-btn"
+          onClick={handleToggleBgm}
+          aria-pressed={isBgmMuted}
+          aria-label={isBgmMuted ? t('Bật nhạc nền', 'Enable music') : t('Tắt nhạc nền', 'Mute music')}
+          title={isBgmMuted ? t('Bật nhạc nền', 'Enable music') : t('Tắt nhạc nền', 'Mute music')}
+          className={`relative flex items-center justify-center min-w-[32px] min-h-[32px] sm:min-w-[36px] sm:min-h-[36px] p-1 sm:p-1.5 bg-transparent border-0 shadow-none transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation ${
+            isBgmMuted ? 'text-[#FF0055] hover:text-rose-400' : 'text-[#00F0FF] hover:text-[#FFB800]'
+          }`}
+        >
+          {isBgmMuted ? (
+            <span className="relative inline-flex items-center justify-center w-4 h-4 shrink-0" aria-hidden="true">
+              <Music className="w-4 h-4 opacity-90" />
+              <span className="pointer-events-none absolute w-[16px] h-[1.75px] bg-[#FF0055] -rotate-45 rounded-full shadow-[0_0_0_1px_rgba(5,5,16,0.95)]" />
+            </span>
+          ) : (
+            <Music className="w-4 h-4" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          tabIndex={isOpen ? 0 : -1}
+          data-testid="top-menu-drawer-sfx-btn"
+          onClick={handleToggleSfx}
+          aria-pressed={isSfxMuted}
+          aria-label={isSfxMuted ? t('Bật âm thanh', 'Enable sound') : t('Tắt âm thanh', 'Mute sound')}
+          title={isSfxMuted ? t('Bật âm thanh', 'Enable sound') : t('Tắt âm thanh', 'Mute sound')}
+          className={`flex items-center justify-center min-w-[32px] min-h-[32px] sm:min-w-[36px] sm:min-h-[36px] p-1 sm:p-1.5 bg-transparent border-0 shadow-none transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation ${
+            isSfxMuted ? 'text-[#FF0055] hover:text-rose-400' : 'text-[#00F0FF] hover:text-[#FFB800]'
+          }`}
+        >
+          {isSfxMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </button>
+
         {onOpenFriends && (
           <button
             type="button"
@@ -90,7 +173,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
             }}
             aria-label={t('Bạn bè', 'Friends')}
             title={t('Bạn bè', 'Friends')}
-            className="relative flex items-center justify-center min-w-[36px] min-h-[36px] p-1.5 bg-transparent border-0 shadow-none text-[#00F0FF] hover:text-[#FFB800] transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
+            className="relative flex items-center justify-center min-w-[32px] min-h-[32px] sm:min-w-[36px] sm:min-h-[36px] p-1 sm:p-1.5 bg-transparent border-0 shadow-none text-[#00F0FF] hover:text-[#FFB800] transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
           >
             <Users className="w-4 h-4" />
             {pendingFriendRequestsCount > 0 && (
@@ -113,9 +196,9 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
               setIsOpen(false);
               onOpenSettings();
             }}
-            aria-label={t('Cài đặt', 'Settings')}
-            title={t('Cài đặt', 'Settings')}
-            className="flex items-center justify-center min-w-[36px] min-h-[36px] p-1.5 bg-transparent border-0 shadow-none text-[#00F0FF] hover:text-[#FFB800] transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
+            aria-label={t('Thiết lập', 'Settings')}
+            title={t('Thiết lập', 'Settings')}
+            className="flex items-center justify-center min-w-[32px] min-h-[32px] sm:min-w-[36px] sm:min-h-[36px] p-1 sm:p-1.5 bg-transparent border-0 shadow-none text-[#00F0FF] hover:text-[#FFB800] transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
           >
             <Settings className="w-4 h-4" />
           </button>

@@ -260,7 +260,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
       {/* iOS/iPadOS Safari Autoplay Unlock Prompt during 0-5s intro (shown only while browser policy holds unmuted audio) */}
       {!isIntroUiVisible && isAwaitingAudioUnlock && (
-        <div className="absolute top-2 right-4 sm:right-8 z-20 pointer-events-auto">
+        <div className="absolute top-3 right-4 sm:right-8 z-20 pointer-events-auto">
           <button
             type="button"
             data-testid="welcome-ios-audio-unlock-btn"
@@ -268,10 +268,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               SoundManager.getInstance().unlock();
               musicManager.unlockFromUserGesture();
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/92 hover:bg-[#10142b] text-[#FFB800] text-xs font-btn font-bold shadow-[0_0_14px_rgba(255,184,0,0.3)] cursor-pointer active:scale-95 touch-manipulation"
+            className="flex items-center gap-1 px-2 py-1 h-[28px] min-h-[28px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/92 hover:bg-[#10142b] text-[#FFB800] text-[10px] sm:text-[11px] font-btn font-bold shadow-[0_0_12px_rgba(255,184,0,0.28)] cursor-pointer active:scale-95 touch-manipulation whitespace-nowrap"
           >
-            <Music className="w-3.5 h-3.5 text-[#FFB800] animate-pulse shrink-0" />
-            <span>{t('Chạm để bật nhạc nền', 'Tap to enable audio')}</span>
+            <Music className="w-3 h-3 text-[#FFB800] animate-pulse shrink-0" />
+            <span>{t('Chạm để nghe nhạc', 'Tap to listen')}</span>
           </button>
         </div>
       )}
@@ -280,7 +280,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       <div
         data-testid="welcome-top-controls"
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-20 mx-3 sm:mx-8 border-b border-[#5b87ab]/25 bg-[#08121d]/30 px-2 sm:px-3 py-1.5 flex items-center justify-end gap-2 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
+        className={`relative z-20 mx-3 sm:mx-8 border-b border-[#5b87ab]/25 bg-[#08121d]/30 px-2 sm:px-3 pt-2.5 pb-2 sm:py-2 flex items-center justify-end gap-2 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
@@ -293,13 +293,13 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               SoundManager.getInstance().unlock();
               musicManager.unlockFromUserGesture();
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/95 hover:bg-[#10142b] text-[#FFB800] text-xs font-btn font-bold shadow-[0_0_14px_rgba(255,184,0,0.3)] cursor-pointer active:scale-95 touch-manipulation"
+            className="flex items-center gap-1 px-2 py-1 h-[28px] min-h-[28px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/95 hover:bg-[#10142b] text-[#FFB800] text-[10px] sm:text-[11px] font-btn font-bold shadow-[0_0_12px_rgba(255,184,0,0.28)] cursor-pointer active:scale-95 touch-manipulation whitespace-nowrap"
           >
-            <Music className="w-3.5 h-3.5 text-[#FFB800] animate-pulse shrink-0" />
-            <span>{t('Chạm để bật nhạc nền', 'Tap to enable audio')}</span>
+            <Music className="w-3 h-3 text-[#FFB800] animate-pulse shrink-0" />
+            <span>{t('Chạm để nghe nhạc', 'Tap to listen')}</span>
           </button>
         ) : (
-          <QuickAudioToggleButton compact scope="HOME" />
+          <QuickAudioToggleButton compact scope="HOME" className="!w-[28px] !h-[28px] !min-w-[28px] !min-h-[28px]" />
         )}
         <LanguageSelector compact />
       </div>
@@ -732,7 +732,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       {/* Footer — Gradual fade-in cleanly at 5.000s tucked inside panel chamber clearing bottom corner cyan brackets */}
       <footer
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab] transition-opacity duration-[1400ms] ease-out delay-[350ms] ${
+        className={`relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-4 sm:pb-3 text-center text-[11px] sm:text-xs text-[#7c94ab] transition-opacity duration-[1400ms] ease-out delay-[350ms] ${
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >

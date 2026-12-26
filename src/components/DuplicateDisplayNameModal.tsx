@@ -122,10 +122,7 @@ export const DuplicateDisplayNameModal: React.FC<DuplicateDisplayNameModalProps>
         innerClassName="overflow-y-auto"
       >
         {/* Header */}
-        <div className="px-5 py-4 bg-rose-950/55 border-b border-[#FF0055]/45 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-[#FF0055]/20 border border-[#FF0055] flex items-center justify-center text-[#FF0055] shrink-0">
-            <ShieldAlert className="w-5 h-5" />
-          </div>
+        <div className="px-5 py-4 bg-rose-950/55 border-b border-[#FF0055]/45">
           <div>
             <h2
               id="duplicate-name-modal-title"

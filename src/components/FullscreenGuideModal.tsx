@@ -34,14 +34,9 @@ export const FullscreenGuideModal: React.FC<FullscreenGuideModalProps> = ({
           <X className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-            <Maximize className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-extrabold text-white">Chế độ Toàn Màn Hình</h3>
-            <p className="text-xs text-neutral-400">Hướng dẫn cho thiết bị di động & iOS</p>
-          </div>
+        <div>
+          <h3 className="text-base font-extrabold text-white">Chế độ Toàn Màn Hình</h3>
+          <p className="text-xs text-neutral-400">Hướng dẫn cho thiết bị di động & iOS</p>
         </div>
 
         <div className="space-y-2.5 text-xs text-neutral-300 leading-relaxed bg-neutral-950 p-3.5 rounded-xl border border-neutral-800">

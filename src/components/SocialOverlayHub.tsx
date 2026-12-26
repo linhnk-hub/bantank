@@ -44,6 +44,8 @@ import { resolveUserRole, type AuthIdentityLike } from '../core/authManager.ts';
 import type { CoopRoomDocument } from '../core/coopOnlineManager.ts';
 import { localizeMilitaryRankTitle } from '../core/playerLevelSystem.ts';
 import { useLanguage } from '../core/i18n.ts';
+import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 
 interface SocialOverlayHubProps {
   currentUser: AuthIdentityLike | null;
@@ -923,16 +925,16 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
         </div>
       )}
 
-      {/* M7.8 Mục III: Compact Floating Online Icon with rising yellow Mail icon when unread private messages arrive */}
+      {/* M7.8 Mục III: Compact Floating Online Icon aligned cleanly with footer row inside panel frame */}
       {!isBattleScreen && (
         <button
           type="button"
           data-testid="floating-online-presence-btn"
           onClick={() => setIsDrawerOpen(true)}
-          className={`fixed bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 z-40 flex items-center gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md bg-[#0b0d1e]/95 hover:bg-[#101833] border text-[#EAF4FF] shadow-[0_0_16px_rgba(0,240,255,0.25)] transition-transform active:scale-95 cursor-pointer ${
+          className={`fixed bottom-[max(1.85rem,calc(env(safe-area-inset-bottom)+1.35rem))] right-[max(1.45rem,calc(env(safe-area-inset-right)+1.35rem))] sm:bottom-[max(2.05rem,calc(env(safe-area-inset-bottom)+1.5rem))] sm:right-[max(2.35rem,calc(env(safe-area-inset-right)+2rem))] z-40 flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#0b0d1e]/92 hover:bg-[#101833] border text-[#EAF4FF] shadow-[0_0_12px_rgba(0,240,255,0.22)] transition-transform active:scale-95 cursor-pointer ${
             unreadSenderUids.length > 0 && !isDrawerOpen
               ? 'social-online-btn-blink border-2 border-[#FFB800]'
-              : 'border-[#00F0FF]/70 hover:border-[#00F0FF]'
+              : 'border-[#00F0FF]/65 hover:border-[#00F0FF]'
           }`}
           title={
             unreadSenderUids.length > 0
@@ -948,20 +950,20 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
               <Mail className="w-3.5 h-3.5 text-[#FFB800]" />
             </span>
           )}
-          <span className="relative flex h-2 w-2 shrink-0">
+          <span className="relative flex h-1.5 w-1.5 shrink-0">
             <span
               className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
                 unreadSenderUids.length > 0 && !isDrawerOpen ? 'bg-[#FFB800]' : 'bg-emerald-400'
               }`}
             />
             <span
-              className={`relative inline-flex rounded-full h-2 w-2 ${
+              className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
                 unreadSenderUids.length > 0 && !isDrawerOpen ? 'bg-[#FFB800]' : 'bg-emerald-400'
               }`}
             />
           </span>
           <span
-            className={`font-btn text-[11px] font-black tracking-wide uppercase leading-none ${
+            className={`font-btn text-[9.5px] sm:text-[10px] font-black tracking-wide uppercase leading-none ${
               unreadSenderUids.length > 0 && !isDrawerOpen ? 'text-[#FFB800]' : 'text-[#EAF4FF]'
             }`}
           >
@@ -969,7 +971,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
           </span>
           <span
             data-testid="floating-online-count"
-            className="font-hud px-1 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold leading-none"
+            className="font-hud px-1 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[9px] sm:text-[10px] font-bold leading-none"
           >
             {Math.max(1, onlinePlayers.length)}
           </span>
@@ -1604,20 +1606,21 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
           <div
             data-testid="friends-modal"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] bg-[#0b0d1e] border-2 border-[#00F0FF]/50 rounded-xl shadow-[0_0_32px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden animate-neo-fade-in"
+            className="w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] animate-neo-fade-in"
+          >
+          <TacticalModalPanel
+            tone="cyan"
+            compact
+            className="w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)]"
+            innerClassName="overflow-hidden flex flex-col max-h-full"
           >
             <div className="px-4 sm:px-5 py-3 bg-[#050510]/95 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 shrink-0">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#00F0FF]/15 border border-[#00F0FF]/45 flex items-center justify-center text-[#00F0FF] shrink-0">
-                  <Users className="w-4 h-4" />
-                </div>
-                <h3
-                  id="friends-modal-title"
-                  className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF]"
-                >
-                  {t('Quản lý Bạn bè', 'Friends')}
-                </h3>
-              </div>
+              <h3
+                id="friends-modal-title"
+                className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF]"
+              >
+                {t('Quản lý Bạn bè', 'Friends')}
+              </h3>
               <button
                 type="button"
                 onClick={onCloseFriendsModal}
@@ -1883,15 +1886,16 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             </div>
 
             {/* Unified Footer */}
-            <div className="px-4 sm:px-5 py-3 bg-[#050510]/95 border-t border-neutral-800 flex items-center justify-end shrink-0">
-              <button
-                type="button"
+            <div className="px-4 sm:px-5 py-3 bg-[#050510]/95 border-t border-neutral-800 flex items-center justify-center shrink-0">
+              <TacticalButton
+                variant="primary"
+                size="md"
                 onClick={onCloseFriendsModal}
-                className="font-btn min-h-[42px] px-5 py-2 rounded-lg bg-[#FFB800] hover:bg-amber-400 text-[#050510] font-black text-xs uppercase tracking-wider transition-all shadow active:scale-95 cursor-pointer"
               >
                 {t('Đóng', 'Close')}
-              </button>
+              </TacticalButton>
             </div>
+          </TacticalModalPanel>
           </div>
         </div>
       )}

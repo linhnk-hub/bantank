@@ -28,9 +28,9 @@ const SIZE_CORE_CLASSES: Record<TacticalButtonSize, string> = {
 };
 
 const SIZE_LABEL_CLASSES: Record<TacticalButtonSize, string> = {
-  sm: 'text-[10px] sm:text-[11px] font-btn tracking-wide',
-  md: 'text-[11px] sm:text-xs font-btn tracking-wider',
-  lg: 'text-xs sm:text-sm font-btn tracking-wider',
+  sm: 'text-[11px] sm:text-xs font-btn tracking-wide',
+  md: 'text-xs sm:text-sm font-btn tracking-wider',
+  lg: 'text-sm sm:text-base font-btn tracking-wider',
 };
 
 const ACTION_FULL_MAX_W: Record<TacticalButtonSize, string> = {

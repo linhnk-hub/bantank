@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 import {
   X,
   Volume2,
@@ -263,7 +264,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const roleFrameClasses = getRoleNameFrameClasses(userRole);
 
   const [activeTab, setActiveTab] = useState<SettingsTabId>(
-    initialTab === 'ADMIN_OTHER' ? 'USER_ACCOUNTS' : initialTab || 'ACCOUNT'
+    initialTab === 'ADMIN_OTHER'
+      ? 'USER_ACCOUNTS'
+      : initialTab === 'AUDIO_SETTINGS'
+        ? 'ACCOUNT'
+        : initialTab || 'ACCOUNT'
   );
   const [accountsSubTab, setAccountsSubTab] = useState<'ACCOUNTS_LIST' | 'PERMISSIONS_MATRIX'>(
     initialTab === 'ADMIN_OTHER' ? 'PERMISSIONS_MATRIX' : 'ACCOUNTS_LIST'
@@ -604,10 +609,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     if (initialTab === 'ADMIN_OTHER' && allowedIds.includes('USER_ACCOUNTS')) {
       setActiveTab('USER_ACCOUNTS');
       setAccountsSubTab('PERMISSIONS_MATRIX');
+    } else if (initialTab === 'AUDIO_SETTINGS') {
+      setActiveTab('ACCOUNT');
     } else if (initialTab && allowedIds.includes(initialTab)) {
       setActiveTab(initialTab);
-    } else if (!allowedIds.includes(activeTab)) {
-      setActiveTab(allowedIds[0] || 'AUDIO_SETTINGS');
+    } else if (!allowedIds.includes(activeTab) || activeTab === 'AUDIO_SETTINGS') {
+      setActiveTab('ACCOUNT');
     }
   }, [isOpen, currentUid, isVerifiedSuperAdmin, userRole, initialTab]);
 
@@ -876,10 +883,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const availableTabs = getAvailableSettingsTabsForRole(
     isVerifiedSuperAdmin ? 'ADMIN' : userRole
-  ).map((tab) => ({
-    ...tab,
-    icon: getTabIcon(tab.id),
-  }));
+  )
+    .filter((tab) => tab.id !== 'AUDIO_SETTINGS')
+    .map((tab) => ({
+      ...tab,
+      icon: getTabIcon(tab.id),
+    }));
 
   return (
     <div
@@ -898,20 +907,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
       <div
         data-testid="settings-modal-frame"
-        className={`bg-[#0b0d1e] border-2 border-[#00F0FF]/50 rounded-xl ${UNIFIED_SETTINGS_MODAL_WIDTH_CLASS} max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col shadow-[0_0_32px_rgba(0,0,0,0.85)] overflow-hidden animate-neo-fade-in`}
+        className={`${UNIFIED_SETTINGS_MODAL_WIDTH_CLASS} max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] animate-neo-fade-in`}
+      >
+      <TacticalModalPanel
+        tone="cyan"
+        compact
+        className="w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)]"
+        innerClassName="overflow-hidden flex flex-col max-h-full"
       >
         {/* Header */}
         <div className="bg-[#050510]/95 px-4 sm:px-5 py-3 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#00F0FF]/15 border border-[#00F0FF]/45 flex items-center justify-center text-[#00F0FF] shrink-0">
-              <Sliders className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="font-btn text-sm sm:text-base font-black text-[#EAF4FF] flex items-center gap-2 uppercase tracking-wider">
-                {t('CÀI ĐẶT HỆ THỐNG', 'SYSTEM SETTINGS')}
-              </h2>
-            </div>
-          </div>
+          <h2 className="font-btn text-sm sm:text-base font-black text-[#EAF4FF] uppercase tracking-wider">
+            {t('Thiết lập', 'Settings')}
+          </h2>
 
           <div className="flex items-center gap-2 shrink-0">
             <LanguageSelector compact />
@@ -926,7 +934,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
         </div>
 
-        {/* Navigation Tabs (M7.3.9 Mục 3 & 4) */}
+        {/* Navigation Tabs (hidden for regular players since Info & Audio are unified inside Thiết lập) */}
+        {availableTabs.length > 1 && (
         <div className="bg-[#050510]/95 px-3 py-2 border-b border-[#687386]/40 flex flex-wrap items-center gap-1.5 shrink-0">
           {availableTabs.map((tab) => {
             const isSelected = activeTab === tab.id;
@@ -951,33 +960,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 {tab.icon}
                 <span>
                   {tab.id === 'ACCOUNT'
-                    ? t('Thông tin', 'Profile')
+                    ? t('Thiết lập', 'General')
                     : tab.id === 'IMAGE_SETTINGS'
                       ? t('Hình ảnh', 'Images')
-                      : tab.id === 'AUDIO_SETTINGS'
-                        ? t('Âm thanh', 'Audio')
-                        : tab.id === 'GAME_MODE_SETTINGS'
-                          ? t('Chế độ chơi', 'Game Modes')
-                          : tab.id === 'ADMIN_OTHER'
-                            ? t('Cấp quyền', 'Permissions')
-                            : tab.id === 'USER_ACCOUNTS'
-                              ? t('Tài khoản', 'Accounts')
-                              : tab.id === 'SYSTEM_LOGS'
-                                ? t('Nhật ký', 'System Logs')
-                                : tab.id === 'MAINTENANCE'
-                                  ? t('Bảo trì', 'Maintenance')
-                                  : tab.id === 'CONTACT_MESSAGES'
-                                    ? t('Tin nhắn', 'Messages')
-                                    : tab.id === 'FRIENDS_ADMIN'
-                                      ? t('Quản lý bạn bè', 'Friends Admin')
-                                      : tab.id === 'VERSION_HISTORY'
-                                        ? t('Phiên bản', 'Versions')
-                                        : tab.label}
+                      : tab.id === 'GAME_MODE_SETTINGS'
+                        ? t('Chế độ chơi', 'Game Modes')
+                        : tab.id === 'ADMIN_OTHER'
+                          ? t('Cấp quyền', 'Permissions')
+                          : tab.id === 'USER_ACCOUNTS'
+                            ? t('Tài khoản', 'Accounts')
+                            : tab.id === 'SYSTEM_LOGS'
+                              ? t('Nhật ký', 'System Logs')
+                              : tab.id === 'MAINTENANCE'
+                                ? t('Bảo trì', 'Maintenance')
+                                : tab.id === 'CONTACT_MESSAGES'
+                                  ? t('Tin nhắn', 'Messages')
+                                  : tab.id === 'FRIENDS_ADMIN'
+                                    ? t('Quản lý bạn bè', 'Friends Admin')
+                                    : tab.id === 'VERSION_HISTORY'
+                                      ? t('Phiên bản', 'Versions')
+                                      : tab.label}
                 </span>
               </button>
             );
           })}
         </div>
+        )}
 
         {/* Settings Body */}
         <div className="p-4 sm:p-5 overflow-y-auto space-y-5 text-xs scrollbar-thin flex-1">
@@ -1610,107 +1618,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </section>
           )}
 
-          {/* =========================================================================
-              TAB 2: HÌNH ẢNH (CHỈ DÀNH CHO ADMIN — DANH MỤC AVATAR TĨNH M7.5.1)
-             ========================================================================= */}
-          {activeTab === 'IMAGE_SETTINGS' && isVerifiedSuperAdmin && (
-            <section className="space-y-4">
-              <div className="flex items-center justify-between flex-wrap gap-2 border-b border-amber-500/20 pb-2.5">
-                <div className="flex items-center gap-1.5 font-extrabold text-amber-300 uppercase">
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>
-                    {t(
-                      `HÌNH ẢNH • DANH MỤC AVATAR TĨNH (${allCatalog.length} MẪU)`,
-                      `IMAGES • STATIC AVATAR CATALOG (${allCatalog.length} ITEMS)`
-                    )}
-                  </span>
-                </div>
-                <span className="text-[10px] text-emerald-300 font-mono font-bold">
-                  public/avatar/ava01.png .. ava11.png
-                </span>
-              </div>
-
-              <p className="text-[11px] text-neutral-300 leading-relaxed whitespace-pre-line">
-                {formatSentenceLineBreaks(
-                  t(
-                    'Chức năng tải lên, thay thế và xóa Avatar từ trình duyệt đã được khóa cố định theo thiết lập Media Tĩnh. Toàn bộ người chơi sử dụng trực tiếp 11 mẫu Avatar chuẩn tích hợp sẵn hoặc ảnh đại diện Google cá nhân.',
-                    'Browser avatar upload, replace, and delete actions are locked under Static Media Policy. All players use the 11 built-in avatars or their Google profile picture.'
-                  )
-                )}
-              </p>
-
-              {allCatalog.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1">
-                  {allCatalog.map((item) => {
-                    const itemUrl = avatarManager.getCatalogItemUrl(item.storagePath);
-                    return (
-                      <div
-                        key={item.avatarId}
-                        className="p-2.5 rounded-lg bg-neutral-900/90 border border-neutral-800 flex items-center justify-between gap-2.5"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-10 h-10 rounded-full overflow-hidden border border-amber-500/40 bg-neutral-950 shrink-0 flex items-center justify-center">
-                            {itemUrl ? (
-                              <img
-                                src={itemUrl}
-                                alt={item.name}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <ImageIcon className="w-4 h-4 text-neutral-500" />
-                            )}
-                          </div>
-                          <div className="min-w-0">
-                            <div className="text-xs font-bold text-white truncate">{item.name}</div>
-                            <div className="text-[10px] font-mono text-neutral-400 truncate">
-                              {item.storagePath} • {formatFileSize(item.fileSize)}
-                            </div>
-                          </div>
-                        </div>
-
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold shrink-0">
-                          {t('Tĩnh • Mở', 'Static • Active')}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          )}
-
-          {/* =========================================================================
-              TAB 3: ÂM THANH (BGM & SFX CÁ NHÂN + HƯỚNG DẪN SỬ DỤNG + QUẢN LÝ NHẠC NỀN ADMIN)
-             ========================================================================= */}
-          {activeTab === 'AUDIO_SETTINGS' && (
+          {/* Unified Audio Controls integrated directly inside Thiết lập (no separate Âm thanh tab) */}
+          {activeTab === 'ACCOUNT' && (
             <>
-              <section className="space-y-4">
-                <div className="flex items-center justify-between border-b border-neutral-800 pb-2.5 flex-wrap gap-2">
-                  <div className="flex items-center gap-2 font-bold text-neutral-100 uppercase tracking-wider">
-                    <Music className="w-4 h-4 text-amber-400" />
-                    <span>MEDIA</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-neutral-400 font-mono hidden sm:inline">
-                      {t(
-                        'BGM & SFX Độc Lập • Chỉ 1 nguồn BGM phát tại 1 thời điểm',
-                        'Independent BGM & SFX • Single active BGM source'
-                      )}
-                    </span>
-                    <button
-                      type="button"
-                      data-testid="audio-reset-defaults-btn"
-                      onClick={handleResetAudioDefaults}
-                      className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all active:scale-95"
-                      title={t(
-                        'Khôi phục cài đặt âm thanh mặc định',
-                        'Restore default audio settings'
-                      )}
-                    >
-                      <RefreshCw className="w-3 h-3 text-amber-400" />
-                      <span>{t('Mặc định', 'Reset Default')}</span>
-                    </button>
-                  </div>
+              <section className="space-y-4 pt-3 border-t border-neutral-800">
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    data-testid="audio-reset-defaults-btn"
+                    onClick={handleResetAudioDefaults}
+                    className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all active:scale-95"
+                    title={t(
+                      'Khôi phục cài đặt âm thanh mặc định',
+                      'Restore default audio settings'
+                    )}
+                  >
+                    <RefreshCw className="w-3 h-3 text-amber-400" />
+                    <span>{t('Mặc định', 'Reset Default')}</span>
+                  </button>
                 </div>
 
                 {/* BGM Toggle & Slider */}
@@ -1826,6 +1751,77 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {canShowAdminMusic && showMusicAdmin && <MusicAdminPanel />}
             </>
           )}
+
+          {/* =========================================================================
+              TAB 2: HÌNH ẢNH (CHỈ DÀNH CHO ADMIN — DANH MỤC AVATAR TĨNH M7.5.1)
+             ========================================================================= */}
+          {activeTab === 'IMAGE_SETTINGS' && isVerifiedSuperAdmin && (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between flex-wrap gap-2 border-b border-amber-500/20 pb-2.5">
+                <div className="flex items-center gap-1.5 font-extrabold text-amber-300 uppercase">
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span>
+                    {t(
+                      `HÌNH ẢNH • DANH MỤC AVATAR TĨNH (${allCatalog.length} MẪU)`,
+                      `IMAGES • STATIC AVATAR CATALOG (${allCatalog.length} ITEMS)`
+                    )}
+                  </span>
+                </div>
+                <span className="text-[10px] text-emerald-300 font-mono font-bold">
+                  public/avatar/ava01.png .. ava11.png
+                </span>
+              </div>
+
+              <p className="text-[11px] text-neutral-300 leading-relaxed whitespace-pre-line">
+                {formatSentenceLineBreaks(
+                  t(
+                    'Chức năng tải lên, thay thế và xóa Avatar từ trình duyệt đã được khóa cố định theo thiết lập Media Tĩnh. Toàn bộ người chơi sử dụng trực tiếp 11 mẫu Avatar chuẩn tích hợp sẵn hoặc ảnh đại diện Google cá nhân.',
+                    'Browser avatar upload, replace, and delete actions are locked under Static Media Policy. All players use the 11 built-in avatars or their Google profile picture.'
+                  )
+                )}
+              </p>
+
+              {allCatalog.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1">
+                  {allCatalog.map((item) => {
+                    const itemUrl = avatarManager.getCatalogItemUrl(item.storagePath);
+                    return (
+                      <div
+                        key={item.avatarId}
+                        className="p-2.5 rounded-lg bg-neutral-900/90 border border-neutral-800 flex items-center justify-between gap-2.5"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-10 h-10 rounded-full overflow-hidden border border-amber-500/40 bg-neutral-950 shrink-0 flex items-center justify-center">
+                            {itemUrl ? (
+                              <img
+                                src={itemUrl}
+                                alt={item.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <ImageIcon className="w-4 h-4 text-neutral-500" />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-white truncate">{item.name}</div>
+                            <div className="text-[10px] font-mono text-neutral-400 truncate">
+                              {item.storagePath} • {formatFileSize(item.fileSize)}
+                            </div>
+                          </div>
+                        </div>
+
+                        <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold shrink-0">
+                          {t('Tĩnh • Mở', 'Static • Active')}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Audio controls are now consolidated inside the default Thiết lập (ACCOUNT) view above */}
 
           {/* =========================================================================
               TAB 4: CHẾ ĐỘ CHƠI & QUẢN LÝ MÀN CHƠI STAGE 13x13 (M7.3.11 MỤC III)
@@ -3061,6 +3057,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             {t('Đóng', 'Close')}
           </TacticalButton>
         </div>
+      </TacticalModalPanel>
       </div>
     </div>
   );

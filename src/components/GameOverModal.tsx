@@ -101,7 +101,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
         innerClassName="overflow-y-auto p-3 sm:p-4 text-[#EAF4FF]"
       >
         {/* Header */}
-        <div className="text-center border-b border-neutral-800 pb-4 mb-4">
+        <div className="text-center border-b border-neutral-800 pt-3 sm:pt-4 pb-3.5 mb-3.5">
           <h2 className="font-btn text-3xl font-black text-[#FF0055] uppercase tracking-wider">
             {t('THẤT BẠI', 'GAME OVER')}
           </h2>
@@ -115,7 +115,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
         {/* Progression Summary (Hidden in Trial Mode) */}
         {!isTrialMode && (
-          <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-4 mb-5 space-y-2.5 text-xs sm:text-sm">
+          <div className="bg-[#050510]/90 border border-neutral-800 rounded-xl p-3.5 mb-3.5 space-y-2 text-xs sm:text-sm">
             <div className="flex justify-between items-center">
               <span className="font-bold text-neutral-300">
                 {t('Tổng điểm kinh nghiệm:', 'Total Experience:')}
@@ -165,7 +165,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
         {/* Action Buttons */}
         {isTrialMode ? (
-          <div className="flex flex-col items-center gap-2.5">
+          <div className="flex flex-col items-center gap-2 pb-2.5">
             <TacticalButton
               variant="primary"
               size="lg"
@@ -185,7 +185,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             </TacticalButton>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-2.5">
+          <div className="flex flex-col items-center gap-2 pb-2.5">
             {isCoopOnline && !hasTeammateLeft && rematchReady?.requestedByHost &&
             rematchReady.stageId === stageId &&
             rematchReady.stageRunSeq === state.stageRunSeq ? (

@@ -141,17 +141,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({
       >
         {/* Header */}
         <div className="px-4 sm:px-5 py-3 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 bg-[#050510]/95 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#00F0FF]/15 border border-[#00F0FF]/45 flex items-center justify-center text-[#00F0FF] shrink-0">
-              <MessageSquare className="w-4 h-4" />
-            </div>
-            <h2
-              id="contact-modal-title"
-              className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF]"
-            >
-              {t('Tin nhắn', 'Messages')}
-            </h2>
-          </div>
+          <h2
+            id="contact-modal-title"
+            className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF]"
+          >
+            {t('Tin nhắn', 'Messages')}
+          </h2>
           <button
             type="button"
             onClick={handleCloseAll}

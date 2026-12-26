@@ -81,14 +81,7 @@ export const ConfirmationPopupModal: React.FC<ConfirmationPopupModalProps> = ({
         <div
           className={`px-4 py-3 border-b flex items-center justify-between gap-2 ${headerBgClass}`}
         >
-          <div className="font-btn flex items-center gap-2 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
-            {type === 'error' ? (
-              <AlertTriangle className="w-4 h-4 text-[#FF0055] shrink-0" />
-            ) : type === 'info' ? (
-              <Info className="w-4 h-4 text-[#00F0FF] shrink-0" />
-            ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#FFB800] shrink-0" />
-            )}
+          <div className="font-btn font-extrabold text-xs sm:text-sm uppercase tracking-wider">
             <span>{title || defaultTitle}</span>
           </div>
           <button
