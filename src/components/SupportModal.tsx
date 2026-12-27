@@ -64,7 +64,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({
         innerClassName="overflow-hidden"
       >
         {/* Header */}
-        <div className="px-4 sm:px-5 py-3 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 bg-[#050510]/95 shrink-0">
+        <div className="h-[48px] sm:h-[52px] px-4 sm:px-5 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 bg-[#050510]/95 shrink-0">
           <h2
             id="support-modal-title"
             className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF]"

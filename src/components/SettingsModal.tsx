@@ -916,13 +916,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         innerClassName="overflow-hidden flex flex-col max-h-full"
       >
         {/* Header */}
-        <div className="bg-[#050510]/95 px-4 sm:px-5 py-3 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 shrink-0">
+        <div className="bg-[#050510]/95 h-[48px] sm:h-[52px] px-4 sm:px-5 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 shrink-0">
           <h2 className="font-btn text-sm sm:text-base font-black text-[#EAF4FF] uppercase tracking-wider">
             {t('Thiết lập', 'Settings')}
           </h2>
 
           <div className="flex items-center gap-2 shrink-0">
-            <LanguageSelector compact />
+            <LanguageSelector compact frameless />
           </div>
         </div>
 

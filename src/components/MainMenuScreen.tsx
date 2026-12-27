@@ -514,7 +514,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               />
               <h1
                 data-testid="home-hero-title"
-                className="font-btn text-[clamp(1.18rem,4.6vw,2.05rem)] sm:text-[clamp(1.68rem,3.8vw,2.45rem)] font-black uppercase leading-[1.24] tracking-normal text-left pr-1"
+                className="font-btn text-[clamp(1.38rem,5.4vw,2.25rem)] sm:text-[clamp(1.88rem,4.2vw,2.65rem)] font-black uppercase leading-[1.24] tracking-normal text-left pr-1"
               >
                 <span className="block py-0.5 tactical-title-gradient-sheen">
                   {t('CHIẾN TRƯỜNG', 'LEGENDARY')}

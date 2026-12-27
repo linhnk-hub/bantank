@@ -268,9 +268,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               SoundManager.getInstance().unlock();
               musicManager.unlockFromUserGesture();
             }}
-            className="flex items-center gap-1 px-2 py-1 h-[28px] min-h-[28px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/92 hover:bg-[#10142b] text-[#FFB800] text-[10px] sm:text-[11px] font-btn font-bold shadow-[0_0_12px_rgba(255,184,0,0.28)] cursor-pointer active:scale-95 touch-manipulation whitespace-nowrap"
+            className="flex items-center gap-1 px-1 py-0.5 h-[28px] min-h-[28px] bg-transparent border-0 shadow-none text-[#FFB800] hover:text-[#00F0FF] text-[10.5px] sm:text-[11px] font-btn font-bold cursor-pointer active:scale-95 touch-manipulation whitespace-nowrap"
           >
-            <Music className="w-3 h-3 text-[#FFB800] animate-pulse shrink-0" />
+            <Music className="w-3.5 h-3.5 text-[#FFB800] animate-pulse shrink-0" />
             <span>{t('Chạm để nghe nhạc', 'Tap to listen')}</span>
           </button>
         </div>
@@ -280,7 +280,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       <div
         data-testid="welcome-top-controls"
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-20 mx-3 sm:mx-8 border-b border-[#5b87ab]/25 bg-[#08121d]/30 px-2 sm:px-3 pt-2.5 pb-2 sm:py-2 flex items-center justify-end gap-2 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
+        className={`relative z-20 mx-3 sm:mx-8 border-b border-[#5b87ab]/25 bg-[#08121d]/30 px-2 sm:px-3 pt-2.5 pb-2 sm:py-2 flex items-center justify-end gap-2.5 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
@@ -293,15 +293,20 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               SoundManager.getInstance().unlock();
               musicManager.unlockFromUserGesture();
             }}
-            className="flex items-center gap-1 px-2 py-1 h-[28px] min-h-[28px] rounded border border-[#FFB800]/80 bg-[#0b0d1e]/95 hover:bg-[#10142b] text-[#FFB800] text-[10px] sm:text-[11px] font-btn font-bold shadow-[0_0_12px_rgba(255,184,0,0.28)] cursor-pointer active:scale-95 touch-manipulation whitespace-nowrap"
+            className="flex items-center gap-1 px-1 py-0.5 h-[28px] min-h-[28px] bg-transparent border-0 shadow-none text-[#FFB800] hover:text-[#00F0FF] text-[10.5px] sm:text-[11px] font-btn font-bold cursor-pointer active:scale-95 touch-manipulation whitespace-nowrap"
           >
-            <Music className="w-3 h-3 text-[#FFB800] animate-pulse shrink-0" />
+            <Music className="w-3.5 h-3.5 text-[#FFB800] animate-pulse shrink-0" />
             <span>{t('Chạm để nghe nhạc', 'Tap to listen')}</span>
           </button>
         ) : (
-          <QuickAudioToggleButton compact scope="HOME" className="!w-[28px] !h-[28px] !min-w-[28px] !min-h-[28px]" />
+          <QuickAudioToggleButton
+            compact
+            frameless
+            scope="HOME"
+            className="!w-[28px] !h-[28px] !min-w-[28px] !min-h-[28px] !p-0"
+          />
         )}
-        <LanguageSelector compact />
+        <LanguageSelector compact frameless />
       </div>
 
       {/* Notifications: Auth checking / Logout notice / Error alert (revealed cleanly with Home UI at 5.000s) */}
@@ -370,13 +375,13 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <div
               data-testid="welcome-art-container"
               style={{
-                width: 'clamp(285px, min(90vw, 48dvh), 540px)',
+                width: 'clamp(310px, min(94vw, 52dvh), 560px)',
               }}
               className={`relative inline-block max-w-full bg-transparent transition-opacity duration-[1500ms] ease-out ${
                 isIntroUiVisible ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <div className="relative w-full scale-[1.10] origin-bottom sm:scale-100">
+              <div className="relative w-full scale-[1.14] md:scale-[1.06] origin-bottom lg:scale-100">
                 <img
                   src="/welcome.png"
                   alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
@@ -428,7 +433,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   data-testid="welcome-slogan-image"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="block w-auto max-w-[300px] sm:max-w-[420px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
+                  className="block w-auto max-w-[340px] sm:max-w-[460px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
                   draggable={false}
                 />
               </h1>

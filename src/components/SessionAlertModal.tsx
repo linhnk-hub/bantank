@@ -7,7 +7,7 @@ import React from 'react';
 import { SessionManager, type SessionStateSnapshot } from '../core/sessionManager.ts';
 import { formatAccountStatusMessage } from './AuthSessionBanner.tsx';
 import { formatSentenceLineBreaks } from '../core/textFormat.ts';
-import { ShieldAlert, WifiOff, RefreshCw, LogOut, Clock, Play } from 'lucide-react';
+import { RefreshCw, LogOut, Play } from 'lucide-react';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
 import { TacticalModalPanel } from './TacticalModalPanel.tsx';
@@ -57,16 +57,6 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
         className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] my-auto"
         innerClassName="overflow-y-auto p-3 sm:p-4 gap-4 text-center"
       >
-        <div className="w-14 h-14 rounded mx-auto flex items-center justify-center bg-[#FFB800]/15 border border-[#FFB800]/40 text-[#FFB800]">
-          {isIdleWarning ? (
-            <Clock className="w-7 h-7 text-[#FFB800] animate-pulse" />
-          ) : session.status === 'CONNECTION_LOST_UNVERIFIED' ? (
-            <WifiOff className="w-7 h-7" />
-          ) : (
-            <ShieldAlert className="w-7 h-7 text-[#FF0055]" />
-          )}
-        </div>
-
         <div>
           <h3 className="font-btn text-base sm:text-lg font-black text-[#EAF4FF]">
             {isIdleWarning &&

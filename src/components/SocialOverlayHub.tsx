@@ -11,7 +11,6 @@ import {
   Ban,
   Check,
   Clock,
-  Globe,
   Info,
   Mail,
   MessageSquare,
@@ -1048,11 +1047,8 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             innerClassName="overflow-hidden flex flex-col max-h-full"
           >
             {/* Header */}
-            <div className="px-2 sm:px-3 pt-2 pb-2.5 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0 bg-[#050510]/65">
+            <div className="h-[48px] sm:h-[52px] px-3 sm:px-4 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0 bg-[#050510]/65">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded bg-[#00F0FF]/12 border border-[#3ee6ff]/45 flex items-center justify-center text-[#3ee6ff] shrink-0">
-                  <Globe className="w-4 h-4" />
-                </div>
                 <h3 className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF] truncate">
                   {t('Cộng đồng', 'Community')}
                 </h3>
@@ -1671,7 +1667,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             className="w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)]"
             innerClassName="overflow-hidden flex flex-col max-h-full"
           >
-            <div className="px-4 sm:px-5 py-3 bg-[#050510]/95 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 shrink-0">
+            <div className="h-[48px] sm:h-[52px] px-4 sm:px-5 bg-[#050510]/95 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2 shrink-0">
               <h3
                 id="friends-modal-title"
                 className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF]"
@@ -1712,8 +1708,8 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                   {friendsList.length === 0 ? (
                     <p className="text-center text-xs text-neutral-400 py-10">
                       {t(
-                        'Bạn chưa có bạn bè nào. Hãy mở mục Online để tìm kiếm và kết bạn!',
-                        'No friends yet. Open the Online panel to find and add friends!'
+                        '(Trống)',
+                        '(Empty)!'
                       )}
                     </p>
                   ) : (
@@ -1798,7 +1794,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 <>
                   {receivedRequests.length === 0 ? (
                     <p className="text-center text-xs text-neutral-400 py-10">
-                      {t('Không có lời mời kết bạn nào.', 'No pending received requests.')}
+                      {t('(Trống)', '(Empty)')}
                     </p>
                   ) : (
                     receivedRequests.map((req) => (
@@ -1844,7 +1840,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 <>
                   {sentRequests.length === 0 ? (
                     <p className="text-center text-xs text-neutral-400 py-10">
-                      {t('Bạn chưa gửi lời mời kết bạn nào đang chờ.', 'No outgoing pending requests.')}
+                      {t('(Trống)', '(Empty)')}
                     </p>
                   ) : (
                     sentRequests.map((req) => (
@@ -1885,7 +1881,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 <>
                   {deletedFriends.length === 0 ? (
                     <p className="text-center text-xs text-neutral-400 py-8">
-                      {t('Chưa có ai trong danh sách đã xóa bạn.', 'No unfriended history.')}
+                      {t('(Trống)', '(Empty)')}
                     </p>
                   ) : (
                     deletedFriends.map((rec) => (

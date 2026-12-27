@@ -89,7 +89,6 @@ import {
   Smartphone,
   Wrench,
   Play,
-  AlertTriangle,
   Eye,
   Heart,
   LogOut,
@@ -1622,7 +1621,6 @@ export default function App() {
     >
       <div className="w-full max-w-md rounded-lg border-2 border-[#FFB800] bg-[#0b0d1e] shadow-2xl overflow-hidden animate-neo-fade-in">
         <div className="px-5 py-3.5 border-b border-neutral-800 bg-amber-950/50 flex items-center gap-2.5">
-          <AlertTriangle className="w-5 h-5 text-[#FFB800] shrink-0" />
           <h3 className="font-btn text-sm font-black uppercase tracking-wider text-[#FFB800]">
             {t('THÔNG BÁO BẢO TRÌ HỆ THỐNG', 'SYSTEM MAINTENANCE NOTICE')}
           </h3>
@@ -1996,7 +1994,6 @@ export default function App() {
       {onlineDisconnectMsg && (
         <div className="bg-red-950/95 border-b border-[#FF0055] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-red-200 z-20">
           <div className="flex items-center gap-2 font-bold">
-            <AlertTriangle className="w-4 h-4 text-[#FF0055] shrink-0" />
             <span className="whitespace-pre-line">{formatSentenceLineBreaks(onlineDisconnectMsg)}</span>
           </div>
           <div className="flex items-center gap-2">
