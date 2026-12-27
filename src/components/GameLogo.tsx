@@ -21,26 +21,52 @@ export interface GameLogoProps {
   alt?: string;
   className?: string;
   testId?: string;
+  sheen?: boolean;
 }
 
 export const GameLogo: React.FC<GameLogoProps> = ({
   alt = 'Chiến trường huyền thoại',
   className = '',
   testId = 'unified-game-logo',
+  sheen = false,
 }) => {
-  return (
+  const [src, setSrc] = React.useState(UNIFIED_LOGO_SRC);
+
+  const imgEl = (
     <img
-      src={UNIFIED_LOGO_SRC}
+      src={src}
       alt={alt}
       width={UNIFIED_LOGO_SIZE_PX}
       height={UNIFIED_LOGO_SIZE_PX}
       data-testid={testId}
       className={`${UNIFIED_LOGO_CLASSES} ${className}`.trim()}
-      onError={(e) => {
-        if (e.currentTarget.src !== UNIFIED_LOGO_FALLBACK_SRC) {
-          e.currentTarget.src = UNIFIED_LOGO_FALLBACK_SRC;
+      onError={() => {
+        if (src !== UNIFIED_LOGO_FALLBACK_SRC) {
+          setSrc(UNIFIED_LOGO_FALLBACK_SRC);
         }
       }}
     />
+  );
+
+  if (!sheen) return imgEl;
+
+  return (
+    <span className="relative inline-flex items-center justify-center shrink-0">
+      {imgEl}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 tactical-masked-sheen mix-blend-screen"
+        style={{
+          WebkitMaskImage: `url(${src})`,
+          maskImage: `url(${src})`,
+          WebkitMaskSize: 'contain',
+          maskSize: 'contain',
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat',
+          WebkitMaskPosition: 'center',
+          maskPosition: 'center',
+        }}
+      />
+    </span>
   );
 };

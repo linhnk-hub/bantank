@@ -506,28 +506,20 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             className="w-full shrink-0 flex flex-col items-center gap-1.5 sm:gap-2"
           >
             <div className="flex items-center justify-center gap-3 sm:gap-4 max-w-full">
-              <div className="relative overflow-hidden rounded-xl shrink-0">
-                <GameLogo className="unified-game-logo logo-inline-row mode-select-logo drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 tactical-sheen-sweep z-10"
-                />
-              </div>
+              <GameLogo
+                sheen
+                className="unified-game-logo logo-inline-row mode-select-logo drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
+              />
               <h1
                 data-testid="home-hero-title"
-                className="relative overflow-hidden font-btn text-[clamp(1.18rem,4.6vw,2.05rem)] sm:text-[clamp(1.68rem,3.8vw,2.45rem)] font-black uppercase leading-[1.24] tracking-normal text-left pr-1"
+                className="font-btn text-[clamp(1.18rem,4.6vw,2.05rem)] sm:text-[clamp(1.68rem,3.8vw,2.45rem)] font-black uppercase leading-[1.24] tracking-normal text-left pr-1"
               >
-                <span className="block py-0.5 tactical-title-gradient">
+                <span className="block py-0.5 tactical-title-gradient-sheen">
                   {t('CHIẾN TRƯỜNG', 'LEGENDARY')}
                 </span>
-                <span className="block py-0.5 tactical-title-gradient">
+                <span className="block py-0.5 tactical-title-gradient-sheen">
                   {t('HUYỀN THOẠI', 'BATTLEFIELD')}
                 </span>
-                <span
-                  aria-hidden="true"
-                  style={{ animationDelay: '-0.85s' }}
-                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 tactical-sheen-sweep z-10 mix-blend-screen"
-                />
               </h1>
             </div>
 
@@ -892,40 +884,67 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-[6%] bottom-[6%] h-[44%] rounded-full tactical-radar-disc opacity-85"
                   />
-                  {/* Diagonal sheen sweeping across tank sprite(s) */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-[4%] -left-1/3 w-2/5 tactical-tank-sheen z-20 mix-blend-screen"
-                  />
 
                   {!activeImgBroken ? (
                     activeShowcaseKey === 'VS_P1_AI_P2_AI' ? (
                       <div className="relative z-10 w-full h-full flex items-center justify-center gap-1.5 sm:gap-3 px-0.5">
                         <div className="flex flex-col items-center gap-1">
                           <div className="flex flex-col items-center">
-                            <img
-                              src={showcaseProfile.sprites[0].src}
-                              alt="P1"
-                              decoding="async"
-                              onError={() =>
-                                setShowcaseImgError((prev) => ({
-                                  ...prev,
-                                  [activeShowcaseKey]: true,
-                                }))
-                              }
-                              className="w-8 h-8 sm:w-11 sm:h-11 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
-                            />
+                            <span className="relative inline-flex shrink-0">
+                              <img
+                                src={showcaseProfile.sprites[0].src}
+                                alt="P1"
+                                decoding="async"
+                                onError={() =>
+                                  setShowcaseImgError((prev) => ({
+                                    ...prev,
+                                    [activeShowcaseKey]: true,
+                                  }))
+                                }
+                                className="w-8 h-8 sm:w-11 sm:h-11 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 tactical-masked-tank-sheen mix-blend-screen"
+                                style={{
+                                  WebkitMaskImage: `url(${showcaseProfile.sprites[0].src})`,
+                                  maskImage: `url(${showcaseProfile.sprites[0].src})`,
+                                  WebkitMaskSize: 'contain',
+                                  maskSize: 'contain',
+                                  WebkitMaskRepeat: 'no-repeat',
+                                  maskRepeat: 'no-repeat',
+                                  WebkitMaskPosition: 'center',
+                                  maskPosition: 'center',
+                                }}
+                              />
+                            </span>
                             <span className={`font-hud text-[8px] sm:text-[9.5px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[0].labelColorClass}`}>
                               {showcaseProfile.sprites[0].label}
                             </span>
                           </div>
                           <div className="flex flex-col items-center">
-                            <img
-                              src={showcaseProfile.sprites[1].src}
-                              alt="AI 1"
-                              decoding="async"
-                              className="w-7 h-7 sm:w-10 sm:h-10 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
-                            />
+                            <span className="relative inline-flex shrink-0">
+                              <img
+                                src={showcaseProfile.sprites[1].src}
+                                alt="AI 1"
+                                decoding="async"
+                                className="w-7 h-7 sm:w-10 sm:h-10 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 tactical-masked-tank-sheen mix-blend-screen"
+                                style={{
+                                  WebkitMaskImage: `url(${showcaseProfile.sprites[1].src})`,
+                                  maskImage: `url(${showcaseProfile.sprites[1].src})`,
+                                  WebkitMaskSize: 'contain',
+                                  maskSize: 'contain',
+                                  WebkitMaskRepeat: 'no-repeat',
+                                  maskRepeat: 'no-repeat',
+                                  WebkitMaskPosition: 'center',
+                                  maskPosition: 'center',
+                                }}
+                              />
+                            </span>
                             <span className={`font-hud text-[8px] sm:text-[9.5px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[1].labelColorClass}`}>
                               {showcaseProfile.sprites[1].label}
                             </span>
@@ -938,23 +957,55 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
                         <div className="flex flex-col items-center gap-1">
                           <div className="flex flex-col items-center">
-                            <img
-                              src={showcaseProfile.sprites[2].src}
-                              alt="P2"
-                              decoding="async"
-                              className="w-8 h-8 sm:w-11 sm:h-11 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
-                            />
+                            <span className="relative inline-flex shrink-0">
+                              <img
+                                src={showcaseProfile.sprites[2].src}
+                                alt="P2"
+                                decoding="async"
+                                className="w-8 h-8 sm:w-11 sm:h-11 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 tactical-masked-tank-sheen mix-blend-screen"
+                                style={{
+                                  WebkitMaskImage: `url(${showcaseProfile.sprites[2].src})`,
+                                  maskImage: `url(${showcaseProfile.sprites[2].src})`,
+                                  WebkitMaskSize: 'contain',
+                                  maskSize: 'contain',
+                                  WebkitMaskRepeat: 'no-repeat',
+                                  maskRepeat: 'no-repeat',
+                                  WebkitMaskPosition: 'center',
+                                  maskPosition: 'center',
+                                }}
+                              />
+                            </span>
                             <span className={`font-hud text-[8px] sm:text-[9.5px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[2].labelColorClass}`}>
                               {showcaseProfile.sprites[2].label}
                             </span>
                           </div>
                           <div className="flex flex-col items-center">
-                            <img
-                              src={showcaseProfile.sprites[3].src}
-                              alt="AI 2"
-                              decoding="async"
-                              className="w-7 h-7 sm:w-10 sm:h-10 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
-                            />
+                            <span className="relative inline-flex shrink-0">
+                              <img
+                                src={showcaseProfile.sprites[3].src}
+                                alt="AI 2"
+                                decoding="async"
+                                className="w-7 h-7 sm:w-10 sm:h-10 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 tactical-masked-tank-sheen mix-blend-screen"
+                                style={{
+                                  WebkitMaskImage: `url(${showcaseProfile.sprites[3].src})`,
+                                  maskImage: `url(${showcaseProfile.sprites[3].src})`,
+                                  WebkitMaskSize: 'contain',
+                                  maskSize: 'contain',
+                                  WebkitMaskRepeat: 'no-repeat',
+                                  maskRepeat: 'no-repeat',
+                                  WebkitMaskPosition: 'center',
+                                  maskPosition: 'center',
+                                }}
+                              />
+                            </span>
                             <span className={`font-hud text-[8px] sm:text-[9.5px] font-black leading-none mt-0.5 ${showcaseProfile.sprites[3].labelColorClass}`}>
                               {showcaseProfile.sprites[3].label}
                             </span>
@@ -971,22 +1022,38 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                               </span>
                             )}
                             <div className="flex flex-col items-center justify-center gap-1">
-                              <img
-                                src={sp.src}
-                                alt={sp.label}
-                                decoding="async"
-                                onError={() =>
-                                  setShowcaseImgError((prev) => ({
-                                    ...prev,
-                                    [activeShowcaseKey]: true,
-                                  }))
-                                }
-                                className={`${
-                                  showcaseProfile.sprites.length === 1
-                                    ? 'w-16 h-16 sm:w-24 sm:h-24'
-                                    : 'w-11 h-11 sm:w-[4.25rem] sm:h-[4.25rem]'
-                                } object-contain [image-rendering:pixelated] drop-shadow-[0_10px_16px_rgba(0,0,0,0.9)]`}
-                              />
+                              <span className="relative inline-flex shrink-0">
+                                <img
+                                  src={sp.src}
+                                  alt={sp.label}
+                                  decoding="async"
+                                  onError={() =>
+                                    setShowcaseImgError((prev) => ({
+                                      ...prev,
+                                      [activeShowcaseKey]: true,
+                                    }))
+                                  }
+                                  className={`${
+                                    showcaseProfile.sprites.length === 1
+                                      ? 'w-16 h-16 sm:w-24 sm:h-24'
+                                      : 'w-11 h-11 sm:w-[4.25rem] sm:h-[4.25rem]'
+                                  } object-contain [image-rendering:pixelated] drop-shadow-[0_10px_16px_rgba(0,0,0,0.9)]`}
+                                />
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute inset-0 tactical-masked-tank-sheen mix-blend-screen"
+                                  style={{
+                                    WebkitMaskImage: `url(${sp.src})`,
+                                    maskImage: `url(${sp.src})`,
+                                    WebkitMaskSize: 'contain',
+                                    maskSize: 'contain',
+                                    WebkitMaskRepeat: 'no-repeat',
+                                    maskRepeat: 'no-repeat',
+                                    WebkitMaskPosition: 'center',
+                                    maskPosition: 'center',
+                                  }}
+                                />
+                              </span>
                               <span
                                 className={`font-hud text-[9.5px] sm:text-xs font-black tracking-wider leading-none ${sp.labelColorClass} drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]`}
                               >

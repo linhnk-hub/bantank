@@ -1115,9 +1115,9 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
             const isVsRoomMode = activeRoomMode !== 'COOP_ONLINE';
             return (
               <div className="w-full text-left animate-neo-fade-in">
-                <div className="mb-5 text-center">
+                <div className="mb-2.5 sm:mb-3.5 text-center">
                   <h1
-                    className={`font-btn text-[clamp(1.35rem,4.8vw,2.25rem)] whitespace-nowrap font-black text-transparent bg-clip-text tracking-wide sm:tracking-wider drop-shadow-lg uppercase ${
+                    className={`font-btn text-[clamp(1.25rem,4.5vw,2.1rem)] leading-tight whitespace-nowrap font-black text-transparent bg-clip-text tracking-wide sm:tracking-wider drop-shadow-lg uppercase ${
                       isVsRoomMode
                         ? 'bg-gradient-to-b from-rose-200 via-[#FF0055] to-rose-600'
                         : 'bg-gradient-to-b from-cyan-200 via-[#00F0FF] to-sky-500'

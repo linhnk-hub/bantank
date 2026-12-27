@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { TacticalButton } from './TacticalButton.tsx';
-import { TacticalModalPanel } from './TacticalModalPanel.tsx';
+import { ArmoredCardFrame } from './ArmoredCardFrame.tsx';
 import {
   CoopOnlineManager,
   getRoomModeLabelVi,
@@ -403,13 +403,12 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         {subView === 'MAIN' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
             {/* 1. TẠO PHÒNG */}
-            <TacticalModalPanel
+            <ArmoredCardFrame
               tone="cyan"
-              compact
               className="w-full"
-              innerClassName="p-4 sm:p-5 flex flex-col justify-between space-y-3.5 h-full"
+              innerClassName="px-4 sm:px-5 pt-4 pb-4 flex flex-col justify-between space-y-3 h-full"
             >
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-btn text-base sm:text-lg font-black uppercase tracking-wider text-[#EAF4FF]">
                     {t('1. TẠO PHÒNG', '1. CREATE ROOM')}
@@ -444,16 +443,15 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 <PlusCircle className="w-4 h-4 shrink-0" />
                 <span>{t('TẠO PHÒNG', 'CREATE ROOM')}</span>
               </TacticalButton>
-            </TacticalModalPanel>
+            </ArmoredCardFrame>
 
             {/* 2. THAM GIA PHÒNG */}
-            <TacticalModalPanel
+            <ArmoredCardFrame
               tone="amber"
-              compact
               className="w-full"
-              innerClassName="p-4 sm:p-5 flex flex-col justify-between space-y-3.5 h-full"
+              innerClassName="px-4 sm:px-5 pt-4 pb-4 flex flex-col justify-between space-y-3 h-full"
             >
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-btn text-base sm:text-lg font-black uppercase tracking-wider text-[#EAF4FF]">
                     {t('2. THAM GIA PHÒNG', '2. JOIN ROOM')}
@@ -483,37 +481,36 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 <LogIn className="w-4 h-4 shrink-0" />
                 <span>{t('THAM GIA PHÒNG', 'JOIN ROOM')}</span>
               </TacticalButton>
-            </TacticalModalPanel>
+            </ArmoredCardFrame>
           </div>
         )}
 
         {/* LUỒNG 1: TẠO PHÒNG (M7.3.7 MỤC VI.5.2) */}
         {subView === 'CREATE' && (
-          <TacticalModalPanel
+          <ArmoredCardFrame
             tone="cyan"
-            compact
             className="w-full"
-            innerClassName="p-3.5 sm:p-5"
+            innerClassName="px-4 sm:px-6 pt-3.5 pb-3.5"
           >
             <form
               onSubmit={handleConfirmCreateRoom}
-              className="space-y-3.5 sm:space-y-4"
+              className="space-y-2.5 sm:space-y-3.5"
             >
-              <div className="flex items-center justify-between border-b border-[#3ee6ff]/25 pb-2">
-                <h3 className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-white">
+              <div className="flex items-center justify-between border-b border-[#3ee6ff]/25 pb-1.5">
+                <h3 className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-white pl-0.5">
                   {t('CẤU HÌNH PHÒNG', 'ROOM CONFIGURATION')}
                 </h3>
               </div>
 
               {/* 1. Độ khó (inline arrow stepper + dynamic description directly below) */}
               {!isVsOnlineMode && (
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 shrink-0">
+                    <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 shrink-0 pl-0.5">
                       {t('Độ khó', 'Difficulty')}
                     </label>
                     <div
-                      className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-1 rounded border transition-colors ${
+                      className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-0.5 rounded border transition-colors ${
                         createDifficulty === 'DEFAULT'
                           ? 'border-amber-400/75 bg-[#201606]/90 shadow-[0_0_10px_rgba(255,184,0,0.22)]'
                           : 'border-rose-400/75 bg-[#2a0916]/90 shadow-[0_0_10px_rgba(255,0,85,0.25)]'
@@ -562,7 +559,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       </button>
                     </div>
                   </div>
-                  <p className="text-[11px] sm:text-xs text-slate-300 leading-snug text-right">
+                  <p className="text-[11px] text-slate-300 leading-tight text-right">
                     {createDifficulty === 'DEFAULT'
                       ? t('3 mạng • 120s • Cân bằng', '3 Lives • 120s • Balanced')
                       : t('1 mạng • 60s • Áp lực cao', '1 Life • 60s • High pressure')}
@@ -571,7 +568,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               )}
 
               {isVsOnlineMode && (
-                <div className="p-3 rounded-xl bg-[#050510] border border-[#FF0055]/45 space-y-1.5 text-xs">
+                <div className="p-2.5 rounded-xl bg-[#050510] border border-[#FF0055]/45 space-y-1.5 text-xs">
                   <div className="font-btn font-black text-[#FF0055] uppercase tracking-wider">
                     {roomMode === 'VS_P1_P2' ? 'VS ONLINE • P1 VS P2' : 'VS ONLINE • P1 + A.I VS P2 + A.I'}
                   </div>
@@ -581,7 +578,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       '3 lives • 2 min (120s) • 3s respawn • 2s shield • Safe zone shrinks in overtime • No Draw.'
                     )}
                   </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
                     <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
                       <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P1.dotClass}`} />
                       P1
@@ -607,13 +604,13 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               )}
 
               {/* 2. Mật khẩu (inline Có / Không stepper) */}
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 shrink-0">
+                  <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 shrink-0 pl-0.5">
                     {t('Mật khẩu', 'Password')}
                   </label>
                   <div
-                    className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-1 rounded border transition-colors ${
+                    className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-0.5 rounded border transition-colors ${
                       createHasPassword
                         ? 'border-sky-400/75 bg-[#0a2338]/90 shadow-[0_0_10px_rgba(56,189,248,0.22)]'
                         : 'border-emerald-400/75 bg-[#09291f]/90 shadow-[0_0_10px_rgba(52,211,153,0.22)]'
@@ -654,9 +651,9 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 </div>
 
                 {createHasPassword && (
-                  <div className="p-2.5 sm:p-3 rounded-lg bg-[#050d18] border border-sky-500/35 space-y-1.5">
-                    <label className="block text-[11px] font-bold text-sky-200 flex items-center gap-1.5">
-                      <KeyRound className="w-3.5 h-3.5 text-sky-400" />
+                  <div className="p-2 rounded-lg bg-[#050d18] border border-sky-500/35 space-y-1">
+                    <label className="block text-[10px] sm:text-[11px] font-bold text-sky-200 flex items-center gap-1.5">
+                      <KeyRound className="w-3 h-3 text-sky-400 shrink-0" />
                       <span>
                         {t(
                           'Nhập mật khẩu phòng (3 – 32 ký tự):',
@@ -669,69 +666,74 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       maxLength={32}
                       value={createPasswordInput}
                       onChange={(e) => setCreatePasswordInput(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 focus:border-sky-400 focus:outline-none text-xs sm:text-sm font-mono text-white"
+                      className="w-full px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 focus:border-sky-400 focus:outline-none text-xs sm:text-sm font-mono text-white"
                     />
                   </div>
                 )}
               </div>
 
-              {/* 3. Chọn Màn chiến dịch (chỉ hiển thị cho CO-OP ONLINE) */}
+              {/* 3. Chọn Màn chiến dịch — compact inline arrow stepper */}
               {!isVsOnlineMode && (() => {
                 const liveStageSpecs = stageManager.getLiveCampaignStageViews();
                 const chosenSpec = stageManager.getLiveCampaignStageView(createStageId);
+                const maxUnlocked = Math.max(1, Math.min(liveStageSpecs.length, userStageProgress.unlockedStage));
+                const stepStage = (delta: -1 | 1) => {
+                  const nextId = createStageId + delta;
+                  if (nextId < 1 || nextId > liveStageSpecs.length) return;
+                  if (nextId > maxUnlocked) {
+                    setErrorMsg(
+                      t(
+                        `Màn ${nextId} đang bị khóa. Cần hoàn thành Màn ${nextId - 1} để mở khóa.`,
+                        `Stage ${nextId} is locked. Complete Stage ${nextId - 1} to unlock.`
+                      )
+                    );
+                    return;
+                  }
+                  setErrorMsg(null);
+                  setCreateStageId(nextId);
+                };
                 return (
-                  <div className="space-y-2">
-                    <label className="block font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">
-                      {t('Chọn màn chơi', 'Select Stage')}
-                    </label>
-                    <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-                      {liveStageSpecs.map((stage) => {
-                        const isUnlocked = stage.id <= userStageProgress.unlockedStage;
-                        const isSelected = createStageId === stage.id;
-                        return (
-                          <button
-                            key={stage.id}
-                            type="button"
-                            onClick={() => {
-                              if (!isUnlocked) {
-                                setErrorMsg(
-                                  t(
-                                    `Màn ${stage.id} đang bị khóa. Cần hoàn thành Màn ${stage.id - 1} để mở khóa.`,
-                                    `Stage ${stage.id} is locked. Complete Stage ${stage.id - 1} to unlock.`
-                                  )
-                                );
-                                return;
-                              }
-                              setErrorMsg(null);
-                              setCreateStageId(stage.id);
-                            }}
-                            className={`min-h-[34px] py-1 px-1 rounded border text-center transition-all flex items-center justify-center ${
-                              !isUnlocked
-                                ? 'bg-neutral-950/60 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-65'
-                                : isSelected
-                                  ? 'bg-amber-500 border-amber-300 text-black font-black cursor-pointer'
-                                  : 'bg-neutral-950 border-neutral-700 text-neutral-200 hover:border-amber-500/60 cursor-pointer'
-                            }`}
-                          >
-                            <span className="text-xs font-hud font-extrabold leading-none">
-                              {stage.id}
-                            </span>
-                          </button>
-                        );
-                      })}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300 shrink-0 pl-0.5">
+                        {t('Chọn màn chơi', 'Stage')}
+                      </label>
+                      <div className="flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-0.5 rounded border border-emerald-400/75 bg-[#09291f]/90 shadow-[0_0_10px_rgba(52,211,153,0.22)]">
+                        <button
+                          type="button"
+                          aria-label={t('Màn trước', 'Previous stage')}
+                          disabled={createStageId <= 1}
+                          onClick={() => stepStage(-1)}
+                          className="w-6 h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="font-btn text-xs sm:text-sm font-black text-emerald-100 truncate text-center px-1">
+                          {`${String(chosenSpec.id).padStart(2, '0')}: ${chosenSpec.shortTitle}`}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={t('Màn sau', 'Next stage')}
+                          disabled={createStageId >= liveStageSpecs.length}
+                          onClick={() => stepStage(1)}
+                          className="w-6 h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-[#050d18]/90 border border-[#3a6282]/45 flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-[#050d18]/90 border border-[#3a6282]/45 flex items-center gap-2.5">
                       <div className="shrink-0">
-                        <StageMapMiniPreview map={chosenSpec.map} sizePx={64} showSpawns />
+                        <StageMapMiniPreview map={chosenSpec.map} sizePx={56} showSpawns />
                       </div>
                       <div className="min-w-0 flex-1 space-y-0.5">
-                        <div className="font-btn font-black text-xs sm:text-sm text-white truncate">
+                        <div className="font-btn font-black text-xs text-white truncate">
                           {chosenSpec.name}
                         </div>
-                        <p className="text-[11px] text-slate-300 leading-snug whitespace-pre-line">
+                        <p className="text-[10.5px] text-slate-300 leading-tight whitespace-pre-line">
                           {formatSentenceLineBreaks(chosenSpec.terrainFocus)}
                         </p>
-                        <div className="text-[10px] font-hud text-amber-300/90">
+                        <div className="text-[10px] font-hud text-amber-300/90 leading-tight">
                           {t('30 địch:', '30 Enemies:')} Basic {chosenSpec.enemyComposition.BASIC} • Fast {chosenSpec.enemyComposition.FAST} • Power {chosenSpec.enemyComposition.POWER} • Armor {chosenSpec.enemyComposition.ARMOR}
                         </div>
                       </div>
@@ -740,14 +742,14 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 );
               })()}
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-[#3ee6ff]/20">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1.5 border-t border-[#3ee6ff]/20">
                 <TacticalButton
                   type="submit"
                   variant="cyan"
                   size="lg"
                   showChevron
                   disabled={isBusy}
-                  className="w-full max-w-[276px]"
+                  className="w-full max-w-[268px]"
                 >
                   {isBusy ? (
                     <Loader2 className="w-4 h-4 animate-spin shrink-0" />
@@ -758,21 +760,20 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 </TacticalButton>
               </div>
             </form>
-          </TacticalModalPanel>
+          </ArmoredCardFrame>
         )}
 
         {/* LUỒNG 2: THAM GIA PHÒNG BẰNG MÃ PHÒNG (VÀO NHANH ĐÃ TẮT) */}
         {subView === 'JOIN' && (
           <div className="max-w-lg mx-auto">
-            <TacticalModalPanel
+            <ArmoredCardFrame
               tone="cyan"
-              compact
               className="w-full"
-              innerClassName="p-4 sm:p-5"
+              innerClassName="px-4 sm:px-6 pt-4 pb-4"
             >
               <form
                 onSubmit={handleJoinRoomByCode}
-                className="flex flex-col justify-between space-y-4"
+                className="flex flex-col justify-between space-y-3.5"
               >
                 <div className="space-y-3">
                   <h3 className="font-btn text-base font-black uppercase tracking-wider text-white border-b border-[#3ee6ff]/25 pb-2">
@@ -842,7 +843,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   <span>{t('XÁC NHẬN VÀO PHÒNG', 'CONFIRM JOIN ROOM')}</span>
                 </TacticalButton>
               </form>
-            </TacticalModalPanel>
+            </ArmoredCardFrame>
           </div>
         )}
       </div>
@@ -907,21 +908,19 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
   void lobbyStatusSummaryText;
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/95 border border-sky-500/40 space-y-4 shadow-2xl">
-      {/* Room Header & Code */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 pb-3 border-b border-neutral-800">
-        <div className="flex flex-col gap-2 w-full sm:w-auto sm:flex-row sm:items-start sm:gap-2.5 min-w-0">
-          {/* Row 1 (Mobile): Globe + Title on left, Room Code badge pinned right */}
+    <ArmoredCardFrame
+      tone="cyan"
+      className="w-full"
+      innerClassName="px-3.5 sm:px-5 pt-3 pb-3 space-y-2.5"
+    >
+      {/* Room Header & Code (no leading icon before PHÒNG CHỜ) */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[#3ee6ff]/25">
+        <div className="flex flex-col gap-1.5 w-full sm:w-auto min-w-0">
           <div className="flex items-center justify-between gap-2 w-full sm:w-auto min-w-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400 shrink-0">
-                <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
-              </div>
-              <div className="text-xs sm:text-sm font-black uppercase tracking-wider text-white truncate">
-                {room.roomMode && room.roomMode !== 'COOP_ONLINE'
-                  ? t('PHÒNG CHỜ', 'WAITING ROOM')
-                  : t('PHÒNG CHỜ CO-OP', 'CO-OP LOBBY')}
-              </div>
+            <div className="font-btn text-xs sm:text-sm font-black uppercase tracking-wider text-white truncate">
+              {room.roomMode && room.roomMode !== 'COOP_ONLINE'
+                ? t('PHÒNG CHỜ', 'WAITING ROOM')
+                : t('PHÒNG CHỜ CO-OP', 'CO-OP LOBBY')}
             </div>
 
             {/* Mobile Room Code Badge — right-aligned on row 1 */}
@@ -930,7 +929,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               data-testid="mobile-room-code-badge"
               onClick={handleCopyCode}
               title={t('Copy mã phòng', 'Copy room code')}
-              className="sm:hidden text-[10px] font-black uppercase px-2.5 py-1 rounded-lg border bg-sky-950/80 text-sky-300 border-sky-500/45 inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform shrink-0 whitespace-nowrap"
+              className="sm:hidden text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border bg-sky-950/80 text-sky-300 border-sky-500/45 inline-flex items-center gap-1 cursor-pointer active:scale-95 transition-transform shrink-0 whitespace-nowrap"
             >
               <span>{t('MÃ PHÒNG:', 'CODE:')}</span>
               <span className="font-mono tracking-wider text-sky-200">{room.roomCode}</span>
@@ -942,10 +941,9 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             </button>
           </div>
 
-          {/* Row 2 (Mobile): Evenly aligned room status pills; on Desktop sits under title */}
-          <div className="grid grid-cols-2 sm:flex sm:items-center sm:flex-wrap gap-1.5 w-full sm:w-auto sm:mt-0.5">
+          <div className="grid grid-cols-2 sm:flex sm:items-center sm:flex-wrap gap-1.5 w-full sm:w-auto">
             <span
-              className={`text-[10px] font-black uppercase px-2 py-1 sm:py-0.5 rounded-lg sm:rounded border flex items-center justify-center text-center whitespace-nowrap ${
+              className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border flex items-center justify-center text-center whitespace-nowrap ${
                 room.hasPassword
                   ? 'bg-sky-950/80 text-sky-300 border-sky-500/40'
                   : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
@@ -957,12 +955,12 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             </span>
 
             {room.roomMode && room.roomMode !== 'COOP_ONLINE' ? (
-              <span className="text-[10px] font-black uppercase px-2 py-1 sm:py-0.5 rounded-lg sm:rounded border bg-rose-950/80 text-rose-300 border-rose-500/45 flex items-center justify-center text-center whitespace-nowrap">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded border bg-rose-950/80 text-rose-300 border-rose-500/45 flex items-center justify-center text-center whitespace-nowrap">
                 {room.roomMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1 + A.I VS P2 + A.I'}
               </span>
             ) : (
               <span
-                className={`text-[10px] font-black uppercase px-2 py-1 sm:py-0.5 rounded-lg sm:rounded border flex items-center justify-center text-center whitespace-nowrap ${
+                className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border flex items-center justify-center text-center whitespace-nowrap ${
                   room.difficulty === 'EXTREME'
                     ? 'bg-rose-950/80 text-rose-300 border-rose-500/40'
                     : 'bg-amber-950/80 text-amber-300 border-amber-500/40'
@@ -1002,9 +1000,9 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
       </div>
 
       {errorMsg && (
-        <div className="p-3 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="p-2 rounded-lg bg-red-950/70 border border-red-500/50 text-red-200 text-[11px] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
             <span className="whitespace-pre-line">{formatSentenceLineBreaks(errorMsg)}</span>
           </div>
           <button
@@ -1018,36 +1016,31 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         </div>
       )}
 
-      {bothPresent && (
+      {/* Only display connection banner when actively connecting or failed (hide success banner) */}
+      {bothPresent && room.rtcConnectionState !== 'CONNECTED' && (
         <div
-          className={`p-3 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
-            room.rtcConnectionState === 'CONNECTED'
-              ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
-              : room.rtcConnectionState === 'FAILED'
-                ? 'bg-red-950/70 border-red-500/50 text-red-200'
-                : 'bg-sky-950/50 border-sky-500/40 text-sky-200'
+          className={`p-2 rounded-lg border text-[11px] flex flex-wrap items-center justify-between gap-2 ${
+            room.rtcConnectionState === 'FAILED'
+              ? 'bg-red-950/70 border-red-500/50 text-red-200'
+              : 'bg-sky-950/50 border-sky-500/40 text-sky-200'
           }`}
         >
-          <div className="flex items-center gap-2">
-            {room.rtcConnectionState === 'CONNECTED' ? (
-              <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-            ) : room.rtcConnectionState === 'FAILED' ? (
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+          <div className="flex items-center gap-1.5">
+            {room.rtcConnectionState === 'FAILED' ? (
+              <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
             ) : (
-              <Loader2 className="w-4 h-4 animate-spin text-sky-400 shrink-0" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400 shrink-0" />
             )}
             <span className="whitespace-pre-line">
-              {room.rtcConnectionState === 'CONNECTED'
-                ? t('Kết nối máy chủ thành công!', 'Server connection established!')
-                : room.rtcConnectionState === 'FAILED'
-                  ? formatSentenceLineBreaks(
-                      coopManager.getWebrtcErrorMessage() ||
-                        t(
-                          'Kết nối máy chủ thất bại. Kết nối lại hoặc rời phòng.',
-                          'Server connection failed. Reconnect or leave room.'
-                        )
-                    )
-                  : t('Đang kết nối máy chủ', 'Connecting to server...')}
+              {room.rtcConnectionState === 'FAILED'
+                ? formatSentenceLineBreaks(
+                    coopManager.getWebrtcErrorMessage() ||
+                      t(
+                        'Kết nối máy chủ thất bại. Kết nối lại hoặc rời phòng.',
+                        'Server connection failed. Reconnect or leave room.'
+                      )
+                  )
+                : t('Đang kết nối máy chủ', 'Connecting to server...')}
             </span>
           </div>
           {room.rtcConnectionState === 'FAILED' && (
@@ -1055,7 +1048,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               type="button"
               onClick={handleRetryWebRTC}
               disabled={isBusy}
-              className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-black text-[11px] uppercase tracking-wider shrink-0 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-black text-[10px] uppercase tracking-wider shrink-0 cursor-pointer"
             >
               {t('Kết nối lại', 'Reconnect')}
             </button>
@@ -1063,11 +1056,11 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         </div>
       )}
 
-      {/* Selected Stage Banner + Host Stage Switcher (only for CO-OP ONLINE; VS ONLINE displays standardized VS Arena & Tank Colors) */}
+      {/* Selected Stage Banner + Host Stage Stepper */}
       {room.roomMode && room.roomMode !== 'COOP_ONLINE' ? (
         <div
           data-testid="vs-lobby-rules-panel"
-          className="p-3.5 rounded-xl bg-neutral-950/85 border border-rose-500/40 space-y-2"
+          className="p-2.5 rounded-lg bg-[#050d18]/90 border border-rose-500/40 space-y-1.5"
         >
           <div className="text-xs font-btn font-black text-rose-300 uppercase">
             {t('Luật chơi', 'Rules')}
@@ -1078,7 +1071,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               '3 lives • 2 min (120s) • Safe zone shrinks in overtime • Leaving forfeits immediately.'
             )}
           </p>
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
+          <div className="flex flex-wrap gap-1.5">
             <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
               <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P1.dotClass}`} />
               P1
@@ -1105,85 +1098,83 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         const lobbyStageId = room.selectedStageId ?? 1;
         const liveStageSpecs = stageManager.getLiveCampaignStageViews();
         const lobbyStageSpec = stageManager.getLiveCampaignStageView(lobbyStageId);
+        const maxUnlocked = Math.max(1, Math.min(liveStageSpecs.length, userStageProgress.unlockedStage));
+        const handleStepLobbyStage = (delta: -1 | 1) => {
+          const nextId = lobbyStageId + delta;
+          if (nextId < 1 || nextId > liveStageSpecs.length) return;
+          if (nextId > maxUnlocked) {
+            setErrorMsg(
+              t(
+                `Màn ${nextId} đang bị khóa. Cần hoàn thành Màn ${nextId - 1} để mở khóa.`,
+                `Stage ${nextId} is locked. Complete Stage ${nextId - 1} to unlock.`
+              )
+            );
+            return;
+          }
+          setErrorMsg(null);
+          const res = coopManager.setRoomStage(nextId, user?.uid);
+          if (!res.success) {
+            setErrorMsg(
+              res.message || t(`Không thể chọn Màn ${nextId}.`, `Unable to select Stage ${nextId}.`)
+            );
+          }
+        };
         return (
           <div
             data-testid="coop-lobby-stage-panel"
-            className="p-3.5 rounded-xl bg-neutral-950/85 border border-neutral-800 space-y-2.5"
+            className="p-2.5 rounded-lg bg-[#050d18]/90 border border-[#3a6282]/45 space-y-2"
           >
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-extrabold text-amber-300 font-mono uppercase">
-                <MapIcon className="w-3.5 h-3.5 text-amber-400" />
-                <span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-amber-300 font-btn uppercase truncate">
+                <MapIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span className="truncate">
                   {t('Màn chơi:', 'Stage:')} {lobbyStageSpec.name}
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-neutral-400">
-                {role === 'HOST'
-                  ? t('P1 chọn Màn', 'P1 selects Stage')
-                  : t('Đồng bộ từ P1', 'Synced from P1')}
-              </span>
+              {role === 'HOST' ? (
+                <div className="flex items-center gap-1 px-0.5 py-0.5 rounded border border-emerald-400/70 bg-[#09291f]/90 shrink-0">
+                  <button
+                    type="button"
+                    disabled={isBusy || lobbyStageId <= 1}
+                    aria-label={t('Màn trước', 'Previous stage')}
+                    onClick={() => handleStepLobbyStage(-1)}
+                    className="w-5 h-5 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    <ChevronLeft className="w-3 h-3" />
+                  </button>
+                  <span className="font-hud text-[10px] font-black text-emerald-100 px-1">
+                    {lobbyStageId}/10
+                  </span>
+                  <button
+                    type="button"
+                    disabled={isBusy || lobbyStageId >= liveStageSpecs.length}
+                    aria-label={t('Màn sau', 'Next stage')}
+                    onClick={() => handleStepLobbyStage(1)}
+                    className="w-5 h-5 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    <ChevronRight className="w-3 h-3" />
+                  </button>
+                </div>
+              ) : (
+                <span className="text-[10px] font-mono text-neutral-400 shrink-0">
+                  {t('Đồng bộ từ P1', 'Synced from P1')}
+                </span>
+              )}
             </div>
 
-            <div className="flex items-center gap-3">
-              <StageMapMiniPreview map={lobbyStageSpec.map} sizePx={68} showSpawns />
-              <div className="flex-1 min-w-0 space-y-1">
-                <p className="text-[11px] text-neutral-300 leading-snug whitespace-pre-line">
+            <div className="flex items-center gap-2.5">
+              <div className="shrink-0">
+                <StageMapMiniPreview map={lobbyStageSpec.map} sizePx={56} showSpawns />
+              </div>
+              <div className="flex-1 min-w-0 space-y-0.5">
+                <p className="text-[10.5px] text-slate-300 leading-tight whitespace-pre-line">
                   {formatSentenceLineBreaks(lobbyStageSpec.terrainFocus)}
                 </p>
-                <div className="text-[10px] font-mono text-neutral-400">
+                <div className="text-[10px] font-hud text-neutral-400 leading-tight">
                   {t('30 tank địch:', '30 Enemy Tanks:')} Basic {lobbyStageSpec.enemyComposition.BASIC} • Fast {lobbyStageSpec.enemyComposition.FAST} • Power {lobbyStageSpec.enemyComposition.POWER} • Armor {lobbyStageSpec.enemyComposition.ARMOR}
                 </div>
               </div>
             </div>
-
-            {role === 'HOST' && (
-              <div className="grid grid-cols-5 sm:grid-cols-10 gap-1 pt-1">
-                {liveStageSpecs.map((stage) => {
-                  const isUnlocked = stage.id <= userStageProgress.unlockedStage;
-                  const isSelected = lobbyStageId === stage.id;
-                  return (
-                    <button
-                      key={stage.id}
-                      type="button"
-                      disabled={isBusy}
-                      data-testid={`coop-lobby-stage-btn-${stage.id}`}
-                      onClick={() => {
-                        if (!isUnlocked) {
-                          setErrorMsg(
-                            t(
-                              `Màn ${stage.id} đang bị khóa. Cần hoàn thành Màn ${stage.id - 1} để mở khóa.`,
-                              `Stage ${stage.id} is locked. Complete Stage ${stage.id - 1} to unlock.`
-                            )
-                          );
-                          return;
-                        }
-                        setErrorMsg(null);
-                        const res = coopManager.setRoomStage(stage.id, user?.uid);
-                        if (!res.success) {
-                          setErrorMsg(
-                            res.message ||
-                              t(
-                                `Không thể chọn Màn ${stage.id}.`,
-                                `Unable to select Stage ${stage.id}.`
-                              )
-                          );
-                        }
-                      }}
-                      className={`py-1.5 rounded-lg border text-[10px] font-mono font-extrabold flex items-center justify-center gap-0.5 transition-all ${
-                        !isUnlocked
-                          ? 'bg-neutral-900/60 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-60'
-                          : isSelected
-                            ? 'bg-amber-500 border-amber-300 text-black cursor-pointer'
-                            : 'bg-neutral-900 border-neutral-700 text-neutral-300 hover:border-amber-500/60 cursor-pointer'
-                      }`}
-                    >
-                      <span>S{stage.id}</span>
-                      {!isUnlocked && <Lock className="w-2.5 h-2.5" />}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
         );
       })()}
@@ -1209,11 +1200,11 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
           : null;
 
         return (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {/* Slot P1: Host */}
-            <div className="p-3.5 rounded-xl bg-neutral-950/80 border border-amber-500/40 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/40 overflow-hidden flex items-center justify-center text-amber-300 shrink-0">
+            <div className="p-2.5 rounded-lg bg-[#050d18]/90 border border-amber-500/45 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/40 overflow-hidden flex items-center justify-center text-amber-300 shrink-0">
                   {hostAvatarUrl ? (
                     <img
                       src={hostAvatarUrl}
@@ -1230,11 +1221,11 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-amber-400 leading-tight">
                     {t('P1 (Chủ phòng)', 'P1 (Host)')}
                   </div>
                   <div
-                    className={`mt-0.5 inline-flex items-baseline px-2 py-0.5 rounded-md bg-neutral-900 text-xs font-bold text-white max-w-[165px] ${hostFrameClasses}`}
+                    className={`mt-0.5 inline-flex items-baseline px-1.5 py-0.5 rounded bg-neutral-900 text-xs font-bold text-white max-w-[155px] ${hostFrameClasses}`}
                   >
                     <span className="truncate">{resolvedHostName}</span>
                     {hostTrademarkBadge && (
@@ -1249,7 +1240,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 </div>
               </div>
               <span
-                className={`w-[112px] h-[28px] px-2 rounded border text-[10px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
+                className={`w-[104px] h-[26px] px-1.5 rounded border text-[9.5px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
                   room.hostReady
                     ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
                     : 'bg-neutral-900 text-neutral-400 border-neutral-700'
@@ -1263,14 +1254,14 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
 
             {/* Slot P2: Guest */}
             <div
-              className={`p-3.5 rounded-xl bg-neutral-950/80 border flex items-center justify-between gap-2 ${
-                room.guestUid ? 'border-emerald-500/40' : 'border-dashed border-neutral-800'
+              className={`p-2.5 rounded-lg bg-[#050d18]/90 border flex items-center justify-between gap-2 ${
+                room.guestUid ? 'border-emerald-500/45' : 'border-dashed border-neutral-800'
               }`}
             >
               {room.guestUid ? (
                 <>
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-500/40 overflow-hidden flex items-center justify-center text-emerald-300 shrink-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 overflow-hidden flex items-center justify-center text-emerald-300 shrink-0">
                       {guestAvatarUrl ? (
                         <img
                           src={guestAvatarUrl}
@@ -1287,13 +1278,13 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-black uppercase tracking-wider text-emerald-400">
+                      <div className="text-[10px] font-black uppercase tracking-wider text-emerald-400 leading-tight">
                         {isVsOnlineMode || (room.roomMode && room.roomMode !== 'COOP_ONLINE')
                           ? t('P2 (Đối thủ)', 'P2 (Opponent)')
                           : t('P2 (Đồng đội)', 'P2 (Partner)')}
                       </div>
                       <div
-                        className={`mt-0.5 inline-flex items-baseline px-2 py-0.5 rounded-md bg-neutral-900 text-xs font-bold text-white max-w-[165px] ${guestFrameClasses}`}
+                        className={`mt-0.5 inline-flex items-baseline px-1.5 py-0.5 rounded bg-neutral-900 text-xs font-bold text-white max-w-[155px] ${guestFrameClasses}`}
                       >
                         <span className="truncate">{resolvedGuestName}</span>
                         {guestTrademarkBadge && (
@@ -1307,9 +1298,9 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <div className="flex flex-col items-end gap-1 shrink-0">
                     <span
-                      className={`w-[112px] h-[28px] px-2 rounded border text-[10px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
+                      className={`w-[104px] h-[26px] px-1.5 rounded border text-[9.5px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
                         room.guestReady
                           ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
                           : 'bg-neutral-900 text-neutral-400 border-neutral-700'
@@ -1330,7 +1321,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                           'Mời người chơi P2 ra khỏi phòng',
                           'Remove P2 from the room'
                         )}
-                        className="w-[112px] shrink-0"
+                        className="w-[104px] shrink-0"
                         innerClassName="text-[10px] py-1 px-2 whitespace-nowrap"
                       >
                         <span>{t('Mời ra', 'Kick')}</span>
@@ -1339,8 +1330,8 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   </div>
                 </>
               ) : (
-                <div className="flex items-center gap-2.5 text-neutral-500 py-1">
-                  <Loader2 className="w-4 h-4 animate-spin text-sky-400" />
+                <div className="flex items-center gap-2 text-neutral-500 py-0.5">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400" />
                   <span className="text-xs">
                     {t('Đang chờ P2 tham gia phòng...', 'Waiting for P2 to join the room...')}
                   </span>
@@ -1351,8 +1342,8 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         );
       })()}
 
-      {/* Action Buttons — aligned left on mobile so Ready/Unready is never blocked by bottom-right Online button */}
-      <div className="flex flex-wrap items-center justify-start sm:justify-end gap-3 pt-2 border-t border-neutral-800">
+      {/* Action Buttons */}
+      <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 pt-1.5 border-t border-[#3ee6ff]/20">
         <div className="flex items-center gap-2.5">
           <TacticalButton
             variant={myReady ? 'secondary' : 'emerald'}
@@ -1378,6 +1369,6 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </ArmoredCardFrame>
   );
 };
