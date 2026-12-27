@@ -23,9 +23,12 @@ import {
   KeyRound,
   Map as MapIcon,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { TacticalButton } from './TacticalButton.tsx';
+import { TacticalModalPanel } from './TacticalModalPanel.tsx';
 import {
   CoopOnlineManager,
   getRoomModeLabelVi,
@@ -398,436 +401,448 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
 
         {/* MÀN HÌNH ĐẦU TIÊN (MAIN): CHỈ HIỂN THỊ 2 LỰA CHỌN CHÍNH: 1. TẠO PHÒNG & 2. THAM GIA PHÒNG */}
         {subView === 'MAIN' && (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* 1. TẠO PHÒNG */}
-              <div className="p-5 rounded-lg neo-bevel-card bg-[#0b0d1e]/95 border-2 border-[#00F0FF]/50 hover:border-[#00F0FF] transition-all flex flex-col justify-between space-y-4 shadow-xl">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded bg-[#00F0FF]/15 border border-[#00F0FF]/40 flex items-center justify-center text-[#00F0FF]">
-                      <PlusCircle className="w-6 h-6" />
-                    </div>
-                    <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#051624] text-[#00F0FF] border border-[#00F0FF]/40">
-                      {t('Chủ Phòng • P1', 'Room Host • P1')}
-                    </span>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+            {/* 1. TẠO PHÒNG */}
+            <TacticalModalPanel
+              tone="cyan"
+              compact
+              className="w-full"
+              innerClassName="p-4 sm:p-5 flex flex-col justify-between space-y-3.5 h-full"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="font-btn text-base sm:text-lg font-black uppercase tracking-wider text-[#EAF4FF]">
                     {t('1. TẠO PHÒNG', '1. CREATE ROOM')}
                   </h3>
-                  <p className="text-xs text-[#EAF4FF]/80 leading-relaxed">
-                    {isVsOnlineMode
-                      ? t(
-                          'Tạo phòng đấu đối kháng trực tuyến và cấu hình chế độ bảo mật phòng (Có mật khẩu hoặc Không mật khẩu).',
-                          'Create an online PvP room and configure room security mode (Password-protected or Public).'
-                        )
-                      : t(
-                          'Thiết lập độ khó chiến dịch (Giải trí / Thử thách) và chế độ bảo mật phòng (Có mật khẩu hoặc Không mật khẩu).',
-                          'Configure campaign difficulty (Casual / Challenge) and room security mode (Password-protected or Public).'
-                        )}
-                  </p>
+                  <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#051624] text-[#00F0FF] border border-[#00F0FF]/40 shrink-0">
+                    {t('Chủ Phòng • P1', 'Room Host • P1')}
+                  </span>
                 </div>
-
-                <TacticalButton
-                  data-testid="coop-lobby-open-create-btn"
-                  variant="cyan"
-                  size="lg"
-                  fullWidth
-                  onClick={() => {
-                    setErrorMsg(null);
-                    setSubView('CREATE');
-                  }}
-                >
-                  <PlusCircle className="w-4 h-4 shrink-0" />
-                  <span>{t('TẠO PHÒNG', 'CREATE ROOM')}</span>
-                </TacticalButton>
+                <p className="text-xs text-[#EAF4FF]/80 leading-relaxed">
+                  {isVsOnlineMode
+                    ? t(
+                        'Tạo phòng đấu đối kháng và cài đặt bảo mật phòng.',
+                        'Create an online PvP room and configure room security mode (Password-protected or Public).'
+                      )
+                    : t(
+                        'Thiết lập độ khó và cài đặt bảo mật phòng chơi.',
+                        'Configure campaign difficulty (Casual / Challenge) and room security mode (Password-protected or Public).'
+                      )}
+                </p>
               </div>
 
-              {/* 2. THAM GIA PHÒNG */}
-              <div className="p-5 rounded-lg neo-bevel-card bg-[#0b0d1e]/95 border-2 border-[#FFB800]/50 hover:border-[#FFB800] transition-all flex flex-col justify-between space-y-4 shadow-xl">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded bg-[#FFB800]/15 border border-[#FFB800]/40 flex items-center justify-center text-[#FFB800]">
-                      <LogIn className="w-6 h-6" />
-                    </div>
-                    <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#120e05] text-[#FFB800] border border-[#FFB800]/40">
-                      {isVsOnlineMode
-                        ? t('Đối thủ • P2', 'Opponent • P2')
-                        : t('Đồng Đội • P2', 'Partner • P2')}
-                    </span>
-                  </div>
+              <TacticalButton
+                data-testid="coop-lobby-open-create-btn"
+                variant="cyan"
+                size="lg"
+                fullWidth
+                onClick={() => {
+                  setErrorMsg(null);
+                  setSubView('CREATE');
+                }}
+              >
+                <PlusCircle className="w-4 h-4 shrink-0" />
+                <span>{t('TẠO PHÒNG', 'CREATE ROOM')}</span>
+              </TacticalButton>
+            </TacticalModalPanel>
+
+            {/* 2. THAM GIA PHÒNG */}
+            <TacticalModalPanel
+              tone="amber"
+              compact
+              className="w-full"
+              innerClassName="p-4 sm:p-5 flex flex-col justify-between space-y-3.5 h-full"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="font-btn text-base sm:text-lg font-black uppercase tracking-wider text-[#EAF4FF]">
                     {t('2. THAM GIA PHÒNG', '2. JOIN ROOM')}
                   </h3>
-                  <p className="text-xs text-[#EAF4FF]/80 leading-relaxed">
+                  <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#120e05] text-[#FFB800] border border-[#FFB800]/40 shrink-0">
                     {isVsOnlineMode
-                      ? t(
-                          'Nhập Mã phòng (và mật khẩu nếu phòng có khóa) để vào đấu trực tiếp với đối thủ.',
-                          'Enter a room code (and password if locked) to battle head-to-head against your opponent.'
-                        )
-                      : t(
-                          'Nhập Mã phòng (và mật khẩu nếu phòng có khóa) để tham gia phối hợp cùng đồng đội.',
-                          'Enter a room code (and password if locked) to join and fight alongside your partner.'
-                        )}
-                  </p>
+                      ? t('Đối thủ • P2', 'Opponent • P2')
+                      : t('Đồng đội • P2', 'Partner • P2')}
+                  </span>
                 </div>
-
-                <TacticalButton
-                  data-testid="coop-lobby-open-join-btn"
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                  showChevron
-                  onClick={() => {
-                    setErrorMsg(null);
-                    setSubView('JOIN');
-                  }}
-                >
-                  <LogIn className="w-4 h-4 shrink-0" />
-                  <span>{t('THAM GIA PHÒNG', 'JOIN ROOM')}</span>
-                </TacticalButton>
+                <p className="text-xs text-[#EAF4FF]/80 leading-relaxed">
+                  {t('Nhập mã phòng để vào.', 'Enter a room code.')}
+                </p>
               </div>
-            </div>
-          </>
+
+              <TacticalButton
+                data-testid="coop-lobby-open-join-btn"
+                variant="primary"
+                size="lg"
+                fullWidth
+                showChevron
+                onClick={() => {
+                  setErrorMsg(null);
+                  setSubView('JOIN');
+                }}
+              >
+                <LogIn className="w-4 h-4 shrink-0" />
+                <span>{t('THAM GIA PHÒNG', 'JOIN ROOM')}</span>
+              </TacticalButton>
+            </TacticalModalPanel>
+          </div>
         )}
 
         {/* LUỒNG 1: TẠO PHÒNG (M7.3.7 MỤC VI.5.2) */}
         {subView === 'CREATE' && (
-          <form
-            onSubmit={handleConfirmCreateRoom}
-            className="p-5 rounded-2xl bg-neutral-900/95 border border-sky-500/40 space-y-5 shadow-2xl"
+          <TacticalModalPanel
+            tone="cyan"
+            compact
+            className="w-full"
+            innerClassName="p-3.5 sm:p-5"
           >
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
-                  <PlusCircle className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-black uppercase tracking-wider text-white">
-                    {t('CẤU HÌNH PHÒNG', 'ROOM CONFIGURATION')}
-                  </h3>
-                </div>
-              </div>
-            </div>
-
-            {/* 1. Chọn độ khó (chỉ hiển thị cho CO-OP ONLINE; VS ONLINE dùng luật chuẩn 3 mạng • 180s • Sudden Death) */}
-            {!isVsOnlineMode && (
-            <div className="space-y-2">
-              <label className="block text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                {t('1. Chọn độ khó', '1. Select Difficulty')}
-              </label>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() => setCreateDifficulty('DEFAULT')}
-                  className={`p-2.5 sm:p-3.5 rounded-xl border-2 text-left transition-all flex items-center justify-between gap-1.5 cursor-pointer ${
-                    createDifficulty === 'DEFAULT'
-                      ? 'bg-amber-950/40 border-amber-500 text-amber-200 ring-1 ring-amber-500/30'
-                      : 'bg-neutral-950/70 border-neutral-800 text-neutral-300 hover:border-neutral-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 shrink-0" />
-                    <div className="min-w-0">
-                      <div className="font-black text-xs sm:text-sm truncate">
-                        {t('Giải trí', 'Casual')}
-                      </div>
-                      <div className="text-[10px] text-neutral-300 leading-snug">
-                        {t('3 mạng • 120s • Cân bằng', '3 Lives • 120s • Balanced')}
-                      </div>
-                    </div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setCreateDifficulty('EXTREME')}
-                  className={`p-2.5 sm:p-3.5 rounded-xl border-2 text-left transition-all flex items-center justify-between gap-1.5 cursor-pointer ${
-                    createDifficulty === 'EXTREME'
-                      ? 'bg-rose-950/40 border-rose-500 text-rose-200 ring-1 ring-rose-500/30'
-                      : 'bg-neutral-950/70 border-neutral-800 text-neutral-300 hover:border-neutral-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 shrink-0" />
-                    <div className="min-w-0">
-                      <div className="font-black text-xs sm:text-sm truncate">
-                        {t('Thử thách', 'Challenge')}
-                      </div>
-                      <div className="text-[10px] text-neutral-300 leading-snug">
-                        {t('1 mạng • 60s • Áp lực cao', '1 Life • 60s • High pressure')}
-                      </div>
-                    </div>
-                  </div>
-                </button>
-              </div>
-            </div>
-            )}
-
-            {isVsOnlineMode && (
-              <div className="p-3.5 rounded-xl bg-[#050510] border border-[#FF0055]/45 space-y-2 text-xs">
-                <div className="font-btn font-black text-[#FF0055] uppercase tracking-wider">
-                  {roomMode === 'VS_P1_P2' ? 'VS ONLINE • P1 VS P2' : 'VS ONLINE • P1 + A.I VS P2 + A.I'}
-                </div>
-                <p className="text-[11px] text-neutral-300 leading-relaxed">
-                  {t(
-                    '3 mạng • 2 phút (120s) • Hồi sinh 3s • Khiên 2s • Vòng bo xuất hiện trong hiệp phụ • Không có Hòa.',
-                    '3 lives • 2 min (120s) • 3s respawn • 2s shield • Safe zone shrinks in overtime • No Draw.'
-                  )}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
-                    <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P1.dotClass}`} />
-                    P1
-                  </span>
-                  {roomMode === 'VS_P1_AI_P2_AI' && (
-                    <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_1.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeTextClass}`}>
-                      <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_1.dotClass}`} />
-                      A.I 1
-                    </span>
-                  )}
-                  <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P2.badgeBgClass} ${VS_TANK_COLOR_SPEC.P2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P2.badgeTextClass}`}>
-                    <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P2.dotClass}`} />
-                    P2
-                  </span>
-                  {roomMode === 'VS_P1_AI_P2_AI' && (
-                    <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_2.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeTextClass}`}>
-                      <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_2.dotClass}`} />
-                      A.I 2
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* 2. Cấu hình mật khẩu phòng */}
-            <div className="space-y-2.5">
-              <label className="block text-xs font-extrabold uppercase tracking-wider text-sky-300">
-                {t('2. Chế độ bảo mật phòng', '2. Room Security Mode')}
-              </label>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                {/* Mặc định: Có mật khẩu */}
-                <button
-                  type="button"
-                  onClick={() => setCreateHasPassword(true)}
-                  className={`p-2.5 sm:p-3.5 rounded-xl border-2 text-left transition-all flex items-center justify-between gap-1.5 cursor-pointer ${
-                    createHasPassword
-                      ? 'bg-sky-950/40 border-sky-500 text-sky-200 ring-1 ring-sky-500/30'
-                      : 'bg-neutral-950/70 border-neutral-800 text-neutral-300 hover:border-neutral-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Lock className="w-4 h-4 sm:w-5 sm:h-5 text-sky-400 shrink-0" />
-                    <div className="font-black text-xs sm:text-sm truncate">
-                      {t('Có mật khẩu', 'Password')}
-                    </div>
-                  </div>
-                </button>
-
-                {/* Tùy chọn: Không mật khẩu */}
-                <button
-                  type="button"
-                  onClick={() => setCreateHasPassword(false)}
-                  className={`p-2.5 sm:p-3.5 rounded-xl border-2 text-left transition-all flex items-center justify-between gap-1.5 cursor-pointer ${
-                    !createHasPassword
-                      ? 'bg-emerald-950/40 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500/30'
-                      : 'bg-neutral-950/70 border-neutral-800 text-neutral-300 hover:border-neutral-700'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Unlock className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" />
-                    <div className="font-black text-xs sm:text-sm truncate">
-                      {t('Không mật khẩu', 'No Password')}
-                    </div>
-                  </div>
-                </button>
+            <form
+              onSubmit={handleConfirmCreateRoom}
+              className="space-y-3.5 sm:space-y-4"
+            >
+              <div className="flex items-center justify-between border-b border-[#3ee6ff]/25 pb-2">
+                <h3 className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-white">
+                  {t('CẤU HÌNH PHÒNG', 'ROOM CONFIGURATION')}
+                </h3>
               </div>
 
-              {createHasPassword && (
-                <div className="p-3.5 rounded-xl bg-neutral-950 border border-sky-500/30 space-y-1.5">
-                  <label className="block text-[11px] font-bold text-sky-200 flex items-center gap-1.5">
-                    <KeyRound className="w-3.5 h-3.5 text-sky-400" />
-                    <span>
-                      {t(
-                        'Nhập mật khẩu phòng (3 – 32 ký tự):',
-                        'Enter room password (3 – 32 characters):'
-                      )}
-                    </span>
-                  </label>
-                  <input
-                    type="password"
-                    maxLength={32}
-                    value={createPasswordInput}
-                    onChange={(e) => setCreatePasswordInput(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-700 focus:border-sky-400 focus:outline-none text-xs sm:text-sm font-mono text-white"
-                  />
+              {/* 1. Độ khó (inline arrow stepper + dynamic description directly below) */}
+              {!isVsOnlineMode && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 shrink-0">
+                      {t('Độ khó', 'Difficulty')}
+                    </label>
+                    <div
+                      className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-1 rounded border transition-colors ${
+                        createDifficulty === 'DEFAULT'
+                          ? 'border-amber-400/75 bg-[#201606]/90 shadow-[0_0_10px_rgba(255,184,0,0.22)]'
+                          : 'border-rose-400/75 bg-[#2a0916]/90 shadow-[0_0_10px_rgba(255,0,85,0.25)]'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-label={t('Độ khó trước', 'Previous difficulty')}
+                        onClick={() =>
+                          setCreateDifficulty(
+                            createDifficulty === 'DEFAULT' ? 'EXTREME' : 'DEFAULT'
+                          )
+                        }
+                        className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
+                          createDifficulty === 'DEFAULT'
+                            ? 'border-amber-400/75 bg-amber-950/90 hover:bg-amber-900 text-amber-200'
+                            : 'border-rose-400/75 bg-rose-950/90 hover:bg-rose-900 text-rose-200'
+                        }`}
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                      </button>
+                      <span
+                        className={`font-btn text-xs sm:text-sm font-black truncate text-center px-1 ${
+                          createDifficulty === 'DEFAULT' ? 'text-amber-200' : 'text-rose-200'
+                        }`}
+                      >
+                        {createDifficulty === 'DEFAULT'
+                          ? t('Giải trí', 'Casual')
+                          : t('Thử thách', 'Challenge')}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={t('Độ khó tiếp theo', 'Next difficulty')}
+                        onClick={() =>
+                          setCreateDifficulty(
+                            createDifficulty === 'DEFAULT' ? 'EXTREME' : 'DEFAULT'
+                          )
+                        }
+                        className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
+                          createDifficulty === 'DEFAULT'
+                            ? 'border-amber-400/75 bg-amber-950/90 hover:bg-amber-900 text-amber-200'
+                            : 'border-rose-400/75 bg-rose-950/90 hover:bg-rose-900 text-rose-200'
+                        }`}
+                      >
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-slate-300 leading-snug text-right">
+                    {createDifficulty === 'DEFAULT'
+                      ? t('3 mạng • 120s • Cân bằng', '3 Lives • 120s • Balanced')
+                      : t('1 mạng • 60s • Áp lực cao', '1 Life • 60s • High pressure')}
+                  </p>
                 </div>
               )}
-            </div>
 
-            {/* 3. Chọn Màn chiến dịch (chỉ hiển thị cho CO-OP ONLINE) */}
-            {!isVsOnlineMode && (() => {
-              const liveStageSpecs = stageManager.getLiveCampaignStageViews();
-              const chosenSpec = stageManager.getLiveCampaignStageView(createStageId);
-              return (
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-emerald-300">
-                      {t('3. Chọn Màn chiến dịch', '3. Select Campaign Stage')}
+              {isVsOnlineMode && (
+                <div className="p-3 rounded-xl bg-[#050510] border border-[#FF0055]/45 space-y-1.5 text-xs">
+                  <div className="font-btn font-black text-[#FF0055] uppercase tracking-wider">
+                    {roomMode === 'VS_P1_P2' ? 'VS ONLINE • P1 VS P2' : 'VS ONLINE • P1 + A.I VS P2 + A.I'}
+                  </div>
+                  <p className="text-[11px] text-neutral-300 leading-relaxed">
+                    {t(
+                      '3 mạng • 2 phút (120s) • Hồi sinh 3s • Khiên 2s • Vòng bo xuất hiện trong hiệp phụ • Không có Hòa.',
+                      '3 lives • 2 min (120s) • 3s respawn • 2s shield • Safe zone shrinks in overtime • No Draw.'
+                    )}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
+                      <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P1.dotClass}`} />
+                      P1
+                    </span>
+                    {roomMode === 'VS_P1_AI_P2_AI' && (
+                      <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_1.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeTextClass}`}>
+                        <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_1.dotClass}`} />
+                        A.I 1
+                      </span>
+                    )}
+                    <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P2.badgeBgClass} ${VS_TANK_COLOR_SPEC.P2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P2.badgeTextClass}`}>
+                      <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P2.dotClass}`} />
+                      P2
+                    </span>
+                    {roomMode === 'VS_P1_AI_P2_AI' && (
+                      <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_2.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeTextClass}`}>
+                        <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_2.dotClass}`} />
+                        A.I 2
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* 2. Mật khẩu (inline Có / Không stepper) */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 shrink-0">
+                    {t('Mật khẩu', 'Password')}
+                  </label>
+                  <div
+                    className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-1 rounded border transition-colors ${
+                      createHasPassword
+                        ? 'border-sky-400/75 bg-[#0a2338]/90 shadow-[0_0_10px_rgba(56,189,248,0.22)]'
+                        : 'border-emerald-400/75 bg-[#09291f]/90 shadow-[0_0_10px_rgba(52,211,153,0.22)]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-label={t('Chuyển chế độ mật khẩu', 'Toggle password mode')}
+                      onClick={() => setCreateHasPassword((prev) => !prev)}
+                      className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
+                        createHasPassword
+                          ? 'border-sky-400/75 bg-[#103450] hover:bg-[#194d75] text-sky-200'
+                          : 'border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200'
+                      }`}
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <span
+                      className={`font-btn text-xs sm:text-sm font-black truncate text-center px-1 ${
+                        createHasPassword ? 'text-sky-200' : 'text-emerald-200'
+                      }`}
+                    >
+                      {createHasPassword ? t('Có', 'Yes') : t('Không', 'No')}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={t('Chuyển chế độ mật khẩu', 'Toggle password mode')}
+                      onClick={() => setCreateHasPassword((prev) => !prev)}
+                      className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
+                        createHasPassword
+                          ? 'border-sky-400/75 bg-[#103450] hover:bg-[#194d75] text-sky-200'
+                          : 'border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200'
+                      }`}
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {createHasPassword && (
+                  <div className="p-2.5 sm:p-3 rounded-lg bg-[#050d18] border border-sky-500/35 space-y-1.5">
+                    <label className="block text-[11px] font-bold text-sky-200 flex items-center gap-1.5">
+                      <KeyRound className="w-3.5 h-3.5 text-sky-400" />
+                      <span>
+                        {t(
+                          'Nhập mật khẩu phòng (3 – 32 ký tự):',
+                          'Enter room password (3 – 32 characters):'
+                        )}
+                      </span>
                     </label>
+                    <input
+                      type="password"
+                      maxLength={32}
+                      value={createPasswordInput}
+                      onChange={(e) => setCreatePasswordInput(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 focus:border-sky-400 focus:outline-none text-xs sm:text-sm font-mono text-white"
+                    />
                   </div>
-                  <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-                    {liveStageSpecs.map((stage) => {
-                      const isUnlocked = stage.id <= userStageProgress.unlockedStage;
-                      const isSelected = createStageId === stage.id;
-                      return (
-                        <button
-                          key={stage.id}
-                          type="button"
-                          onClick={() => {
-                            if (!isUnlocked) {
-                              setErrorMsg(
-                                t(
-                                  `Màn ${stage.id} đang bị khóa. Cần hoàn thành Màn ${stage.id - 1} để mở khóa.`,
-                                  `Stage ${stage.id} is locked. Complete Stage ${stage.id - 1} to unlock.`
-                                )
-                              );
-                              return;
-                            }
-                            setErrorMsg(null);
-                            setCreateStageId(stage.id);
-                          }}
-                          className={`py-2 px-1 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-0.5 ${
-                            !isUnlocked
-                              ? 'bg-neutral-950/60 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-65'
-                              : isSelected
-                                ? 'bg-amber-500 border-amber-300 text-black font-black cursor-pointer'
-                                : 'bg-neutral-950 border-neutral-700 text-neutral-200 hover:border-amber-500/60 cursor-pointer'
-                          }`}
-                        >
-                          <span className="text-[10px] font-mono font-extrabold">S{stage.id}</span>
-                          {!isUnlocked && <Lock className="w-2.5 h-2.5 text-neutral-600" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 flex items-center gap-3">
-                    <StageMapMiniPreview map={chosenSpec.map} sizePx={72} showSpawns />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="font-mono font-black text-xs text-white truncate">
-                        {chosenSpec.name}
+                )}
+              </div>
+
+              {/* 3. Chọn Màn chiến dịch (chỉ hiển thị cho CO-OP ONLINE) */}
+              {!isVsOnlineMode && (() => {
+                const liveStageSpecs = stageManager.getLiveCampaignStageViews();
+                const chosenSpec = stageManager.getLiveCampaignStageView(createStageId);
+                return (
+                  <div className="space-y-2">
+                    <label className="block font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300">
+                      {t('Chọn màn chơi', 'Select Stage')}
+                    </label>
+                    <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+                      {liveStageSpecs.map((stage) => {
+                        const isUnlocked = stage.id <= userStageProgress.unlockedStage;
+                        const isSelected = createStageId === stage.id;
+                        return (
+                          <button
+                            key={stage.id}
+                            type="button"
+                            onClick={() => {
+                              if (!isUnlocked) {
+                                setErrorMsg(
+                                  t(
+                                    `Màn ${stage.id} đang bị khóa. Cần hoàn thành Màn ${stage.id - 1} để mở khóa.`,
+                                    `Stage ${stage.id} is locked. Complete Stage ${stage.id - 1} to unlock.`
+                                  )
+                                );
+                                return;
+                              }
+                              setErrorMsg(null);
+                              setCreateStageId(stage.id);
+                            }}
+                            className={`min-h-[34px] py-1 px-1 rounded border text-center transition-all flex items-center justify-center ${
+                              !isUnlocked
+                                ? 'bg-neutral-950/60 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-65'
+                                : isSelected
+                                  ? 'bg-amber-500 border-amber-300 text-black font-black cursor-pointer'
+                                  : 'bg-neutral-950 border-neutral-700 text-neutral-200 hover:border-amber-500/60 cursor-pointer'
+                            }`}
+                          >
+                            <span className="text-xs font-hud font-extrabold leading-none">
+                              {stage.id}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-[#050d18]/90 border border-[#3a6282]/45 flex items-center gap-2.5">
+                      <div className="shrink-0">
+                        <StageMapMiniPreview map={chosenSpec.map} sizePx={64} showSpawns />
                       </div>
-                      <p className="text-[11px] text-neutral-400 leading-snug whitespace-pre-line">
-                        {formatSentenceLineBreaks(chosenSpec.terrainFocus)}
-                      </p>
-                      <div className="text-[10px] font-mono text-amber-300/90">
-                        {t('30 địch:', '30 Enemies:')} Basic {chosenSpec.enemyComposition.BASIC} • Fast {chosenSpec.enemyComposition.FAST} • Power {chosenSpec.enemyComposition.POWER} • Armor {chosenSpec.enemyComposition.ARMOR}
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="font-btn font-black text-xs sm:text-sm text-white truncate">
+                          {chosenSpec.name}
+                        </div>
+                        <p className="text-[11px] text-slate-300 leading-snug whitespace-pre-line">
+                          {formatSentenceLineBreaks(chosenSpec.terrainFocus)}
+                        </p>
+                        <div className="text-[10px] font-hud text-amber-300/90">
+                          {t('30 địch:', '30 Enemies:')} Basic {chosenSpec.enemyComposition.BASIC} • Fast {chosenSpec.enemyComposition.FAST} • Power {chosenSpec.enemyComposition.POWER} • Armor {chosenSpec.enemyComposition.ARMOR}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              );
-            })()}
+                );
+              })()}
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-neutral-800">
-              <TacticalButton
-                type="submit"
-                variant="cyan"
-                size="lg"
-                showChevron
-                disabled={isBusy}
-                className="w-full max-w-[276px]"
-              >
-                {isBusy ? (
-                  <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                ) : (
-                  <PlusCircle className="w-4 h-4 shrink-0" />
-                )}
-                <span>{t('XÁC NHẬN TẠO PHÒNG', 'CONFIRM CREATE ROOM')}</span>
-              </TacticalButton>
-            </div>
-          </form>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-[#3ee6ff]/20">
+                <TacticalButton
+                  type="submit"
+                  variant="cyan"
+                  size="lg"
+                  showChevron
+                  disabled={isBusy}
+                  className="w-full max-w-[276px]"
+                >
+                  {isBusy ? (
+                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                  ) : (
+                    <PlusCircle className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>{t('XÁC NHẬN TẠO PHÒNG', 'CONFIRM CREATE ROOM')}</span>
+                </TacticalButton>
+              </div>
+            </form>
+          </TacticalModalPanel>
         )}
 
         {/* LUỒNG 2: THAM GIA PHÒNG BẰNG MÃ PHÒNG (VÀO NHANH ĐÃ TẮT) */}
         {subView === 'JOIN' && (
           <div className="max-w-lg mx-auto">
-            <form
-              onSubmit={handleJoinRoomByCode}
-              className="p-5 rounded-2xl bg-neutral-900/95 border border-sky-500/40 flex flex-col justify-between space-y-4 shadow-xl"
+            <TacticalModalPanel
+              tone="cyan"
+              compact
+              className="w-full"
+              innerClassName="p-4 sm:p-5"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
-                    <LogIn className="w-5 h-5" />
+              <form
+                onSubmit={handleJoinRoomByCode}
+                className="flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <h3 className="font-btn text-base font-black uppercase tracking-wider text-white border-b border-[#3ee6ff]/25 pb-2">
+                    {t('VÀO BẰNG MÃ PHÒNG', 'JOIN WITH ROOM CODE')}
+                  </h3>
+
+                  <div>
+                    <label className="block text-[10px] text-neutral-300 mb-1 uppercase font-bold">
+                      {t('Mã phòng:', 'Room Code:')}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={joinCodeInput}
+                      onChange={(e) => {
+                        const digits = e.target.value.replace(/[^0-9]/g, '').slice(0, 4);
+                        setJoinCodeInput(digits);
+                      }}
+                      placeholder={t('VD: 4829', 'e.g. 4829')}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-700 focus:border-sky-400 focus:outline-none text-center font-mono text-sm font-black tracking-[0.25em] text-sky-300 uppercase placeholder:tracking-normal placeholder:font-sans placeholder:text-xs placeholder:text-neutral-600"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] text-neutral-300 mb-1 uppercase font-bold flex items-center justify-between">
+                      <span>
+                        {t('Mật khẩu phòng (Nếu phòng có khóa):', 'Room Password (if locked):')}
+                      </span>
+                      {needsPasswordForCode && (
+                        <span className="text-amber-300 font-mono">
+                          {t('Bắt buộc nhập mật khẩu', 'Password required')}
+                        </span>
+                      )}
+                    </label>
+                    <input
+                      type="password"
+                      maxLength={32}
+                      value={joinPasswordInput}
+                      onChange={(e) => setJoinPasswordInput(e.target.value)}
+                      placeholder={t(
+                        'Để trống nếu không có mật khẩu',
+                        'Leave blank if public room'
+                      )}
+                      className={`w-full px-3.5 py-2 rounded-xl bg-neutral-950 border text-xs font-mono text-white focus:outline-none ${
+                        needsPasswordForCode
+                          ? 'border-amber-500 focus:border-amber-400'
+                          : 'border-neutral-700 focus:border-sky-400'
+                      }`}
+                    />
                   </div>
                 </div>
-                <h3 className="text-base font-black uppercase tracking-wider text-white">
-                  {t('VÀO BẰNG MÃ PHÒNG', 'JOIN WITH ROOM CODE')}
-                </h3>
 
-                <div>
-                  <label className="block text-[10px] text-neutral-400 mb-1 uppercase font-bold">
-                    {t('Mã phòng:', 'Room Code:')}
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={4}
-                    value={joinCodeInput}
-                    onChange={(e) => {
-                      const digits = e.target.value.replace(/[^0-9]/g, '').slice(0, 4);
-                      setJoinCodeInput(digits);
-                    }}
-                    placeholder={t('VD: 4829', 'e.g. 4829')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-700 focus:border-sky-400 focus:outline-none text-center font-mono text-sm font-black tracking-[0.25em] text-sky-300 uppercase placeholder:tracking-normal placeholder:font-sans placeholder:text-xs placeholder:text-neutral-600"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[10px] text-neutral-400 mb-1 uppercase font-bold flex items-center justify-between">
-                    <span>
-                      {t('Mật khẩu phòng (Nếu phòng có khóa):', 'Room Password (if locked):')}
-                    </span>
-                    {needsPasswordForCode && (
-                      <span className="text-amber-300 font-mono">
-                        {t('Bắt buộc nhập mật khẩu', 'Password required')}
-                      </span>
-                    )}
-                  </label>
-                  <input
-                    type="password"
-                    maxLength={32}
-                    value={joinPasswordInput}
-                    onChange={(e) => setJoinPasswordInput(e.target.value)}
-                    placeholder={t(
-                      'Để trống nếu là phòng Không mật khẩu',
-                      'Leave blank if public room'
-                    )}
-                    className={`w-full px-3.5 py-2 rounded-xl bg-neutral-950 border text-xs font-mono text-white focus:outline-none ${
-                      needsPasswordForCode
-                        ? 'border-amber-500 focus:border-amber-400'
-                        : 'border-neutral-700 focus:border-sky-400'
-                    }`}
-                  />
-                </div>
-              </div>
-
-              <TacticalButton
-                type="submit"
-                variant="cyan"
-                size="lg"
-                fullWidth
-                showChevron
-                disabled={isBusy || !/^[0-9]{4}$/.test(joinCodeInput.trim())}
-              >
-                {isBusy ? (
-                  <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                ) : (
-                  <LogIn className="w-4 h-4 shrink-0" />
-                )}
-                <span>{t('XÁC NHẬN VÀO PHÒNG', 'CONFIRM JOIN ROOM')}</span>
-              </TacticalButton>
-            </form>
+                <TacticalButton
+                  type="submit"
+                  variant="cyan"
+                  size="lg"
+                  fullWidth
+                  showChevron
+                  disabled={isBusy || !/^[0-9]{4}$/.test(joinCodeInput.trim())}
+                >
+                  {isBusy ? (
+                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                  ) : (
+                    <LogIn className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>{t('XÁC NHẬN VÀO PHÒNG', 'CONFIRM JOIN ROOM')}</span>
+                </TacticalButton>
+              </form>
+            </TacticalModalPanel>
           </div>
         )}
       </div>
@@ -866,27 +881,27 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
     ? t('Đang chờ P2 tham gia phòng...', 'Waiting for P2 to join the room...')
     : room.hostReady && room.guestReady
       ? t(
-          'Cả 2 người chơi đã Sẵn sàng! Chủ phòng (P1) có thể Bắt đầu trận đấu.',
-          'Both players are Ready! Host (P1) can start the match.'
+          'Tất cả đã Sẵn sàng! P1 có thể Bắt đầu trận đấu.',
+          'Both players are Ready! P1 can start the match.'
         )
       : room.hostReady && !room.guestReady
         ? t(
-            'P1 (Chủ phòng) đã Sẵn sàng — Đang chờ P2 bấm Sẵn sàng.',
-            'P1 (Host) is Ready — Waiting for P2 to click Ready.'
+            'P1 đã Sẵn sàng — Đang chờ P2.',
+            'P1 is Ready — Waiting for P2 to click Ready.'
           )
         : !room.hostReady && room.guestReady
           ? isVsOnlineMode || (room.roomMode && room.roomMode !== 'COOP_ONLINE')
             ? t(
-                'P2 (Đối thủ) đã Sẵn sàng — Đang chờ Chủ phòng (P1) bấm Sẵn sàng.',
-                'P2 (Opponent) is Ready — Waiting for Host (P1) to click Ready.'
+                'P2 đã Sẵn sàng — Đang chờ P1.',
+                'P2 is Ready — Waiting for P1.'
               )
             : t(
-                'P2 (Đồng đội) đã Sẵn sàng — Đang chờ Chủ phòng (P1) bấm Sẵn sàng.',
-                'P2 (Partner) is Ready — Waiting for Host (P1) to click Ready.'
+                'P2 đã Sẵn sàng — Đang chờ P1.',
+                'P2 is Ready — Waiting for P1.'
               )
           : t(
-              'P2 đã vào phòng (2/2)! Hãy nhấn sẵn sàng để xuất kích.',
-              'P2 joined the room (2/2)! Click Ready to deploy.'
+              'P2 đã vào phòng! Bấm Sẵn sàng để vào trận.',
+              'P2 joined the room! Click Ready to deploy.'
             );
 
   void lobbyStatusSummaryText;
@@ -1104,8 +1119,8 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               </div>
               <span className="text-[10px] font-mono text-neutral-400">
                 {role === 'HOST'
-                  ? t('Chủ phòng (P1) chọn Màn', 'Host (P1) selects Stage')
-                  : t('Đồng bộ từ Chủ phòng (P1)', 'Synced from Host (P1)')}
+                  ? t('P1 chọn Màn', 'P1 selects Stage')
+                  : t('Đồng bộ từ P1', 'Synced from P1')}
               </span>
             </div>
 
@@ -1116,7 +1131,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   {formatSentenceLineBreaks(lobbyStageSpec.terrainFocus)}
                 </p>
                 <div className="text-[10px] font-mono text-neutral-400">
-                  {t('30 xe địch:', '30 Enemy Tanks:')} Basic {lobbyStageSpec.enemyComposition.BASIC} • Fast {lobbyStageSpec.enemyComposition.FAST} • Power {lobbyStageSpec.enemyComposition.POWER} • Armor {lobbyStageSpec.enemyComposition.ARMOR}
+                  {t('30 tank địch:', '30 Enemy Tanks:')} Basic {lobbyStageSpec.enemyComposition.BASIC} • Fast {lobbyStageSpec.enemyComposition.FAST} • Power {lobbyStageSpec.enemyComposition.POWER} • Armor {lobbyStageSpec.enemyComposition.ARMOR}
                 </div>
               </div>
             </div>

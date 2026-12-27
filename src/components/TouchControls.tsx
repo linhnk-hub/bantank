@@ -873,36 +873,56 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
             }
           : {}),
       }}
-      className={`battle-touch-lock notranslate relative w-full bg-gradient-to-b select-none overflow-hidden px-1.5 sm:px-5 pt-5 pb-3.5 ${
+      className={`battle-touch-lock notranslate relative w-full bg-gradient-to-b select-none overflow-hidden px-2 sm:px-5 pt-5 pb-3.5 ${
         dockedTop
-          ? 'from-[#101e30] via-[#0a1524] to-[#060e18] border-0 shadow-[inset_0_1px_0_rgba(120,175,220,0.16)]'
-          : 'rounded-2xl border border-[#3a6282]/65 from-[#0d1c2e] via-[#091422] to-[#060e18] shadow-[inset_0_1px_0_rgba(170,215,255,0.14),0_10px_28px_rgba(0,0,0,0.65)]'
+          ? 'from-[#162738] via-[#0d1927] to-[#07101b] border-0 shadow-[inset_0_1px_0_rgba(120,210,255,0.22),inset_0_-2px_12px_rgba(0,0,0,0.6)]'
+          : 'rounded-2xl border-2 border-[#4d6f8e]/85 from-[#152536] via-[#0c1826] to-[#07101b] shadow-[inset_0_1px_0_rgba(160,220,255,0.22),0_12px_30px_rgba(0,0,0,0.72)]'
       }`}
     >
+      {/* Tactical Armored Blueprint Grid + Steel Side Backing */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-45"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(72,152,204,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(72,152,204,0.16) 1px, transparent 1px)',
+          backgroundSize: '18px 18px',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1.5 z-0 bg-gradient-to-b from-[#3b5770]/75 to-transparent"
+      />
+      {/* Corner Metallic Rivets */}
+      <span aria-hidden="true" className="tactical-rivet pointer-events-none absolute top-2 left-2.5 z-20" />
+      <span aria-hidden="true" className="tactical-rivet pointer-events-none absolute bottom-2 left-2.5 z-20" />
+      <span aria-hidden="true" className="tactical-rivet pointer-events-none absolute bottom-2 right-2.5 z-20" />
+      {/* Cyan Lower Accent Segments matching /panel/*.png */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[1px] left-7 right-7 h-[2px] z-20 bg-gradient-to-r from-transparent via-[#3ee6ff]/60 to-transparent"
+      />
+
       {/* Top Tactical Bevel Bracket Trim */}
       <svg
         viewBox="0 0 400 18"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[18px] w-full opacity-85"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[18px] w-full z-10 opacity-95"
         aria-hidden="true"
       >
         <path
-          d="M0 1 L122 1 L132 10 L268 10 L278 1 L400 1"
+          d="M0 2 L116 2 L128 11 L272 11 L284 2 L400 2"
           fill="none"
-          stroke={dockedTop ? 'rgba(92, 134, 170, 0.72)' : 'rgba(76, 128, 168, 0.55)'}
-          strokeWidth={dockedTop ? '2' : '1.5'}
+          stroke={dockedTop ? 'rgba(98, 184, 232, 0.85)' : 'rgba(86, 174, 224, 0.72)'}
+          strokeWidth={dockedTop ? '2.2' : '1.8'}
         />
-        <path
-          d="M124 4 L134 14 L144 14 L138 6 Z"
-          fill="rgba(68, 118, 158, 0.48)"
-        />
-        <path
-          d="M276 4 L266 14 L256 14 L262 6 Z"
-          fill="rgba(68, 118, 158, 0.48)"
-        />
+        <path d="M12 2 L32 10 L96 10 L106 2 Z" fill="rgba(52, 82, 108, 0.55)" />
+        <path d="M122 3 L134 14 L148 14 L140 5 Z" fill="rgba(76, 168, 218, 0.55)" />
+        <path d="M278 3 L266 14 L252 14 L260 5 Z" fill="rgba(76, 168, 218, 0.55)" />
+        <path d="M148 13 L252 13" stroke="rgba(62, 230, 255, 0.72)" strokeWidth="1.6" />
       </svg>
 
-      {/* Bottom Chamfered Steel Perimeter Line (when docked as one unified console) */}
+      {/* Bottom Chamfered Steel Perimeter Line + Corner Gusset Plates */}
       {dockedTop && (
         <svg
           viewBox="0 0 400 140"
@@ -910,13 +930,17 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           className="pointer-events-none absolute inset-0 w-full h-full z-20"
           aria-hidden="true"
         >
+          <polygon points="0,118 22,140 0,140" fill="rgba(62, 92, 118, 0.72)" />
+          <polygon points="400,118 378,140 400,140" fill="rgba(62, 92, 118, 0.72)" />
           <polyline
             points="1,0 1,126 14,139 386,139 399,126 399,0"
             fill="none"
-            stroke="#547490"
-            strokeWidth="1.5"
-            strokeOpacity="0.65"
+            stroke="#5d84a6"
+            strokeWidth="2"
+            strokeOpacity="0.82"
           />
+          <line x1="18" y1="138" x2="72" y2="138" stroke="#3ee6ff" strokeWidth="1.8" strokeOpacity="0.65" />
+          <line x1="328" y1="138" x2="382" y2="138" stroke="#3ee6ff" strokeWidth="1.8" strokeOpacity="0.65" />
         </svg>
       )}
 

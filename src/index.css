@@ -553,10 +553,41 @@
   will-change: transform;
 }
 
+.tactical-sheen-sweep {
+  animation: welcomeLightSweepBackForth 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 14%,
+    rgba(255, 240, 185, 0.28) 44%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(130, 240, 255, 0.26) 56%,
+    rgba(255, 255, 255, 0) 86%
+  );
+}
+
+.tactical-tank-sheen {
+  animation: welcomeLightSweepBackForth 3.8s ease-in-out infinite;
+  animation-delay: -1.1s;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 18%,
+    rgba(145, 245, 255, 0.24) 44%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(255, 228, 148, 0.22) 56%,
+    rgba(255, 255, 255, 0) 82%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portrait-lock-icon-wrap svg,
   .shoot-ring-spin,
-  .welcome-light-sweep {
+  .welcome-light-sweep,
+  .tactical-sheen-sweep,
+  .tactical-tank-sheen {
     animation: none !important;
   }
 }
@@ -601,7 +632,16 @@
   flex-shrink: 0;
 }
 
-/* Desktop-only responsively enlarged Mode Selection Logo — mobile/tablet retains compact logo-inline-row sizing */
+/* Mode Selection Logo — enlarged on mobile/tablet and responsively scaled on desktop */
+.unified-game-logo.logo-inline-row.mode-select-logo {
+  width: clamp(78px, 22vw, 102px) !important;
+  height: clamp(78px, 22vw, 102px) !important;
+  min-width: clamp(78px, 22vw, 102px) !important;
+  min-height: clamp(78px, 22vw, 102px) !important;
+  max-width: 102px !important;
+  max-height: 102px !important;
+}
+
 @media (min-width: 1024px) {
   .unified-game-logo.logo-inline-row.mode-select-logo {
     width: clamp(86px, min(9.5vw, 12.5dvh), 126px) !important;

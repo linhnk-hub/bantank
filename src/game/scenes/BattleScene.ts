@@ -274,6 +274,9 @@ export class BattleScene extends Phaser.Scene {
     normalTexKey: string;
     ruinedTexKey: string;
   }> = [];
+  private eagleGlowOverlay?: Phaser.GameObjects.Image;
+  private eagleAuraGraphic?: Phaser.GameObjects.Graphics;
+  private eagleCenterPx: { x: number; y: number } | null = null;
   private lastStageId: number = -1;
   private lastStageRunSeq: number = -1;
   private lastTickCount: number = -1;
@@ -1540,6 +1543,9 @@ export class BattleScene extends Phaser.Scene {
       this.syncDynamicTerrain(state);
     }
 
+    // 8b. Periodic golden brighten/glow pulse on intact Eagle base every ~3.6s
+    this.updateEagleGlowPulse(state.terrain.isBaseDestroyed);
+
     // 9. Report state to React (immediately on key HUD state change or every ~100ms)
     this.reportHudStateIfNeeded(rawDelta, state);
   }
@@ -1568,6 +1574,11 @@ export class BattleScene extends Phaser.Scene {
     this.renderedBrickMasks.clear();
     this.renderedSteelMasks.clear();
     this.baseSprites = [];
+    this.eagleGlowOverlay?.destroy();
+    this.eagleGlowOverlay = undefined;
+    this.eagleAuraGraphic?.destroy();
+    this.eagleAuraGraphic = undefined;
+    this.eagleCenterPx = null;
 
     const state = this.engine.getState();
     const terrain = state.terrain;
@@ -1599,6 +1610,24 @@ export class BattleScene extends Phaser.Scene {
             normalTexKey,
             ruinedTexKey,
           });
+          this.eagleCenterPx = {
+            x: tileRenderPos.x + renderTileSize / 2,
+            y: tileRenderPos.y + renderTileSize / 2,
+          };
+          const glowImg = this.add.image(tileRenderPos.x, tileRenderPos.y, normalTexKey);
+          glowImg.setOrigin(0, 0);
+          glowImg.setDisplaySize(renderTileSize, renderTileSize);
+          glowImg.setDepth(BATTLE_RENDER_DEPTH.EAGLE_BASE + 0.05);
+          glowImg.setBlendMode(Phaser.BlendModes.ADD);
+          glowImg.setTint(0xffdf7a);
+          glowImg.setAlpha(0);
+          glowImg.setVisible(!terrain.isBaseDestroyed);
+          this.eagleGlowOverlay = glowImg;
+
+          const aura = this.add.graphics();
+          aura.setDepth(BATTLE_RENDER_DEPTH.EAGLE_BASE - 0.05);
+          aura.setBlendMode(Phaser.BlendModes.ADD);
+          this.eagleAuraGraphic = aura;
           continue;
         }
 
@@ -1751,6 +1780,41 @@ export class BattleScene extends Phaser.Scene {
     this.terrainSprites.set(key, container);
   }
 
+  private updateEagleGlowPulse(isBaseDestroyed: boolean): void {
+    const glow = this.eagleGlowOverlay;
+    const aura = this.eagleAuraGraphic;
+    const center = this.eagleCenterPx;
+    if (!glow || !aura || !center) return;
+
+    if (isBaseDestroyed) {
+      glow.setVisible(false);
+      aura.clear();
+      return;
+    }
+
+    glow.setVisible(true);
+    // Every 3.6s, emit a smooth 0.9s golden brighten pulse + expanding aura halo
+    const cycleMs = 3600;
+    const pulseDurationMs = 950;
+    const phaseMs = this.time.now % cycleMs;
+    if (phaseMs > pulseDurationMs) {
+      glow.setAlpha(0.06);
+      aura.clear();
+      return;
+    }
+
+    const t = phaseMs / pulseDurationMs;
+    const intensity = Math.sin(t * Math.PI);
+    glow.setAlpha(0.08 + intensity * 0.78);
+
+    const baseRadius = RENDER_CONFIG.RENDER_TILE_SIZE_PX * (0.48 + t * 0.38);
+    aura.clear();
+    aura.fillStyle(0xffcb45, intensity * 0.24);
+    aura.fillCircle(center.x, center.y, baseRadius);
+    aura.lineStyle(Math.max(1, RENDER_CONFIG.RENDER_TILE_SIZE_PX * 0.045), 0xffe89e, intensity * 0.55);
+    aura.strokeCircle(center.x, center.y, baseRadius * 0.92);
+  }
+
   private syncDynamicTerrain(state: GameCoreState): void {
     const terrain = state.terrain;
 
@@ -1777,6 +1841,7 @@ export class BattleScene extends Phaser.Scene {
         }
       }
     }
+    this.updateEagleGlowPulse(terrain.isBaseDestroyed);
 
     // Sync only modified brick tiles (fast Map lookup avoids per-frame string splitting)
     const subTiles = terrain.brickSubTiles;

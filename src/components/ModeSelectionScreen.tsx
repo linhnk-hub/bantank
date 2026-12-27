@@ -548,7 +548,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
       </header>
 
       {/* Main Content Area — Scrolls cleanly inside armored chamber without touching rails */}
-      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col items-center justify-start px-3 sm:px-5 pt-3 sm:pt-4 pb-3 sm:pb-4 max-w-5xl mx-auto w-full">
+      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col items-center justify-start px-3 sm:px-5 pt-2 sm:pt-3 pb-2 sm:pb-4 max-w-5xl mx-auto w-full">
         <div className="w-full max-w-4xl flex flex-col items-center text-center">
           {/* ===================================================================
               STEP 1: CHỌN CHẾ ĐỘ CHƠI (SOLO / CO-OP AI / CO-OP ONLINE)
@@ -902,8 +902,8 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
              =================================================================== */}
           {flowStep === 'SELECT_DIFFICULTY' && (
             <>
-              <div className="mb-4 flex flex-col items-center">
-                <h1 className="font-btn text-[clamp(1.5rem,5.5vw,2.4rem)] whitespace-nowrap font-black text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-[#FFB800] to-amber-600 tracking-wide sm:tracking-wider drop-shadow-lg uppercase">
+              <div className="mb-2 sm:mb-3 flex flex-col items-center">
+                <h1 className="font-btn text-[clamp(1.3rem,5vw,2.2rem)] leading-tight whitespace-nowrap font-black text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-[#FFB800] to-amber-600 tracking-wide sm:tracking-wider drop-shadow-lg uppercase">
                   {cardMode === 'SOLO'
                     ? 'SOLO'
                     : cardMode === 'COOP_AI'
@@ -920,15 +920,14 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   ? 10
                   : Math.max(1, stageProgress.unlockedStage);
                 const selectedUnlocked = selectedStageId <= effectiveUnlockedStage;
-                const selectedCompleted = stageProgress.completedStages.includes(selectedStageId);
                 return (
                   <section
                     data-testid="campaign-stage-selector"
-                    className="w-full mb-4 p-3.5 sm:p-4 rounded-lg border border-[#00F0FF]/35 bg-[#0b0d1e]/90 text-left space-y-3 shadow-lg"
+                    className="w-full mb-2.5 sm:mb-3.5 p-2.5 sm:p-3.5 rounded-lg border border-[#00F0FF]/35 bg-[#0b0d1e]/90 text-left space-y-2 sm:space-y-2.5 shadow-lg"
                   >
-                    <div className="flex items-center justify-between flex-wrap gap-2 border-b border-neutral-800 pb-2">
-                      <div className="font-btn flex items-center gap-2 font-black text-xs sm:text-sm text-[#FFB800] uppercase">
-                        <MapIcon className="w-4 h-4 text-[#FFB800]" />
+                    <div className="flex items-center justify-between flex-wrap gap-2 border-b border-neutral-800 pb-1.5">
+                      <div className="font-btn flex items-center gap-1.5 font-black text-xs sm:text-sm text-[#FFB800] uppercase">
+                        <MapIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB800]" />
                         <span>{t('MÀN CHƠI', 'STAGES')}</span>
                       </div>
                       <span className="font-btn text-xs sm:text-sm text-[#00F0FF] font-black uppercase">
@@ -963,7 +962,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                               lastSelectedCampaignStageId = stage.id;
                               setSelectedStageId(stage.id);
                             }}
-                            className={`relative min-h-[48px] py-2 px-1 rounded border text-center transition-all flex flex-col items-center justify-center gap-0.5 touch-manipulation ${
+                            className={`relative min-h-[34px] sm:min-h-[40px] py-1 px-1 rounded border text-center transition-all flex items-center justify-center touch-manipulation ${
                               !isUnlocked
                                 ? 'bg-[#050510]/70 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-70'
                                 : isSelected
@@ -974,55 +973,33 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                             }`}
                             title={stage.name}
                           >
-                            <span className="font-hud text-base font-extrabold">S{stage.id}</span>
-                            {!isUnlocked ? (
-                              <Lock className="w-3.5 h-3.5 text-neutral-600" />
-                            ) : isCompleted ? (
-                              <CheckCircle2
-                                className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-emerald-400'}`}
-                              />
-                            ) : (
-                              <Unlock
-                                className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-[#FFB800]'}`}
-                              />
-                            )}
+                            <span className="font-hud text-sm sm:text-base font-extrabold leading-none">
+                              {stage.id}
+                            </span>
                           </button>
                         );
                       })}
                     </div>
 
-                    {/* Selected Stage Detail + 13x13 Preview (No enemy breakdown below stage name) */}
-                    <div className="flex flex-col sm:flex-row items-center gap-3 p-3 rounded bg-[#050510]/90 border border-neutral-800">
-                      <StageMapMiniPreview
-                        map={selectedSpec.map}
-                        sizePx={88}
-                        locked={!selectedUnlocked}
-                        showSpawns
-                      />
-                      <div className="flex-1 min-w-0 text-center sm:text-left">
-                        <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-                          <span className="font-btn font-black text-base sm:text-lg text-[#FFB800] uppercase">
-                            {`${t('MÀN', 'STAGE')} ${selectedSpec.id}: ${selectedSpec.shortTitle}`}
-                          </span>
-                          {selectedCompleted ? (
-                            <span className="font-btn px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/60 text-xs font-bold">
-                              {t('ĐÃ QUA', 'CLEARED')}
-                            </span>
-                          ) : selectedUnlocked ? (
-                            <span className="font-btn px-2 py-0.5 rounded bg-amber-950/80 text-[#FFB800] border border-[#FFB800]/60 text-xs font-bold">
-                              {t('MỞ KHÓA', 'UNLOCKED')}
-                            </span>
-                          ) : (
-                            <span className="font-btn px-2 py-0.5 rounded bg-neutral-800 text-neutral-400 border border-neutral-700 text-xs font-bold">
-                              {t('KHÓA', 'LOCKED')}
-                            </span>
-                          )}
-                        </div>
+                    {/* Compact Horizontal Stage Preview + Title (no status pill) */}
+                    <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded bg-[#050510]/90 border border-neutral-800">
+                      <div className="shrink-0">
+                        <StageMapMiniPreview
+                          map={selectedSpec.map}
+                          sizePx={62}
+                          locked={!selectedUnlocked}
+                          showSpawns
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0 text-left">
+                        <span className="font-btn font-black text-sm sm:text-lg text-[#FFB800] uppercase leading-tight block truncate">
+                          {`${t('MÀN', 'STAGE')} ${selectedSpec.id}: ${selectedSpec.shortTitle}`}
+                        </span>
                       </div>
                     </div>
 
                     {stageSelectError && (
-                      <div className="p-2.5 rounded bg-rose-950/80 border border-[#FF0055]/70 text-rose-200 text-xs sm:text-sm font-medium flex items-center justify-between gap-2">
+                      <div className="p-2 rounded bg-rose-950/80 border border-[#FF0055]/70 text-rose-200 text-xs font-medium flex items-center justify-between gap-2">
                         <span className="whitespace-pre-line">{formatSentenceLineBreaks(stageSelectError)}</span>
                         <button
                           type="button"
@@ -1040,12 +1017,12 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
 
               <div
                 data-testid="difficulty-selection-grid"
-                className="w-full grid grid-cols-2 gap-2.5 sm:gap-3.5 mb-2 text-left"
+                className="w-full grid grid-cols-2 gap-2 sm:gap-3 mb-1 text-left"
               >
                 {/* NORMAL / DEFAULT -> Giải trí */}
                 <div
                   onClick={() => onDifficultyChange('DEFAULT')}
-                  className={`p-3 sm:p-5 rounded-lg border-2 transition-all cursor-pointer touch-manipulation flex flex-col justify-between ${
+                  className={`p-2.5 sm:p-4 rounded-lg border-2 transition-all cursor-pointer touch-manipulation flex flex-col justify-between ${
                     difficulty === 'DEFAULT'
                       ? 'bg-[#120e05]/85 border-[#FFB800] shadow-2xl ring-2 ring-[#FFB800]/25'
                       : 'bg-[#0b0d1e]/90 border-[#687386]/40 hover:border-[#FFB800]/60'
@@ -1053,14 +1030,14 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1 flex-wrap">
-                      <span className="font-btn font-black text-[#FFB800] text-sm sm:text-xl flex items-center gap-1.5 sm:gap-2">
+                      <span className="font-btn font-black text-[#FFB800] text-sm sm:text-lg flex items-center gap-1.5">
                         <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFB800] shrink-0" />
                         <span>{t('Giải trí', 'Casual')}</span>
                       </span>
                     </div>
                     <p
                       data-testid="difficulty-note-default"
-                      className="text-xs sm:text-sm text-neutral-200 leading-snug mt-2 whitespace-pre-line"
+                      className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1 whitespace-pre-line"
                     >
                       {t(
                         `${difficultyConfigState.profiles.DEFAULT.soloLives} mạng • ${difficultyConfigState.profiles.DEFAULT.durationSeconds} giây\nCân bằng`,
@@ -1069,7 +1046,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                     </p>
                   </div>
 
-                  <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-neutral-800/80">
+                  <div className="mt-2 sm:mt-3 pt-2 border-t border-neutral-800/80">
                     <TacticalButton
                       variant={difficulty === 'DEFAULT' ? 'primary' : 'secondary'}
                       size="md"
@@ -1086,7 +1063,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                 {/* HARD / EXTREME -> Thử thách */}
                 <div
                   onClick={() => onDifficultyChange('EXTREME')}
-                  className={`p-3 sm:p-5 rounded-lg border-2 transition-all cursor-pointer touch-manipulation flex flex-col justify-between ${
+                  className={`p-2.5 sm:p-4 rounded-lg border-2 transition-all cursor-pointer touch-manipulation flex flex-col justify-between ${
                     difficulty === 'EXTREME'
                       ? 'bg-[#200510]/85 border-[#FF0055] shadow-2xl ring-2 ring-[#FF0055]/25'
                       : 'bg-[#0b0d1e]/90 border-[#687386]/40 hover:border-[#FF0055]/60'
@@ -1094,14 +1071,14 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1 flex-wrap">
-                      <span className="font-btn font-black text-[#FF0055] text-sm sm:text-xl flex items-center gap-1.5 sm:gap-2">
+                      <span className="font-btn font-black text-[#FF0055] text-sm sm:text-lg flex items-center gap-1.5">
                         <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055] shrink-0" />
                         <span>{t('Thử thách', 'Challenge')}</span>
                       </span>
                     </div>
                     <p
                       data-testid="difficulty-note-extreme"
-                      className="text-xs sm:text-sm text-neutral-200 leading-snug mt-2 whitespace-pre-line"
+                      className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1 whitespace-pre-line"
                     >
                       {t(
                         `${difficultyConfigState.profiles.EXTREME.soloLives} mạng • ${difficultyConfigState.profiles.EXTREME.durationSeconds} giây\nÁp lực cao`,
@@ -1110,7 +1087,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                     </p>
                   </div>
 
-                  <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-neutral-800/80">
+                  <div className="mt-2 sm:mt-3 pt-2 border-t border-neutral-800/80">
                     <TacticalButton
                       variant={difficulty === 'EXTREME' ? 'danger' : 'secondary'}
                       size="md"

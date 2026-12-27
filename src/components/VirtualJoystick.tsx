@@ -237,6 +237,38 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
       role="group"
       aria-label="Virtual Joystick 4 hướng"
     >
+      {/* Rotating Golden Targeting Halo Ring matching the Shoot button */}
+      <svg
+        viewBox="0 0 128 128"
+        className="shoot-ring-spin absolute inset-0 w-full h-full pointer-events-none"
+        aria-hidden="true"
+      >
+        <circle
+          cx="64"
+          cy="64"
+          r="60"
+          fill="none"
+          stroke={isDragging ? 'rgba(255, 212, 102, 0.48)' : 'rgba(255, 192, 64, 0.30)'}
+          strokeWidth="2.5"
+        />
+        <path
+          d="M21 25 A58 58 0 0 1 94 15"
+          fill="none"
+          stroke={isDragging ? 'rgba(255, 224, 120, 0.88)' : 'rgba(255, 198, 72, 0.72)'}
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeDasharray="6 3"
+        />
+        <path
+          d="M107 103 A58 58 0 0 1 34 113"
+          fill="none"
+          stroke={isDragging ? 'rgba(255, 224, 120, 0.85)' : 'rgba(255, 198, 72, 0.68)'}
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeDasharray="6 3"
+        />
+      </svg>
+
       {/* Concentric Tactical Radar Base SVG matching reference dock */}
       <svg
         viewBox="0 0 128 128"
@@ -245,9 +277,9 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
       >
         <defs>
           <radialGradient id="joyRadarBg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="rgba(16, 30, 48, 0.55)" />
-            <stop offset="68%" stopColor="rgba(26, 44, 64, 0.34)" />
-            <stop offset="100%" stopColor="rgba(12, 24, 38, 0.72)" />
+            <stop offset="0%" stopColor="rgba(16, 30, 48, 0.58)" />
+            <stop offset="68%" stopColor="rgba(26, 44, 64, 0.36)" />
+            <stop offset="100%" stopColor="rgba(12, 24, 38, 0.78)" />
           </radialGradient>
         </defs>
 
@@ -255,16 +287,16 @@ export const VirtualJoystick: React.FC<VirtualJoystickProps> = ({
         <circle
           cx="64"
           cy="64"
-          r="61"
+          r="53"
           fill="url(#joyRadarBg)"
-          stroke="rgba(130, 158, 186, 0.62)"
+          stroke="rgba(130, 158, 186, 0.65)"
           strokeWidth="1.5"
         />
         {/* Secondary recessed ring */}
         <circle
           cx="64"
           cy="64"
-          r="56"
+          r="48"
           fill="none"
           stroke="rgba(130, 158, 186, 0.45)"
           strokeWidth="1.2"

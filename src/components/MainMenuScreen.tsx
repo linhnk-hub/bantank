@@ -337,7 +337,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const activeMapCaption =
     activeTab === 'VS'
       ? t('Đấu Trường', 'Arena')
-      : `Map ${formattedStageNum}: ${activeCampaignStage.name}`;
+      : `${formattedStageNum}: ${activeCampaignStage.name}`;
 
   const activeShowcaseKey =
     activeTab === 'SOLO'
@@ -505,11 +505,17 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             data-testid="mode-selection-hero"
             className="w-full shrink-0 flex flex-col items-center gap-1.5 sm:gap-2"
           >
-            <div className="flex items-center justify-center gap-2.5 sm:gap-4 max-w-full">
-              <GameLogo className="unified-game-logo logo-inline-row mode-select-logo drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
+            <div className="flex items-center justify-center gap-3 sm:gap-4 max-w-full">
+              <div className="relative overflow-hidden rounded-xl shrink-0">
+                <GameLogo className="unified-game-logo logo-inline-row mode-select-logo drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 tactical-sheen-sweep z-10"
+                />
+              </div>
               <h1
                 data-testid="home-hero-title"
-                className="font-btn text-[clamp(1.18rem,4.6vw,2.05rem)] sm:text-[clamp(1.68rem,3.8vw,2.45rem)] font-black uppercase leading-[1.24] tracking-normal text-left"
+                className="relative overflow-hidden font-btn text-[clamp(1.18rem,4.6vw,2.05rem)] sm:text-[clamp(1.68rem,3.8vw,2.45rem)] font-black uppercase leading-[1.24] tracking-normal text-left pr-1"
               >
                 <span className="block py-0.5 tactical-title-gradient">
                   {t('CHIẾN TRƯỜNG', 'LEGENDARY')}
@@ -517,15 +523,20 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 <span className="block py-0.5 tactical-title-gradient">
                   {t('HUYỀN THOẠI', 'BATTLEFIELD')}
                 </span>
+                <span
+                  aria-hidden="true"
+                  style={{ animationDelay: '-0.85s' }}
+                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 tactical-sheen-sweep z-10 mix-blend-screen"
+                />
               </h1>
             </div>
 
             {/* Riveted 3-Column Armored Stats Plaque (/panel/info.png — natural 1029:309 ratio) */}
             <div
               data-testid="home-header-stats-bar"
-              className={`relative w-full max-w-[264px] sm:max-w-[316px] flex items-center justify-center ${
+              className={`relative w-full max-w-[332px] sm:max-w-[392px] flex items-center justify-center ${
                 panelImgError.info
-                  ? 'tactical-stats-plaque px-2.5 sm:px-4 py-1.5'
+                  ? 'tactical-stats-plaque px-3 sm:px-4 py-2'
                   : 'aspect-[1029/309]'
               }`}
             >
@@ -553,34 +564,34 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   panelImgError.info ? '' : 'px-[7%] py-[6%]'
                 }`}
               >
-                <div className="flex flex-col items-center justify-center px-0.5 sm:px-2 gap-0.5">
-                  <span className="text-[9px] sm:text-[10px] font-semibold text-slate-300 leading-none whitespace-nowrap">
+                <div className="flex flex-col items-center justify-center px-1 sm:px-2 gap-0.5 sm:gap-1">
+                  <span className="text-[10px] sm:text-xs font-semibold text-slate-200 leading-none whitespace-nowrap">
                     {t('Quân hàm', 'Rank')}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 sm:gap-1 font-btn font-black text-[10px] sm:text-xs text-[#ffcb66] leading-tight whitespace-nowrap">
-                    <Shield className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#f09e28] fill-[#f09e28]/25 shrink-0" aria-hidden="true" />
-                    <span className="truncate max-w-[66px] sm:max-w-none">{rankDisplayLabel}</span>
+                  <span className="inline-flex items-center gap-1 font-btn font-black text-xs sm:text-sm text-[#ffcb66] leading-tight whitespace-nowrap">
+                    <Shield className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#f09e28] fill-[#f09e28]/25 shrink-0" aria-hidden="true" />
+                    <span className="truncate max-w-[76px] sm:max-w-none">{rankDisplayLabel}</span>
                   </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-center px-0.5 sm:px-2 gap-0.5">
-                  <span className="text-[9px] sm:text-[10px] font-semibold text-slate-300 leading-none whitespace-nowrap">
+                <div className="flex flex-col items-center justify-center px-1 sm:px-2 gap-0.5 sm:gap-1">
+                  <span className="text-[10px] sm:text-xs font-semibold text-slate-200 leading-none whitespace-nowrap">
                     {t('Kinh nghiệm', 'Experience')}
                   </span>
-                  <span className="font-hud font-black text-[10px] sm:text-xs text-[#54ecff] tabular-nums leading-tight whitespace-nowrap">
+                  <span className="font-hud font-black text-xs sm:text-sm text-[#54ecff] tabular-nums leading-tight whitespace-nowrap">
                     {levelProgress.xpVerificationStatus === 'VERIFIED' && levelProgress.totalXp !== null
                       ? `${levelProgress.totalXp} XP`
                       : '--'}
                   </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-center px-0.5 sm:px-2 gap-0.5">
-                  <span className="text-[9px] sm:text-[10px] font-semibold text-slate-300 leading-none whitespace-nowrap">
+                <div className="flex flex-col items-center justify-center px-1 sm:px-2 gap-0.5 sm:gap-1">
+                  <span className="text-[10px] sm:text-xs font-semibold text-slate-200 leading-none whitespace-nowrap">
                     {t('Sao', 'Stars')}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 sm:gap-1 font-hud font-black text-[10px] sm:text-xs text-[#ffeaad] tabular-nums leading-tight">
+                  <span className="inline-flex items-center gap-1 font-hud font-black text-xs sm:text-sm text-[#ffeaad] tabular-nums leading-tight">
                     <span>{levelProgress.starBalance}</span>
-                    <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#ffb82e] fill-[#ffb82e] shrink-0" aria-hidden="true" />
+                    <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ffb82e] fill-[#ffb82e] shrink-0" aria-hidden="true" />
                   </span>
                 </div>
               </div>
@@ -600,7 +611,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-solo-btn"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('SOLO')}
-              className={`relative w-full min-h-[38px] sm:min-h-[48px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-xs xs:text-[13px] sm:text-base font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+              className={`relative w-full min-h-[46px] sm:min-h-[54px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'SOLO'
                   ? panelImgError.selectOn
                     ? 'rounded-sm border border-[#54ecff] tactical-tab-active-cyan text-white'
@@ -650,10 +661,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-coop-toggle"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('COOP')}
-              className={`relative w-full min-h-[38px] sm:min-h-[48px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-xs xs:text-[13px] sm:text-base font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+              className={`relative w-full min-h-[46px] sm:min-h-[54px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'COOP'
                   ? panelImgError.selectOn
-                    ? 'rounded-sm border border-[#54ecff] tactical-tab-active-cyan text-white'
+                    ? 'rounded-sm border border-emerald-400 bg-emerald-900/75 shadow-[0_0_14px_rgba(52,211,153,0.45)] text-white'
                     : 'bg-transparent text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.62)]'
                   : panelImgError.selectOff
                     ? 'rounded-sm border border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
@@ -668,6 +679,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   decoding="async"
                   draggable={false}
                   onError={() => markPanelError('selectOn')}
+                  style={{ filter: 'hue-rotate(-52deg) saturate(1.28) brightness(1.04)' }}
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
                 />
               )}
@@ -689,7 +701,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
                 />
               )}
-              <DualTankIcon className={`relative z-10 w-5 h-3 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
+              <DualTankIcon className={`relative z-10 w-5 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-300' : 'text-slate-400'}`} />
               <span className="relative z-10 leading-none">CO-OP</span>
             </button>
 
@@ -700,7 +712,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               data-testid="home-mode-vs-toggle"
               disabled={isActionDisabled}
               onClick={() => handleTabSelect('VS')}
-              className={`relative w-full min-h-[38px] sm:min-h-[48px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-xs xs:text-[13px] sm:text-base font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+              className={`relative w-full min-h-[46px] sm:min-h-[54px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
                 activeTab === 'VS'
                   ? panelImgError.selectOn
                     ? 'rounded-sm border border-[#ff5682] tactical-tab-active-red text-white'
@@ -747,9 +759,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
           {/* 4. Unified Armored Detail Panels (/panel/detail.png for both Map & Selected Tank) */}
           <div className="relative w-full max-w-[600px] shrink-0 grid grid-cols-2 gap-2 sm:gap-3.5 items-center justify-items-center">
-            {/* LEFT PANEL: BẢN ĐỒ */}
+            {/* LEFT PANEL: MÀN CHƠI */}
             <section
-              aria-label={t('Bản đồ', 'Map')}
+              aria-label={t('Màn chơi', 'Stage')}
               className={`relative flex flex-col w-full max-w-[274px] aspect-[779/828] overflow-hidden ${
                 panelImgError.detail
                   ? 'rounded-sm tactical-panel-frame border border-[#3ee6ff]/55'
@@ -777,7 +789,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 }
               >
                 <span className="font-btn text-[10px] xs:text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#e2faff] truncate leading-none">
-                  {t('BẢN ĐỒ', 'MAP')}
+                  {t('MÀN CHƠI', 'STAGE')}
                 </span>
               </div>
 
@@ -834,9 +846,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </div>
             </section>
 
-            {/* RIGHT PANEL: XE ĐANG CHỌN (shares /panel/detail.png with Map panel) */}
+            {/* RIGHT PANEL: THÔNG TIN (shares /panel/detail.png with Stage panel) */}
             <section
-              aria-label={t('Xe đang chọn', 'Selected tank')}
+              aria-label={t('Thông tin', 'Info')}
               className={`relative flex flex-col w-full max-w-[274px] aspect-[779/828] overflow-hidden ${
                 panelImgError.detail
                   ? 'rounded-sm tactical-panel-frame border border-[#3ee6ff]/55'
@@ -864,7 +876,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 }
               >
                 <span className="font-btn text-[10px] xs:text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#e2faff] truncate leading-none">
-                  {t('XE ĐANG CHỌN', 'SELECTED TANK')}
+                  {t('THÔNG TIN', 'INFO')}
                 </span>
               </div>
 
@@ -879,6 +891,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-[6%] bottom-[6%] h-[44%] rounded-full tactical-radar-disc opacity-85"
+                  />
+                  {/* Diagonal sheen sweeping across tank sprite(s) */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-[4%] -left-1/3 w-2/5 tactical-tank-sheen z-20 mix-blend-screen"
                   />
 
                   {!activeImgBroken ? (
@@ -994,7 +1011,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 {activeTab === 'COOP' ? (
                   <div
                     data-testid="home-coop-submodes"
-                    className="w-full shrink-0 flex items-center justify-between gap-1 px-1 py-0.5 sm:py-1 rounded border border-[#3ee6ff]/70 bg-[#0b2338]/92 shadow-[0_0_10px_rgba(62,230,255,0.22),inset_0_1px_0_rgba(126,242,255,0.25)]"
+                    className="w-full shrink-0 flex items-center justify-between gap-1 px-1 py-0.5 sm:py-1 rounded border border-emerald-400/75 bg-[#09291f]/92 shadow-[0_0_10px_rgba(52,211,153,0.28),inset_0_1px_0_rgba(110,231,183,0.25)]"
                   >
                     <button
                       type="button"
@@ -1006,11 +1023,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           selectedCoopSubMode === 'COOP_AI' ? 'COOP_ONLINE' : 'COOP_AI'
                         )
                       }
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#54ecff]/75 bg-[#103450] hover:bg-[#194d75] text-[#9ff4ff] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
+                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
                     >
                       <ChevronLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </button>
-                    <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold uppercase text-[#e8fcff] truncate text-center leading-tight px-0.5">
+                    <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold uppercase text-emerald-100 truncate text-center leading-tight px-0.5">
                       {selectedCoopSubMode === 'COOP_AI' ? 'P1 + A.I' : 'P1 + P2 ONLINE'}
                     </span>
                     <button
@@ -1023,7 +1040,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           selectedCoopSubMode === 'COOP_AI' ? 'COOP_ONLINE' : 'COOP_AI'
                         )
                       }
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#54ecff]/75 bg-[#103450] hover:bg-[#194d75] text-[#9ff4ff] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
+                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
                     >
                       <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </button>
@@ -1086,8 +1103,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               showChevron
               disabled={!canLaunch}
               onClick={handleLaunchBattle}
-              className="max-w-[236px] sm:max-w-[272px]"
-              innerClassName="text-lg sm:text-xl"
+              className="max-w-[254px] sm:max-w-[292px]"
+              innerClassName="text-xl sm:text-2xl"
             >
               <span>{t('VÀO TRẬN', 'DEPLOY')}</span>
             </TacticalButton>

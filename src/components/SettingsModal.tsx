@@ -1831,7 +1831,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       Điều chỉnh chi tiết Độ khó &amp; Kích hoạt chế độ mặc định
                     </div>
                     <p className="text-[11px] text-neutral-400 mt-0.5">
-                      Tùy chỉnh thời gian trận, số mạng khởi đầu Solo/Co-op, số lượng xe địch tối đa trên sân và nhịp độ xuất hiện/bắn của xe địch.
+                      Tùy chỉnh thời gian trận, số mạng khởi đầu Solo/Co-op, số lượng tank địch tối đa trên sân và nhịp độ xuất hiện/bắn của xe địch.
                     </p>
                   </div>
                 </div>
