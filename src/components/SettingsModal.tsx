@@ -1224,6 +1224,125 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
               </form>
 
+         {/* Unified Audio Controls integrated directly inside Thiết lập (no separate Âm thanh tab) */}
+          {activeTab === 'ACCOUNT' && (
+            <>
+              <section className="space-y-4 pt-3 border-t border-neutral-800">
+               {/* BGM Toggle & Slider */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-neutral-200 font-semibold">
+                      {audioSettings.bgmEnabled ? (
+                        <Volume2 className="w-4 h-4 text-amber-400" />
+                      ) : (
+                        <VolumeX className="w-4 h-4 text-neutral-500" />
+                      )}
+                      <span>{t('Nhạc nền (BGM)', 'Background Music (BGM)')}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleBgmToggle}
+                      className={`px-3 py-1 rounded text-[11px] font-extrabold transition-all cursor-pointer ${
+                        audioSettings.bgmEnabled
+                          ? 'bg-amber-500 text-black'
+                          : 'bg-neutral-800 text-neutral-400 hover:text-neutral-200'
+                      }`}
+                    >
+                      {audioSettings.bgmEnabled ? t('ĐANG BẬT', 'ON') : t('ĐANG TẮT', 'OFF')}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="text-[11px] text-neutral-400 w-28 shrink-0">
+                      {t('Âm lượng nhạc nền:', 'BGM Volume:')}
+                    </span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      disabled={!audioSettings.bgmEnabled}
+                      value={audioSettings.bgmVolume}
+                      onChange={(e) => handleBgmVolChange(parseFloat(e.target.value))}
+                      className="flex-1 accent-amber-500 cursor-pointer h-1.5 bg-neutral-800 rounded disabled:opacity-40"
+                    />
+                    <span className="font-mono text-[11px] text-amber-300 font-bold w-10 text-right">
+                      {Math.round(audioSettings.bgmVolume * 100)}%
+                    </span>
+                  </div>
+                </div>
+
+                {/* SFX Toggle & Slider */}
+                <div className="space-y-2 pt-3 border-t border-neutral-800">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-neutral-200 font-semibold">
+                      {audioSettings.sfxEnabled ? (
+                        <Volume2 className="w-4 h-4 text-emerald-400" />
+                      ) : (
+                        <VolumeX className="w-4 h-4 text-neutral-500" />
+                      )}
+                      <span>{t('Hiệu ứng (SFX)', 'Sound Effects (SFX)')}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleSfxToggle}
+                      className={`px-3 py-1 rounded text-[11px] font-extrabold transition-all cursor-pointer ${
+                        audioSettings.sfxEnabled
+                          ? 'bg-emerald-500 text-black'
+                          : 'bg-neutral-800 text-neutral-400 hover:text-neutral-200'
+                      }`}
+                    >
+                      {audioSettings.sfxEnabled ? t('ĐANG BẬT', 'ON') : t('ĐANG TẮT', 'OFF')}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="text-[11px] text-neutral-400 w-28 shrink-0">
+                      {t('Âm lượng hiệu ứng:', 'SFX Volume:')}
+                    </span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      disabled={!audioSettings.sfxEnabled}
+                      value={audioSettings.sfxVolume}
+                      onChange={(e) => handleSfxVolChange(parseFloat(e.target.value))}
+                      className="flex-1 accent-emerald-500 cursor-pointer h-1.5 bg-neutral-800 rounded disabled:opacity-40"
+                    />
+                    <span className="font-mono text-[11px] text-emerald-300 font-bold w-10 text-right">
+                      {Math.round(audioSettings.sfxVolume * 100)}%
+                    </span>
+                  </div>
+                </div>
+
+                {/* Toggle Admin Media Management Panel — ONLY visible for Admin */}
+                {canShowAdminMusic && (
+                  <div className="pt-3 border-t border-neutral-800 flex items-center justify-between">
+                    <span className="text-[11px] text-amber-300 font-bold">
+                      {t(
+                        'Quản trị Thư viện Media & Âm thanh Hệ thống',
+                        'System Media & Audio Library Administration'
+                      )}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowMusicAdmin((v) => !v)}
+                      className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-[11px] transition-all cursor-pointer"
+                    >
+                      {showMusicAdmin
+                        ? t('Thu gọn Quản lý Media', 'Collapse Media Admin')
+                        : t('Mở Quản lý Media', 'Open Media Admin')}
+                    </button>
+                  </div>
+                )}
+              </section>
+
+              {canShowAdminMusic && showMusicAdmin && <MusicAdminPanel />}
+            </>
+          )}
+
+
               {/* Tùy chọn hiển thị Ping & FPS khi chơi Online với người */}
               <div className="border-t border-neutral-800/80 pt-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0 flex-1">
@@ -1231,16 +1350,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <Activity className="w-4 h-4 text-sky-400 shrink-0" />
                     <span>
                       {t(
-                        'Hiển thị Ping & FPS (Chơi Online 2 người)',
-                        'Show Ping & FPS (2-Player Online)'
+                        'Hiển thị Ping & FPS (Online)',
+                        'Show Ping & FPS (Online)'
                       )}
                     </span>
                   </div>
                   <p className="text-[11px] text-neutral-400 leading-relaxed whitespace-pre-line">
                     {formatSentenceLineBreaks(
                       t(
-                        'Hiển thị độ trễ mạng (Ping) và tốc độ khung hình (FPS) trong trận Co-op Online. Có thể bật hoặc tắt bất kỳ lúc nào.',
-                        'Display network latency (Ping) and frame rate (FPS) during Co-op Online matches. Can be toggled anytime.'
+                        'Hiển thị độ trễ mạng (Ping) và tốc độ khung hình (FPS) trong trận Online.',
+                        'Display network latency (Ping) and frame rate (FPS) during Online matches.'
                       )
                     )}
                   </p>
@@ -1616,140 +1735,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
               </div>
             </section>
-          )}
-
-          {/* Unified Audio Controls integrated directly inside Thiết lập (no separate Âm thanh tab) */}
-          {activeTab === 'ACCOUNT' && (
-            <>
-              <section className="space-y-4 pt-3 border-t border-neutral-800">
-                <div className="flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    data-testid="audio-reset-defaults-btn"
-                    onClick={handleResetAudioDefaults}
-                    className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all active:scale-95"
-                    title={t(
-                      'Khôi phục cài đặt âm thanh mặc định',
-                      'Restore default audio settings'
-                    )}
-                  >
-                    <RefreshCw className="w-3 h-3 text-amber-400" />
-                    <span>{t('Mặc định', 'Reset Default')}</span>
-                  </button>
-                </div>
-
-                {/* BGM Toggle & Slider */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-neutral-200 font-semibold">
-                      {audioSettings.bgmEnabled ? (
-                        <Volume2 className="w-4 h-4 text-amber-400" />
-                      ) : (
-                        <VolumeX className="w-4 h-4 text-neutral-500" />
-                      )}
-                      <span>{t('Nhạc nền (BGM)', 'Background Music (BGM)')}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleBgmToggle}
-                      className={`px-3 py-1 rounded text-[11px] font-extrabold transition-all cursor-pointer ${
-                        audioSettings.bgmEnabled
-                          ? 'bg-amber-500 text-black'
-                          : 'bg-neutral-800 text-neutral-400 hover:text-neutral-200'
-                      }`}
-                    >
-                      {audioSettings.bgmEnabled ? t('ĐANG BẬT', 'ON') : t('ĐANG TẮT', 'OFF')}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="text-[11px] text-neutral-400 w-28 shrink-0">
-                      {t('Âm lượng nhạc nền:', 'BGM Volume:')}
-                    </span>
-                    <input
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.05"
-                      disabled={!audioSettings.bgmEnabled}
-                      value={audioSettings.bgmVolume}
-                      onChange={(e) => handleBgmVolChange(parseFloat(e.target.value))}
-                      className="flex-1 accent-amber-500 cursor-pointer h-1.5 bg-neutral-800 rounded disabled:opacity-40"
-                    />
-                    <span className="font-mono text-[11px] text-amber-300 font-bold w-10 text-right">
-                      {Math.round(audioSettings.bgmVolume * 100)}%
-                    </span>
-                  </div>
-                </div>
-
-                {/* SFX Toggle & Slider */}
-                <div className="space-y-2 pt-3 border-t border-neutral-800">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-neutral-200 font-semibold">
-                      {audioSettings.sfxEnabled ? (
-                        <Volume2 className="w-4 h-4 text-emerald-400" />
-                      ) : (
-                        <VolumeX className="w-4 h-4 text-neutral-500" />
-                      )}
-                      <span>{t('Âm thanh hiệu ứng (SFX)', 'Sound Effects (SFX)')}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleSfxToggle}
-                      className={`px-3 py-1 rounded text-[11px] font-extrabold transition-all cursor-pointer ${
-                        audioSettings.sfxEnabled
-                          ? 'bg-emerald-500 text-black'
-                          : 'bg-neutral-800 text-neutral-400 hover:text-neutral-200'
-                      }`}
-                    >
-                      {audioSettings.sfxEnabled ? t('ĐANG BẬT', 'ON') : t('ĐANG TẮT', 'OFF')}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="text-[11px] text-neutral-400 w-28 shrink-0">
-                      {t('Âm lượng hiệu ứng:', 'SFX Volume:')}
-                    </span>
-                    <input
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.05"
-                      disabled={!audioSettings.sfxEnabled}
-                      value={audioSettings.sfxVolume}
-                      onChange={(e) => handleSfxVolChange(parseFloat(e.target.value))}
-                      className="flex-1 accent-emerald-500 cursor-pointer h-1.5 bg-neutral-800 rounded disabled:opacity-40"
-                    />
-                    <span className="font-mono text-[11px] text-emerald-300 font-bold w-10 text-right">
-                      {Math.round(audioSettings.sfxVolume * 100)}%
-                    </span>
-                  </div>
-                </div>
-
-                {/* Toggle Admin Media Management Panel — ONLY visible for Admin */}
-                {canShowAdminMusic && (
-                  <div className="pt-3 border-t border-neutral-800 flex items-center justify-between">
-                    <span className="text-[11px] text-amber-300 font-bold">
-                      {t(
-                        'Quản trị Thư viện Media & Âm thanh Hệ thống',
-                        'System Media & Audio Library Administration'
-                      )}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowMusicAdmin((v) => !v)}
-                      className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-[11px] transition-all cursor-pointer"
-                    >
-                      {showMusicAdmin
-                        ? t('Thu gọn Quản lý Media', 'Collapse Media Admin')
-                        : t('Mở Quản lý Media', 'Open Media Admin')}
-                    </button>
-                  </div>
-                )}
-              </section>
-
-              {canShowAdminMusic && showMusicAdmin && <MusicAdminPanel />}
-            </>
           )}
 
           {/* =========================================================================
