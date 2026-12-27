@@ -336,7 +336,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const formattedStageNum = String(activeCampaignStage.id).padStart(2, '0');
   const activeMapCaption =
     activeTab === 'VS'
-      ? t('Đấu Trường VS (13×13)', 'VS Arena (13×13)')
+      ? t('Đấu Trường', 'Arena')
       : `Map ${formattedStageNum}: ${activeCampaignStage.name}`;
 
   const activeShowcaseKey =

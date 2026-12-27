@@ -84,7 +84,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
       ? t('HẾT THỜI GIAN — CĂN CỨ THẤT THỦ', 'TIME EXPIRED — BASE OVERRUN')
       : state.terrain?.isBaseDestroyed
         ? t('CĂN CỨ ĐẠI BÀNG ĐÃ BỊ PHÁ HỦY', 'EAGLE BASE DESTROYED')
-        : t('TOÀN BỘ CHIẾN XA ĐÃ BỊ HẠ', 'ALL BATTLE TANKS DESTROYED');
+        : t('TOÀN BỘ XE TANK ĐÃ BỊ TIÊU DIỆT', 'ALL BATTLE TANKS DESTROYED');
 
   const rankLabel =
     levelProgress.xpVerificationStatus === 'VERIFIED'
