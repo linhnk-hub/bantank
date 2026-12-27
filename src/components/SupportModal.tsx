@@ -187,15 +187,15 @@ export const SupportModal: React.FC<SupportModalProps> = ({
                     <span>
                       <strong>{t('3 Nhóm Chế độ Chiến đấu (SOLO • CO-OP • VS ONLINE):', '3 Battle Mode Groups (SOLO • CO-OP • VS ONLINE):')}</strong>{' '}
                       {t(
-                        'SOLO vào trận trực tiếp; CO-OP gồm CO-OP A.I và CO-OP ONLINE (2 thiết bị); VS ONLINE đối kháng trực tuyến trên 2 thiết bị riêng biệt (P1 vs P2 và P1 + A.I vs P2 + A.I).',
-                        'SOLO launches directly into battle; CO-OP includes CO-OP A.I and 2-device CO-OP ONLINE; VS ONLINE offers real-time 2-device PvP (P1 vs P2 and P1 + A.I vs P2 + A.I).'
+                        'SOLO vào trận trực tiếp; CO-OP gồm CO-OP A.I và CO-OP ONLINE; VS ONLINE đối kháng trực tuyến (P1 vs P2 và P1-A.I vs P2-A.I).',
+                        'SOLO launches directly into battle; CO-OP includes CO-OP A.I and CO-OP ONLINE; VS ONLINE offers real-time PvP (P1 vs P2 and P1-A.I vs P2-A.I).'
                       )}
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                     <span>
-                      <strong>{t('Hệ thống Xã hội & Kết bạn:', 'Social & Friends System:')}</strong>{' '}
+                      <strong>{t('Hệ thống Chat & Kết bạn:', 'Chat & Friends System:')}</strong>{' '}
                       {t(
                         'Hiển thị người chơi đang Online, Chat chung thời gian thực, tìm kiếm tài khoản Online/Offline, quản lý Bạn bè (kết bạn, lời mời, xóa bạn, mời vào phòng), Chat riêng 1-1 và Chặn người chơi.',
                         'Live Online presence, real-time Global Chat, Online/Offline account search, Friends management (requests, unfriend, room invites), 1-on-1 Private Chat, and independent Block controls.'

@@ -515,7 +515,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                           ? 'border-amber-400/75 bg-[#201606]/90 shadow-[0_0_10px_rgba(255,184,0,0.22)]'
                           : 'border-rose-400/75 bg-[#2a0916]/90 shadow-[0_0_10px_rgba(255,0,85,0.25)]'
                       }`}
-                    >
+                    > 
                       <button
                         type="button"
                         aria-label={t('Độ khó trước', 'Previous difficulty')}
@@ -570,7 +570,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               {isVsOnlineMode && (
                 <div className="p-2.5 rounded-xl bg-[#050510] border border-[#FF0055]/45 space-y-1.5 text-xs">
                   <div className="font-btn font-black text-[#FF0055] uppercase tracking-wider">
-                    {roomMode === 'VS_P1_P2' ? 'VS ONLINE • P1 VS P2' : 'VS ONLINE • P1 + A.I VS P2 + A.I'}
+                    {roomMode === 'VS_P1_P2' ? 'VS ONLINE • P1 VS P2' : 'VS ONLINE • P1-A.I VS P2-A.I'}
                   </div>
                   <p className="text-[11px] text-neutral-300 leading-relaxed">
                     {t(
@@ -956,7 +956,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
 
             {room.roomMode && room.roomMode !== 'COOP_ONLINE' ? (
               <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded border bg-rose-950/80 text-rose-300 border-rose-500/45 flex items-center justify-center text-center whitespace-nowrap">
-                {room.roomMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1 + A.I VS P2 + A.I'}
+                {room.roomMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1-A.I VS P2-A.I'}
               </span>
             ) : (
               <span

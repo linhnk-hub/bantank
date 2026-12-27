@@ -170,10 +170,10 @@ const SHOWCASE_PROFILES: Record<'SOLO' | 'COOP_AI' | 'COOP_ONLINE' | 'VS_P1_P2' 
       { src: '/assets/tanks/ai-p2/ai_p2_left.png', label: 'AI 2', labelColorClass: 'text-[#ffd84d]' },
     ],
     isVsFormation: true,
-    unitLabelVi: 'P1 + A.I vs P2 + A.I',
-    unitLabelEn: 'P1 + A.I vs P2 + A.I',
+    unitLabelVi: 'P1-A.I vs P2-A.I',
+    unitLabelEn: 'P1-A.I vs P2-A.I',
   },
-};
+}; 
 
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   user,
@@ -1132,7 +1132,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       <ChevronLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </button>
                     <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold uppercase text-[#ffe8ef] truncate text-center leading-tight px-0.5">
-                      {selectedVsSubMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1 + A.I VS P2 + A.I'}
+                      {selectedVsSubMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1-A.I VS P2-A.I'}
                     </span>
                     <button
                       type="button"

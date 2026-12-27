@@ -304,7 +304,7 @@ export default function App() {
       if (innerW <= 0 || innerH <= 0) return;
 
       const toolbarH = desktopToolbarRef.current?.offsetHeight ?? 36;
-      const touchH = showTouchControls ? (desktopTouchRef.current?.offsetHeight || 156) : 0;
+      const touchH = 0;
       const availH = innerH - toolbarH - touchH - 4;
 
       const isXl = window.innerWidth >= 1280;
@@ -2234,19 +2234,6 @@ export default function App() {
               ref={desktopToolbarRef}
               className="w-full shrink-0 flex flex-wrap items-center justify-center gap-1.5 pb-1.5 text-[11px]"
             >
-              <button
-                type="button"
-                onClick={() => setShowTouchControls((v) => !v)}
-                className={`font-btn flex items-center gap-1 px-2.5 py-1 rounded font-medium border transition-colors cursor-pointer ${
-                  showTouchControls
-                    ? 'bg-[#0b1724]/90 text-[#FFB800] border-[#FFB800]/60'
-                    : 'bg-[#08121d]/75 text-neutral-300 border-[#3d566f]/70 hover:text-white hover:border-[#00F0FF]/60'
-                }`}
-              >
-                <Smartphone className="w-3 h-3" />
-                <span>Joystick: {showTouchControls ? t('Bật', 'On') : t('Tắt', 'Off')}</span>
-              </button>
-
               {!isOnlineBattleMode && (
                 <>
                   <button
@@ -2281,7 +2268,7 @@ export default function App() {
             >
               <ArenaPanelFrame
                 bezelPx={14}
-                dockedBottom={showTouchControls}
+                dockedBottom={false}
                 className="w-full"
               >
                 <PhaserGame
@@ -2321,28 +2308,6 @@ export default function App() {
                   </div>
                 )}
               </ArenaPanelFrame>
-
-              {showTouchControls && (
-                <div
-                  ref={desktopTouchRef}
-                  className={`w-full shrink-0 z-20 ${
-                    isLocalSpectator ? 'pointer-events-none opacity-40' : ''
-                  }`}
-                >
-                  <TouchControls
-                    onInputChange={handleTouchInput}
-                    onPauseClick={isPaused ? handleResume : handlePause}
-                    isPaused={isPaused || isLocalSpectator}
-                    controlType="joystick"
-                    disablePause={isOnlineBattleMode}
-                    gameState={gameState}
-                    difficulty={difficulty}
-                    localOnlineRole={localOnlineRole}
-                    showKeyboardHint={true}
-                    dockedTop
-                  />
-                </div>
-              )}
             </div>
           </section>
 

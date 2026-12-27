@@ -371,7 +371,7 @@ export const VsHud: React.FC<VsHudProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <Swords className="w-4 h-4 text-[#FF0055] shrink-0" />
           <span className="font-btn font-black text-xs uppercase tracking-wider text-white truncate">
-            {vs.mode === 'VS_P1_P2' ? 'VS: P1 vs P2' : 'VS: P1 + A.I vs P2 + A.I'}
+            {vs.mode === 'VS_P1_P2' ? 'VS: P1 vs P2' : 'VS: P1-A.I vs P2-A.I'}
           </span>
         </div>
         <span

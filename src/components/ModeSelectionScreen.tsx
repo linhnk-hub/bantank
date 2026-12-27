@@ -26,6 +26,7 @@ import { DifficultyConfigManager } from '../core/difficultyManager.ts';
 import { StageMapMiniPreview } from './StageMapMiniPreview.tsx';
 import { TacticalButton } from './TacticalButton.tsx';
 import { TacticalConsoleFrame } from './TacticalConsoleFrame.tsx';
+import { ArmoredCardFrame } from './ArmoredCardFrame.tsx';
 import type { VsMode } from '../core/vsTypes.ts';
 import {
   ArrowLeft,
@@ -878,12 +879,12 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   >
                     <div>
                       <div className="font-btn text-sm sm:text-base font-black text-white">
-                        P1, A.I1 vs P2, A.I2
+                        P1-A.I vs P2-A.I
                       </div>
                       <p className="text-xs text-neutral-300 mt-0.5">
                         {t(
-                          'Đối kháng 2-2 trực tuyến: P1 + A.I 1 vs P2 + A.I 2.',
-                          'Online 2-2 PvP: P1 + AI 1 vs P2 + AI2.'
+                          'Đối kháng 2-2 trực tuyến: P1-A.I vs P2-A.I.',
+                          'Online 2-2 PvP: P1-A.I vs P2-A.I.'
                         )}
                       </p>
                     </div>
@@ -921,97 +922,103 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   : Math.max(1, stageProgress.unlockedStage);
                 const selectedUnlocked = selectedStageId <= effectiveUnlockedStage;
                 return (
-                  <section
-                    data-testid="campaign-stage-selector"
-                    className="w-full mb-2.5 sm:mb-3.5 p-2.5 sm:p-3.5 rounded-lg border border-[#00F0FF]/35 bg-[#0b0d1e]/90 text-left space-y-2 sm:space-y-2.5 shadow-lg"
+                  <ArmoredCardFrame
+                    tone="cyan"
+                    className="w-full mb-2.5 sm:mb-3.5"
+                    innerClassName="px-4 sm:px-5 pt-4 pb-3.5 text-left"
                   >
-                    <div className="flex items-center justify-between flex-wrap gap-2 border-b border-neutral-800 pb-1.5">
-                      <div className="font-btn flex items-center gap-1.5 font-black text-xs sm:text-sm text-[#FFB800] uppercase">
-                        <MapIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB800]" />
-                        <span>{t('MÀN CHƠI', 'STAGES')}</span>
-                      </div>
-                      <span className="font-btn text-xs sm:text-sm text-[#00F0FF] font-black uppercase">
-                        {t(
-                          `MỞ KHÓA ${effectiveUnlockedStage}/10`,
-                          `UNLOCKED ${effectiveUnlockedStage}/10`
-                        )}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
-                      {liveStageSpecs.map((stage) => {
-                        const isUnlocked = stage.id <= effectiveUnlockedStage;
-                        const isCompleted = stageProgress.completedStages.includes(stage.id);
-                        const isSelected = selectedStageId === stage.id;
-                        return (
-                          <button
-                            key={stage.id}
-                            type="button"
-                            data-testid={`campaign-stage-btn-${stage.id}`}
-                            onClick={() => {
-                              if (!isUnlocked) {
-                                setStageSelectError(
-                                  t(
-                                    `Màn ${stage.id} đang khóa (Cần qua Màn ${stage.id - 1}).`,
-                                    `Stage ${stage.id} locked (Clear Stage ${stage.id - 1} first).`
-                                  )
-                                );
-                                return;
-                              }
-                              setStageSelectError(null);
-                              lastSelectedCampaignStageId = stage.id;
-                              setSelectedStageId(stage.id);
-                            }}
-                            className={`relative min-h-[34px] sm:min-h-[40px] py-1 px-1 rounded border text-center transition-all flex items-center justify-center touch-manipulation ${
-                              !isUnlocked
-                                ? 'bg-[#050510]/70 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-70'
-                                : isSelected
-                                  ? 'bg-[#FFB800] border-amber-300 text-[#050510] font-black ring-2 ring-[#FFB800]/50 cursor-pointer shadow'
-                                  : isCompleted
-                                    ? 'bg-emerald-950/50 border-emerald-600/60 text-emerald-200 hover:border-emerald-400 cursor-pointer'
-                                    : 'bg-[#050510] border-[#687386]/60 text-[#EAF4FF] hover:border-[#FFB800]/60 cursor-pointer'
-                            }`}
-                            title={stage.name}
-                          >
-                            <span className="font-hud text-sm sm:text-base font-extrabold leading-none">
-                              {stage.id}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* Compact Horizontal Stage Preview + Title (no status pill) */}
-                    <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded bg-[#050510]/90 border border-neutral-800">
-                      <div className="shrink-0">
-                        <StageMapMiniPreview
-                          map={selectedSpec.map}
-                          sizePx={62}
-                          locked={!selectedUnlocked}
-                          showSpawns
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0 text-left">
-                        <span className="font-btn font-black text-sm sm:text-lg text-[#FFB800] uppercase leading-tight block truncate">
-                          {`${t('MÀN', 'STAGE')} ${selectedSpec.id}: ${selectedSpec.shortTitle}`}
+                    <section
+                      data-testid="campaign-stage-selector"
+                      className="space-y-2 sm:space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[#3d6584]/55 pb-1.5 px-0.5">
+                        <div className="font-btn flex items-center gap-1.5 font-black text-xs sm:text-sm text-[#FFB800] uppercase">
+                          <MapIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB800]" />
+                          <span>{t('MÀN CHƠI', 'STAGES')}</span>
+                        </div>
+                        <span className="font-btn text-xs sm:text-sm text-[#00F0FF] font-black uppercase">
+                          {t(
+                            `MỞ KHÓA ${effectiveUnlockedStage}/10`,
+                            `UNLOCKED ${effectiveUnlockedStage}/10`
+                          )}
                         </span>
                       </div>
-                    </div>
 
-                    {stageSelectError && (
-                      <div className="p-2 rounded bg-rose-950/80 border border-[#FF0055]/70 text-rose-200 text-xs font-medium flex items-center justify-between gap-2">
-                        <span className="whitespace-pre-line">{formatSentenceLineBreaks(stageSelectError)}</span>
-                        <button
-                          type="button"
-                          onClick={() => setStageSelectError(null)}
-                          className="px-2 py-0.5 rounded bg-rose-900/80 hover:bg-rose-800 text-rose-100 text-xs font-bold shrink-0 cursor-pointer"
-                          aria-label={t('Đóng', 'Close')}
-                        >
-                          ×
-                        </button>
+                      <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+                        {liveStageSpecs.map((stage) => {
+                          const isUnlocked = stage.id <= effectiveUnlockedStage;
+                          const isCompleted = stageProgress.completedStages.includes(stage.id);
+                          const isSelected = selectedStageId === stage.id;
+                          return (
+                            <button
+                              key={stage.id}
+                              type="button"
+                              data-testid={`campaign-stage-btn-${stage.id}`}
+                              onClick={() => {
+                                if (!isUnlocked) {
+                                  setStageSelectError(
+                                    t(
+                                      `Màn ${stage.id} đang khóa (Cần qua Màn ${stage.id - 1}).`,
+                                      `Stage ${stage.id} locked (Clear Stage ${stage.id - 1} first).`
+                                    )
+                                  );
+                                  return;
+                                }
+                                setStageSelectError(null);
+                                lastSelectedCampaignStageId = stage.id;
+                                setSelectedStageId(stage.id);
+                              }}
+                              className={`relative min-h-[34px] sm:min-h-[40px] py-1 px-1 rounded border text-center transition-all flex items-center justify-center touch-manipulation ${
+                                !isUnlocked
+                                  ? 'bg-[#050510]/70 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-70'
+                                  : isSelected
+                                    ? 'bg-[#FFB800] border-amber-300 text-[#050510] font-black ring-2 ring-[#FFB800]/50 cursor-pointer shadow'
+                                    : isCompleted
+                                      ? 'bg-emerald-950/50 border-emerald-600/60 text-emerald-200 hover:border-emerald-400 cursor-pointer'
+                                      : 'bg-[#050510] border-[#687386]/60 text-[#EAF4FF] hover:border-[#FFB800]/60 cursor-pointer'
+                              }`}
+                              title={stage.name}
+                            >
+                              <span className="font-hud text-sm sm:text-base font-extrabold leading-none">
+                                {stage.id}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
-                    )}
-                  </section>
+
+                      {/* Compact Horizontal Stage Preview + Title (no status pill) */}
+                      <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded bg-[#050510]/90 border border-[#32516b]/65">
+                        <div className="shrink-0">
+                          <StageMapMiniPreview
+                            map={selectedSpec.map}
+                            sizePx={62}
+                            locked={!selectedUnlocked}
+                            showSpawns
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0 text-left">
+                          <span className="font-btn font-black text-sm sm:text-lg text-[#FFB800] uppercase leading-tight block truncate">
+                            {`${t('MÀN', 'STAGE')} ${selectedSpec.id}: ${selectedSpec.shortTitle}`}
+                          </span>
+                        </div>
+                      </div>
+
+                      {stageSelectError && (
+                        <div className="p-2 rounded bg-rose-950/80 border border-[#FF0055]/70 text-rose-200 text-xs font-medium flex items-center justify-between gap-2">
+                          <span className="whitespace-pre-line">{formatSentenceLineBreaks(stageSelectError)}</span>
+                          <button
+                            type="button"
+                            onClick={() => setStageSelectError(null)}
+                            className="px-2 py-0.5 rounded bg-rose-900/80 hover:bg-rose-800 text-rose-100 text-xs font-bold shrink-0 cursor-pointer"
+                            aria-label={t('Đóng', 'Close')}
+                          >
+                            ×
+                          </button>
+                        </div>
+                      )}
+                    </section>
+                  </ArmoredCardFrame>
                 );
               })()}
 
@@ -1022,83 +1029,99 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                 {/* NORMAL / DEFAULT -> Giải trí */}
                 <div
                   onClick={() => onDifficultyChange('DEFAULT')}
-                  className={`p-2.5 sm:p-4 rounded-lg border-2 transition-all cursor-pointer touch-manipulation flex flex-col justify-between ${
+                  className={`cursor-pointer touch-manipulation h-full transition-all ${
                     difficulty === 'DEFAULT'
-                      ? 'bg-[#120e05]/85 border-[#FFB800] shadow-2xl ring-2 ring-[#FFB800]/25'
-                      : 'bg-[#0b0d1e]/90 border-[#687386]/40 hover:border-[#FFB800]/60'
+                      ? 'drop-shadow-[0_0_12px_rgba(255,184,0,0.48)] opacity-100'
+                      : 'opacity-85 hover:opacity-100'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-1 flex-wrap">
-                      <span className="font-btn font-black text-[#FFB800] text-sm sm:text-lg flex items-center gap-1.5">
-                        <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFB800] shrink-0" />
-                        <span>{t('Giải trí', 'Casual')}</span>
-                      </span>
+                  <ArmoredCardFrame
+                    tone="amber"
+                    className={`h-full ${
+                      difficulty === 'DEFAULT' ? 'border-[#FFB800]' : ''
+                    }`}
+                    innerClassName="px-4 sm:px-5 pt-4 pb-3.5 flex flex-col justify-between h-full"
+                  >
+                    <div className="px-0.5">
+                      <div className="flex items-center justify-between gap-1 flex-wrap">
+                        <span className="font-btn font-black text-[#FFB800] text-sm sm:text-lg flex items-center gap-1.5">
+                          <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFB800] shrink-0" />
+                          <span>{t('Giải trí', 'Casual')}</span>
+                        </span>
+                      </div>
+                      <p
+                        data-testid="difficulty-note-default"
+                        className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1.5 whitespace-pre-line"
+                      >
+                        {t(
+                          `${difficultyConfigState.profiles.DEFAULT.soloLives} mạng • ${difficultyConfigState.profiles.DEFAULT.durationSeconds} giây\nCân bằng`,
+                          `${difficultyConfigState.profiles.DEFAULT.soloLives} lives • ${difficultyConfigState.profiles.DEFAULT.durationSeconds}s timer\nBalanced pacing`
+                        )}
+                      </p>
                     </div>
-                    <p
-                      data-testid="difficulty-note-default"
-                      className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1 whitespace-pre-line"
-                    >
-                      {t(
-                        `${difficultyConfigState.profiles.DEFAULT.soloLives} mạng • ${difficultyConfigState.profiles.DEFAULT.durationSeconds} giây\nCân bằng`,
-                        `${difficultyConfigState.profiles.DEFAULT.soloLives} lives • ${difficultyConfigState.profiles.DEFAULT.durationSeconds}s timer\nBalanced pacing`
-                      )}
-                    </p>
-                  </div>
 
-                  <div className="mt-2 sm:mt-3 pt-2 border-t border-neutral-800/80">
-                    <TacticalButton
-                      variant={difficulty === 'DEFAULT' ? 'primary' : 'secondary'}
-                      size="md"
-                      fullWidth
-                      showChevron
-                      disabled={!isSessionActive || isProcessing}
-                      onClick={(e) => handleConfirmDifficulty('DEFAULT', e)}
-                    >
-                      <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
-                    </TacticalButton>
-                  </div>
+                    <div className="mt-2.5 sm:mt-3 pt-2 border-t border-[#8f7446]/45">
+                      <TacticalButton
+                        variant={difficulty === 'DEFAULT' ? 'primary' : 'secondary'}
+                        size="md"
+                        fullWidth
+                        showChevron
+                        disabled={!isSessionActive || isProcessing}
+                        onClick={(e) => handleConfirmDifficulty('DEFAULT', e)}
+                      >
+                        <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
+                      </TacticalButton>
+                    </div>
+                  </ArmoredCardFrame>
                 </div>
 
                 {/* HARD / EXTREME -> Thử thách */}
                 <div
                   onClick={() => onDifficultyChange('EXTREME')}
-                  className={`p-2.5 sm:p-4 rounded-lg border-2 transition-all cursor-pointer touch-manipulation flex flex-col justify-between ${
+                  className={`cursor-pointer touch-manipulation h-full transition-all ${
                     difficulty === 'EXTREME'
-                      ? 'bg-[#200510]/85 border-[#FF0055] shadow-2xl ring-2 ring-[#FF0055]/25'
-                      : 'bg-[#0b0d1e]/90 border-[#687386]/40 hover:border-[#FF0055]/60'
+                      ? 'drop-shadow-[0_0_12px_rgba(255,0,85,0.52)] opacity-100'
+                      : 'opacity-85 hover:opacity-100'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-1 flex-wrap">
-                      <span className="font-btn font-black text-[#FF0055] text-sm sm:text-lg flex items-center gap-1.5">
-                        <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055] shrink-0" />
-                        <span>{t('Thử thách', 'Challenge')}</span>
-                      </span>
+                  <ArmoredCardFrame
+                    tone="rose"
+                    className={`h-full ${
+                      difficulty === 'EXTREME' ? 'border-[#FF0055]' : ''
+                    }`}
+                    innerClassName="px-4 sm:px-5 pt-4 pb-3.5 flex flex-col justify-between h-full"
+                  >
+                    <div className="px-0.5">
+                      <div className="flex items-center justify-between gap-1 flex-wrap">
+                        <span className="font-btn font-black text-[#FF0055] text-sm sm:text-lg flex items-center gap-1.5">
+                          <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055] shrink-0" />
+                          <span>{t('Thử thách', 'Challenge')}</span>
+                        </span>
+                      </div>
+                      <p
+                        data-testid="difficulty-note-extreme"
+                        className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1.5 whitespace-pre-line"
+                      >
+                        {t(
+                          `${difficultyConfigState.profiles.EXTREME.soloLives} mạng • ${difficultyConfigState.profiles.EXTREME.durationSeconds} giây\nÁp lực cao`,
+                          `${difficultyConfigState.profiles.EXTREME.soloLives} life • ${difficultyConfigState.profiles.EXTREME.durationSeconds}s timer\nHigh pressure`
+                        )}
+                      </p>
                     </div>
-                    <p
-                      data-testid="difficulty-note-extreme"
-                      className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1 whitespace-pre-line"
-                    >
-                      {t(
-                        `${difficultyConfigState.profiles.EXTREME.soloLives} mạng • ${difficultyConfigState.profiles.EXTREME.durationSeconds} giây\nÁp lực cao`,
-                        `${difficultyConfigState.profiles.EXTREME.soloLives} life • ${difficultyConfigState.profiles.EXTREME.durationSeconds}s timer\nHigh pressure`
-                      )}
-                    </p>
-                  </div>
 
-                  <div className="mt-2 sm:mt-3 pt-2 border-t border-neutral-800/80">
-                    <TacticalButton
-                      variant={difficulty === 'EXTREME' ? 'danger' : 'secondary'}
-                      size="md"
-                      fullWidth
-                      showChevron
-                      disabled={!isSessionActive || isProcessing}
-                      onClick={(e) => handleConfirmDifficulty('EXTREME', e)}
-                    >
-                      <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
-                    </TacticalButton>
-                  </div>
+                    <div className="mt-2.5 sm:mt-3 pt-2 border-t border-[#8f4d66]/45">
+                      <TacticalButton
+                        variant={difficulty === 'EXTREME' ? 'danger' : 'secondary'}
+                        size="md"
+                        fullWidth
+                        showChevron
+                        disabled={!isSessionActive || isProcessing}
+                        onClick={(e) => handleConfirmDifficulty('EXTREME', e)}
+                      >
+                        <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
+                      </TacticalButton>
+                    </div>
+                  </ArmoredCardFrame>
                 </div>
               </div>
             </>

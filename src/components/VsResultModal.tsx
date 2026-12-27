@@ -60,7 +60,7 @@ export const VsResultModal: React.FC<VsResultModalProps> = ({
         >
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-neutral-300">
             <span>
-              {vs.mode === 'VS_P1_P2' ? 'VS • P1 vs P2' : 'VS • P1 + A.I vs P2 + A.I'}
+              {vs.mode === 'VS_P1_P2' ? 'VS • P1 vs P2' : 'VS • P1-A.I vs P2-A.I'}
             </span>
           </div>
 
