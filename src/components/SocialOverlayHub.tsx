@@ -46,7 +46,6 @@ import { localizeMilitaryRankTitle } from '../core/playerLevelSystem.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
 import { TacticalModalPanel } from './TacticalModalPanel.tsx';
-import { ArmoredCardFrame } from './ArmoredCardFrame.tsx';
 
 export interface OnlinePresenceButtonProps {
   count: number;
@@ -1042,13 +1041,14 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md h-full animate-neo-fade-in drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
           >
-          <ArmoredCardFrame
+          <TacticalModalPanel
             tone="cyan"
-            className="w-full h-full flex flex-col"
-            innerClassName="flex-1 min-h-0 flex flex-col px-3 sm:px-4 pt-4 pb-3"
+            compact
+            className="w-full h-full"
+            innerClassName="overflow-hidden flex flex-col max-h-full"
           >
             {/* Header */}
-            <div className="px-2 sm:px-2.5 pb-2.5 pt-0.5 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0">
+            <div className="px-2 sm:px-3 pt-2 pb-2.5 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0 bg-[#050510]/65">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-8 h-8 rounded bg-[#00F0FF]/12 border border-[#3ee6ff]/45 flex items-center justify-center text-[#3ee6ff] shrink-0">
                   <Globe className="w-4 h-4" />
@@ -1644,7 +1644,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 </div>
               </div>
             )}
-          </ArmoredCardFrame>
+          </TacticalModalPanel>
           </div>
         </div>
       )}
@@ -1996,13 +1996,14 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md h-[76vh] max-h-[600px] animate-neo-fade-in drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
           >
-          <ArmoredCardFrame
+          <TacticalModalPanel
             tone="cyan"
-            className="w-full h-full flex flex-col"
-            innerClassName="flex-1 min-h-0 flex flex-col px-3.5 sm:px-4 pt-4 pb-3"
+            compact
+            className="w-full h-full"
+            innerClassName="overflow-hidden flex flex-col max-h-full px-1.5 sm:px-2 pt-1.5 pb-1.5"
           >
             {/* Header */}
-            <div className="px-1.5 pb-2.5 pt-0.5 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0">
+            <div className="px-1.5 pb-2.5 pt-1 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <AvatarThumb
                   url={privateChatPeer.avatarUrl}
@@ -2143,7 +2144,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 <span>{t('Gửi', 'Send')}</span>
               </button>
             </form>
-          </ArmoredCardFrame>
+          </TacticalModalPanel>
           </div>
         </div>
       )}
@@ -2161,10 +2162,11 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-sm animate-neo-fade-in drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
           >
-          <ArmoredCardFrame
+          <TacticalModalPanel
             tone="cyan"
+            compact
             className="w-full"
-            innerClassName="p-5 space-y-4"
+            innerClassName="p-2.5 sm:p-3 space-y-4"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
@@ -2249,7 +2251,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 ) : null}
               </div>
             )}
-          </ArmoredCardFrame>
+          </TacticalModalPanel>
           </div>
         </div>
       )}
