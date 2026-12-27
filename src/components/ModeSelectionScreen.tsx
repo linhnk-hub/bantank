@@ -674,8 +674,8 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
 
                     <p className="text-sm text-neutral-200 leading-snug">
                       {t(
-                        'Độc lập tiêu diệt 30 xe địch và bảo vệ căn cứ.',
-                        'Eliminate 30 enemy tanks and defend the base solo.'
+                        'Tiêu diệt tank địch và bảo vệ căn cứ.',
+                        'Eliminate enemy tanks and defend the base solo.'
                       )}
                     </p>
                   </div>
@@ -735,8 +735,8 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
 
                     <p className="text-sm text-neutral-200 leading-snug">
                       {t(
-                        'Phối hợp cùng xe tăng A.I tiêu diệt quân địch.',
-                        'Team up with an A.I tank partner to clear enemies.'
+                        'Phối hợp cùng A.I tiêu diệt quân địch.',
+                        'Team up with an A.I partner to clear enemies.'
                       )}
                     </p>
                   </div>
@@ -789,15 +789,15 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                       </div>
                       <div>
                         <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
-                          CO-OP P1 + P2 ONLINE
+                          CO-OP P1 + P2
                         </h2>
                       </div>
                     </div>
 
                     <p className="text-sm text-neutral-200 leading-snug">
                       {t(
-                        'Tạo hoặc vào phòng bằng mã phòng 4 chữ số cùng bạn bè.',
-                        'Create or join a room via 4-digit room code with a friend.'
+                        'Tạo hoặc vào phòng cùng bạn bè.',
+                        'Create or join a room with a friend.'
                       )}
                     </p>
                   </div>
@@ -848,12 +848,12 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   >
                     <div>
                       <div className="font-btn text-sm sm:text-base font-black text-white">
-                        P1 vs P2 (Online)
+                        P1 vs P2
                       </div>
                       <p className="text-xs text-neutral-300 mt-0.5">
                         {t(
-                          'Đối kháng 1v1 trực tuyến trên 2 thiết bị riêng biệt (Host = P1 Đỏ, Guest = P2 Vàng).',
-                          'Online 1v1 PvP on 2 separate devices (Host = Red P1, Guest = Yellow P2).'
+                          'Đối kháng 1-1 trực tuyến (Host = P1, Guest = P2).',
+                          'Online 1v1 PvP (Host = P1, Guest = P2).'
                         )}
                       </p>
                     </div>
@@ -878,12 +878,12 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   >
                     <div>
                       <div className="font-btn text-sm sm:text-base font-black text-white">
-                        P1 + A.I vs P2 + A.I (Online)
+                        P1, A.I1 vs P2, A.I2
                       </div>
                       <p className="text-xs text-neutral-300 mt-0.5">
                         {t(
-                          'Đối kháng 2v2 trực tuyến trên 2 thiết bị: P1 Đỏ + A.I 1 Xanh nhạt vs P2 Vàng + A.I 2 Xám.',
-                          'Online 2v2 PvP on 2 devices: Red P1 + Sky AI_1 vs Yellow P2 + Gray AI_2.'
+                          'Đối kháng 2-2 trực tuyến: P1 + A.I 1 vs P2 + A.I 2.',
+                          'Online 2-2 PvP: P1 + AI 1 vs P2 + AI2.'
                         )}
                       </p>
                     </div>
