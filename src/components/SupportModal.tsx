@@ -5,7 +5,6 @@
 
 import React, { useEffect, useState } from 'react';
 import {
-  X,
   Info,
   Gamepad2,
   Smartphone,
@@ -72,15 +71,6 @@ export const SupportModal: React.FC<SupportModalProps> = ({
           >
             {t('Thông tin', 'Information')}
           </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-            title={t('Đóng', 'Close')}
-            aria-label={t('Đóng', 'Close')}
-          >
-            <X className="w-4 h-4" />
-          </button>
         </div>
 
         {/* 3-Tab Navigation Bar: Giới thiệu | Chính sách | Hướng dẫn */}
@@ -608,7 +598,12 @@ export const SupportModal: React.FC<SupportModalProps> = ({
 
         {/* Footer */}
         <div className="px-4 sm:px-5 py-3 border-t border-neutral-800 bg-[#050510]/95 flex items-center justify-center shrink-0">
-          <TacticalButton variant="primary" size="md" onClick={onClose}>
+          <TacticalButton
+            variant="primary"
+            size="md"
+            onClick={onClose}
+            innerClassName="text-base sm:text-lg"
+          >
             {t('Đóng', 'Close')}
           </TacticalButton>
         </div>

@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { X, MessageSquare, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { MessageSquare, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
 import { TacticalModalPanel } from './TacticalModalPanel.tsx';
@@ -126,6 +126,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               size="md"
               fullWidth
               onClick={handleCloseAll}
+              innerClassName="text-base sm:text-lg"
             >
               {t('Đóng', 'Close')}
             </TacticalButton>
@@ -147,14 +148,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           >
             {t('Tin nhắn', 'Messages')}
           </h2>
-          <button
-            type="button"
-            onClick={handleCloseAll}
-            className="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-            aria-label={t('Đóng', 'Close')}
-          >
-            <X className="w-4 h-4" />
-          </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 text-xs sm:text-sm">

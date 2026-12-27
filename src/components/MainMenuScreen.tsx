@@ -73,6 +73,7 @@ export interface MainMenuScreenProps {
   onOpenContact?: () => void;
   onOpenDevTools: () => void;
   isSuperAdmin?: boolean;
+  footerOnlineSlot?: React.ReactNode;
 }
 
 const SingleTankIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
@@ -193,6 +194,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onOpenContact,
   onOpenDevTools,
   isSuperAdmin = false,
+  footerOnlineSlot,
 }) => {
   const { lang, t } = useLanguage();
   const avatarManager = AvatarManager.getInstance();
@@ -1178,9 +1180,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           </div>
         </main>
 
-        {/* Quiet Footer — centered across both mobile and desktop */}
-        <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-4 sm:pb-3 text-center text-[11px] sm:text-xs text-[#7c94ab]">
+        {/* Quiet Footer — Online button anchored cleanly directly below copyright line across all devices */}
+        <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-1.5 sm:pb-1 text-center text-[11px] sm:text-xs text-[#7c94ab] flex flex-col items-center gap-1">
           <span>© 2026 Bắn Tank Online</span>
+          {footerOnlineSlot && (
+            <div className="flex items-center justify-center">{footerOnlineSlot}</div>
+          )}
         </footer>
       </div>
     </TacticalConsoleFrame>

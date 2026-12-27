@@ -46,6 +46,74 @@ import { localizeMilitaryRankTitle } from '../core/playerLevelSystem.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
 import { TacticalModalPanel } from './TacticalModalPanel.tsx';
+import { ArmoredCardFrame } from './ArmoredCardFrame.tsx';
+
+export interface OnlinePresenceButtonProps {
+  count: number;
+  hasUnread: boolean;
+  onClick: () => void;
+  className?: string;
+}
+
+export const OnlinePresenceButton: React.FC<OnlinePresenceButtonProps> = ({
+  count,
+  hasUnread,
+  onClick,
+  className = '',
+}) => {
+  const { t } = useLanguage();
+  return (
+    <button
+      type="button"
+      data-testid="floating-online-presence-btn"
+      onClick={onClick}
+      className={`relative inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0b0d1e]/92 hover:bg-[#101833] border text-[#EAF4FF] shadow-[0_0_12px_rgba(0,240,255,0.22)] transition-transform active:scale-95 cursor-pointer ${
+        hasUnread
+          ? 'social-online-btn-blink border-2 border-[#FFB800]'
+          : 'border-[#00F0FF]/65 hover:border-[#00F0FF]'
+      } ${className}`}
+      title={
+        hasUnread
+          ? t('Có tin nhắn riêng mới! Bấm để mở Cộng đồng', 'New private message! Click to open Community')
+          : t('Cộng đồng & Chat chung', 'Community & Global Chat')
+      }
+    >
+      {hasUnread && (
+        <span
+          data-testid="floating-online-unread-mail"
+          className="absolute -top-4 -right-1 flex items-center justify-center px-1.5 py-0.5 rounded-md bg-[#050510] border border-[#FFB800] text-[#FFB800] shadow-[0_0_12px_rgba(255,184,0,0.85)] social-mail-pop-up pointer-events-none"
+        >
+          <Mail className="w-3.5 h-3.5 text-[#FFB800]" />
+        </span>
+      )}
+      <span className="relative flex h-1.5 w-1.5 shrink-0">
+        <span
+          className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+            hasUnread ? 'bg-[#FFB800]' : 'bg-emerald-400'
+          }`}
+        />
+        <span
+          className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
+            hasUnread ? 'bg-[#FFB800]' : 'bg-emerald-400'
+          }`}
+        />
+      </span>
+      <span
+        className={`font-btn text-[9.5px] sm:text-[10px] font-black tracking-wide uppercase leading-none ${
+          hasUnread ? 'text-[#FFB800]' : 'text-[#EAF4FF]'
+        }`}
+      >
+        ONLINE
+      </span>
+      <span
+        data-testid="floating-online-count"
+        className="font-hud px-1 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[9px] sm:text-[10px] font-bold leading-none"
+      >
+        {Math.max(1, count)}
+      </span>
+    </button>
+  );
+};
 
 interface SocialOverlayHubProps {
   currentUser: AuthIdentityLike | null;
@@ -55,6 +123,9 @@ interface SocialOverlayHubProps {
   onCloseFriendsModal: () => void;
   activeLobbyRoom?: CoopRoomDocument | null;
   onPendingFriendRequestsChange?: (count: number) => void;
+  hideFloatingButton?: boolean;
+  openDrawerSignal?: number;
+  onPresenceSummaryChange?: (summary: { count: number; hasUnread: boolean }) => void;
 }
 
 function formatShortTime(ms: number): string {
@@ -115,6 +186,9 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
   onCloseFriendsModal,
   activeLobbyRoom,
   onPendingFriendRequestsChange,
+  hideFloatingButton = false,
+  openDrawerSignal = 0,
+  onPresenceSummaryChange,
 }) => {
   const { lang, t } = useLanguage();
   const social = useMemo(() => SocialManager.getInstance(), []);
@@ -335,6 +409,25 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
       void refreshFriendsData();
     }
   }, [isFriendsModalOpen, isDrawerOpen, currentUser?.uid, refreshFriendsData]);
+
+  // Allow footer Online button to open the Community drawer
+  const lastOpenDrawerSignalRef = useRef<number>(openDrawerSignal);
+  useEffect(() => {
+    if (openDrawerSignal !== lastOpenDrawerSignalRef.current) {
+      lastOpenDrawerSignalRef.current = openDrawerSignal;
+      if (openDrawerSignal > 0) {
+        setIsDrawerOpen(true);
+      }
+    }
+  }, [openDrawerSignal]);
+
+  // Broadcast live online count & unread state for footer-anchored Online button
+  useEffect(() => {
+    onPresenceSummaryChange?.({
+      count: Math.max(1, onlinePlayers.length),
+      hasUnread: unreadSenderUids.length > 0 && !isDrawerOpen,
+    });
+  }, [onlinePlayers.length, unreadSenderUids.length, isDrawerOpen, onPresenceSummaryChange]);
 
   // Subscribe Global Chat ONLY when Global Chat tab is actively open (zero idle background listeners)
   useEffect(() => {
@@ -925,57 +1018,15 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
         </div>
       )}
 
-      {/* M7.8 Mục III: Compact Floating Online Icon aligned cleanly with footer row inside panel frame */}
-      {!isBattleScreen && (
-        <button
-          type="button"
-          data-testid="floating-online-presence-btn"
-          onClick={() => setIsDrawerOpen(true)}
-          className={`fixed bottom-[max(2.05rem,calc(env(safe-area-inset-bottom)+1.55rem))] right-[max(2.4rem,calc(env(safe-area-inset-right)+2.15rem))] sm:bottom-[max(0.55rem,calc(env(safe-area-inset-bottom)+0.4rem))] sm:right-[max(2.6rem,calc(env(safe-area-inset-right)+2.3rem))] z-40 flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#0b0d1e]/92 hover:bg-[#101833] border text-[#EAF4FF] shadow-[0_0_12px_rgba(0,240,255,0.22)] transition-transform active:scale-95 cursor-pointer ${
-            unreadSenderUids.length > 0 && !isDrawerOpen
-              ? 'social-online-btn-blink border-2 border-[#FFB800]'
-              : 'border-[#00F0FF]/65 hover:border-[#00F0FF]'
-          }`}
-          title={
-            unreadSenderUids.length > 0
-              ? t('Có tin nhắn riêng mới! Bấm để mở Cộng đồng', 'New private message! Click to open Community')
-              : t('Cộng đồng & Chat chung', 'Community & Global Chat')
-          }
-        >
-          {unreadSenderUids.length > 0 && !isDrawerOpen && (
-            <span
-              data-testid="floating-online-unread-mail"
-              className="absolute -top-4 -right-1 flex items-center justify-center px-1.5 py-0.5 rounded-md bg-[#050510] border border-[#FFB800] text-[#FFB800] shadow-[0_0_12px_rgba(255,184,0,0.85)] social-mail-pop-up pointer-events-none"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#FFB800]" />
-            </span>
-          )}
-          <span className="relative flex h-1.5 w-1.5 shrink-0">
-            <span
-              className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                unreadSenderUids.length > 0 && !isDrawerOpen ? 'bg-[#FFB800]' : 'bg-emerald-400'
-              }`}
-            />
-            <span
-              className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
-                unreadSenderUids.length > 0 && !isDrawerOpen ? 'bg-[#FFB800]' : 'bg-emerald-400'
-              }`}
-            />
-          </span>
-          <span
-            className={`font-btn text-[9.5px] sm:text-[10px] font-black tracking-wide uppercase leading-none ${
-              unreadSenderUids.length > 0 && !isDrawerOpen ? 'text-[#FFB800]' : 'text-[#EAF4FF]'
-            }`}
-          >
-            ONLINE
-          </span>
-          <span
-            data-testid="floating-online-count"
-            className="font-hud px-1 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[9px] sm:text-[10px] font-bold leading-none"
-          >
-            {Math.max(1, onlinePlayers.length)}
-          </span>
-        </button>
+      {/* Fallback floating Online button only when not docked inside a screen footer */}
+      {!hideFloatingButton && !isBattleScreen && (
+        <div className="fixed bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40">
+          <OnlinePresenceButton
+            count={Math.max(1, onlinePlayers.length)}
+            hasUnread={unreadSenderUids.length > 0 && !isDrawerOpen}
+            onClick={() => setIsDrawerOpen(true)}
+          />
+        </div>
       )}
 
       {/* =====================================================================
@@ -983,24 +1034,29 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
          ===================================================================== */}
       {isDrawerOpen && (
         <div
-          className="fixed inset-0 z-[75] bg-[#050510]/85 flex justify-end"
+          className="fixed inset-0 z-[75] bg-[#050510]/85 flex justify-end p-2 sm:p-3"
           onClick={() => setIsDrawerOpen(false)}
         >
           <div
             data-testid="social-online-drawer"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md h-full bg-[#0b0d1e] border-l-2 border-[#00F0FF]/50 shadow-2xl flex flex-col overflow-hidden animate-neo-fade-in"
+            className="w-full max-w-md h-full animate-neo-fade-in drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
+          >
+          <ArmoredCardFrame
+            tone="cyan"
+            className="w-full h-full flex flex-col"
+            innerClassName="flex-1 min-h-0 flex flex-col px-3 sm:px-4 pt-4 pb-3"
           >
             {/* Header */}
-            <div className="px-4 py-3 bg-[#050510]/95 border-b border-[#00F0FF]/25 flex items-center justify-between gap-2">
+            <div className="px-2 sm:px-2.5 pb-2.5 pt-0.5 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[#00F0FF]/15 border border-[#00F0FF]/45 flex items-center justify-center text-[#00F0FF] shrink-0">
+                <div className="w-8 h-8 rounded bg-[#00F0FF]/12 border border-[#3ee6ff]/45 flex items-center justify-center text-[#3ee6ff] shrink-0">
                   <Globe className="w-4 h-4" />
                 </div>
                 <h3 className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-[#EAF4FF] truncate">
                   {t('Cộng đồng', 'Community')}
                 </h3>
-                <span className="font-hud text-[11px] px-1.5 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold shrink-0">
+                <span className="font-hud text-[11px] px-1.5 py-0.5 rounded bg-emerald-950/75 border border-emerald-500/45 text-emerald-300 font-bold shrink-0">
                   {Math.max(1, onlinePlayers.length)} Online
                 </span>
               </div>
@@ -1010,7 +1066,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                   data-testid="social-community-refresh-btn"
                   disabled={isRefreshingCommunity}
                   onClick={() => void handleRefreshCommunity()}
-                  className="w-8 h-8 rounded-lg bg-[#0b0d1e] hover:bg-[#00F0FF]/15 border border-[#00F0FF]/45 text-[#00F0FF] flex items-center justify-center cursor-pointer disabled:opacity-50 transition-colors"
+                  className="w-8 h-8 rounded bg-[#081523] hover:bg-[#00F0FF]/15 border border-[#3d6584]/75 text-[#3ee6ff] flex items-center justify-center cursor-pointer disabled:opacity-50 transition-colors"
                   title={t('Làm mới danh sách', 'Refresh')}
                   aria-label={t('Làm mới', 'Refresh')}
                 >
@@ -1019,7 +1075,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+                  className="w-8 h-8 rounded bg-[#0c1a2a] hover:bg-[#162b42] border border-[#456b8c]/75 text-[#c7dced] hover:text-white flex items-center justify-center cursor-pointer transition-colors"
                   aria-label={t('Đóng', 'Close')}
                 >
                   <X className="w-4 h-4" />
@@ -1028,7 +1084,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             </div>
 
             {/* Tabs */}
-            <div className="grid grid-cols-3 bg-[#070917] border-b border-neutral-800 p-1.5 gap-1.5">
+            <div className="grid grid-cols-3 bg-[#06101b]/75 border-b border-[#32516b]/55 p-1.5 gap-1.5 shrink-0">
               {(
                 [
                   { id: 'ONLINE', label: t('Trực tuyến', 'Online'), icon: Users },
@@ -1043,10 +1099,10 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setDrawerTab(tab.id)}
-                    className={`font-btn py-2 px-2 rounded text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    className={`font-btn py-2 px-2 rounded text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors cursor-pointer border ${
                       active
-                        ? 'bg-[#00F0FF] text-[#050510]'
-                        : 'bg-[#0b0d1e] text-[#EAF4FF]/75 hover:text-white border border-neutral-800'
+                        ? 'bg-[#00F0FF] text-[#050510] border-[#82f5ff]'
+                        : 'bg-[#081523]/90 text-[#EAF4FF]/80 hover:text-white border-[#345470]/65 hover:border-[#3ee6ff]/50'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -1266,9 +1322,9 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                   </div>
                 )}
 
-                <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 bg-[#050510]/70 rounded-lg p-2.5 border border-neutral-800">
+                <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 bg-[#050d17]/75 rounded p-2.5 border border-[#325470]/65">
                   {globalMessages.length === 0 ? (
-                    <p className="text-center text-xs text-neutral-500 py-10">
+                    <p className="text-center text-xs text-neutral-400 py-10">
                       {t('Chưa có tin nhắn nào. Hãy gửi lời chào!', 'No messages yet. Say hello!')}
                     </p>
                   ) : (
@@ -1288,10 +1344,10 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                       return (
                         <div
                           key={msg.id}
-                          className={`p-2.5 rounded-lg border ${
+                          className={`p-2.5 rounded border ${
                             isMe
-                              ? 'bg-[#0b1b2b]/80 border-[#00F0FF]/35'
-                              : 'bg-[#0b0d1e]/90 border-neutral-800'
+                              ? 'bg-[#0d2438]/88 border-[#3ee6ff]/45'
+                              : 'bg-[#081523]/88 border-[#32516b]/60'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
@@ -1423,7 +1479,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                     value={globalInput}
                     onChange={(e) => setGlobalInput(e.target.value)}
                     placeholder={t('Nhập tin nhắn chat chung...', 'Type a global message...')}
-                    className="flex-1 px-3 py-2 rounded-lg bg-[#050510] border border-neutral-700 focus:border-[#00F0FF] focus:outline-none text-xs text-white"
+                    className="flex-1 px-3 py-2 rounded bg-[#050d17] border border-[#3d6584]/70 focus:border-[#3ee6ff] focus:outline-none text-xs text-white"
                   />
                   <button
                     type="submit"
@@ -1588,6 +1644,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 </div>
               </div>
             )}
+          </ArmoredCardFrame>
           </div>
         </div>
       )}
@@ -1621,14 +1678,6 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
               >
                 {t('Quản lý Bạn bè', 'Friends')}
               </h3>
-              <button
-                type="button"
-                onClick={onCloseFriendsModal}
-                className="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                aria-label={t('Đóng', 'Close')}
-              >
-                <X className="w-4 h-4" />
-              </button>
             </div>
 
             {/* 4 Tabs */}
@@ -1885,6 +1934,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 variant="primary"
                 size="md"
                 onClick={onCloseFriendsModal}
+                innerClassName="text-base sm:text-lg"
               >
                 {t('Đóng', 'Close')}
               </TacticalButton>
@@ -1944,10 +1994,15 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
           <div
             data-testid="private-chat-modal"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md h-[76vh] max-h-[600px] bg-[#0b0d1e] border-2 border-[#00F0FF]/55 rounded-xl shadow-2xl flex flex-col overflow-hidden animate-neo-fade-in"
+            className="w-full max-w-md h-[76vh] max-h-[600px] animate-neo-fade-in drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
+          >
+          <ArmoredCardFrame
+            tone="cyan"
+            className="w-full h-full flex flex-col"
+            innerClassName="flex-1 min-h-0 flex flex-col px-3.5 sm:px-4 pt-4 pb-3"
           >
             {/* Header */}
-            <div className="px-3.5 py-2.5 bg-[#050510] border-b border-[#00F0FF]/25 flex items-center justify-between gap-2">
+            <div className="px-1.5 pb-2.5 pt-0.5 border-b border-[#3d6584]/55 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <AvatarThumb
                   url={privateChatPeer.avatarUrl}
@@ -2000,7 +2055,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 <button
                   type="button"
                   onClick={() => setPrivateChatPeer(null)}
-                  className="w-8 h-8 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded bg-[#0c1a2a] hover:bg-[#162b42] border border-[#456b8c]/75 text-[#c7dced] hover:text-white flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2008,9 +2063,9 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-[#050510]/80">
+            <div className="flex-1 min-h-0 overflow-y-auto p-3 my-2 space-y-2 rounded bg-[#050d17]/78 border border-[#325470]/65">
               {privateMessages.length === 0 ? (
-                <p className="text-center text-xs text-neutral-500 py-10">
+                <p className="text-center text-xs text-neutral-400 py-10">
                   {t('Bắt đầu cuộc trò chuyện riêng tư.', 'Start your private conversation.')}
                 </p>
               ) : (
@@ -2019,10 +2074,10 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                   return (
                     <div key={m.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
                       <div
-                        className={`max-w-[82%] px-3 py-2 rounded-lg text-xs border ${
+                        className={`max-w-[82%] px-3 py-2 rounded text-xs border ${
                           isMine
-                            ? 'bg-[#00F0FF]/15 border-[#00F0FF]/45 text-[#EAF4FF]'
-                            : 'bg-[#0b0d1e] border-neutral-700 text-neutral-100'
+                            ? 'bg-[#0d2438]/90 border-[#3ee6ff]/45 text-[#EAF4FF]'
+                            : 'bg-[#081523]/90 border-[#32516b]/65 text-neutral-100'
                         }`}
                       >
                         <p className="break-words leading-relaxed">{m.content}</p>
@@ -2039,7 +2094,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
 
             {/* Block status banner or error */}
             {(privateRel.blockedByMe || privateRel.blockedByOther || privateError) && (
-              <div className="px-3 py-2 bg-red-950/70 border-t border-red-500/40 text-red-200 text-[11px] flex items-center justify-between gap-2">
+              <div className="px-3 py-2 mb-2 rounded bg-red-950/75 border border-red-500/45 text-red-200 text-[11px] flex items-center justify-between gap-2 shrink-0">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <ShieldAlert className="w-3.5 h-3.5 text-red-400 shrink-0" />
                   <span>
@@ -2068,7 +2123,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 e.preventDefault();
                 void handleSendPrivate();
               }}
-              className="p-2.5 bg-[#050510] border-t border-neutral-800 flex items-center gap-2"
+              className="pt-2 border-t border-[#3d6584]/55 flex items-center gap-2 shrink-0"
             >
               <input
                 type="text"
@@ -2077,17 +2132,18 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                 value={privateInput}
                 onChange={(e) => setPrivateInput(e.target.value)}
                 placeholder={t('Nhập tin nhắn riêng...', 'Type a private message...')}
-                className="flex-1 px-3 py-2 rounded-lg bg-[#0b0d1e] border border-neutral-700 focus:border-[#00F0FF] focus:outline-none text-xs text-white disabled:opacity-50"
+                className="flex-1 px-3 py-2 rounded bg-[#050d17] border border-[#3d6584]/70 focus:border-[#3ee6ff] focus:outline-none text-xs text-white disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={isSendingPrivate || !privateInput.trim() || privateRel.blockedByMe || privateRel.blockedByOther}
-                className="px-3.5 py-2 rounded-lg bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] font-btn font-black text-xs flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="px-3.5 py-2 rounded bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] font-btn font-black text-xs flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{t('Gửi', 'Send')}</span>
               </button>
             </form>
+          </ArmoredCardFrame>
           </div>
         </div>
       )}
@@ -2103,7 +2159,12 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
           <div
             data-testid="public-profile-modal"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm bg-[#0b0d1e] border-2 border-[#00F0FF]/55 rounded-xl p-5 space-y-4 shadow-2xl animate-neo-fade-in"
+            className="w-full max-w-sm animate-neo-fade-in drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
+          >
+          <ArmoredCardFrame
+            tone="cyan"
+            className="w-full"
+            innerClassName="p-5 space-y-4"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
@@ -2131,14 +2192,14 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
               <button
                 type="button"
                 onClick={() => setProfileModalUser(null)}
-                className="text-neutral-400 hover:text-white cursor-pointer"
+                className="w-8 h-8 rounded bg-[#0c1a2a] hover:bg-[#162b42] border border-[#456b8c]/75 text-[#c7dced] hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="p-2.5 rounded-lg bg-[#050510] border border-neutral-800">
+              <div className="p-2.5 rounded bg-[#050d17] border border-[#32516b]/65">
                 <p className="text-[10px] uppercase text-neutral-400 font-bold">
                   {t('Quân hàm', 'Rank')}
                 </p>
@@ -2146,7 +2207,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                   {localizeMilitaryRankTitle(profileModalUser.rankTitle, lang)}
                 </p>
               </div>
-              <div className="p-2.5 rounded-lg bg-[#050510] border border-neutral-800">
+              <div className="p-2.5 rounded bg-[#050d17] border border-[#32516b]/65">
                 <p className="text-[10px] uppercase text-neutral-400 font-bold">
                   {t('Sao', 'Stars')}
                 </p>
@@ -2166,7 +2227,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                     setProfileModalUser(null);
                     openPrivateChatWithPeer(target);
                   }}
-                  className="flex-1 py-2 rounded-lg bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] font-btn font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 py-2 rounded bg-[#00F0FF] hover:bg-cyan-300 text-[#050510] font-btn font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>{t('Nhắn tin', 'Chat')}</span>
@@ -2175,19 +2236,20 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleSendFriendRequest(profileModalUser)}
-                    className="flex-1 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#050510] font-btn font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-[#050510] font-btn font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <UserPlus className="w-3.5 h-3.5" />
                     <span>{t('Kết bạn', 'Add Friend')}</span>
                   </button>
                 ) : friendUidSet.has(profileModalUser.uid) ? (
-                  <span className="flex-1 py-2 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-btn font-bold text-xs flex items-center justify-center gap-1">
+                  <span className="flex-1 py-2 rounded bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-btn font-bold text-xs flex items-center justify-center gap-1">
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>{t('Đã là bạn bè', 'Friends')}</span>
                   </span>
                 ) : null}
               </div>
             )}
+          </ArmoredCardFrame>
           </div>
         </div>
       )}

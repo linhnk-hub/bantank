@@ -923,14 +923,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             <LanguageSelector compact />
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-              aria-label={t('Đóng', 'Close')}
-            >
-              <X className="w-4 h-4" />
-            </button>
           </div>
         </div>
 
@@ -3038,7 +3030,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
         {/* Footer */}
         <div className="bg-[#050510]/95 px-4 sm:px-5 py-3 border-t border-neutral-800 flex items-center justify-center shrink-0">
-          <TacticalButton variant="primary" size="md" onClick={onClose}>
+          <TacticalButton
+            variant="primary"
+            size="md"
+            onClick={onClose}
+            innerClassName="text-base sm:text-lg"
+          >
             {t('Đóng', 'Close')}
           </TacticalButton>
         </div>

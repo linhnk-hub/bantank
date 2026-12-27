@@ -81,7 +81,7 @@ import {
   buildMaintenanceNoticeMessage,
 } from './core/maintenanceManager.ts';
 import { SocialManager } from './core/socialManager.ts';
-import { SocialOverlayHub } from './components/SocialOverlayHub.tsx';
+import { SocialOverlayHub, OnlinePresenceButton } from './components/SocialOverlayHub.tsx';
 import { useLanguage } from './core/i18n.ts';
 import {
   RotateCcw,
@@ -117,6 +117,11 @@ export default function App() {
   const [isContactOpen, setIsContactOpen] = useState<boolean>(false);
   const [isFriendsModalOpen, setIsFriendsModalOpen] = useState<boolean>(false);
   const [pendingFriendRequestsCount, setPendingFriendRequestsCount] = useState<number>(0);
+  const [onlinePresenceSummary, setOnlinePresenceSummary] = useState<{ count: number; hasUnread: boolean }>({
+    count: 1,
+    hasUnread: false,
+  });
+  const [onlineDrawerOpenSignal, setOnlineDrawerOpenSignal] = useState<number>(0);
   const [activeLobbyRoom, setActiveLobbyRoom] = useState<CoopRoomDocument | null>(() =>
     coopManager.getCurrentRoom()
   );
@@ -1659,6 +1664,26 @@ export default function App() {
       />
     ) : null;
 
+  const isDockedFooterOnlineVisible =
+    Boolean(currentUser && !isTrialMode && (appScreen === 'MAIN_MENU' || appScreen === 'MODE_SELECTION'));
+
+  const handlePresenceSummaryChange = useCallback(
+    (summary: { count: number; hasUnread: boolean }) => {
+      setOnlinePresenceSummary((prev) =>
+        prev.count === summary.count && prev.hasUnread === summary.hasUnread ? prev : summary
+      );
+    },
+    []
+  );
+
+  const footerOnlineSlotElement = isDockedFooterOnlineVisible ? (
+    <OnlinePresenceButton
+      count={onlinePresenceSummary.count}
+      hasUnread={onlinePresenceSummary.hasUnread}
+      onClick={() => setOnlineDrawerOpenSignal((n) => n + 1)}
+    />
+  ) : null;
+
   const socialOverlayHubElement = currentUser && !isTrialMode ? (
     <SocialOverlayHub
       currentUser={currentUser}
@@ -1668,6 +1693,9 @@ export default function App() {
       onCloseFriendsModal={() => setIsFriendsModalOpen(false)}
       activeLobbyRoom={activeLobbyRoom}
       onPendingFriendRequestsChange={setPendingFriendRequestsCount}
+      hideFloatingButton={isDockedFooterOnlineVisible}
+      openDrawerSignal={onlineDrawerOpenSignal}
+      onPresenceSummaryChange={handlePresenceSummaryChange}
     />
   ) : null;
 
@@ -1789,6 +1817,7 @@ export default function App() {
           onOpenContact={() => setIsContactOpen(true)}
           onOpenDevTools={() => setIsDevDrawerOpen(true)}
           isSuperAdmin={isSuperAdmin}
+          footerOnlineSlot={footerOnlineSlotElement}
         />
 
         {socialOverlayHubElement}
@@ -1874,6 +1903,7 @@ export default function App() {
           initialFlowStep={modeSelectionInitialStep}
           initialCardMode={modeSelectionInitialCard}
           isSuperAdmin={isSuperAdmin}
+          footerOnlineSlot={footerOnlineSlotElement}
         />
 
         {socialOverlayHubElement}

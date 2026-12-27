@@ -87,6 +87,7 @@ export interface ModeSelectionScreenProps {
   initialFlowStep?: SelectionFlowStep;
   initialCardMode?: SelectionCardMode;
   isSuperAdmin?: boolean;
+  footerOnlineSlot?: React.ReactNode;
 }
 
 /**
@@ -170,6 +171,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
   initialFlowStep,
   initialCardMode,
   isSuperAdmin = false,
+  footerOnlineSlot,
 }) => {
   const { lang, t } = useLanguage();
 
@@ -1170,11 +1172,14 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
         </div>
       </main>
 
-      {/* Footer — tucked inside panel chamber clearing bottom corner cyan brackets */}
-      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
+      {/* Footer — Online button anchored cleanly directly below copyright line across all devices */}
+      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-1.5 sm:pb-1 text-center text-[11px] sm:text-xs text-[#7c94ab] flex flex-col items-center gap-1">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
           <span>© 2026 Bắn Tank Online</span>
         </div>
+        {footerOnlineSlot && (
+          <div className="flex items-center justify-center">{footerOnlineSlot}</div>
+        )}
       </footer>
       </div>
     </TacticalConsoleFrame>
