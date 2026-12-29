@@ -185,7 +185,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             autoPlay
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             loop={homeVideoConfig.loop !== false}
             style={{ opacity: isIntroUiVisible ? homeVideoConfig.opacity : 1 }}
             className="w-full h-full object-cover transition-opacity duration-[1200ms] ease-out"
@@ -383,10 +383,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             >
               <div className="relative w-full scale-[1.14] md:scale-[1.06] origin-bottom lg:scale-100">
                 <img
-                  src="/welcome.png"
+                  src="/welcome.webp"
                   alt={t('Bắn Tank Online – Chiến trường huyền thoại', 'Ban Tank Online – Legendary Battlefield')}
                   data-testid="welcome-art-image"
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   referrerPolicy="no-referrer"
                   draggable={false}
                   onError={() => setHasWelcomeArt(false)}
@@ -395,8 +397,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 <div
                   aria-hidden="true"
                   style={{
-                    WebkitMaskImage: "url('/welcome.png')",
-                    maskImage: "url('/welcome.png')",
+                    WebkitMaskImage: "url('/welcome.webp')",
+                    maskImage: "url('/welcome.webp')",
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -428,10 +430,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 }`}
               >
                 <img
-                  src="/slogan.png"
+                  src="/slogan.webp"
                   alt={t('Chiến trường huyền thoại', 'Legendary Tank Battlefield')}
                   data-testid="welcome-slogan-image"
-                  decoding="async"
+                  decoding="sync"
                   referrerPolicy="no-referrer"
                   className="block w-auto max-w-[340px] sm:max-w-[460px] h-auto object-contain p-0 m-0 drop-shadow-lg select-none pointer-events-none"
                   draggable={false}
@@ -467,19 +469,21 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 }`}
               >
                 <img
-                  src="/login.png"
+                  src="/login.webp"
                   alt=""
                   data-testid="welcome-login-btn-image"
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   referrerPolicy="no-referrer"
                   draggable={false}
                   onError={() => setHasLoginBtnArt(false)}
                   className="welcome-login-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                 />
 
-                {/* Shield Icon Hover Glow Overlay (pixel-aligned to login.png shield at 18.8%-24.4%, 40.6%-58.3%) */}
+                {/* Shield Icon Hover Glow Overlay (pixel-aligned to login.webp shield at 18.8%-24.4%, 40.6%-58.3%) */}
                 <img
-                  src="/login.png"
+                  src="/login.webp"
                   alt=""
                   aria-hidden="true"
                   decoding="async"
@@ -494,9 +498,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   className="welcome-icon-glow welcome-icon-glow-warm pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
                 />
 
-                {/* Arrow Icon Hover Glow Overlay (pixel-aligned to login.png >> at 77.5%-83.4%, 38.9%-56.6%) */}
+                {/* Arrow Icon Hover Glow Overlay (pixel-aligned to login.webp >> at 77.5%-83.4%, 38.9%-56.6%) */}
                 <img
-                  src="/login.png"
+                  src="/login.webp"
                   alt=""
                   aria-hidden="true"
                   decoding="async"
@@ -515,8 +519,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 <span
                   aria-hidden="true"
                   style={{
-                    WebkitMaskImage: "url('/login.png')",
-                    maskImage: "url('/login.png')",
+                    WebkitMaskImage: "url('/login.webp')",
+                    maskImage: "url('/login.webp')",
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -589,19 +593,21 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   }`}
                 >
                   <img
-                    src="/trial.png"
+                    src="/trial.webp"
                     alt=""
                     data-testid="welcome-trial-btn-image"
-                    decoding="async"
+                    loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
                     draggable={false}
                     onError={() => setHasTrialBtnArt(false)}
                     className="welcome-trial-img relative z-10 block w-full h-auto object-contain select-none pointer-events-none"
                   />
 
-                  {/* Gamepad Icon Hover Glow Overlay (pixel-aligned to trial.png gamepad at 18.3%-25.0%, 43.4%-56.8%) */}
+                  {/* Gamepad Icon Hover Glow Overlay (pixel-aligned to trial.webp gamepad at 18.3%-25.0%, 43.4%-56.8%) */}
                   <img
-                    src="/trial.png"
+                    src="/trial.webp"
                     alt=""
                     aria-hidden="true"
                     decoding="async"
@@ -616,9 +622,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     className="welcome-icon-glow welcome-icon-glow-cyan pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
                   />
 
-                  {/* Arrow Icon Hover Glow Overlay (pixel-aligned to trial.png >> at 77.5%-83.4%, 38.9%-56.6%) */}
+                  {/* Arrow Icon Hover Glow Overlay (pixel-aligned to trial.webp >> at 77.5%-83.4%, 38.9%-56.6%) */}
                   <img
-                    src="/trial.png"
+                    src="/trial.webp"
                     alt=""
                     aria-hidden="true"
                     decoding="async"
@@ -637,8 +643,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <span
                     aria-hidden="true"
                     style={{
-                      WebkitMaskImage: "url('/trial.png')",
-                      maskImage: "url('/trial.png')",
+                      WebkitMaskImage: "url('/trial.webp')",
+                      maskImage: "url('/trial.webp')",
                       WebkitMaskSize: 'contain',
                       maskSize: 'contain',
                       WebkitMaskRepeat: 'no-repeat',

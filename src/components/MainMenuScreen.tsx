@@ -536,10 +536,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             >
               {!panelImgError.info ? (
                 <img
-                  src="/panel/info.png"
+                  src="/panel/info.webp"
                   alt=""
                   aria-hidden="true"
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   draggable={false}
                   onError={() => markPanelError('info')}
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.62)]"
@@ -764,10 +766,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             >
               {!panelImgError.detail && (
                 <img
-                  src="/panel/detail.png"
+                  src="/panel/detail.webp"
                   alt=""
                   aria-hidden="true"
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   draggable={false}
                   onError={() => markPanelError('detail')}
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"
@@ -851,10 +855,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             >
               {!panelImgError.detail && (
                 <img
-                  src="/panel/detail.png"
+                  src="/panel/detail.webp"
                   alt=""
                   aria-hidden="true"
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   draggable={false}
                   onError={() => markPanelError('detail')}
                   className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"

@@ -1186,7 +1186,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
           photoURL: role === 'HOST' ? user?.photoURL : null,
         });
         const hostAvatarUrl =
-          rawHostAvatarUrl && !hostAvatarBroken ? rawHostAvatarUrl : '/avatar/ava01.png';
+          rawHostAvatarUrl && !hostAvatarBroken ? rawHostAvatarUrl : '/avatar/ava01.webp';
         const rawGuestAvatarUrl = room.guestUid
           ? avatarManager.getEffectivePlayerAvatarUrl({
               uid: room.guestUid,
@@ -1196,7 +1196,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         const guestAvatarUrl = room.guestUid
           ? rawGuestAvatarUrl && !guestAvatarBroken
             ? rawGuestAvatarUrl
-            : '/avatar/ava03.png'
+            : '/avatar/ava03.webp'
           : null;
 
         return (

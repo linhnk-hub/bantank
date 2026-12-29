@@ -166,7 +166,8 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
                 src={actionAsset.src}
                 alt=""
                 aria-hidden="true"
-                decoding="async"
+                loading="eager"
+                decoding="sync"
                 draggable={false}
                 onError={() => markArtFailed(artKey)}
                 className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
@@ -225,7 +226,8 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
               src={isSecondary ? selectOff.src : SELECT_ON_ASSET}
               alt=""
               aria-hidden="true"
-              decoding="async"
+              loading="eager"
+              decoding="sync"
               draggable={false}
               onError={() => {
                 if (isSecondary && !selectOff.isFallback) {

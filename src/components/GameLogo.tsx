@@ -13,6 +13,7 @@ import React from 'react';
  */
 export const UNIFIED_LOGO_SIZE_PX = 320;
 export const UNIFIED_LOGO_SRC = '/logo-bantank.png';
+export const UNIFIED_LOGO_WEBP_SRC = '/logo-bantank.webp';
 export const UNIFIED_LOGO_FALLBACK_SRC = 'https://i.ibb.co/Rkf42RD9/bantank.png';
 export const UNIFIED_LOGO_CLASSES =
   'unified-game-logo w-80 h-80 object-contain drop-shadow-2xl select-none p-0 m-0';
@@ -30,7 +31,7 @@ export const GameLogo: React.FC<GameLogoProps> = ({
   testId = 'unified-game-logo',
   sheen = false,
 }) => {
-  const [src, setSrc] = React.useState(UNIFIED_LOGO_SRC);
+  const [src, setSrc] = React.useState(UNIFIED_LOGO_WEBP_SRC);
 
   const imgEl = (
     <img
@@ -38,10 +39,13 @@ export const GameLogo: React.FC<GameLogoProps> = ({
       alt={alt}
       width={UNIFIED_LOGO_SIZE_PX}
       height={UNIFIED_LOGO_SIZE_PX}
+      decoding="sync"
       data-testid={testId}
       className={`${UNIFIED_LOGO_CLASSES} ${className}`.trim()}
       onError={() => {
-        if (src !== UNIFIED_LOGO_FALLBACK_SRC) {
+        if (src === UNIFIED_LOGO_WEBP_SRC) {
+          setSrc(UNIFIED_LOGO_SRC);
+        } else if (src !== UNIFIED_LOGO_FALLBACK_SRC) {
           setSrc(UNIFIED_LOGO_FALLBACK_SRC);
         }
       }}

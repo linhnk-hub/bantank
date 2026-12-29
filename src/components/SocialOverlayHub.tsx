@@ -45,6 +45,7 @@ import { localizeMilitaryRankTitle } from '../core/playerLevelSystem.ts';
 import { useLanguage } from '../core/i18n.ts';
 import { TacticalButton } from './TacticalButton.tsx';
 import { TacticalModalPanel } from './TacticalModalPanel.tsx';
+import { toStaticAvatarWebpUrl } from '../core/avatarManager.ts';
 
 export interface OnlinePresenceButtonProps {
   count: number;
@@ -154,7 +155,7 @@ function AvatarThumb({
     <div className={`relative shrink-0 ${dim}`}>
       {url ? (
         <img
-          src={url}
+          src={toStaticAvatarWebpUrl(url) ?? url}
           alt={name}
           className={`${dim} rounded-md object-cover border border-[#00F0FF]/40 bg-[#050510]`}
         />

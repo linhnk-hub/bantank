@@ -133,7 +133,7 @@ export const StageMapMiniPreview: React.FC<StageMapMiniPreviewProps> = ({
                         <g>
                           <rect x={c} y={r} width={1} height={1} fill="#18222e" />
                           <image
-                            href="/panel/eagle.png"
+                            href="/panel/eagle.webp"
                             x={c + 0.04}
                             y={r + 0.04}
                             width={0.92}

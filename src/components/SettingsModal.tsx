@@ -46,6 +46,7 @@ import { StageProgressionManager } from '../core/stageProgression.ts';
 import { TOTAL_CAMPAIGN_STAGES } from '../core/campaignStages.ts';
 import {
   AvatarManager,
+  toStaticAvatarWebpUrl,
   type AvatarCatalogItem,
   type UserProfileAvatarMetadata,
 } from '../core/avatarManager.ts';
@@ -1121,7 +1122,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
                   {/* Active Shared Catalog Avatars (Image Only — No Name, No Version, No Status Text, No Path) */}
                   {activeCatalog.map((item) => {
-                    const itemUrl = avatarManager.getCatalogItemUrl(item.storagePath);
+                    const itemUrl = toStaticAvatarWebpUrl(
+                      avatarManager.getCatalogItemUrl(item.storagePath)
+                    );
                     const isLoadingUrl = avatarManager.isCatalogItemUrlLoading(item.storagePath);
                     const hasError =
                       brokenCatalogIds[item.avatarId] ||
@@ -1761,7 +1764,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {allCatalog.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1">
                   {allCatalog.map((item) => {
-                    const itemUrl = avatarManager.getCatalogItemUrl(item.storagePath);
+                    const itemUrl = toStaticAvatarWebpUrl(
+                      avatarManager.getCatalogItemUrl(item.storagePath)
+                    );
                     return (
                       <div
                         key={item.avatarId}
@@ -2709,8 +2714,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                   const resolvedAvatar =
                                     selectedAccountDetail.avatarType === 'catalog' &&
                                     selectedAccountDetail.avatarId
-                                      ? avatarManager.getCatalogItemUrl(
-                                          `avatar/${selectedAccountDetail.avatarId}.png`
+                                      ? toStaticAvatarWebpUrl(
+                                          avatarManager.getCatalogItemUrl(
+                                            `avatar/${selectedAccountDetail.avatarId}.png`
+                                          )
                                         )
                                       : selectedAccountDetail.photoURL;
                                   return resolvedAvatar ? (

@@ -5,7 +5,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { AuthManager } from '../core/authManager.ts';
-import { AvatarManager, type AvatarCatalogItem } from '../core/avatarManager.ts';
+import {
+  AvatarManager,
+  toStaticAvatarWebpUrl,
+  type AvatarCatalogItem,
+} from '../core/avatarManager.ts';
 import { PlayerStatsManager } from '../core/playerStatsManager.ts';
 import { useLanguage } from '../core/i18n.ts';
 import {
@@ -289,7 +293,9 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </button>
 
                 {activeCatalog.map((item) => {
-                  const itemUrl = avatarManager.getCatalogItemUrl(item.storagePath);
+                  const itemUrl = toStaticAvatarWebpUrl(
+                    avatarManager.getCatalogItemUrl(item.storagePath)
+                  );
                   const isLoadingUrl = avatarManager.isCatalogItemUrlLoading(item.storagePath);
                   const isSelected =
                     selectedAvatarType === 'catalog' && selectedCatalogId === item.avatarId;

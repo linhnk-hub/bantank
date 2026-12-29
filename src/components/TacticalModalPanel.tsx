@@ -92,7 +92,8 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
           src={panelAsset.src}
           alt=""
           aria-hidden="true"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
           draggable={false}
           onError={() =>
             setFailedSrcs((prev) => ({

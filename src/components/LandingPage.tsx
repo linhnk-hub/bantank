@@ -343,7 +343,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             aria-label="Trang chủ Bắn Tank Online"
           >
             <img
-              src="/logo-bantank.png"
+              src="/logo-bantank.webp"
               alt="Logo Bắn Tank Online"
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain border border-amber-500/40 bg-neutral-900 p-1 shadow-md group-hover:border-amber-400 transition-colors"
             />
@@ -596,7 +596,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-neutral-950 border border-neutral-800 mb-3 text-xs">
                     <div className="flex items-center gap-2">
                       <img
-                        src="/logo-bantank.png"
+                        src="/logo-bantank.webp"
                         alt="Biểu tượng chiến xa Bắn Tank Online"
                         className="w-6 h-6 rounded object-contain"
                       />
@@ -655,7 +655,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     {/* Khu vực trung tâm: Địa hình & Giao tranh */}
                     <div className="relative z-10 py-4 flex flex-col items-center justify-start gap-4">
                       <img
-                        src="/logo-bantank.png"
+                        src="/logo-bantank.webp"
                         alt="Bắn Tank Online"
                         className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-contain border-2 border-amber-500/50 bg-neutral-900/90 p-2 shadow-xl"
                       />
@@ -1170,7 +1170,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="md:col-span-5 space-y-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="/logo-bantank.png"
+                  src="/logo-bantank.webp"
                   alt="Logo Bắn Tank Online"
                   className="w-9 h-9 rounded-lg object-contain border border-amber-500/40 bg-neutral-900 p-1"
                 />

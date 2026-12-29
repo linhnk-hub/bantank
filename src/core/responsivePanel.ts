@@ -22,7 +22,7 @@ export interface PanelAssetSpec {
 export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
   {
     id: '1-1',
-    src: '/panel/panel_11.png',
+    src: '/panel/panel_11.webp',
     width: 1024,
     height: 1024,
     ratio: 1,
@@ -31,7 +31,7 @@ export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
   },
   {
     id: '4-3',
-    src: '/panel/panel_43.png',
+    src: '/panel/panel_43.webp',
     width: 1152,
     height: 864,
     ratio: 4 / 3,
@@ -40,7 +40,7 @@ export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
   },
   {
     id: '16-9',
-    src: '/panel/panel_169.png',
+    src: '/panel/panel_169.webp',
     width: 1344,
     height: 756,
     ratio: 16 / 9,
@@ -53,19 +53,19 @@ export const SQUARE_PANEL_ASSET: PanelAssetSpec = PANEL_ASSET_SPECS[0];
 
 export const BUTTON_ACTION_ASSETS = {
   primary: {
-    src: '/button/action1.png',
+    src: '/button/action1.webp',
     aspectClass: 'aspect-[1791/544]',
   },
   danger: {
-    src: '/button/action2.png',
+    src: '/button/action2.webp',
     aspectClass: 'aspect-[1789/544]',
   },
   cyan: {
-    src: '/button/action3.png',
+    src: '/button/action3.webp',
     aspectClass: 'aspect-[1791/544]',
   },
   emerald: {
-    src: '/button/action4.png',
+    src: '/button/action4.webp',
     aspectClass: 'aspect-[1791/544]',
   },
 } as const;
@@ -154,9 +154,9 @@ export function useResponsivePanelAsset(
   return asset;
 }
 
-export const SELECT_ON_ASSET = '/panel/select-on.png';
-export const SELECT_OFF_ASSET = '/panel/select-off.png';
-export const SELECT_OFF_FALLBACK_ASSET = '/panel/info.png';
+export const SELECT_ON_ASSET = '/panel/select-on.webp';
+export const SELECT_OFF_ASSET = '/panel/select-off.webp';
+export const SELECT_OFF_FALLBACK_ASSET = '/panel/info.webp';
 
 let cachedSelectOffStatus: 'unknown' | 'ok' | 'missing' = 'unknown';
 

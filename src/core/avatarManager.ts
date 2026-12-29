@@ -118,6 +118,18 @@ export interface AvatarCatalogItem {
 }
 
 /**
+ * Maps local static avatar PNG paths (`./avatar/ava01.png` .. `./avatar/ava11.png`)
+ * to their optimized WebP copies for fast rendering while leaving catalog storagePaths unchanged.
+ */
+export function toStaticAvatarWebpUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  if (/^(\.\/|\/)?avatar\/ava\d{2}\.png$/i.test(url)) {
+    return url.replace(/\.png$/i, '.webp');
+  }
+  return url;
+}
+
+/**
  * M7.5.1 PHẦN 3.3: 11 file Avatar tĩnh bắt buộc trong `public/avatar/` (`ava01.png` .. `ava11.png`).
  */
 export const STATIC_PUBLIC_AVATAR_CATALOG: readonly AvatarCatalogItem[] = [
@@ -4912,7 +4924,7 @@ export class AvatarManager {
 
   /**
    * Trả về URL hiển thị avatar hiệu lực cho người chơi (Menu chính, Hồ sơ chỉ huy, Lobby Co-op Online):
-   * - Ưu tiên lựa chọn Avatar tĩnh (`./avatar/ava01.png` .. `./avatar/ava11.png`) hoặc Ảnh Google của đúng `uid`.
+   * - Tự động dùng bản WebP tối ưu cho 11 Avatar tĩnh (`./avatar/ava01.webp` .. `./avatar/ava11.webp`).
    */
   public getEffectiveAvatarUrl(
     uid: string | null | undefined,
@@ -4924,14 +4936,16 @@ export class AvatarManager {
     }
     const meta = uid ? this.getUserMetadata(uid) : null;
     const peerPhotoUrl = uid ? this.peerProfileHints.get(uid)?.photoURL ?? null : null;
-    return resolvePlayerAvatarUrl({
-      uid,
-      userMeta: meta,
-      catalogItems: this.catalogItems,
-      resolvedStorageUrls: this.resolvedStorageUrls,
-      failedStoragePaths: this.failedStoragePaths,
-      photoURL: fallbackPhotoUrl ?? peerPhotoUrl,
-    });
+    return toStaticAvatarWebpUrl(
+      resolvePlayerAvatarUrl({
+        uid,
+        userMeta: meta,
+        catalogItems: this.catalogItems,
+        resolvedStorageUrls: this.resolvedStorageUrls,
+        failedStoragePaths: this.failedStoragePaths,
+        photoURL: fallbackPhotoUrl ?? peerPhotoUrl,
+      })
+    );
   }
 
   public getEffectivePlayerAvatarUrl(params: {

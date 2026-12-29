@@ -64,7 +64,8 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
           src={SQUARE_PANEL_ASSET.src}
           alt=""
           aria-hidden="true"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
           draggable={false}
           onError={() => setHasPanelError(true)}
           className={`pointer-events-none select-none absolute left-0 right-0 top-0 z-20 w-full object-fill ${
