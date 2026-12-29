@@ -38,8 +38,10 @@ import { StageMapMiniPreview } from './StageMapMiniPreview.tsx';
 import { TacticalButton } from './TacticalButton.tsx';
 import type { VsMode } from '../core/vsTypes.ts';
 import {
-  SELECT_ON_ASSET,
-  useSelectOffAsset,
+  INFO_BAR_ASSET,
+  TAB_DOCK_ASSET,
+  DETAIL_CARD_CYAN_ASSET,
+  DETAIL_CARD_AMBER_ASSET,
 } from '../core/responsivePanel.ts';
 
 export type LobbyCardMode = 'SOLO' | 'COOP_AI' | 'COOP_ONLINE';
@@ -207,7 +209,6 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [panelImgError, setPanelImgError] = useState<Record<string, boolean>>({});
   const markPanelError = (key: string) =>
     setPanelImgError((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
-  const selectOff = useSelectOffAsset();
   const [isTopMenuOpen, setIsTopMenuOpen] = useState(false);
   const [, setAvatarTick] = useState(0);
   const [playerStats, setPlayerStats] = useState(() =>
@@ -525,18 +526,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </h1>
             </div>
 
-            {/* Riveted 3-Column Armored Stats Plaque (/panel/info.png — natural 1029:309 ratio) */}
+            {/* Riveted 3-Column Armored Stats Plaque (/panel/v2_info.webp — natural 1330:284 ratio) */}
             <div
               data-testid="home-header-stats-bar"
-              className={`relative w-full max-w-[332px] sm:max-w-[392px] flex items-center justify-center ${
+              className={`relative w-full max-w-[356px] sm:max-w-[440px] flex items-center justify-center ${
                 panelImgError.info
                   ? 'tactical-stats-plaque px-3 sm:px-4 py-2'
-                  : 'aspect-[1029/309]'
+                  : 'aspect-[1330/284]'
               }`}
             >
               {!panelImgError.info ? (
                 <img
-                  src="/panel/info.webp"
+                  src={INFO_BAR_ASSET}
                   alt=""
                   aria-hidden="true"
                   loading="eager"
@@ -556,8 +557,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               )}
 
               <div
-                className={`relative z-10 w-full grid grid-cols-3 divide-x divide-[#5a738d]/45 ${
-                  panelImgError.info ? '' : 'px-[7%] py-[6%]'
+                className={`relative z-10 w-full h-full grid grid-cols-3 items-center ${
+                  panelImgError.info ? 'divide-x divide-[#5a738d]/45' : 'px-[3.6%] py-[6%]'
                 }`}
               >
                 <div className="flex flex-col items-center justify-center px-1 sm:px-2 gap-0.5 sm:gap-1">
@@ -594,209 +595,143 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </div>
           </div>
 
-          {/* 3. 3-Tab Mode Selector Bar (enlarged ergonomic tap height & bold text) */}
+          {/* 3. Unified 3-Slot Armored Mode Tab Dock (/panel/v2_tab_dock.webp — natural 1332:194 ratio) */}
           <div
             role="tablist"
             aria-label={t('Chế độ chơi', 'Game modes')}
-            className="w-full shrink-0 grid grid-cols-3 gap-1.5 sm:gap-2.5"
+            className={`relative w-full max-w-[540px] shrink-0 flex items-stretch justify-center ${
+              panelImgError.tabDock
+                ? 'grid grid-cols-3 gap-1.5 sm:gap-2.5'
+                : 'aspect-[1332/194] min-h-[48px] sm:min-h-[60px]'
+            }`}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'SOLO'}
-              data-testid="home-mode-solo-btn"
-              disabled={isActionDisabled}
-              onClick={() => handleTabSelect('SOLO')}
-              className={`relative w-full min-h-[46px] sm:min-h-[54px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
-                activeTab === 'SOLO'
-                  ? panelImgError.selectOn
-                    ? 'rounded-sm border border-[#54ecff] tactical-tab-active-cyan text-white'
-                    : 'bg-transparent text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.62)]'
-                  : panelImgError.selectOff
-                    ? 'rounded-sm border border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
-                    : 'bg-transparent text-slate-300 hover:text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]'
-              }`}
-            >
-              {activeTab === 'SOLO' && !panelImgError.selectOn && (
-                <img
-                  src={SELECT_ON_ASSET}
-                  alt=""
-                  aria-hidden="true"
-                  decoding="async"
-                  draggable={false}
-                  onError={() => markPanelError('selectOn')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
-                />
-              )}
-              {activeTab !== 'SOLO' && !panelImgError.selectOff && (
-                <img
-                  src={selectOff.src}
-                  alt=""
-                  aria-hidden="true"
-                  decoding="async"
-                  draggable={false}
-                  onError={() =>
-                    selectOff.isFallback ? markPanelError('selectOff') : selectOff.markError()
-                  }
-                  style={
-                    selectOff.isFallback
-                      ? { filter: 'saturate(0.32) brightness(0.92)' }
-                      : undefined
-                  }
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
-                />
-              )}
-              <SingleTankIcon className={`relative z-10 w-4 h-3 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#7ef2ff]' : 'text-slate-400'}`} />
-              <span className="relative z-10 leading-none">SOLO</span>
-            </button>
+            {!panelImgError.tabDock && (
+              <img
+                src={TAB_DOCK_ASSET}
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                draggable={false}
+                onError={() => markPanelError('tabDock')}
+                className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)]"
+              />
+            )}
 
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'COOP'}
-              data-testid="home-mode-coop-toggle"
-              disabled={isActionDisabled}
-              onClick={() => handleTabSelect('COOP')}
-              className={`relative w-full min-h-[46px] sm:min-h-[54px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
-                activeTab === 'COOP'
-                  ? panelImgError.selectOn
-                    ? 'rounded-sm border border-emerald-400 bg-emerald-900/75 shadow-[0_0_14px_rgba(52,211,153,0.45)] text-white'
-                    : 'bg-transparent text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.62)]'
-                  : panelImgError.selectOff
-                    ? 'rounded-sm border border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
-                    : 'bg-transparent text-slate-300 hover:text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]'
+            <div
+              className={`relative z-10 w-full h-full grid grid-cols-3 items-stretch ${
+                panelImgError.tabDock ? 'gap-1.5 sm:gap-2.5' : 'px-[2.4%] py-[1.6%] gap-[0.6%]'
               }`}
             >
-              {activeTab === 'COOP' && !panelImgError.selectOn && (
-                <img
-                  src={SELECT_ON_ASSET}
-                  alt=""
-                  aria-hidden="true"
-                  decoding="async"
-                  draggable={false}
-                  onError={() => markPanelError('selectOn')}
-                  style={{ filter: 'hue-rotate(-52deg) saturate(1.28) brightness(1.04)' }}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
-                />
-              )}
-              {activeTab !== 'COOP' && !panelImgError.selectOff && (
-                <img
-                  src={selectOff.src}
-                  alt=""
-                  aria-hidden="true"
-                  decoding="async"
-                  draggable={false}
-                  onError={() =>
-                    selectOff.isFallback ? markPanelError('selectOff') : selectOff.markError()
-                  }
-                  style={
-                    selectOff.isFallback
-                      ? { filter: 'saturate(0.32) brightness(0.92)' }
-                      : undefined
-                  }
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
-                />
-              )}
-              <DualTankIcon className={`relative z-10 w-5 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-300' : 'text-slate-400'}`} />
-              <span className="relative z-10 leading-none">CO-OP</span>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'SOLO'}
+                data-testid="home-mode-solo-btn"
+                disabled={isActionDisabled}
+                onClick={() => handleTabSelect('SOLO')}
+                className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+                  panelImgError.tabDock ? 'rounded-sm border min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                } ${
+                  activeTab === 'SOLO'
+                    ? panelImgError.tabDock
+                      ? 'border-[#54ecff] tactical-tab-active-cyan text-white'
+                      : 'border border-[#62efff] bg-gradient-to-b from-[#2ec4ec]/65 via-[#136d94]/58 to-[#0b3e58]/72 text-[#e8fcff] shadow-[0_0_16px_rgba(56,217,255,0.65),inset_0_1px_0_rgba(195,250,255,0.75)]'
+                    : panelImgError.tabDock
+                      ? 'border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
+                      : 'border border-transparent bg-transparent text-slate-300/90 hover:text-white hover:bg-[#38d9ff]/10'
+                }`}
+              >
+                <SingleTankIcon className={`relative z-10 w-4 h-3 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#8df4ff] drop-shadow-[0_0_6px_rgba(56,217,255,0.8)]' : 'text-slate-400'}`} />
+                <span className="relative z-10 leading-none">SOLO</span>
+              </button>
 
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'VS'}
-              data-testid="home-mode-vs-toggle"
-              disabled={isActionDisabled}
-              onClick={() => handleTabSelect('VS')}
-              className={`relative w-full min-h-[46px] sm:min-h-[54px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-transform active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
-                activeTab === 'VS'
-                  ? panelImgError.selectOn
-                    ? 'rounded-sm border border-[#ff5682] tactical-tab-active-red text-white'
-                    : 'bg-transparent text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.62)]'
-                  : panelImgError.selectOff
-                    ? 'rounded-sm border border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
-                    : 'bg-transparent text-slate-300 hover:text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.5)]'
-              }`}
-            >
-              {activeTab === 'VS' && !panelImgError.selectOn && (
-                <img
-                  src={SELECT_ON_ASSET}
-                  alt=""
-                  aria-hidden="true"
-                  decoding="async"
-                  draggable={false}
-                  onError={() => markPanelError('selectOn')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
-                  style={{ filter: 'hue-rotate(148deg) saturate(1.3)' }}
-                />
-              )}
-              {activeTab !== 'VS' && !panelImgError.selectOff && (
-                <img
-                  src={selectOff.src}
-                  alt=""
-                  aria-hidden="true"
-                  decoding="async"
-                  draggable={false}
-                  onError={() =>
-                    selectOff.isFallback ? markPanelError('selectOff') : selectOff.markError()
-                  }
-                  style={
-                    selectOff.isFallback
-                      ? { filter: 'saturate(0.32) brightness(0.92)' }
-                      : undefined
-                  }
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill"
-                />
-              )}
-              <CrossedSwordsIcon className={`relative z-10 w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff85a4]' : 'text-slate-400'}`} />
-              <span className="relative z-10 leading-none">VS</span>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'COOP'}
+                data-testid="home-mode-coop-toggle"
+                disabled={isActionDisabled}
+                onClick={() => handleTabSelect('COOP')}
+                className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+                  panelImgError.tabDock ? 'rounded-sm border min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                } ${
+                  activeTab === 'COOP'
+                    ? panelImgError.tabDock
+                      ? 'border-emerald-400 bg-emerald-900/75 shadow-[0_0_14px_rgba(52,211,153,0.45)] text-white'
+                      : 'border border-emerald-300 bg-gradient-to-b from-emerald-400/60 via-emerald-700/62 to-emerald-950/75 text-emerald-50 shadow-[0_0_16px_rgba(52,211,153,0.65),inset_0_1px_0_rgba(167,243,208,0.75)]'
+                    : panelImgError.tabDock
+                      ? 'border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
+                      : 'border border-transparent bg-transparent text-slate-300/90 hover:text-white hover:bg-emerald-400/10'
+                }`}
+              >
+                <DualTankIcon className={`relative z-10 w-5 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-200 drop-shadow-[0_0_6px_rgba(52,211,153,0.8)]' : 'text-slate-400'}`} />
+                <span className="relative z-10 leading-none">CO-OP</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'VS'}
+                data-testid="home-mode-vs-toggle"
+                disabled={isActionDisabled}
+                onClick={() => handleTabSelect('VS')}
+                className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+                  panelImgError.tabDock ? 'rounded-sm border min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                } ${
+                  activeTab === 'VS'
+                    ? panelImgError.tabDock
+                      ? 'border-[#ff5682] tactical-tab-active-red text-white'
+                      : 'border border-[#ff6e93] bg-gradient-to-b from-[#ff4676]/60 via-[#9c1d41]/62 to-[#580c24]/75 text-[#fff0f4] shadow-[0_0_16px_rgba(255,70,118,0.65),inset_0_1px_0_rgba(255,196,214,0.75)]'
+                    : panelImgError.tabDock
+                      ? 'border-[#4a6075]/75 bg-[#15202d]/85 text-slate-300 hover:text-white'
+                      : 'border border-transparent bg-transparent text-slate-300/90 hover:text-white hover:bg-[#ff4676]/10'
+                }`}
+              >
+                <CrossedSwordsIcon className={`relative z-10 w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff9cb6] drop-shadow-[0_0_6px_rgba(255,70,118,0.8)]' : 'text-slate-400'}`} />
+                <span className="relative z-10 leading-none">VS</span>
+              </button>
+            </div>
           </div>
 
-          {/* 4. Unified Armored Detail Panels (/panel/detail.png for both Map & Selected Tank) */}
-          <div className="relative w-full max-w-[600px] shrink-0 grid grid-cols-2 gap-2 sm:gap-3.5 items-center justify-items-center">
-            {/* LEFT PANEL: MÀN CHƠI */}
+          {/* 4. Paired Cyan & Amber Armored Detail Cards (/panel/v2_detail_cyan.webp & v2_detail_amber.webp) */}
+          <div className="relative w-full max-w-[580px] shrink-0 grid grid-cols-2 gap-2 sm:gap-3.5 items-center justify-items-center">
+            {/* LEFT PANEL: MÀN CHƠI (Cyan LED Blueprint Card) */}
             <section
               aria-label={t('Màn chơi', 'Stage')}
-              className={`relative flex flex-col w-full max-w-[274px] aspect-[779/828] overflow-hidden ${
-                panelImgError.detail
+              className={`relative flex flex-col w-full max-w-[264px] aspect-[641/839] overflow-hidden ${
+                panelImgError.detailCyan
                   ? 'rounded-sm tactical-panel-frame border border-[#3ee6ff]/55'
                   : ''
               }`}
             >
-              {!panelImgError.detail && (
+              {!panelImgError.detailCyan && (
                 <img
-                  src="/panel/detail.webp"
+                  src={DETAIL_CARD_CYAN_ASSET}
                   alt=""
                   aria-hidden="true"
                   loading="eager"
                   decoding="sync"
                   fetchPriority="high"
                   draggable={false}
-                  onError={() => markPanelError('detail')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"
+                  onError={() => markPanelError('detailCyan')}
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.72)]"
                 />
               )}
 
-              {/* Header positioned inside the slanted cyan header tab (no leading icon) */}
-              <div
-                className={
-                  panelImgError.detail
-                    ? 'tactical-panel-header-cyan px-2 sm:px-2.5 py-1 flex items-center shrink-0'
-                    : 'absolute top-[5.8%] left-[10.5%] w-[58%] h-[9%] z-10 flex items-center'
-                }
-              >
-                <span className="font-btn text-[10px] xs:text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#e2faff] truncate leading-none">
-                  {t('MÀN CHƠI', 'STAGE')}
-                </span>
-              </div>
-
-              {/* Tight Square Map Viewport inside armored inner body */}
+              {/* Content inside Cyan card blueprint chamber */}
               <div
                 className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1.5 overflow-hidden ${
-                  panelImgError.detail ? 'p-1.5 sm:p-2' : 'pt-[19%] pb-[8%] px-[8.5%]'
+                  panelImgError.detailCyan ? 'p-2' : 'pt-[10.5%] pb-[9%] px-[9.5%]'
                 }`}
               >
+                <div className="w-full shrink-0 flex items-center justify-center border-b border-[#3ee6ff]/35 pb-1">
+                  <span className="font-btn text-[11px] xs:text-xs sm:text-sm font-black uppercase tracking-wider text-[#9cf4ff] drop-shadow-[0_0_8px_rgba(56,217,255,0.45)] truncate leading-none">
+                    {t('MÀN CHƠI', 'STAGE')}
+                  </span>
+                </div>
+
                 <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
                   <div className="h-full max-h-full aspect-square max-w-full">
                     <StageMapMiniPreview
@@ -844,48 +779,40 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </div>
             </section>
 
-            {/* RIGHT PANEL: THÔNG TIN (shares /panel/detail.png with Stage panel) */}
+            {/* RIGHT PANEL: THÔNG TIN (Amber LED Blueprint Card) */}
             <section
               aria-label={t('Thông tin', 'Info')}
-              className={`relative flex flex-col w-full max-w-[274px] aspect-[779/828] overflow-hidden ${
-                panelImgError.detail
-                  ? 'rounded-sm tactical-panel-frame border border-[#3ee6ff]/55'
+              className={`relative flex flex-col w-full max-w-[264px] aspect-[643/839] overflow-hidden ${
+                panelImgError.detailAmber
+                  ? 'rounded-sm tactical-panel-frame border border-[#ff9d2e]/55'
                   : ''
               }`}
             >
-              {!panelImgError.detail && (
+              {!panelImgError.detailAmber && (
                 <img
-                  src="/panel/detail.webp"
+                  src={DETAIL_CARD_AMBER_ASSET}
                   alt=""
                   aria-hidden="true"
                   loading="eager"
                   decoding="sync"
                   fetchPriority="high"
                   draggable={false}
-                  onError={() => markPanelError('detail')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.68)]"
+                  onError={() => markPanelError('detailAmber')}
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.72)]"
                 />
               )}
 
-              {/* Header positioned inside the slanted cyan header tab (no leading icon) */}
-              <div
-                className={
-                  panelImgError.detail
-                    ? 'tactical-panel-header-cyan px-2 sm:px-2.5 py-1 flex items-center shrink-0'
-                    : 'absolute top-[5.8%] left-[10.5%] w-[60%] h-[9%] z-10 flex items-center'
-                }
-              >
-                <span className="font-btn text-[10px] xs:text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#e2faff] truncate leading-none">
-                  {t('THÔNG TIN', 'INFO')}
-                </span>
-              </div>
-
-              {/* Tank Showcase + Unified Highlighted Sub-Mode Stepper */}
+              {/* Content inside Amber card blueprint chamber */}
               <div
                 className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1.5 overflow-hidden ${
-                  panelImgError.detail ? 'p-1.5 sm:p-2 bg-[#0d1826]' : 'pt-[19%] pb-[8%] px-[8.5%]'
+                  panelImgError.detailAmber ? 'p-2 bg-[#0d1826]' : 'pt-[10.5%] pb-[9%] px-[9.5%]'
                 }`}
               >
+                <div className="w-full shrink-0 flex items-center justify-center border-b border-[#ff9d2e]/35 pb-1">
+                  <span className="font-btn text-[11px] xs:text-xs sm:text-sm font-black uppercase tracking-wider text-[#ffd18a] drop-shadow-[0_0_8px_rgba(255,157,46,0.45)] truncate leading-none">
+                    {t('THÔNG TIN', 'INFO')}
+                  </span>
+                </div>
                 <div className="relative w-full h-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
                   {/* Flat Perspective Cyan Holographic Radar Disc directly under treads */}
                   <div
@@ -1158,8 +1085,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                     </button>
                   </div>
                 ) : (
-                  <div className="w-full shrink-0 flex items-center justify-center px-1 py-0.5 sm:py-1 min-h-[26px] sm:min-h-[34px] rounded border border-[#3ee6ff]/40 bg-[#0b1f32]/80">
-                    <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold uppercase text-[#b8efff] truncate leading-tight">
+                  <div className="w-full shrink-0 flex items-center justify-center px-1 py-0.5 sm:py-1 min-h-[26px] sm:min-h-[34px] rounded border border-[#ff9d2e]/55 bg-[#2a1708]/85 shadow-[0_0_10px_rgba(255,157,46,0.2)]">
+                    <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold uppercase text-[#ffe4b5] truncate leading-tight">
                       {lang === 'en' ? showcaseProfile.unitLabelEn : showcaseProfile.unitLabelVi}
                     </span>
                   </div>

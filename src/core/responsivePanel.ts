@@ -5,7 +5,7 @@
 
 import { useEffect, useState, type RefObject } from 'react';
 
-export type PanelAssetId = '1-1' | '4-3' | '16-9';
+export type PanelAssetId = 'portrait' | '1-1' | '4-3' | '16-9';
 
 export interface PanelAssetSpec {
   id: PanelAssetId;
@@ -21,54 +21,73 @@ export interface PanelAssetSpec {
 
 export const PANEL_ASSET_SPECS: readonly PanelAssetSpec[] = [
   {
+    id: 'portrait',
+    src: '/panel/v2_frame_outer.webp',
+    width: 814,
+    height: 1100,
+    ratio: 814 / 1100,
+    insetXPercent: 6.2,
+    insetYPercent: 4.9,
+  },
+  {
     id: '1-1',
-    src: '/panel/panel_11.webp',
+    src: '/panel/v2_panel_11.webp',
     width: 1024,
     height: 1024,
     ratio: 1,
-    insetXPercent: 3.6,
-    insetYPercent: 3.6,
+    insetXPercent: 5.0,
+    insetYPercent: 5.0,
   },
   {
     id: '4-3',
-    src: '/panel/panel_43.webp',
+    src: '/panel/v2_panel_43.webp',
     width: 1152,
     height: 864,
     ratio: 4 / 3,
-    insetXPercent: 3.9,
-    insetYPercent: 4.2,
+    insetXPercent: 4.5,
+    insetYPercent: 5.6,
   },
   {
     id: '16-9',
-    src: '/panel/panel_169.webp',
+    src: '/panel/v2_panel_169.webp',
     width: 1344,
     height: 756,
     ratio: 16 / 9,
-    insetXPercent: 3.4,
-    insetYPercent: 4.7,
+    insetXPercent: 3.9,
+    insetYPercent: 6.2,
   },
 ] as const;
 
-export const SQUARE_PANEL_ASSET: PanelAssetSpec = PANEL_ASSET_SPECS[0];
+export const SQUARE_PANEL_ASSET: PanelAssetSpec = PANEL_ASSET_SPECS[1];
 
 export const BUTTON_ACTION_ASSETS = {
   primary: {
-    src: '/button/action1.webp',
-    aspectClass: 'aspect-[1791/544]',
+    src: '/button/v2_action_primary.webp',
+    aspectClass: 'aspect-[658/207]',
   },
   danger: {
-    src: '/button/action2.webp',
-    aspectClass: 'aspect-[1789/544]',
+    src: '/button/v2_action_danger.webp',
+    aspectClass: 'aspect-[658/207]',
   },
   cyan: {
-    src: '/button/action3.webp',
-    aspectClass: 'aspect-[1791/544]',
+    src: '/button/v2_action_cyan.webp',
+    aspectClass: 'aspect-[658/207]',
   },
   emerald: {
-    src: '/button/action4.webp',
-    aspectClass: 'aspect-[1791/544]',
+    src: '/button/v2_action_emerald.webp',
+    aspectClass: 'aspect-[658/207]',
+  },
+  secondary: {
+    src: '/button/v2_action_secondary.webp',
+    aspectClass: 'aspect-[658/207]',
   },
 } as const;
+
+export const HEADER_BAR_ASSET = '/panel/v2_header.webp';
+export const INFO_BAR_ASSET = '/panel/v2_info.webp';
+export const TAB_DOCK_ASSET = '/panel/v2_tab_dock.webp';
+export const DETAIL_CARD_CYAN_ASSET = '/panel/v2_detail_cyan.webp';
+export const DETAIL_CARD_AMBER_ASSET = '/panel/v2_detail_amber.webp';
 
 /**
  * Selects the panel asset whose natural aspect ratio is closest (via symmetric log-ratio distance)
