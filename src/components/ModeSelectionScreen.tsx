@@ -918,12 +918,18 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
           )}
 
           {/* ===================================================================
-              STEP 2: CHỌN ĐỘ KHÓ (GIẢI TRÍ / THỬ THÁCH)
+              STEP 2: CHỌN MÀN & ĐỘ KHÓ (SOLO / CO-OP A.I)
              =================================================================== */}
           {flowStep === 'SELECT_DIFFICULTY' && (
             <>
               <div className="mb-2 sm:mb-3 flex flex-col items-center">
-                <h1 className="font-btn text-[clamp(1.3rem,5vw,2.2rem)] leading-tight whitespace-nowrap font-black text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-[#FFB800] to-amber-600 tracking-wide sm:tracking-wider drop-shadow-lg uppercase">
+                <h1
+                  className={`font-btn text-[clamp(1.3rem,5vw,2.1rem)] leading-tight whitespace-nowrap font-black text-transparent bg-clip-text tracking-wide sm:tracking-wider drop-shadow-lg uppercase ${
+                    cardMode === 'COOP_AI'
+                      ? 'bg-gradient-to-b from-cyan-100 via-[#38d9ff] to-sky-600'
+                      : 'bg-gradient-to-b from-amber-200 via-[#FFB800] to-amber-600'
+                  }`}
+                >
                   {cardMode === 'SOLO'
                     ? 'SOLO'
                     : cardMode === 'COOP_AI'
@@ -944,18 +950,18 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   <ArmoredCardFrame
                     tone="cyan"
                     className="w-full mb-2.5 sm:mb-3.5"
-                    innerClassName="px-4 sm:px-5 pt-4 pb-3.5 text-left"
+                    innerClassName="px-3.5 sm:px-5 py-3 sm:py-3.5 text-left"
                   >
                     <section
                       data-testid="campaign-stage-selector"
-                      className="space-y-2 sm:space-y-2.5"
+                      className="space-y-2.5"
                     >
-                      <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[#3d6584]/55 pb-1.5 px-0.5">
-                        <div className="font-btn flex items-center gap-1.5 font-black text-xs sm:text-sm text-[#FFB800] uppercase">
-                          <MapIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB800]" />
+                      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/[0.07]">
+                        <div className="font-btn flex items-center gap-1.5 font-extrabold text-[11px] sm:text-xs text-[#9eeeff] uppercase tracking-wider">
+                          <MapIcon className="w-3.5 h-3.5 text-[#38d9ff]" />
                           <span>{t('MÀN CHƠI', 'STAGES')}</span>
                         </div>
-                        <span className="font-btn text-xs sm:text-sm text-[#00F0FF] font-black uppercase">
+                        <span className="font-hud text-[11px] sm:text-xs text-[#7ee8ff]/90 font-bold uppercase tracking-wide">
                           {t(
                             `MỞ KHÓA ${effectiveUnlockedStage}/10`,
                             `UNLOCKED ${effectiveUnlockedStage}/10`
@@ -987,18 +993,18 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                                 lastSelectedCampaignStageId = stage.id;
                                 setSelectedStageId(stage.id);
                               }}
-                              className={`relative min-h-[34px] sm:min-h-[40px] py-1 px-1 rounded-sm border text-center transition-all flex items-center justify-center touch-manipulation ${
+                              className={`relative min-h-[32px] sm:min-h-[36px] py-1 px-1 rounded-sm border text-center transition-all flex items-center justify-center touch-manipulation ${
                                 !isUnlocked
-                                  ? 'bg-[#081018]/75 border-[#243240] text-slate-600 cursor-not-allowed opacity-70'
+                                  ? 'bg-[#081018]/70 border-[#202d3a] text-slate-600 cursor-not-allowed opacity-65'
                                   : isSelected
-                                    ? 'bg-gradient-to-b from-[#ffb82e] to-[#d97706] border-[#ffd37d] text-[#081018] font-black cursor-pointer shadow-[0_0_12px_rgba(255,148,41,0.3)]'
+                                    ? 'bg-gradient-to-b from-[#ffb82e] to-[#d97706] border-[#ffd37d] text-[#081018] font-black cursor-pointer'
                                     : isCompleted
-                                      ? 'bg-[#0e2623]/70 border-emerald-500/55 text-emerald-200 hover:border-emerald-400 cursor-pointer'
-                                      : 'bg-[#0e1925]/90 border-[#384d62]/75 text-[#EAF4FF] hover:border-[#ff9429]/65 cursor-pointer'
+                                      ? 'bg-[#0d2420]/70 border-emerald-500/45 text-emerald-200 hover:border-emerald-400 cursor-pointer'
+                                      : 'bg-[#0f1b28]/85 border-[#304458] text-[#EAF4FF] hover:border-[#38d9ff]/65 cursor-pointer'
                               }`}
                               title={stage.name}
                             >
-                              <span className="font-hud text-sm sm:text-base font-extrabold leading-none">
+                              <span className="font-hud text-xs sm:text-sm font-extrabold leading-none">
                                 {stage.id}
                               </span>
                             </button>
@@ -1006,30 +1012,34 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                         })}
                       </div>
 
-                      {/* Compact Horizontal Stage Preview + Title (v2 gunmetal recess) */}
-                      <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded-sm bg-[#08111a]/90 border border-[#34495e]/75">
+                      {/* Clean inline stage preview on the same slate surface (no nested card border) */}
+                      <div className="flex flex-row items-center gap-3 pt-2 border-t border-white/[0.06]">
                         <div className="shrink-0">
                           <StageMapMiniPreview
                             map={selectedSpec.map}
-                            sizePx={62}
+                            theme="tactical"
+                            sizePx={56}
                             locked={!selectedUnlocked}
                             showSpawns
                           />
                         </div>
                         <div className="flex-1 min-w-0 text-left">
-                          <span className="font-btn font-black text-sm sm:text-lg text-[#ffb85c] uppercase leading-tight block truncate">
+                          <span className="font-btn font-black text-xs sm:text-base text-[#ffb85c] uppercase leading-tight block truncate">
                             {`${t('MÀN', 'STAGE')} ${selectedSpec.id}: ${selectedSpec.shortTitle}`}
+                          </span>
+                          <span className="text-[11px] sm:text-xs text-slate-400 leading-snug block truncate mt-0.5">
+                            {selectedSpec.terrainFocus}
                           </span>
                         </div>
                       </div>
 
                       {stageSelectError && (
-                        <div className="p-2 rounded bg-rose-950/80 border border-[#FF0055]/70 text-rose-200 text-xs font-medium flex items-center justify-between gap-2">
+                        <div className="p-2 rounded-sm bg-rose-950/75 border border-[#FF0055]/60 text-rose-200 text-xs font-medium flex items-center justify-between gap-2">
                           <span className="whitespace-pre-line">{formatSentenceLineBreaks(stageSelectError)}</span>
                           <button
                             type="button"
                             onClick={() => setStageSelectError(null)}
-                            className="px-2 py-0.5 rounded bg-rose-900/80 hover:bg-rose-800 text-rose-100 text-xs font-bold shrink-0 cursor-pointer"
+                            className="px-2 py-0.5 rounded-sm bg-rose-900/80 hover:bg-rose-800 text-rose-100 text-xs font-bold shrink-0 cursor-pointer"
                             aria-label={t('Đóng', 'Close')}
                           >
                             ×
@@ -1043,103 +1053,93 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
 
               <div
                 data-testid="difficulty-selection-grid"
-                className="w-full grid grid-cols-2 gap-2 sm:gap-3 mb-1 text-left"
+                className="w-full grid grid-cols-2 gap-2.5 sm:gap-3.5 mb-1 text-left"
               >
                 {/* NORMAL / DEFAULT -> Giải trí */}
                 <div
                   onClick={() => onDifficultyChange('DEFAULT')}
-                  className={`cursor-pointer touch-manipulation h-full transition-all ${
-                    difficulty === 'DEFAULT'
-                      ? 'drop-shadow-[0_0_12px_rgba(255,184,0,0.48)] opacity-100'
-                      : 'opacity-85 hover:opacity-100'
+                  className={`cursor-pointer touch-manipulation h-full transition-opacity ${
+                    difficulty === 'DEFAULT' ? 'opacity-100' : 'opacity-85 hover:opacity-100'
                   }`}
                 >
                   <ArmoredCardFrame
                     tone="amber"
-                    className={`h-full ${
-                      difficulty === 'DEFAULT' ? 'border-[#FFB800]' : ''
-                    }`}
-                    innerClassName="px-4 sm:px-5 pt-4 pb-3.5 flex flex-col justify-between h-full"
+                    active={difficulty === 'DEFAULT'}
+                    className="h-full"
+                    innerClassName="px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-col justify-between gap-3 h-full"
                   >
-                    <div className="px-0.5">
-                      <div className="flex items-center justify-between gap-1 flex-wrap">
-                        <span className="font-btn font-black text-[#FFB800] text-sm sm:text-lg flex items-center gap-1.5">
-                          <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-[#FFB800] shrink-0" />
-                          <span>{t('Giải trí', 'Casual')}</span>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <Shield className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#FFB800] shrink-0" />
+                        <span className="font-btn font-black text-[#FFB800] text-sm sm:text-base uppercase tracking-wide">
+                          {t('Giải trí', 'Casual')}
                         </span>
                       </div>
                       <p
                         data-testid="difficulty-note-default"
-                        className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1.5 whitespace-pre-line"
+                        className="text-[11px] sm:text-xs text-slate-300 leading-relaxed mt-1.5 whitespace-pre-line"
                       >
                         {t(
-                          `${difficultyConfigState.profiles.DEFAULT.soloLives} mạng • ${difficultyConfigState.profiles.DEFAULT.durationSeconds} giây\nCân bằng`,
-                          `${difficultyConfigState.profiles.DEFAULT.soloLives} lives • ${difficultyConfigState.profiles.DEFAULT.durationSeconds}s timer\nBalanced pacing`
+                          `${difficultyConfigState.profiles.DEFAULT.soloLives} mạng · ${difficultyConfigState.profiles.DEFAULT.durationSeconds} giây\nCân bằng`,
+                          `${difficultyConfigState.profiles.DEFAULT.soloLives} lives · ${difficultyConfigState.profiles.DEFAULT.durationSeconds}s timer\nBalanced pacing`
                         )}
                       </p>
                     </div>
 
-                    <div className="mt-2.5 sm:mt-3 pt-2 border-t border-[#8f7446]/45">
-                      <TacticalButton
-                        variant={difficulty === 'DEFAULT' ? 'primary' : 'secondary'}
-                        size="md"
-                        fullWidth
-                        showChevron
-                        disabled={!isSessionActive || isProcessing}
-                        onClick={(e) => handleConfirmDifficulty('DEFAULT', e)}
-                      >
-                        <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
-                      </TacticalButton>
-                    </div>
+                    <TacticalButton
+                      variant={difficulty === 'DEFAULT' ? 'primary' : 'secondary'}
+                      size="md"
+                      fullWidth
+                      showChevron
+                      disabled={!isSessionActive || isProcessing}
+                      onClick={(e) => handleConfirmDifficulty('DEFAULT', e)}
+                    >
+                      <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
+                    </TacticalButton>
                   </ArmoredCardFrame>
                 </div>
 
                 {/* HARD / EXTREME -> Thử thách */}
                 <div
                   onClick={() => onDifficultyChange('EXTREME')}
-                  className={`cursor-pointer touch-manipulation h-full transition-all ${
-                    difficulty === 'EXTREME'
-                      ? 'drop-shadow-[0_0_12px_rgba(255,0,85,0.52)] opacity-100'
-                      : 'opacity-85 hover:opacity-100'
+                  className={`cursor-pointer touch-manipulation h-full transition-opacity ${
+                    difficulty === 'EXTREME' ? 'opacity-100' : 'opacity-85 hover:opacity-100'
                   }`}
                 >
                   <ArmoredCardFrame
                     tone="rose"
-                    className={`h-full ${
-                      difficulty === 'EXTREME' ? 'border-[#FF0055]' : ''
-                    }`}
-                    innerClassName="px-4 sm:px-5 pt-4 pb-3.5 flex flex-col justify-between h-full"
+                    active={difficulty === 'EXTREME'}
+                    className="h-full"
+                    innerClassName="px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-col justify-between gap-3 h-full"
                   >
-                    <div className="px-0.5">
-                      <div className="flex items-center justify-between gap-1 flex-wrap">
-                        <span className="font-btn font-black text-[#FF0055] text-sm sm:text-lg flex items-center gap-1.5">
-                          <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055] shrink-0" />
-                          <span>{t('Thử thách', 'Challenge')}</span>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <Flame className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#FF0055] shrink-0" />
+                        <span className="font-btn font-black text-[#ff4d7e] text-sm sm:text-base uppercase tracking-wide">
+                          {t('Thử thách', 'Challenge')}
                         </span>
                       </div>
                       <p
                         data-testid="difficulty-note-extreme"
-                        className="text-[11px] sm:text-sm text-neutral-200 leading-snug mt-1.5 whitespace-pre-line"
+                        className="text-[11px] sm:text-xs text-slate-300 leading-relaxed mt-1.5 whitespace-pre-line"
                       >
                         {t(
-                          `${difficultyConfigState.profiles.EXTREME.soloLives} mạng • ${difficultyConfigState.profiles.EXTREME.durationSeconds} giây\nÁp lực cao`,
-                          `${difficultyConfigState.profiles.EXTREME.soloLives} life • ${difficultyConfigState.profiles.EXTREME.durationSeconds}s timer\nHigh pressure`
+                          `${difficultyConfigState.profiles.EXTREME.soloLives} mạng · ${difficultyConfigState.profiles.EXTREME.durationSeconds} giây\nÁp lực cao`,
+                          `${difficultyConfigState.profiles.EXTREME.soloLives} life · ${difficultyConfigState.profiles.EXTREME.durationSeconds}s timer\nHigh pressure`
                         )}
                       </p>
                     </div>
 
-                    <div className="mt-2.5 sm:mt-3 pt-2 border-t border-[#8f4d66]/45">
-                      <TacticalButton
-                        variant={difficulty === 'EXTREME' ? 'danger' : 'secondary'}
-                        size="md"
-                        fullWidth
-                        showChevron
-                        disabled={!isSessionActive || isProcessing}
-                        onClick={(e) => handleConfirmDifficulty('EXTREME', e)}
-                      >
-                        <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
-                      </TacticalButton>
-                    </div>
+                    <TacticalButton
+                      variant={difficulty === 'EXTREME' ? 'danger' : 'secondary'}
+                      size="md"
+                      fullWidth
+                      showChevron
+                      disabled={!isSessionActive || isProcessing}
+                      onClick={(e) => handleConfirmDifficulty('EXTREME', e)}
+                    >
+                      <span className="whitespace-nowrap">{t('Bắt đầu', 'Start')}</span>
+                    </TacticalButton>
                   </ArmoredCardFrame>
                 </div>
               </div>

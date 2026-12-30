@@ -93,8 +93,8 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
             ? undefined
             : useNineSlice
               ? {
-                  paddingTop: compact ? '26px' : '30px',
-                  paddingBottom: compact ? '22px' : '26px',
+                  paddingTop: compact ? '25px' : '29px',
+                  paddingBottom: compact ? '24px' : '27px',
                   paddingLeft: compact ? '26px' : '30px',
                   paddingRight: compact ? '26px' : '30px',
                 }
@@ -133,8 +133,8 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
               borderStyle: 'solid',
               borderWidth: 0,
               borderImageSource: `url(${FRAME_9SLICE_ASSET})`,
-              borderImageSlice: '640 520 640 520',
-              borderImageWidth: '148px 120px 148px 120px',
+              borderImageSlice: '360 360 360 360',
+              borderImageWidth: '130px 130px 130px 130px',
               borderImageRepeat: 'stretch',
             }}
           />

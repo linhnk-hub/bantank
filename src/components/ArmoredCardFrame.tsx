@@ -8,6 +8,7 @@ import React from 'react';
 export interface ArmoredCardFrameProps {
   children: React.ReactNode;
   tone?: 'cyan' | 'amber' | 'rose' | 'emerald';
+  active?: boolean;
   className?: string;
   innerClassName?: string;
 }
@@ -15,118 +16,93 @@ export interface ArmoredCardFrameProps {
 const TONE_STYLES = {
   cyan: {
     ledHex: '#38d9ff',
-    ledGlow: 'rgba(56, 217, 255, 0.55)',
-    innerEdge: 'rgba(56, 217, 255, 0.28)',
-    outerRing: 'border-[#3a4d60]/90',
-    chamberBg: 'from-[#0d1927] via-[#0a141f] to-[#081019]',
-    steelTint: 'from-[#394b5d] via-[#283645] to-[#1a2531]',
+    ledGlow: 'rgba(56, 217, 255, 0.42)',
+    innerEdge: 'rgba(56, 217, 255, 0.18)',
+    activeEdge: 'rgba(56, 217, 255, 0.56)',
+    outerRing: 'border-[#334659]/90',
+    activeOuterRing: 'border-[#38d9ff]/70',
+    chamberBg: 'from-[#0c1622] via-[#0a131d] to-[#080f18]',
+    steelTint: 'from-[#324252] via-[#222f3c] to-[#17212c]',
   },
   amber: {
     ledHex: '#ff9429',
-    ledGlow: 'rgba(255, 148, 41, 0.52)',
-    innerEdge: 'rgba(255, 148, 41, 0.28)',
-    outerRing: 'border-[#5a5042]/90',
-    chamberBg: 'from-[#14171f] via-[#0e121a] to-[#090d14]',
-    steelTint: 'from-[#424952] via-[#2c333c] to-[#1d232b]',
+    ledGlow: 'rgba(255, 148, 41, 0.40)',
+    innerEdge: 'rgba(255, 148, 41, 0.18)',
+    activeEdge: 'rgba(255, 184, 0, 0.58)',
+    outerRing: 'border-[#4d463c]/90',
+    activeOuterRing: 'border-[#ffb800]/75',
+    chamberBg: 'from-[#11151d] via-[#0c1118] to-[#080c12]',
+    steelTint: 'from-[#38404a] via-[#262d36] to-[#191f26]',
   },
   rose: {
     ledHex: '#ff4676',
-    ledGlow: 'rgba(255, 70, 118, 0.52)',
-    innerEdge: 'rgba(255, 70, 118, 0.30)',
-    outerRing: 'border-[#593d4d]/90',
-    chamberBg: 'from-[#17111d] via-[#100d17] to-[#090810]',
-    steelTint: 'from-[#423f4d] via-[#2b2d39] to-[#1c1f29]',
+    ledGlow: 'rgba(255, 70, 118, 0.42)',
+    innerEdge: 'rgba(255, 70, 118, 0.20)',
+    activeEdge: 'rgba(255, 70, 118, 0.60)',
+    outerRing: 'border-[#4d3845]/90',
+    activeOuterRing: 'border-[#ff4676]/75',
+    chamberBg: 'from-[#14101a] via-[#0e0c14] to-[#08080e]',
+    steelTint: 'from-[#3a3845] via-[#272934] to-[#1a1c25]',
   },
   emerald: {
     ledHex: '#34d399',
-    ledGlow: 'rgba(52, 211, 153, 0.50)',
-    innerEdge: 'rgba(52, 211, 153, 0.28)',
-    outerRing: 'border-[#385752]/90',
-    chamberBg: 'from-[#0c1b1d] via-[#091518] to-[#071013]',
-    steelTint: 'from-[#374a49] via-[#263536] to-[#192426]',
+    ledGlow: 'rgba(52, 211, 153, 0.40)',
+    innerEdge: 'rgba(52, 211, 153, 0.18)',
+    activeEdge: 'rgba(52, 211, 153, 0.55)',
+    outerRing: 'border-[#334d49]/90',
+    activeOuterRing: 'border-emerald-400/70',
+    chamberBg: 'from-[#0b181a] via-[#091316] to-[#070e11]',
+    steelTint: 'from-[#314141] via-[#222f30] to-[#172123]',
   },
 };
 
 const OUTER_CHAMFER_CLIP =
-  'polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px)';
+  'polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)';
 const INNER_CHAMBER_CLIP =
-  'polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px)';
+  'polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px)';
 
 /**
- * Chamfered brushed-gunmetal steel tactical card matching the v2 frame design
- * (`frame_7251ac02` / `v2_detail_cyan` / `v2_detail_amber`): dark brushed steel bezel,
- * corner riveted armor gussets, subtle Cyan/Amber/Rose/Emerald LED edge slits,
- * and a clean dark matte slate interior chamber.
+ * Sleek precision-machined dark-steel tactical frame aligned with the refined v2 chassis:
+ * compact 8px corner chamfers, thin brushed gunmetal bezel, a single recessed top LED pipe,
+ * and a calm matte slate interior chamber with zero visual clutter.
  */
 export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
   children,
   tone = 'cyan',
+  active = false,
   className = '',
-  innerClassName = 'px-4 sm:px-5 pt-4 pb-3.5',
+  innerClassName = 'px-4 sm:px-5 py-3.5',
 }) => {
   const palette = TONE_STYLES[tone];
 
   return (
     <div
       style={{ clipPath: OUTER_CHAMFER_CLIP }}
-      className={`relative overflow-hidden bg-gradient-to-b ${palette.steelTint} p-[6px] sm:p-[7px] border ${palette.outerRing} shadow-[0_14px_30px_rgba(0,0,0,0.75)] ${className}`}
+      className={`relative overflow-hidden bg-gradient-to-b ${palette.steelTint} p-[3px] sm:p-[4px] border transition-colors ${
+        active ? palette.activeOuterRing : palette.outerRing
+      } shadow-[0_10px_24px_rgba(0,0,0,0.65)] ${className}`}
     >
-      {/* Top & bottom recessed LED slits embedded directly in the steel bezel */}
+      {/* Single restrained recessed top LED accent pipe */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[2px] left-1/2 -translate-x-1/2 w-[38%] max-w-[140px] h-[3px] rounded-full z-20"
+        className="pointer-events-none absolute top-[1px] left-1/2 -translate-x-1/2 w-[26%] max-w-[96px] h-[2px] rounded-full z-20"
         style={{
           backgroundColor: palette.ledHex,
-          boxShadow: `0 0 8px ${palette.ledGlow}`,
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[2px] left-1/2 -translate-x-1/2 w-[28%] max-w-[100px] h-[2.5px] rounded-full z-20 opacity-85"
-        style={{
-          backgroundColor: palette.ledHex,
-          boxShadow: `0 0 6px ${palette.ledGlow}`,
+          opacity: active ? 1 : 0.72,
+          boxShadow: `0 0 ${active ? '8px' : '5px'} ${palette.ledGlow}`,
         }}
       />
 
-      {/* 4 corner gunmetal gussets + subtle recessed hex rivets matching v2 cards */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[3px] left-[3px] w-1.5 h-1.5 rounded-full bg-[#526578] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] z-20"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[3px] right-[3px] w-1.5 h-1.5 rounded-full bg-[#526578] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] z-20"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[3px] left-[3px] w-1.5 h-1.5 rounded-full bg-[#485a6c] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] z-20"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[3px] right-[3px] w-1.5 h-1.5 rounded-full bg-[#485a6c] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] z-20"
-      />
-
-      {/* Inner recessed dark matte slate blueprint chamber */}
+      {/* Clean recessed dark matte slate chamber */}
       <div
         style={{
           clipPath: INNER_CHAMBER_CLIP,
-          boxShadow: `inset 0 0 0 1px ${palette.innerEdge}, inset 0 2px 10px rgba(0,0,0,0.65)`,
+          boxShadow: `inset 0 0 0 1px ${
+            active ? palette.activeEdge : palette.innerEdge
+          }, inset 0 2px 8px rgba(0,0,0,0.6)`,
         }}
         className={`relative h-full bg-gradient-to-b ${palette.chamberBg} overflow-hidden`}
       >
-        {/* Ultra-subtle v2 blueprint crosshair grid */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-45"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(130, 170, 205, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(130, 170, 205, 0.06) 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-          }}
-        />
-
-        {/* Content */}
         <div className={`relative z-10 h-full ${innerClassName}`}>{children}</div>
       </div>
     </div>

@@ -745,12 +745,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
               {/* Content inside Cyan card blueprint chamber (no header title or underline bar) */}
               <div
-                className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1.5 overflow-hidden ${
-                  panelImgError.detailCyan ? 'p-2' : 'pt-[11%] pb-[9%] px-[9.5%]'
+                className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1 overflow-hidden ${
+                  panelImgError.detailCyan ? 'p-2' : 'pt-[12%] pb-[11.5%] px-[11%]'
                 }`}
               >
                 <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-                  <div className="h-full max-h-full aspect-square max-w-full">
+                  <div className="h-[76%] max-h-[144px] sm:max-h-[154px] max-w-[78%] aspect-square">
                     <StageMapMiniPreview
                       map={activeMapMatrix}
                       theme="tactical"
@@ -821,8 +821,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
               {/* Content inside Amber card blueprint chamber (no header title or underline bar) */}
               <div
-                className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1.5 overflow-hidden ${
-                  panelImgError.detailAmber ? 'p-2 bg-[#0d1826]' : 'pt-[11%] pb-[9%] px-[9.5%]'
+                className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1 overflow-hidden ${
+                  panelImgError.detailAmber ? 'p-2 bg-[#0d1826]' : 'pt-[12%] pb-[11.5%] px-[11%]'
                 }`}
               >
                 <div className="relative w-full h-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
