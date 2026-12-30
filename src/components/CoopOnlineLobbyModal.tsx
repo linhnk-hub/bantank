@@ -413,7 +413,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   <h3 className="font-btn text-base sm:text-lg font-black uppercase tracking-wider text-[#EAF4FF]">
                     {t('1. TẠO PHÒNG', '1. CREATE ROOM')}
                   </h3>
-                  <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#051624] text-[#00F0FF] border border-[#00F0FF]/40 shrink-0">
+                  <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-[#0c1a27] text-[#38d9ff] border border-[#38d9ff]/40 shrink-0">
                     {t('Chủ Phòng • P1', 'Room Host • P1')}
                   </span>
                 </div>
@@ -456,7 +456,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   <h3 className="font-btn text-base sm:text-lg font-black uppercase tracking-wider text-[#EAF4FF]">
                     {t('2. THAM GIA PHÒNG', '2. JOIN ROOM')}
                   </h3>
-                  <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#120e05] text-[#FFB800] border border-[#FFB800]/40 shrink-0">
+                  <span className="font-btn text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-[#191512] text-[#ff9429] border border-[#ff9429]/45 shrink-0">
                     {isVsOnlineMode
                       ? t('Đối thủ • P2', 'Opponent • P2')
                       : t('Đồng đội • P2', 'Partner • P2')}
@@ -488,7 +488,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         {/* LUỒNG 1: TẠO PHÒNG (M7.3.7 MỤC VI.5.2) */}
         {subView === 'CREATE' && (
           <ArmoredCardFrame
-            tone="cyan"
+            tone={isVsOnlineMode ? 'rose' : 'cyan'}
             className="w-full"
             innerClassName="px-4 sm:px-6 pt-3.5 pb-3.5"
           >
@@ -496,26 +496,26 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               onSubmit={handleConfirmCreateRoom}
               className="space-y-2.5 sm:space-y-3.5"
             >
-              <div className="flex items-center justify-between border-b border-[#3ee6ff]/25 pb-1.5">
+              <div className="flex items-center justify-between border-b border-[#3a4f63]/45 pb-1.5">
                 <h3 className="font-btn text-sm sm:text-base font-black uppercase tracking-wider text-white pl-0.5">
                   {t('CẤU HÌNH PHÒNG', 'ROOM CONFIGURATION')}
                 </h3>
               </div>
 
-              {/* 1. Độ khó (inline arrow stepper + dynamic description directly below) */}
+              {/* 1. Độ khó (v2 gunmetal stepper + borderless chevrons) */}
               {!isVsOnlineMode && (
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 shrink-0 pl-0.5">
+                    <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#ffb85c] shrink-0 pl-0.5">
                       {t('Độ khó', 'Difficulty')}
                     </label>
                     <div
-                      className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-0.5 rounded border transition-colors ${
+                      className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1.5 py-1 rounded-sm border transition-colors ${
                         createDifficulty === 'DEFAULT'
-                          ? 'border-amber-400/75 bg-[#201606]/90 shadow-[0_0_10px_rgba(255,184,0,0.22)]'
-                          : 'border-rose-400/75 bg-[#2a0916]/90 shadow-[0_0_10px_rgba(255,0,85,0.25)]'
+                          ? 'border-[#ff9429]/55 bg-[#12161c]'
+                          : 'border-[#ff4676]/55 bg-[#17111a]'
                       }`}
-                    > 
+                    >
                       <button
                         type="button"
                         aria-label={t('Độ khó trước', 'Previous difficulty')}
@@ -524,13 +524,11 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                             createDifficulty === 'DEFAULT' ? 'EXTREME' : 'DEFAULT'
                           )
                         }
-                        className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
-                          createDifficulty === 'DEFAULT'
-                            ? 'border-amber-400/75 bg-amber-950/90 hover:bg-amber-900 text-amber-200'
-                            : 'border-rose-400/75 bg-rose-950/90 hover:bg-rose-900 text-rose-200'
+                        className={`w-6 h-6 rounded-sm border-0 bg-transparent hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 ${
+                          createDifficulty === 'DEFAULT' ? 'text-amber-300' : 'text-rose-300'
                         }`}
                       >
-                        <ChevronLeft className="w-3.5 h-3.5" />
+                        <ChevronLeft className="w-4 h-4" />
                       </button>
                       <span
                         className={`font-btn text-xs sm:text-sm font-black truncate text-center px-1 ${
@@ -549,13 +547,11 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                             createDifficulty === 'DEFAULT' ? 'EXTREME' : 'DEFAULT'
                           )
                         }
-                        className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
-                          createDifficulty === 'DEFAULT'
-                            ? 'border-amber-400/75 bg-amber-950/90 hover:bg-amber-900 text-amber-200'
-                            : 'border-rose-400/75 bg-rose-950/90 hover:bg-rose-900 text-rose-200'
+                        className={`w-6 h-6 rounded-sm border-0 bg-transparent hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 ${
+                          createDifficulty === 'DEFAULT' ? 'text-amber-300' : 'text-rose-300'
                         }`}
                       >
-                        <ChevronRight className="w-3.5 h-3.5" />
+                        <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -568,33 +564,33 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               )}
 
               {isVsOnlineMode && (
-                <div className="p-2.5 rounded-xl bg-[#050510] border border-[#FF0055]/45 space-y-1.5 text-xs">
-                  <div className="font-btn font-black text-[#FF0055] uppercase tracking-wider">
+                <div className="p-2.5 rounded-sm bg-[#0b131d] border border-[#ff4676]/45 space-y-1.5 text-xs">
+                  <div className="font-btn font-black text-[#ff7096] uppercase tracking-wider">
                     {roomMode === 'VS_P1_P2' ? 'VS ONLINE • P1 VS P2' : 'VS ONLINE • P1-A.I VS P2-A.I'}
                   </div>
-                  <p className="text-[11px] text-neutral-300 leading-relaxed">
+                  <p className="text-[11px] text-slate-300 leading-relaxed">
                     {t(
                       '3 mạng • 2 phút (120s) • Hồi sinh 3s • Khiên 2s • Vòng bo xuất hiện trong hiệp phụ • Không có Hòa.',
                       '3 lives • 2 min (120s) • 3s respawn • 2s shield • Safe zone shrinks in overtime • No Draw.'
                     )}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
+                    <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
                       <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P1.dotClass}`} />
                       P1
                     </span>
                     {roomMode === 'VS_P1_AI_P2_AI' && (
-                      <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_1.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeTextClass}`}>
+                      <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_1.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeTextClass}`}>
                         <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_1.dotClass}`} />
                         A.I 1
                       </span>
                     )}
-                    <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P2.badgeBgClass} ${VS_TANK_COLOR_SPEC.P2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P2.badgeTextClass}`}>
+                    <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P2.badgeBgClass} ${VS_TANK_COLOR_SPEC.P2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P2.badgeTextClass}`}>
                       <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P2.dotClass}`} />
                       P2
                     </span>
                     {roomMode === 'VS_P1_AI_P2_AI' && (
-                      <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_2.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeTextClass}`}>
+                      <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_2.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeTextClass}`}>
                         <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_2.dotClass}`} />
                         A.I 2
                       </span>
@@ -603,30 +599,28 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 </div>
               )}
 
-              {/* 2. Mật khẩu (inline Có / Không stepper) */}
+              {/* 2. Mật khẩu (v2 gunmetal stepper + borderless chevrons) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 shrink-0 pl-0.5">
+                  <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#7ee8ff] shrink-0 pl-0.5">
                     {t('Mật khẩu', 'Password')}
                   </label>
                   <div
-                    className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-0.5 rounded border transition-colors ${
+                    className={`flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1.5 py-1 rounded-sm border transition-colors ${
                       createHasPassword
-                        ? 'border-sky-400/75 bg-[#0a2338]/90 shadow-[0_0_10px_rgba(56,189,248,0.22)]'
-                        : 'border-emerald-400/75 bg-[#09291f]/90 shadow-[0_0_10px_rgba(52,211,153,0.22)]'
+                        ? 'border-[#38d9ff]/55 bg-[#0b1926]'
+                        : 'border-emerald-400/55 bg-[#0a1d1a]'
                     }`}
                   >
                     <button
                       type="button"
                       aria-label={t('Chuyển chế độ mật khẩu', 'Toggle password mode')}
                       onClick={() => setCreateHasPassword((prev) => !prev)}
-                      className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
-                        createHasPassword
-                          ? 'border-sky-400/75 bg-[#103450] hover:bg-[#194d75] text-sky-200'
-                          : 'border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200'
+                      className={`w-6 h-6 rounded-sm border-0 bg-transparent hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 ${
+                        createHasPassword ? 'text-[#7ee8ff]' : 'text-emerald-300'
                       }`}
                     >
-                      <ChevronLeft className="w-3.5 h-3.5" />
+                      <ChevronLeft className="w-4 h-4" />
                     </button>
                     <span
                       className={`font-btn text-xs sm:text-sm font-black truncate text-center px-1 ${
@@ -639,19 +633,17 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       type="button"
                       aria-label={t('Chuyển chế độ mật khẩu', 'Toggle password mode')}
                       onClick={() => setCreateHasPassword((prev) => !prev)}
-                      className={`w-6 h-6 rounded border flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 ${
-                        createHasPassword
-                          ? 'border-sky-400/75 bg-[#103450] hover:bg-[#194d75] text-sky-200'
-                          : 'border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200'
+                      className={`w-6 h-6 rounded-sm border-0 bg-transparent hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 ${
+                        createHasPassword ? 'text-[#7ee8ff]' : 'text-emerald-300'
                       }`}
                     >
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
 
                 {createHasPassword && (
-                  <div className="p-2 rounded-lg bg-[#050d18] border border-sky-500/35 space-y-1">
+                  <div className="p-2 rounded-sm bg-[#09131e] border border-[#38d9ff]/35 space-y-1">
                     <label className="block text-[10px] sm:text-[11px] font-bold text-sky-200 flex items-center gap-1.5">
                       <KeyRound className="w-3 h-3 text-sky-400 shrink-0" />
                       <span>
@@ -666,7 +658,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       maxLength={32}
                       value={createPasswordInput}
                       onChange={(e) => setCreatePasswordInput(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 focus:border-sky-400 focus:outline-none text-xs sm:text-sm font-mono text-white"
+                      className="w-full px-3 py-1.5 rounded-sm bg-[#071019] border border-[#364b60] focus:border-[#38d9ff] focus:outline-none text-xs sm:text-sm font-mono text-white"
                     />
                   </div>
                 )}
@@ -698,15 +690,15 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                       <label className="font-btn text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300 shrink-0 pl-0.5">
                         {t('Chọn màn chơi', 'Stage')}
                       </label>
-                      <div className="flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1 py-0.5 rounded border border-emerald-400/75 bg-[#09291f]/90 shadow-[0_0_10px_rgba(52,211,153,0.22)]">
+                      <div className="flex items-center justify-between gap-1.5 min-w-[168px] sm:min-w-[196px] px-1.5 py-1 rounded-sm border border-emerald-400/55 bg-[#0a1d1a]">
                         <button
                           type="button"
                           aria-label={t('Màn trước', 'Previous stage')}
                           disabled={createStageId <= 1}
                           onClick={() => stepStage(-1)}
-                          className="w-6 h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="w-6 h-6 rounded-sm border-0 bg-transparent hover:bg-white/10 text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
                         >
-                          <ChevronLeft className="w-3.5 h-3.5" />
+                          <ChevronLeft className="w-4 h-4" />
                         </button>
                         <span className="font-btn text-xs sm:text-sm font-black text-emerald-100 truncate text-center px-1">
                           {`${String(chosenSpec.id).padStart(2, '0')}: ${chosenSpec.shortTitle}`}
@@ -716,13 +708,13 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                           aria-label={t('Màn sau', 'Next stage')}
                           disabled={createStageId >= liveStageSpecs.length}
                           onClick={() => stepStage(1)}
-                          className="w-6 h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="w-6 h-6 rounded-sm border-0 bg-transparent hover:bg-white/10 text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 disabled:opacity-40 disabled:cursor-not-allowed"
                         >
-                          <ChevronRight className="w-3.5 h-3.5" />
+                          <ChevronRight className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
-                    <div className="p-2 rounded-lg bg-[#050d18]/90 border border-[#3a6282]/45 flex items-center gap-2.5">
+                    <div className="p-2 rounded-sm bg-[#09131d]/95 border border-[#34495d]/75 flex items-center gap-2.5">
                       <div className="shrink-0">
                         <StageMapMiniPreview map={chosenSpec.map} sizePx={56} showSpawns />
                       </div>
@@ -767,7 +759,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         {subView === 'JOIN' && (
           <div className="max-w-lg mx-auto">
             <ArmoredCardFrame
-              tone="cyan"
+              tone={isVsOnlineMode ? 'rose' : 'amber'}
               className="w-full"
               innerClassName="px-4 sm:px-6 pt-4 pb-4"
             >
@@ -776,12 +768,12 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 className="flex flex-col justify-between space-y-3.5"
               >
                 <div className="space-y-3">
-                  <h3 className="font-btn text-base font-black uppercase tracking-wider text-white border-b border-[#3ee6ff]/25 pb-2">
+                  <h3 className="font-btn text-base font-black uppercase tracking-wider text-white border-b border-[#3a4f63]/45 pb-2">
                     {t('VÀO BẰNG MÃ PHÒNG', 'JOIN WITH ROOM CODE')}
                   </h3>
 
                   <div>
-                    <label className="block text-[10px] text-neutral-300 mb-1 uppercase font-bold">
+                    <label className="block text-[10px] text-slate-300 mb-1 uppercase font-bold">
                       {t('Mã phòng:', 'Room Code:')}
                     </label>
                     <input
@@ -794,12 +786,12 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                         setJoinCodeInput(digits);
                       }}
                       placeholder={t('VD: 4829', 'e.g. 4829')}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-700 focus:border-sky-400 focus:outline-none text-center font-mono text-sm font-black tracking-[0.25em] text-sky-300 uppercase placeholder:tracking-normal placeholder:font-sans placeholder:text-xs placeholder:text-neutral-600"
+                      className="w-full px-3.5 py-2.5 rounded-sm bg-[#09131d] border border-[#354b60] focus:border-[#38d9ff] focus:outline-none text-center font-mono text-sm font-black tracking-[0.25em] text-[#7ee8ff] uppercase placeholder:tracking-normal placeholder:font-sans placeholder:text-xs placeholder:text-slate-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] text-neutral-300 mb-1 uppercase font-bold flex items-center justify-between">
+                    <label className="block text-[10px] text-slate-300 mb-1 uppercase font-bold flex items-center justify-between">
                       <span>
                         {t('Mật khẩu phòng (Nếu phòng có khóa):', 'Room Password (if locked):')}
                       </span>
@@ -818,10 +810,10 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                         'Để trống nếu không có mật khẩu',
                         'Leave blank if public room'
                       )}
-                      className={`w-full px-3.5 py-2 rounded-xl bg-neutral-950 border text-xs font-mono text-white focus:outline-none ${
+                      className={`w-full px-3.5 py-2 rounded-sm bg-[#09131d] border text-xs font-mono text-white focus:outline-none ${
                         needsPasswordForCode
                           ? 'border-amber-500 focus:border-amber-400'
-                          : 'border-neutral-700 focus:border-sky-400'
+                          : 'border-[#354b60] focus:border-[#38d9ff]'
                       }`}
                     />
                   </div>
@@ -909,12 +901,12 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
 
   return (
     <ArmoredCardFrame
-      tone="cyan"
+      tone={room.roomMode && room.roomMode !== 'COOP_ONLINE' ? 'rose' : 'cyan'}
       className="w-full"
       innerClassName="px-3.5 sm:px-5 pt-3 pb-3 space-y-2.5"
     >
       {/* Room Header & Code (no leading icon before PHÒNG CHỜ) */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[#3ee6ff]/25">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[#3a4f63]/45">
         <div className="flex flex-col gap-1.5 w-full sm:w-auto min-w-0">
           <div className="flex items-center justify-between gap-2 w-full sm:w-auto min-w-0">
             <div className="font-btn text-xs sm:text-sm font-black uppercase tracking-wider text-white truncate">
@@ -929,7 +921,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               data-testid="mobile-room-code-badge"
               onClick={handleCopyCode}
               title={t('Copy mã phòng', 'Copy room code')}
-              className="sm:hidden text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border bg-sky-950/80 text-sky-300 border-sky-500/45 inline-flex items-center gap-1 cursor-pointer active:scale-95 transition-transform shrink-0 whitespace-nowrap"
+              className="sm:hidden text-[10px] font-black uppercase px-2 py-0.5 rounded-sm border bg-[#0c1a27] text-[#7ee8ff] border-[#38d9ff]/45 inline-flex items-center gap-1 cursor-pointer active:scale-95 transition-transform shrink-0 whitespace-nowrap"
             >
               <span>{t('MÃ PHÒNG:', 'CODE:')}</span>
               <span className="font-mono tracking-wider text-sky-200">{room.roomCode}</span>
@@ -943,10 +935,10 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
 
           <div className="grid grid-cols-2 sm:flex sm:items-center sm:flex-wrap gap-1.5 w-full sm:w-auto">
             <span
-              className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border flex items-center justify-center text-center whitespace-nowrap ${
+              className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-sm border flex items-center justify-center text-center whitespace-nowrap ${
                 room.hasPassword
-                  ? 'bg-sky-950/80 text-sky-300 border-sky-500/40'
-                  : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
+                  ? 'bg-[#0c1c2b] text-[#7ee8ff] border-[#38d9ff]/40'
+                  : 'bg-[#0b211d] text-emerald-300 border-emerald-500/40'
               }`}
             >
               {room.hasPassword
@@ -955,15 +947,15 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             </span>
 
             {room.roomMode && room.roomMode !== 'COOP_ONLINE' ? (
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded border bg-rose-950/80 text-rose-300 border-rose-500/45 flex items-center justify-center text-center whitespace-nowrap">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-sm border bg-[#22101a] text-rose-300 border-[#ff4676]/45 flex items-center justify-center text-center whitespace-nowrap">
                 {room.roomMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1-A.I VS P2-A.I'}
               </span>
             ) : (
               <span
-                className={`text-[10px] font-black uppercase px-2 py-0.5 rounded border flex items-center justify-center text-center whitespace-nowrap ${
+                className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-sm border flex items-center justify-center text-center whitespace-nowrap ${
                   room.difficulty === 'EXTREME'
-                    ? 'bg-rose-950/80 text-rose-300 border-rose-500/40'
-                    : 'bg-amber-950/80 text-amber-300 border-amber-500/40'
+                    ? 'bg-[#22101a] text-rose-300 border-[#ff4676]/40'
+                    : 'bg-[#1c160d] text-amber-300 border-[#ff9429]/45'
                 }`}
                 title={t(
                   'Độ khó phòng do Chủ phòng (P1) thiết lập',
@@ -979,19 +971,19 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         </div>
 
         {/* Desktop Room Code Box */}
-        <div className="hidden sm:flex items-center gap-2 bg-neutral-950 border border-sky-500/40 rounded-xl px-3 py-1.5 shrink-0">
+        <div className="hidden sm:flex items-center gap-2 bg-[#09131d] border border-[#38d9ff]/40 rounded-sm px-3 py-1.5 shrink-0">
           <div>
-            <div className="text-[9px] uppercase tracking-wider text-neutral-500 font-bold">
+            <div className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">
               {t('Mã phòng', 'Room Code')}
             </div>
-            <div className="font-mono text-base font-black tracking-[0.2em] text-sky-300">
+            <div className="font-mono text-base font-black tracking-[0.2em] text-[#7ee8ff]">
               {room.roomCode}
             </div>
           </div>
           <button
             type="button"
             onClick={handleCopyCode}
-            className="p-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 transition-all cursor-pointer"
+            className="p-2 rounded-sm bg-[#122638] hover:bg-[#19354d] border border-[#38d9ff]/40 text-[#7ee8ff] transition-all cursor-pointer"
             title={t('Copy mã phòng', 'Copy room code')}
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -1060,34 +1052,34 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
       {room.roomMode && room.roomMode !== 'COOP_ONLINE' ? (
         <div
           data-testid="vs-lobby-rules-panel"
-          className="p-2.5 rounded-lg bg-[#050d18]/90 border border-rose-500/40 space-y-1.5"
+          className="p-2.5 rounded-sm bg-[#09131d]/95 border border-[#ff4676]/40 space-y-1.5"
         >
           <div className="text-xs font-btn font-black text-rose-300 uppercase">
             {t('Luật chơi', 'Rules')}
           </div>
-          <p className="text-[11px] text-neutral-300 leading-snug">
+          <p className="text-[11px] text-slate-300 leading-snug">
             {t(
               '3 mạng • 2 phút (120s) • Vòng bo xuất hiện trong hiệp phụ • Rời trận bị xử thua ngay.',
               '3 lives • 2 min (120s) • Safe zone shrinks in overtime • Leaving forfeits immediately.'
             )}
           </p>
           <div className="flex flex-wrap gap-1.5">
-            <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
+            <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P1.badgeBgClass} ${VS_TANK_COLOR_SPEC.P1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P1.badgeTextClass}`}>
               <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P1.dotClass}`} />
               P1
             </span>
             {room.roomMode === 'VS_P1_AI_P2_AI' && (
-              <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_1.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeTextClass}`}>
+              <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_1.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_1.badgeTextClass}`}>
                 <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_1.dotClass}`} />
                 A.I 1
               </span>
             )}
-            <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P2.badgeBgClass} ${VS_TANK_COLOR_SPEC.P2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P2.badgeTextClass}`}>
+            <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.P2.badgeBgClass} ${VS_TANK_COLOR_SPEC.P2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.P2.badgeTextClass}`}>
               <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.P2.dotClass}`} />
               P2
             </span>
             {room.roomMode === 'VS_P1_AI_P2_AI' && (
-              <span className={`px-2 py-0.5 rounded border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_2.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeTextClass}`}>
+              <span className={`px-2 py-0.5 rounded-sm border text-[10px] font-btn font-bold flex items-center gap-1 ${VS_TANK_COLOR_SPEC.AI_2.badgeBgClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeBorderClass} ${VS_TANK_COLOR_SPEC.AI_2.badgeTextClass}`}>
                 <span className={`w-2 h-2 rounded-full ${VS_TANK_COLOR_SPEC.AI_2.dotClass}`} />
                 A.I 2
               </span>
@@ -1122,25 +1114,25 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         return (
           <div
             data-testid="coop-lobby-stage-panel"
-            className="p-2.5 rounded-lg bg-[#050d18]/90 border border-[#3a6282]/45 space-y-2"
+            className="p-2.5 rounded-sm bg-[#09131d]/95 border border-[#34495d]/75 space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-amber-300 font-btn uppercase truncate">
-                <MapIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-[#ffb85c] font-btn uppercase truncate">
+                <MapIcon className="w-3.5 h-3.5 text-[#ff9429] shrink-0" />
                 <span className="truncate">
                   {t('Màn chơi:', 'Stage:')} {lobbyStageSpec.name}
                 </span>
               </div>
               {role === 'HOST' ? (
-                <div className="flex items-center gap-1 px-0.5 py-0.5 rounded border border-emerald-400/70 bg-[#09291f]/90 shrink-0">
+                <div className="flex items-center gap-1 px-1 py-0.5 rounded-sm border border-emerald-400/50 bg-[#0a1d1a] shrink-0">
                   <button
                     type="button"
                     disabled={isBusy || lobbyStageId <= 1}
                     aria-label={t('Màn trước', 'Previous stage')}
                     onClick={() => handleStepLobbyStage(-1)}
-                    className="w-5 h-5 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-5 h-5 rounded-sm border-0 bg-transparent hover:bg-white/10 text-emerald-200 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <ChevronLeft className="w-3 h-3" />
+                    <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
                   <span className="font-hud text-[10px] font-black text-emerald-100 px-1">
                     {lobbyStageId}/10
@@ -1150,13 +1142,13 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                     disabled={isBusy || lobbyStageId >= liveStageSpecs.length}
                     aria-label={t('Màn sau', 'Next stage')}
                     onClick={() => handleStepLobbyStage(1)}
-                    className="w-5 h-5 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-5 h-5 rounded-sm border-0 bg-transparent hover:bg-white/10 text-emerald-200 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <ChevronRight className="w-3 h-3" />
+                    <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ) : (
-                <span className="text-[10px] font-mono text-neutral-400 shrink-0">
+                <span className="text-[10px] font-mono text-slate-400 shrink-0">
                   {t('Đồng bộ từ P1', 'Synced from P1')}
                 </span>
               )}
@@ -1170,7 +1162,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 <p className="text-[10.5px] text-slate-300 leading-tight whitespace-pre-line">
                   {formatSentenceLineBreaks(lobbyStageSpec.terrainFocus)}
                 </p>
-                <div className="text-[10px] font-hud text-neutral-400 leading-tight">
+                <div className="text-[10px] font-hud text-slate-400 leading-tight">
                   {t('30 tank địch:', '30 Enemy Tanks:')} Basic {lobbyStageSpec.enemyComposition.BASIC} • Fast {lobbyStageSpec.enemyComposition.FAST} • Power {lobbyStageSpec.enemyComposition.POWER} • Armor {lobbyStageSpec.enemyComposition.ARMOR}
                 </div>
               </div>
@@ -1202,9 +1194,9 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
         return (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {/* Slot P1: Host */}
-            <div className="p-2.5 rounded-lg bg-[#050d18]/90 border border-amber-500/45 flex items-center justify-between gap-2">
+            <div className="p-2.5 rounded-sm bg-[#09131d]/95 border border-[#ff9429]/45 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/40 overflow-hidden flex items-center justify-center text-amber-300 shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[#ff9429]/20 border border-[#ff9429]/45 overflow-hidden flex items-center justify-center text-amber-300 shrink-0">
                   {hostAvatarUrl ? (
                     <img
                       src={hostAvatarUrl}
@@ -1225,7 +1217,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                     {t('P1 (Chủ phòng)', 'P1 (Host)')}
                   </div>
                   <div
-                    className={`mt-0.5 inline-flex items-baseline px-1.5 py-0.5 rounded bg-neutral-900 text-xs font-bold text-white max-w-[155px] ${hostFrameClasses}`}
+                    className={`mt-0.5 inline-flex items-baseline px-1.5 py-0.5 rounded-sm bg-[#0d1926] text-xs font-bold text-white max-w-[155px] ${hostFrameClasses}`}
                   >
                     <span className="truncate">{resolvedHostName}</span>
                     {hostTrademarkBadge && (
@@ -1240,10 +1232,10 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 </div>
               </div>
               <span
-                className={`w-[104px] h-[26px] px-1.5 rounded border text-[9.5px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
+                className={`w-[104px] h-[26px] px-1.5 rounded-sm border text-[9.5px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
                   room.hostReady
-                    ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
-                    : 'bg-neutral-900 text-neutral-400 border-neutral-700'
+                    ? 'bg-[#0b251f] text-emerald-300 border-emerald-500/50'
+                    : 'bg-[#101c28] text-slate-400 border-[#34485c]'
                 }`}
               >
                 {room.hostReady
@@ -1254,8 +1246,8 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
 
             {/* Slot P2: Guest */}
             <div
-              className={`p-2.5 rounded-lg bg-[#050d18]/90 border flex items-center justify-between gap-2 ${
-                room.guestUid ? 'border-emerald-500/45' : 'border-dashed border-neutral-800'
+              className={`p-2.5 rounded-sm bg-[#09131d]/95 border flex items-center justify-between gap-2 ${
+                room.guestUid ? 'border-emerald-500/45' : 'border-dashed border-[#34485c]'
               }`}
             >
               {room.guestUid ? (
@@ -1284,7 +1276,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                           : t('P2 (Đồng đội)', 'P2 (Partner)')}
                       </div>
                       <div
-                        className={`mt-0.5 inline-flex items-baseline px-1.5 py-0.5 rounded bg-neutral-900 text-xs font-bold text-white max-w-[155px] ${guestFrameClasses}`}
+                        className={`mt-0.5 inline-flex items-baseline px-1.5 py-0.5 rounded-sm bg-[#0d1926] text-xs font-bold text-white max-w-[155px] ${guestFrameClasses}`}
                       >
                         <span className="truncate">{resolvedGuestName}</span>
                         {guestTrademarkBadge && (
@@ -1300,10 +1292,10 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                   </div>
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     <span
-                      className={`w-[104px] h-[26px] px-1.5 rounded border text-[9.5px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
+                      className={`w-[104px] h-[26px] px-1.5 rounded-sm border text-[9.5px] font-black uppercase inline-flex items-center justify-center text-center shrink-0 whitespace-nowrap ${
                         room.guestReady
-                          ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
-                          : 'bg-neutral-900 text-neutral-400 border-neutral-700'
+                          ? 'bg-[#0b251f] text-emerald-300 border-emerald-500/50'
+                          : 'bg-[#101c28] text-slate-400 border-[#34485c]'
                       }`}
                     >
                       {room.guestReady
@@ -1343,7 +1335,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
       })()}
 
       {/* Action Buttons */}
-      <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 pt-1.5 border-t border-[#3ee6ff]/20">
+      <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 pt-1.5 border-t border-[#3a4f63]/45">
         <div className="flex items-center gap-2.5">
           <TacticalButton
             variant={myReady ? 'secondary' : 'emerald'}

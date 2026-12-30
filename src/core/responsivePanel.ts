@@ -86,6 +86,12 @@ export const BUTTON_ACTION_ASSETS = {
 export const HEADER_BAR_ASSET = '/panel/v2_header.webp';
 export const INFO_BAR_ASSET = '/panel/v2_info.webp';
 export const TAB_DOCK_ASSET = '/panel/v2_tab_dock.webp';
+export const TAB_DOCK_SLOT_MASKS = {
+  SOLO: '/panel/v2_tab_mask_solo.webp',
+  COOP: '/panel/v2_tab_mask_coop.webp',
+  VS: '/panel/v2_tab_mask_vs.webp',
+} as const;
+export const FRAME_9SLICE_ASSET = '/panel/v2_frame_9slice.webp';
 export const DETAIL_CARD_CYAN_ASSET = '/panel/v2_detail_cyan.webp';
 export const DETAIL_CARD_AMBER_ASSET = '/panel/v2_detail_amber.webp';
 export const ARENA_TOP_PANEL_ASSET = '/panel/v2_arena_top.webp';

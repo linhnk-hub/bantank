@@ -14,50 +14,49 @@ export interface ArmoredCardFrameProps {
 
 const TONE_STYLES = {
   cyan: {
-    border: '#5d84a6',
-    accent: '#3ee6ff',
-    bracketStroke: 'rgba(98, 184, 232, 0.85)',
-    bracketFill: 'rgba(76, 168, 218, 0.45)',
-    grid: 'rgba(72, 152, 204, 0.16)',
-    glow: 'from-transparent via-[#3ee6ff]/65 to-transparent',
-    outerBorder: 'border-[#4d6f8e]/85',
-    bg: 'from-[#152536] via-[#0c1826] to-[#07101b]',
+    ledHex: '#38d9ff',
+    ledGlow: 'rgba(56, 217, 255, 0.55)',
+    innerEdge: 'rgba(56, 217, 255, 0.28)',
+    outerRing: 'border-[#3a4d60]/90',
+    chamberBg: 'from-[#0d1927] via-[#0a141f] to-[#081019]',
+    steelTint: 'from-[#394b5d] via-[#283645] to-[#1a2531]',
   },
   amber: {
-    border: '#8f7446',
-    accent: '#ffb82e',
-    bracketStroke: 'rgba(245, 190, 86, 0.82)',
-    bracketFill: 'rgba(235, 168, 52, 0.36)',
-    grid: 'rgba(220, 168, 72, 0.12)',
-    glow: 'from-transparent via-[#ffb82e]/65 to-transparent',
-    outerBorder: 'border-[#8f7446]/85',
-    bg: 'from-[#1c1a14] via-[#12110e] to-[#0a0b0f]',
+    ledHex: '#ff9429',
+    ledGlow: 'rgba(255, 148, 41, 0.52)',
+    innerEdge: 'rgba(255, 148, 41, 0.28)',
+    outerRing: 'border-[#5a5042]/90',
+    chamberBg: 'from-[#14171f] via-[#0e121a] to-[#090d14]',
+    steelTint: 'from-[#424952] via-[#2c333c] to-[#1d232b]',
   },
   rose: {
-    border: '#8f4d66',
-    accent: '#ff4d80',
-    bracketStroke: 'rgba(255, 96, 140, 0.82)',
-    bracketFill: 'rgba(235, 68, 118, 0.34)',
-    grid: 'rgba(235, 76, 128, 0.12)',
-    glow: 'from-transparent via-[#ff4d80]/65 to-transparent',
-    outerBorder: 'border-[#8f4d66]/85',
-    bg: 'from-[#22121d] via-[#150c14] to-[#0b080e]',
+    ledHex: '#ff4676',
+    ledGlow: 'rgba(255, 70, 118, 0.52)',
+    innerEdge: 'rgba(255, 70, 118, 0.30)',
+    outerRing: 'border-[#593d4d]/90',
+    chamberBg: 'from-[#17111d] via-[#100d17] to-[#090810]',
+    steelTint: 'from-[#423f4d] via-[#2b2d39] to-[#1c1f29]',
   },
   emerald: {
-    border: '#448573',
-    accent: '#34d399',
-    bracketStroke: 'rgba(74, 214, 168, 0.82)',
-    bracketFill: 'rgba(52, 185, 140, 0.34)',
-    grid: 'rgba(52, 196, 152, 0.12)',
-    glow: 'from-transparent via-[#34d399]/65 to-transparent',
-    outerBorder: 'border-[#448573]/85',
-    bg: 'from-[#102422] via-[#0a181a] to-[#061013]',
+    ledHex: '#34d399',
+    ledGlow: 'rgba(52, 211, 153, 0.50)',
+    innerEdge: 'rgba(52, 211, 153, 0.28)',
+    outerRing: 'border-[#385752]/90',
+    chamberBg: 'from-[#0c1b1d] via-[#091518] to-[#071013]',
+    steelTint: 'from-[#374a49] via-[#263536] to-[#192426]',
   },
 };
 
+const OUTER_CHAMFER_CLIP =
+  'polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px)';
+const INNER_CHAMBER_CLIP =
+  'polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px)';
+
 /**
- * Chamfered armored steel tactical card matching the mobile battle TouchControls dock.
- * Keeps generous inner clearance so titles and controls never crowd the frame rails.
+ * Chamfered brushed-gunmetal steel tactical card matching the v2 frame design
+ * (`frame_7251ac02` / `v2_detail_cyan` / `v2_detail_amber`): dark brushed steel bezel,
+ * corner riveted armor gussets, subtle Cyan/Amber/Rose/Emerald LED edge slits,
+ * and a clean dark matte slate interior chamber.
  */
 export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
   children,
@@ -69,75 +68,67 @@ export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
 
   return (
     <div
-      style={{
-        clipPath:
-          'polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)',
-      }}
-      className={`relative overflow-hidden bg-gradient-to-b border ${palette.bg} ${palette.outerBorder} shadow-[inset_0_1px_0_rgba(160,220,255,0.2),inset_0_-2px_12px_rgba(0,0,0,0.6),0_12px_28px_rgba(0,0,0,0.68)] ${className}`}
+      style={{ clipPath: OUTER_CHAMFER_CLIP }}
+      className={`relative overflow-hidden bg-gradient-to-b ${palette.steelTint} p-[6px] sm:p-[7px] border ${palette.outerRing} shadow-[0_14px_30px_rgba(0,0,0,0.75)] ${className}`}
     >
-      {/* Subtle tactical blueprint grid */}
+      {/* Top & bottom recessed LED slits embedded directly in the steel bezel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-50"
+        className="pointer-events-none absolute top-[2px] left-1/2 -translate-x-1/2 w-[38%] max-w-[140px] h-[3px] rounded-full z-20"
         style={{
-          backgroundImage: `linear-gradient(${palette.grid} 1px, transparent 1px), linear-gradient(90deg, ${palette.grid} 1px, transparent 1px)`,
-          backgroundSize: '18px 18px',
+          backgroundColor: palette.ledHex,
+          boxShadow: `0 0 8px ${palette.ledGlow}`,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[2px] left-1/2 -translate-x-1/2 w-[28%] max-w-[100px] h-[2.5px] rounded-full z-20 opacity-85"
+        style={{
+          backgroundColor: palette.ledHex,
+          boxShadow: `0 0 6px ${palette.ledGlow}`,
         }}
       />
 
-      {/* Top steel bevel strip */}
-      <div
+      {/* 4 corner gunmetal gussets + subtle recessed hex rivets matching v2 cards */}
+      <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1.5 z-0 bg-gradient-to-b from-[#45637f]/65 to-transparent"
+        className="pointer-events-none absolute top-[3px] left-[3px] w-1.5 h-1.5 rounded-full bg-[#526578] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[3px] right-[3px] w-1.5 h-1.5 rounded-full bg-[#526578] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[3px] left-[3px] w-1.5 h-1.5 rounded-full bg-[#485a6c] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[3px] right-[3px] w-1.5 h-1.5 rounded-full bg-[#485a6c] border border-[#121a22] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] z-20"
       />
 
-      {/* Top beveled bracket SVG trim */}
-      <svg
-        viewBox="0 0 400 16"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[14px] w-full z-10 opacity-95"
-        aria-hidden="true"
+      {/* Inner recessed dark matte slate blueprint chamber */}
+      <div
+        style={{
+          clipPath: INNER_CHAMBER_CLIP,
+          boxShadow: `inset 0 0 0 1px ${palette.innerEdge}, inset 0 2px 10px rgba(0,0,0,0.65)`,
+        }}
+        className={`relative h-full bg-gradient-to-b ${palette.chamberBg} overflow-hidden`}
       >
-        <path
-          d="M0 2 L116 2 L128 10 L272 10 L284 2 L400 2"
-          fill="none"
-          stroke={palette.bracketStroke}
-          strokeWidth="2"
+        {/* Ultra-subtle v2 blueprint crosshair grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-45"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(130, 170, 205, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(130, 170, 205, 0.06) 1px, transparent 1px)',
+            backgroundSize: '20px 20px',
+          }}
         />
-        <path d="M122 3 L134 13 L148 13 L140 5 Z" fill={palette.bracketFill} />
-        <path d="M278 3 L266 13 L252 13 L260 5 Z" fill={palette.bracketFill} />
-        <path d="M150 12 L250 12" stroke={palette.accent} strokeWidth="1.6" strokeOpacity="0.82" />
-      </svg>
 
-      {/* Bottom chamfered corner gussets & perimeter accent */}
-      <svg
-        viewBox="0 0 400 140"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 w-full h-full z-10"
-        aria-hidden="true"
-      >
-        <polygon points="0,0 16,0 0,16" fill={palette.bracketFill} opacity="0.55" />
-        <polygon points="400,0 384,0 400,16" fill={palette.bracketFill} opacity="0.55" />
-        <polygon points="0,124 16,140 0,140" fill="rgba(62, 92, 118, 0.72)" />
-        <polygon points="400,124 384,140 400,140" fill="rgba(62, 92, 118, 0.72)" />
-        <line x1="20" y1="139" x2="72" y2="139" stroke={palette.accent} strokeWidth="2" strokeOpacity="0.65" />
-        <line x1="328" y1="139" x2="380" y2="139" stroke={palette.accent} strokeWidth="2" strokeOpacity="0.65" />
-      </svg>
-
-      {/* Metallic corner rivets placed safely in outer frame margin */}
-      <span aria-hidden="true" className="tactical-rivet pointer-events-none absolute top-2 left-2 z-20" />
-      <span aria-hidden="true" className="tactical-rivet pointer-events-none absolute top-2 right-2 z-20" />
-      <span aria-hidden="true" className="tactical-rivet pointer-events-none absolute bottom-2 left-2 z-20" />
-      <span aria-hidden="true" className="tactical-rivet pointer-events-none absolute bottom-2 right-2 z-20" />
-
-      {/* Glowing lower accent bar */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute bottom-[1px] left-8 right-8 h-[2px] z-10 bg-gradient-to-r ${palette.glow}`}
-      />
-
-      {/* Content */}
-      <div className={`relative z-10 ${innerClassName}`}>{children}</div>
+        {/* Content */}
+        <div className={`relative z-10 h-full ${innerClassName}`}>{children}</div>
+      </div>
     </div>
   );
 };

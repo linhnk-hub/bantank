@@ -574,10 +574,10 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   data-testid="mode-quick-tab-solo"
                   aria-pressed={cardMode === 'SOLO'}
                   onClick={(e) => handleConfirmCardMode('SOLO', e)}
-                  className={`min-h-[48px] px-2 py-2 neo-bevel-card font-btn font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 ${
+                  className={`min-h-[46px] px-2 py-2 rounded-sm font-btn font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 border ${
                     cardMode === 'SOLO'
-                      ? 'border-2 border-[#FFB800] bg-[#FFB800] text-[#050510] shadow-[0_0_16px_rgba(255,184,0,0.35)]'
-                      : 'border border-[#687386]/50 text-[#EAF4FF] hover:border-[#FFB800]/70'
+                      ? 'border-[#ff9429] bg-gradient-to-b from-[#ffb82e] to-[#d97706] text-[#081018] shadow-[0_0_14px_rgba(255,148,41,0.3)]'
+                      : 'border-[#394b5d]/85 bg-gradient-to-b from-[#1a2634] to-[#0d1722] text-[#dce8f5] hover:border-[#ff9429]/65'
                   }`}
                 >
                   <User className="w-4 h-4 shrink-0" />
@@ -589,10 +589,10 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   data-testid="mode-quick-tab-coop-ai"
                   aria-pressed={cardMode === 'COOP_AI'}
                   onClick={(e) => handleConfirmCardMode('COOP_AI', e)}
-                  className={`min-h-[48px] px-2 py-2 neo-bevel-card font-btn font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 ${
+                  className={`min-h-[46px] px-2 py-2 rounded-sm font-btn font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 border ${
                     cardMode === 'COOP_AI'
-                      ? 'border-2 border-[#00F0FF] bg-[#00F0FF] text-[#050510] shadow-[0_0_16px_rgba(0,240,255,0.35)]'
-                      : 'border border-[#687386]/50 text-[#EAF4FF] hover:border-[#00F0FF]/70'
+                      ? 'border-[#38d9ff] bg-gradient-to-b from-[#38d9ff] to-[#0ea5c6] text-[#081018] shadow-[0_0_14px_rgba(56,217,255,0.32)]'
+                      : 'border-[#394b5d]/85 bg-gradient-to-b from-[#1a2634] to-[#0d1722] text-[#dce8f5] hover:border-[#38d9ff]/65'
                   }`}
                 >
                   <Bot className="w-4 h-4 shrink-0" />
@@ -604,10 +604,10 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   data-testid="mode-quick-tab-coop-online"
                   aria-pressed={cardMode === 'COOP_ONLINE'}
                   onClick={(e) => handleConfirmCardMode('COOP_ONLINE', e)}
-                  className={`min-h-[48px] px-2 py-2 neo-bevel-card font-btn font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 ${
+                  className={`min-h-[46px] px-2 py-2 rounded-sm font-btn font-black text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 border ${
                     cardMode === 'COOP_ONLINE'
-                      ? 'border-2 border-[#FFB800] bg-[#FFB800] text-[#050510] shadow-[0_0_16px_rgba(255,184,0,0.35)]'
-                      : 'border border-[#687386]/50 text-[#EAF4FF] hover:border-[#FFB800]/70'
+                      ? 'border-[#ff9429] bg-gradient-to-b from-[#ffb82e] to-[#d97706] text-[#081018] shadow-[0_0_14px_rgba(255,148,41,0.3)]'
+                      : 'border-[#394b5d]/85 bg-gradient-to-b from-[#1a2634] to-[#0d1722] text-[#dce8f5] hover:border-[#ff9429]/65'
                   }`}
                 >
                   <Globe className="w-4 h-4 shrink-0" />
@@ -635,267 +635,284 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                 </TacticalButton>
               </div>
 
-              {/* 3 Mode Cards */}
+              {/* 3 Mode Cards (v2 brushed gunmetal armored frames) */}
               <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-6">
                 {/* 1. SOLO */}
                 <div
                   data-testid="mode-card-solo"
                   onClick={(e) => handleConfirmCardMode('SOLO', e)}
-                  className={`relative p-4 sm:p-5 rounded-lg border-2 transition-all cursor-pointer touch-manipulation text-left flex flex-col justify-between ${
+                  className={`cursor-pointer touch-manipulation text-left transition-all ${
                     cardMode === 'SOLO'
-                      ? 'bg-[#120e05]/90 border-[#FFB800] ring-2 ring-[#FFB800]/30 shadow-[0_0_24px_rgba(255,184,0,0.2)]'
-                      : 'bg-[#0b0d1e]/90 border-[#687386]/40 hover:border-[#FFB800]/60 opacity-95'
+                      ? 'drop-shadow-[0_0_14px_rgba(255,148,41,0.32)] opacity-100'
+                      : 'opacity-90 hover:opacity-100'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="font-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#FFB800]/20 text-[#FFB800] border border-[#FFB800]/40">
-                        <User className="w-3.5 h-3.5 text-[#FFB800]" />
-                        <span>P1</span>
-                      </span>
-                      <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          cardMode === 'SOLO'
-                            ? 'border-[#FFB800] bg-[#FFB800]'
-                            : 'border-[#687386] bg-[#050510]'
-                        }`}
+                  <ArmoredCardFrame
+                    tone="amber"
+                    className="h-full"
+                    innerClassName="p-4 sm:p-5 flex flex-col justify-between h-full"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="font-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-bold bg-[#ff9429]/15 text-[#ffb85c] border border-[#ff9429]/40">
+                          <User className="w-3.5 h-3.5 text-[#ffb85c]" />
+                          <span>P1</span>
+                        </span>
+                        <div
+                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                            cardMode === 'SOLO'
+                              ? 'border-[#ff9429] bg-[#ff9429]'
+                              : 'border-[#4b5f73] bg-[#09121c]'
+                          }`}
+                        >
+                          {cardMode === 'SOLO' && <div className="w-2 h-2 rounded-full bg-[#09121c]" />}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-sm bg-[#ff9429]/10 border border-[#ff9429]/30 shrink-0">
+                          <RetroTankIconP1 className="w-10 h-10" />
+                        </div>
+                        <div>
+                          <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
+                            SOLO
+                          </h2>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-slate-200 leading-snug">
+                        {t(
+                          'Tiêu diệt tank địch và bảo vệ căn cứ.',
+                          'Eliminate enemy tanks and defend the base solo.'
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="mt-3.5 pt-3 border-t border-[#3b4f63]/50">
+                      <TacticalButton
+                        data-testid="mode-confirm-solo-btn"
+                        variant={cardMode === 'SOLO' ? 'primary' : 'secondary'}
+                        size="md"
+                        fullWidth
+                        showChevron
+                        onClick={(e) => handleConfirmCardMode('SOLO', e)}
                       >
-                        {cardMode === 'SOLO' && <div className="w-2 h-2 rounded-full bg-black" />}
-                      </div>
+                        <span>{t('Xác nhận', 'Confirm')}</span>
+                      </TacticalButton>
                     </div>
-
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 rounded bg-[#FFB800]/10 border border-[#FFB800]/30 shrink-0">
-                        <RetroTankIconP1 className="w-10 h-10" />
-                      </div>
-                      <div>
-                        <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
-                          SOLO
-                        </h2>
-                      </div>
-                    </div>
-
-                    <p className="text-sm text-neutral-200 leading-snug">
-                      {t(
-                        'Tiêu diệt tank địch và bảo vệ căn cứ.',
-                        'Eliminate enemy tanks and defend the base solo.'
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="mt-3.5 pt-3 border-t border-neutral-800/80">
-                    <TacticalButton
-                      data-testid="mode-confirm-solo-btn"
-                      variant={cardMode === 'SOLO' ? 'primary' : 'secondary'}
-                      size="md"
-                      fullWidth
-                      showChevron
-                      onClick={(e) => handleConfirmCardMode('SOLO', e)}
-                    >
-                      <span>{t('Xác nhận', 'Confirm')}</span>
-                    </TacticalButton>
-                  </div>
+                  </ArmoredCardFrame>
                 </div>
 
                 {/* 2. CO-OP A.I */}
                 <div
                   data-testid="mode-card-coop-ai"
                   onClick={(e) => handleConfirmCardMode('COOP_AI', e)}
-                  className={`relative p-4 sm:p-5 rounded-lg border-2 transition-all cursor-pointer touch-manipulation text-left flex flex-col justify-between ${
+                  className={`cursor-pointer touch-manipulation text-left transition-all ${
                     cardMode === 'COOP_AI'
-                      ? 'bg-[#051624]/90 border-[#00F0FF] ring-2 ring-[#00F0FF]/30 shadow-[0_0_24px_rgba(0,240,255,0.2)]'
-                      : 'bg-[#0b0d1e]/90 border-[#687386]/40 hover:border-[#00F0FF]/60 opacity-95'
+                      ? 'drop-shadow-[0_0_14px_rgba(56,217,255,0.32)] opacity-100'
+                      : 'opacity-90 hover:opacity-100'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="font-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#00F0FF]/15 text-[#00F0FF] border border-[#00F0FF]/40">
-                        <Bot className="w-3.5 h-3.5 text-[#00F0FF]" />
-                        <span>{t('P1 + A.I', 'P1 + A.I')}</span>
-                      </span>
-                      <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          cardMode === 'COOP_AI'
-                            ? 'border-[#00F0FF] bg-[#00F0FF]'
-                            : 'border-[#687386] bg-[#050510]'
-                        }`}
+                  <ArmoredCardFrame
+                    tone="cyan"
+                    className="h-full"
+                    innerClassName="p-4 sm:p-5 flex flex-col justify-between h-full"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="font-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-bold bg-[#38d9ff]/15 text-[#7ee8ff] border border-[#38d9ff]/40">
+                          <Bot className="w-3.5 h-3.5 text-[#7ee8ff]" />
+                          <span>{t('P1 + A.I', 'P1 + A.I')}</span>
+                        </span>
+                        <div
+                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                            cardMode === 'COOP_AI'
+                              ? 'border-[#38d9ff] bg-[#38d9ff]'
+                              : 'border-[#4b5f73] bg-[#09121c]'
+                          }`}
+                        >
+                          {cardMode === 'COOP_AI' && <div className="w-2 h-2 rounded-full bg-[#09121c]" />}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-sm bg-[#38d9ff]/10 border border-[#38d9ff]/30 shrink-0 flex items-center gap-1">
+                          <RetroTankIconP1 className="w-7 h-7" />
+                          <RetroTankIconP2 className="w-7 h-7" />
+                        </div>
+                        <div>
+                          <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
+                            CO-OP P1 + A.I
+                          </h2>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-slate-200 leading-snug">
+                        {t(
+                          'Phối hợp cùng A.I tiêu diệt quân địch.',
+                          'Team up with an A.I partner to clear enemies.'
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="mt-3.5 pt-3 border-t border-[#3b4f63]/50">
+                      <TacticalButton
+                        data-testid="mode-confirm-coop-ai-btn"
+                        variant={cardMode === 'COOP_AI' ? 'cyan' : 'secondary'}
+                        size="md"
+                        fullWidth
+                        showChevron
+                        onClick={(e) => handleConfirmCardMode('COOP_AI', e)}
                       >
-                        {cardMode === 'COOP_AI' && <div className="w-2 h-2 rounded-full bg-black" />}
-                      </div>
+                        <span>{t('Xác nhận', 'Confirm')}</span>
+                      </TacticalButton>
                     </div>
-
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 rounded bg-[#00F0FF]/10 border border-[#00F0FF]/30 shrink-0 flex items-center gap-1">
-                        <RetroTankIconP1 className="w-7 h-7" />
-                        <RetroTankIconP2 className="w-7 h-7" />
-                      </div>
-                      <div>
-                        <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
-                          CO-OP P1 + A.I
-                        </h2>
-                      </div>
-                    </div>
-
-                    <p className="text-sm text-neutral-200 leading-snug">
-                      {t(
-                        'Phối hợp cùng A.I tiêu diệt quân địch.',
-                        'Team up with an A.I partner to clear enemies.'
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="mt-3.5 pt-3 border-t border-neutral-800/80">
-                    <TacticalButton
-                      data-testid="mode-confirm-coop-ai-btn"
-                      variant={cardMode === 'COOP_AI' ? 'cyan' : 'secondary'}
-                      size="md"
-                      fullWidth
-                      showChevron
-                      onClick={(e) => handleConfirmCardMode('COOP_AI', e)}
-                    >
-                      <span>{t('Xác nhận', 'Confirm')}</span>
-                    </TacticalButton>
-                  </div>
+                  </ArmoredCardFrame>
                 </div>
 
                 {/* 3. CO-OP ONLINE */}
                 <div
                   data-testid="mode-card-coop-online"
                   onClick={(e) => handleConfirmCardMode('COOP_ONLINE', e)}
-                  className={`relative p-4 sm:p-5 rounded-lg border-2 transition-all cursor-pointer touch-manipulation text-left flex flex-col justify-between ${
+                  className={`cursor-pointer touch-manipulation text-left transition-all ${
                     cardMode === 'COOP_ONLINE'
-                      ? 'bg-[#051624]/90 border-[#00F0FF] ring-2 ring-[#00F0FF]/30 shadow-[0_0_24px_rgba(0,240,255,0.2)]'
-                      : 'bg-[#0b0d1e]/90 border-[#687386]/40 hover:border-[#00F0FF]/60 opacity-95'
+                      ? 'drop-shadow-[0_0_14px_rgba(52,211,153,0.3)] opacity-100'
+                      : 'opacity-90 hover:opacity-100'
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="font-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#00F0FF]/15 text-[#00F0FF] border border-[#00F0FF]/40">
-                        <Globe className="w-3.5 h-3.5 text-[#00F0FF]" />
-                        <span>{t('2 NGƯỜI', '2 PLAYERS')}</span>
-                      </span>
-                      <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          cardMode === 'COOP_ONLINE'
-                            ? 'border-[#00F0FF] bg-[#00F0FF]'
-                            : 'border-[#687386] bg-[#050510]'
-                        }`}
+                  <ArmoredCardFrame
+                    tone="emerald"
+                    className="h-full"
+                    innerClassName="p-4 sm:p-5 flex flex-col justify-between h-full"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="font-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/40">
+                          <Globe className="w-3.5 h-3.5 text-emerald-300" />
+                          <span>{t('2 NGƯỜI', '2 PLAYERS')}</span>
+                        </span>
+                        <div
+                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                            cardMode === 'COOP_ONLINE'
+                              ? 'border-emerald-400 bg-emerald-400'
+                              : 'border-[#4b5f73] bg-[#09121c]'
+                          }`}
+                        >
+                          {cardMode === 'COOP_ONLINE' && <div className="w-2 h-2 rounded-full bg-[#09121c]" />}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="p-2 rounded-sm bg-emerald-400/10 border border-emerald-400/30 shrink-0 flex items-center gap-1">
+                          <RetroTankIconP1 className="w-7 h-7" />
+                          <RetroTankIconP2 className="w-7 h-7" />
+                        </div>
+                        <div>
+                          <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
+                            CO-OP P1 + P2
+                          </h2>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-slate-200 leading-snug">
+                        {t(
+                          'Tạo hoặc vào phòng cùng bạn bè.',
+                          'Create or join a room with a friend.'
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="mt-3.5 pt-3 border-t border-[#3b4f63]/50">
+                      <TacticalButton
+                        data-testid="mode-confirm-coop-online-btn"
+                        variant={cardMode === 'COOP_ONLINE' ? 'emerald' : 'secondary'}
+                        size="md"
+                        fullWidth
+                        showChevron
+                        onClick={(e) => handleConfirmCardMode('COOP_ONLINE', e)}
                       >
-                        {cardMode === 'COOP_ONLINE' && <div className="w-2 h-2 rounded-full bg-black" />}
-                      </div>
+                        <span>{t('Xác nhận', 'Confirm')}</span>
+                      </TacticalButton>
                     </div>
-
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 rounded bg-[#00F0FF]/10 border border-[#00F0FF]/30 shrink-0 flex items-center gap-1">
-                        <RetroTankIconP1 className="w-7 h-7" />
-                        <RetroTankIconP2 className="w-7 h-7" />
-                      </div>
-                      <div>
-                        <h2 className="font-btn text-lg sm:text-xl font-black text-[#EAF4FF] tracking-wide">
-                          CO-OP P1 + P2
-                        </h2>
-                      </div>
-                    </div>
-
-                    <p className="text-sm text-neutral-200 leading-snug">
-                      {t(
-                        'Tạo hoặc vào phòng cùng bạn bè.',
-                        'Create or join a room with a friend.'
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="mt-3.5 pt-3 border-t border-neutral-800/80">
-                    <TacticalButton
-                      data-testid="mode-confirm-coop-online-btn"
-                      variant={cardMode === 'COOP_ONLINE' ? 'cyan' : 'secondary'}
-                      size="md"
-                      fullWidth
-                      showChevron
-                      onClick={(e) => handleConfirmCardMode('COOP_ONLINE', e)}
-                    >
-                      <span>{t('Xác nhận', 'Confirm')}</span>
-                    </TacticalButton>
-                  </div>
+                  </ArmoredCardFrame>
                 </div>
               </div>
 
-              {/* 3. NHÓM VS (P1 vs P2 & P1 + A.I vs P2 + A.I — ĐÃ MỞ KHÓA theo BTO-VS-GAMEPLAY-V1.2) */}
-              <div
-                data-testid="mode-group-vs"
-                className="w-full mb-6 p-4 rounded-lg border-2 border-[#FF0055]/55 bg-[#12060c]/90 text-left shadow-lg"
-              >
-                <div className="flex items-center justify-between flex-wrap gap-2 mb-3 pb-2 border-b border-[#FF0055]/30">
-                  <div className="font-btn flex items-center gap-2 text-sm sm:text-base font-black text-[#FF0055] uppercase tracking-wider">
-                    <Flame className="w-4 h-4 text-[#FF0055]" />
-                    <span>{t('CHẾ ĐỘ ĐỐI KHÁNG: VS', 'VERSUS MODE: VS')}</span>
+              {/* 3. NHÓM VS (v2 gunmetal rose-accented armor panel) */}
+              <div data-testid="mode-group-vs" className="w-full mb-6 text-left">
+                <ArmoredCardFrame tone="rose" className="w-full" innerClassName="p-4 sm:p-5">
+                  <div className="flex items-center justify-between flex-wrap gap-2 mb-3 pb-2 border-b border-[#ff4676]/30">
+                    <div className="font-btn flex items-center gap-2 text-sm sm:text-base font-black text-[#ff7096] uppercase tracking-wider">
+                      <Flame className="w-4 h-4 text-[#ff4676]" />
+                      <span>{t('CHẾ ĐỘ ĐỐI KHÁNG: VS', 'VERSUS MODE: VS')}</span>
+                    </div>
+                    <span className="font-btn px-2 py-0.5 rounded-sm bg-[#0f2422]/85 border border-emerald-400/45 text-emerald-300 text-[11px] font-bold uppercase">
+                      {t('2 PHÚT • 3 MẠNG • SUDDEN DEATH', '2 MIN • 3 LIVES • SUDDEN DEATH')}
+                    </span>
                   </div>
-                  <span className="font-btn px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/55 text-emerald-300 text-[11px] font-bold uppercase">
-                    {t('2 PHÚT • 3 MẠNG • SUDDEN DEATH', '2 MIN • 3 LIVES • SUDDEN DEATH')}
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    data-testid="mode-card-vs-p1-p2"
-                    disabled={isProcessing || session.status !== 'ACTIVE'}
-                    onClick={() => {
-                      if (onStartVsMatch) {
-                        onStartVsMatch('VS_P1_P2');
-                      } else {
-                        handleConfirmCardMode('VS_P1_P2');
-                      }
-                    }}
-                    className="p-3.5 rounded-lg border border-[#FF0055]/55 bg-[#050510]/90 hover:bg-rose-950/45 hover:border-[#FF0055] flex items-center justify-between gap-3 text-left transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98]"
-                  >
-                    <div>
-                      <div className="font-btn text-sm sm:text-base font-black text-white">
-                        P1 vs P2
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      data-testid="mode-card-vs-p1-p2"
+                      disabled={isProcessing || session.status !== 'ACTIVE'}
+                      onClick={() => {
+                        if (onStartVsMatch) {
+                          onStartVsMatch('VS_P1_P2');
+                        } else {
+                          handleConfirmCardMode('VS_P1_P2');
+                        }
+                      }}
+                      className="p-3.5 rounded-sm border border-[#4a3949] bg-[#0a131d]/90 hover:bg-[#191422] hover:border-[#ff4676]/75 flex items-center justify-between gap-3 text-left transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98]"
+                    >
+                      <div>
+                        <div className="font-btn text-sm sm:text-base font-black text-white">
+                          P1 vs P2
+                        </div>
+                        <p className="text-xs text-slate-300 mt-0.5">
+                          {t(
+                            'Đối kháng 1-1 trực tuyến (Host = P1, Guest = P2).',
+                            'Online 1v1 PvP (Host = P1, Guest = P2).'
+                          )}
+                        </p>
                       </div>
-                      <p className="text-xs text-neutral-300 mt-0.5">
-                        {t(
-                          'Đối kháng 1-1 trực tuyến (Host = P1, Guest = P2).',
-                          'Online 1v1 PvP (Host = P1, Guest = P2).'
-                        )}
-                      </p>
-                    </div>
-                    <span className="font-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#FF0055] text-white text-xs font-black uppercase shrink-0">
-                      <ArrowRight className="w-3.5 h-3.5" />
-                      <span>{t('Tạo / Vào phòng', 'Lobby')}</span>
-                    </span>
-                  </button>
+                      <span className="font-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-gradient-to-b from-[#ff4676] to-[#be123c] text-white text-xs font-black uppercase shrink-0">
+                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>{t('Tạo / Vào phòng', 'Lobby')}</span>
+                      </span>
+                    </button>
 
-                  <button
-                    type="button"
-                    data-testid="mode-card-vs-ai"
-                    disabled={isProcessing || session.status !== 'ACTIVE'}
-                    onClick={() => {
-                      if (onStartVsMatch) {
-                        onStartVsMatch('VS_P1_AI_P2_AI');
-                      } else {
-                        handleConfirmCardMode('VS_P1_AI_P2_AI');
-                      }
-                    }}
-                    className="p-3.5 rounded-lg border border-[#FF0055]/55 bg-[#050510]/90 hover:bg-rose-950/45 hover:border-[#FF0055] flex items-center justify-between gap-3 text-left transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98]"
-                  >
-                    <div>
-                      <div className="font-btn text-sm sm:text-base font-black text-white">
-                        P1-A.I vs P2-A.I
+                    <button
+                      type="button"
+                      data-testid="mode-card-vs-ai"
+                      disabled={isProcessing || session.status !== 'ACTIVE'}
+                      onClick={() => {
+                        if (onStartVsMatch) {
+                          onStartVsMatch('VS_P1_AI_P2_AI');
+                        } else {
+                          handleConfirmCardMode('VS_P1_AI_P2_AI');
+                        }
+                      }}
+                      className="p-3.5 rounded-sm border border-[#4a3949] bg-[#0a131d]/90 hover:bg-[#191422] hover:border-[#ff4676]/75 flex items-center justify-between gap-3 text-left transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98]"
+                    >
+                      <div>
+                        <div className="font-btn text-sm sm:text-base font-black text-white">
+                          P1-A.I vs P2-A.I
+                        </div>
+                        <p className="text-xs text-slate-300 mt-0.5">
+                          {t(
+                            'Đối kháng 2-2 trực tuyến: P1-A.I vs P2-A.I.',
+                            'Online 2-2 PvP: P1-A.I vs P2-A.I.'
+                          )}
+                        </p>
                       </div>
-                      <p className="text-xs text-neutral-300 mt-0.5">
-                        {t(
-                          'Đối kháng 2-2 trực tuyến: P1-A.I vs P2-A.I.',
-                          'Online 2-2 PvP: P1-A.I vs P2-A.I.'
-                        )}
-                      </p>
-                    </div>
-                    <span className="font-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#FF0055] text-white text-xs font-black uppercase shrink-0">
-                      <ArrowRight className="w-3.5 h-3.5" />
-                      <span>{t('Tạo / Vào phòng', 'Lobby')}</span>
-                    </span>
-                  </button>
-                </div>
+                      <span className="font-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm bg-gradient-to-b from-[#ff4676] to-[#be123c] text-white text-xs font-black uppercase shrink-0">
+                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>{t('Tạo / Vào phòng', 'Lobby')}</span>
+                      </span>
+                    </button>
+                  </div>
+                </ArmoredCardFrame>
               </div>
             </>
           )}
@@ -970,14 +987,14 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                                 lastSelectedCampaignStageId = stage.id;
                                 setSelectedStageId(stage.id);
                               }}
-                              className={`relative min-h-[34px] sm:min-h-[40px] py-1 px-1 rounded border text-center transition-all flex items-center justify-center touch-manipulation ${
+                              className={`relative min-h-[34px] sm:min-h-[40px] py-1 px-1 rounded-sm border text-center transition-all flex items-center justify-center touch-manipulation ${
                                 !isUnlocked
-                                  ? 'bg-[#050510]/70 border-neutral-800 text-neutral-600 cursor-not-allowed opacity-70'
+                                  ? 'bg-[#081018]/75 border-[#243240] text-slate-600 cursor-not-allowed opacity-70'
                                   : isSelected
-                                    ? 'bg-[#FFB800] border-amber-300 text-[#050510] font-black ring-2 ring-[#FFB800]/50 cursor-pointer shadow'
+                                    ? 'bg-gradient-to-b from-[#ffb82e] to-[#d97706] border-[#ffd37d] text-[#081018] font-black cursor-pointer shadow-[0_0_12px_rgba(255,148,41,0.3)]'
                                     : isCompleted
-                                      ? 'bg-emerald-950/50 border-emerald-600/60 text-emerald-200 hover:border-emerald-400 cursor-pointer'
-                                      : 'bg-[#050510] border-[#687386]/60 text-[#EAF4FF] hover:border-[#FFB800]/60 cursor-pointer'
+                                      ? 'bg-[#0e2623]/70 border-emerald-500/55 text-emerald-200 hover:border-emerald-400 cursor-pointer'
+                                      : 'bg-[#0e1925]/90 border-[#384d62]/75 text-[#EAF4FF] hover:border-[#ff9429]/65 cursor-pointer'
                               }`}
                               title={stage.name}
                             >
@@ -989,8 +1006,8 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                         })}
                       </div>
 
-                      {/* Compact Horizontal Stage Preview + Title (no status pill) */}
-                      <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded bg-[#050510]/90 border border-[#32516b]/65">
+                      {/* Compact Horizontal Stage Preview + Title (v2 gunmetal recess) */}
+                      <div className="flex flex-row items-center gap-2.5 sm:gap-3.5 p-2 sm:p-2.5 rounded-sm bg-[#08111a]/90 border border-[#34495e]/75">
                         <div className="shrink-0">
                           <StageMapMiniPreview
                             map={selectedSpec.map}
@@ -1000,7 +1017,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                           />
                         </div>
                         <div className="flex-1 min-w-0 text-left">
-                          <span className="font-btn font-black text-sm sm:text-lg text-[#FFB800] uppercase leading-tight block truncate">
+                          <span className="font-btn font-black text-sm sm:text-lg text-[#ffb85c] uppercase leading-tight block truncate">
                             {`${t('MÀN', 'STAGE')} ${selectedSpec.id}: ${selectedSpec.shortTitle}`}
                           </span>
                         </div>

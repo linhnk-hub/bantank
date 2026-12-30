@@ -46,7 +46,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           aria-pressed={lang === 'vi'}
           className={`px-0.5 py-0.5 bg-transparent border-0 font-black tracking-wider uppercase transition-colors cursor-pointer flex items-center justify-center ${
             lang === 'vi'
-              ? 'text-[#FFB800] underline decoration-2 underline-offset-4 drop-shadow-[0_0_8px_rgba(255,184,0,0.55)]'
+              ? 'text-[#FFB800] drop-shadow-[0_0_8px_rgba(255,184,0,0.55)]'
               : 'text-[#8ea3b8] hover:text-[#EAF4FF]'
           }`}
         >
@@ -62,7 +62,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           aria-pressed={lang === 'en'}
           className={`px-0.5 py-0.5 bg-transparent border-0 font-black tracking-wider uppercase transition-colors cursor-pointer flex items-center justify-center ${
             lang === 'en'
-              ? 'text-[#00F0FF] underline decoration-2 underline-offset-4 drop-shadow-[0_0_8px_rgba(0,240,255,0.55)]'
+              ? 'text-[#00F0FF] drop-shadow-[0_0_8px_rgba(0,240,255,0.55)]'
               : 'text-[#8ea3b8] hover:text-[#EAF4FF]'
           }`}
         >

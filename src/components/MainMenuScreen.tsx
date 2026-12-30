@@ -40,6 +40,7 @@ import type { VsMode } from '../core/vsTypes.ts';
 import {
   INFO_BAR_ASSET,
   TAB_DOCK_ASSET,
+  TAB_DOCK_SLOT_MASKS,
   DETAIL_CARD_CYAN_ASSET,
   DETAIL_CARD_AMBER_ASSET,
 } from '../core/responsivePanel.ts';
@@ -619,9 +620,31 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               />
             )}
 
+            {/* Pixel-exact beveled slot color overlay hugging the chamfered chamber of the active tab */}
+            {!panelImgError.tabDock && (
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none select-none absolute inset-0 z-[1] transition-all duration-150 ${
+                  activeTab === 'SOLO'
+                    ? 'bg-gradient-to-b from-[#3ad8ff]/68 via-[#1479a3]/62 to-[#0b4561]/74'
+                    : activeTab === 'COOP'
+                      ? 'bg-gradient-to-b from-emerald-400/66 via-emerald-700/64 to-emerald-950/76'
+                      : 'bg-gradient-to-b from-[#ff4676]/66 via-[#a31d43]/64 to-[#5a0b24]/76'
+                }`}
+                style={{
+                  WebkitMaskImage: `url(${TAB_DOCK_SLOT_MASKS[activeTab]})`,
+                  maskImage: `url(${TAB_DOCK_SLOT_MASKS[activeTab]})`,
+                  WebkitMaskSize: '100% 100%',
+                  maskSize: '100% 100%',
+                  WebkitMaskRepeat: 'no-repeat',
+                  maskRepeat: 'no-repeat',
+                }}
+              />
+            )}
+
             <div
               className={`relative z-10 w-full h-full grid grid-cols-3 items-stretch ${
-                panelImgError.tabDock ? 'gap-1.5 sm:gap-2.5' : 'px-[2.4%] py-[1.6%] gap-[0.6%]'
+                panelImgError.tabDock ? 'gap-1.5 sm:gap-2.5' : 'px-[3.3%] py-[2%] gap-[0.6%]'
               }`}
             >
               <button
@@ -632,16 +655,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 disabled={isActionDisabled}
                 onClick={() => handleTabSelect('SOLO')}
                 className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 border-0 ${
-                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : ''
                 } ${
                   activeTab === 'SOLO'
-                    ? 'bg-gradient-to-b from-[#2ec4ec]/65 via-[#136d94]/58 to-[#0b3e58]/72 text-[#e8fcff]'
+                    ? panelImgError.tabDock
+                      ? 'bg-gradient-to-b from-[#2ec4ec]/65 via-[#136d94]/58 to-[#0b3e58]/72 text-[#e8fcff]'
+                      : 'bg-transparent text-[#eefcff] drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]'
                     : panelImgError.tabDock
                       ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
-                      : 'bg-transparent text-slate-300/90 hover:text-white hover:bg-[#38d9ff]/10'
+                      : 'bg-transparent text-slate-300/90 hover:text-white'
                 }`}
               >
-                <SingleTankIcon className={`relative z-10 w-4 h-3 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#8df4ff]' : 'text-slate-400'}`} />
+                <SingleTankIcon className={`relative z-10 w-4 h-3 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#9bf6ff]' : 'text-slate-400'}`} />
                 <span className="relative z-10 leading-none">SOLO</span>
               </button>
 
@@ -653,13 +678,15 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 disabled={isActionDisabled}
                 onClick={() => handleTabSelect('COOP')}
                 className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 border-0 ${
-                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : ''
                 } ${
                   activeTab === 'COOP'
-                    ? 'bg-gradient-to-b from-emerald-400/60 via-emerald-700/62 to-emerald-950/75 text-emerald-50'
+                    ? panelImgError.tabDock
+                      ? 'bg-gradient-to-b from-emerald-400/60 via-emerald-700/62 to-emerald-950/75 text-emerald-50'
+                      : 'bg-transparent text-emerald-50 drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]'
                     : panelImgError.tabDock
                       ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
-                      : 'bg-transparent text-slate-300/90 hover:text-white hover:bg-emerald-400/10'
+                      : 'bg-transparent text-slate-300/90 hover:text-white'
                 }`}
               >
                 <DualTankIcon className={`relative z-10 w-5 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-200' : 'text-slate-400'}`} />
@@ -674,16 +701,18 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 disabled={isActionDisabled}
                 onClick={() => handleTabSelect('VS')}
                 className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 border-0 ${
-                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : ''
                 } ${
                   activeTab === 'VS'
-                    ? 'bg-gradient-to-b from-[#ff4676]/60 via-[#9c1d41]/62 to-[#580c24]/75 text-[#fff0f4]'
+                    ? panelImgError.tabDock
+                      ? 'bg-gradient-to-b from-[#ff4676]/60 via-[#9c1d41]/62 to-[#580c24]/75 text-[#fff0f4]'
+                      : 'bg-transparent text-[#fff2f6] drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]'
                     : panelImgError.tabDock
                       ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
-                      : 'bg-transparent text-slate-300/90 hover:text-white hover:bg-[#ff4676]/10'
+                      : 'bg-transparent text-slate-300/90 hover:text-white'
                 }`}
               >
-                <CrossedSwordsIcon className={`relative z-10 w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff9cb6]' : 'text-slate-400'}`} />
+                <CrossedSwordsIcon className={`relative z-10 w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ffa6be]' : 'text-slate-400'}`} />
                 <span className="relative z-10 leading-none">VS</span>
               </button>
             </div>
@@ -714,18 +743,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 />
               )}
 
-              {/* Content inside Cyan card blueprint chamber */}
+              {/* Content inside Cyan card blueprint chamber (no header title or underline bar) */}
               <div
                 className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1.5 overflow-hidden ${
-                  panelImgError.detailCyan ? 'p-2' : 'pt-[10.5%] pb-[9%] px-[9.5%]'
+                  panelImgError.detailCyan ? 'p-2' : 'pt-[11%] pb-[9%] px-[9.5%]'
                 }`}
               >
-                <div className="w-full shrink-0 flex items-center justify-center border-b border-[#3ee6ff]/35 pb-1">
-                  <span className="font-btn text-[11px] xs:text-xs sm:text-sm font-black uppercase tracking-wider text-[#9cf4ff] drop-shadow-[0_0_8px_rgba(56,217,255,0.45)] truncate leading-none">
-                    {t('MÀN CHƠI', 'STAGE')}
-                  </span>
-                </div>
-
                 <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
                   <div className="h-full max-h-full aspect-square max-w-full">
                     <StageMapMiniPreview
@@ -796,17 +819,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 />
               )}
 
-              {/* Content inside Amber card blueprint chamber */}
+              {/* Content inside Amber card blueprint chamber (no header title or underline bar) */}
               <div
                 className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-between gap-1.5 overflow-hidden ${
-                  panelImgError.detailAmber ? 'p-2 bg-[#0d1826]' : 'pt-[10.5%] pb-[9%] px-[9.5%]'
+                  panelImgError.detailAmber ? 'p-2 bg-[#0d1826]' : 'pt-[11%] pb-[9%] px-[9.5%]'
                 }`}
               >
-                <div className="w-full shrink-0 flex items-center justify-center border-b border-[#ff9d2e]/35 pb-1">
-                  <span className="font-btn text-[11px] xs:text-xs sm:text-sm font-black uppercase tracking-wider text-[#ffd18a] drop-shadow-[0_0_8px_rgba(255,157,46,0.45)] truncate leading-none">
-                    {t('THÔNG TIN', 'INFO')}
-                  </span>
-                </div>
                 <div className="relative w-full h-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
                   {/* Flat Perspective Cyan Holographic Radar Disc directly under treads */}
                   <div

@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { useResponsivePanelAsset } from '../core/responsivePanel.ts';
+import React, { useEffect, useState } from 'react';
+import { FRAME_9SLICE_ASSET, useResponsivePanelAsset } from '../core/responsivePanel.ts';
 
 export interface TacticalConsoleFrameProps {
   children: React.ReactNode;
@@ -18,10 +18,11 @@ export interface TacticalConsoleFrameProps {
 }
 
 /**
- * Full-viewport responsive armored dark-steel command console casing backed by
- * aspect-matched transparent-center artwork in `public/panel/` (`1-1`, `4-3`, `16-9`).
- * The panel artwork renders as a non-interactive top border overlay above screen
- * content (while remaining underneath modal dialogs and popups).
+ * Full-viewport responsive armored dark-steel command console casing.
+ * - On desktop (`>= 640px`), renders a 2x-oversampled 9-slice sprite (`v2_frame_9slice.webp`)
+ *   with fixed crisp corner plates/LEDs (`208px × 256px`) and straight-rail horizontal/vertical
+ *   stretching so corners never distort or blur on wide/tall monitors.
+ * - On mobile (`< 640px`), uses aspect-matched viewport artwork (`v2_frame_outer.webp` / `v2_panel_*`).
  */
 export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
   children,
@@ -32,7 +33,26 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
 }) => {
   const panelAsset = useResponsivePanelAsset();
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
-  const isImageFailed = Boolean(failedSrcs[panelAsset.src]);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 640 : false
+  );
+
+  useEffect(() => {
+    const syncBreakpoint = () => {
+      setIsDesktop(window.innerWidth >= 640);
+    };
+    syncBreakpoint();
+    window.addEventListener('resize', syncBreakpoint);
+    window.addEventListener('orientationchange', syncBreakpoint);
+    return () => {
+      window.removeEventListener('resize', syncBreakpoint);
+      window.removeEventListener('orientationchange', syncBreakpoint);
+    };
+  }, []);
+
+  const isNineSliceFailed = Boolean(failedSrcs[FRAME_9SLICE_ASSET]);
+  const useNineSlice = isDesktop && !isNineSliceFailed;
+  const isImageFailed = useNineSlice ? false : Boolean(failedSrcs[panelAsset.src]);
 
   return (
     <div
@@ -72,12 +92,19 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
         style={
           isImageFailed
             ? undefined
-            : {
-                paddingTop: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-top))`,
-                paddingBottom: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-bottom))`,
-                paddingLeft: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-left))`,
-                paddingRight: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-right))`,
-              }
+            : useNineSlice
+              ? {
+                  paddingTop: 'max(min(40px, 7dvh), env(safe-area-inset-top))',
+                  paddingBottom: 'max(min(36px, 6.5dvh), env(safe-area-inset-bottom))',
+                  paddingLeft: 'max(min(42px, 5vw), env(safe-area-inset-left))',
+                  paddingRight: 'max(min(42px, 5vw), env(safe-area-inset-right))',
+                }
+              : {
+                  paddingTop: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-top))`,
+                  paddingBottom: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-bottom))`,
+                  paddingLeft: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-left))`,
+                  paddingRight: `max(${panelAsset.insetXPercent}%, env(safe-area-inset-right))`,
+                }
         }
       >
         {/* Main Console Content (below top panel overlay) */}
@@ -90,23 +117,54 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
         </div>
       </div>
 
-      {/* Top Overlay: Aspect-Matched Armored Panel Frame (`public/panel/panel_*.png`) */}
-      {!isImageFailed && (
-        <img
-          src={panelAsset.src}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="sync"
-          draggable={false}
-          onError={() =>
-            setFailedSrcs((prev) => ({
-              ...prev,
-              [panelAsset.src]: true,
-            }))
-          }
-          className="pointer-events-none select-none fixed inset-0 z-30 w-full h-full object-fill"
-        />
+      {/* Top Overlay: Crisp Fixed-Corner 9-Slice on Desktop (`>= 640px`), Responsive Bitmap on Mobile */}
+      {useNineSlice ? (
+        <>
+          <img
+            src={FRAME_9SLICE_ASSET}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            onError={() =>
+              setFailedSrcs((prev) => ({
+                ...prev,
+                [FRAME_9SLICE_ASSET]: true,
+              }))
+            }
+            className="sr-only"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none fixed inset-0 z-30"
+            style={{
+              borderStyle: 'solid',
+              borderWidth: 0,
+              borderImageSource: `url(${FRAME_9SLICE_ASSET})`,
+              borderImageSlice: '640 520 640 520',
+              borderImageWidth: '256px 208px 256px 208px',
+              borderImageRepeat: 'stretch',
+            }}
+          />
+        </>
+      ) : (
+        !isImageFailed && (
+          <img
+            src={panelAsset.src}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            draggable={false}
+            onError={() =>
+              setFailedSrcs((prev) => ({
+                ...prev,
+                [panelAsset.src]: true,
+              }))
+            }
+            className="pointer-events-none select-none fixed inset-0 z-30 w-full h-full object-fill"
+          />
+        )
       )}
     </div>
   );

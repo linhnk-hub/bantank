@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useRef, useState } from 'react';
-import { useResponsivePanelAsset } from '../core/responsivePanel.ts';
+import React, { useEffect, useRef, useState } from 'react';
+import { FRAME_9SLICE_ASSET, useResponsivePanelAsset } from '../core/responsivePanel.ts';
 
 export type TacticalModalTone = 'default' | 'amber' | 'cyan' | 'emerald' | 'danger';
 
@@ -34,9 +34,10 @@ const TONE_FALLBACK_BORDER: Record<TacticalModalTone, string> = {
 };
 
 /**
- * Reusable armored popup/notification frame backed by aspect-matched transparent-center
- * panel artwork from `public/panel/` (`1-1`, `4-3`, `16-9`).
- * The border frame renders as a non-interactive top overlay above dialog content.
+ * Reusable armored popup/notification frame.
+ * - Uses crisp fixed-corner 9-slice sprite (`v2_frame_9slice.webp`) on desktop (`>= 640px`)
+ *   so modal corners never stretch blurrily across wide dialogs.
+ * - Uses aspect-matched mobile frame artwork on compact screens (`< 640px`).
  */
 export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
   children,
@@ -48,7 +49,22 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const panelAsset = useResponsivePanelAsset(containerRef);
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
-  const isImageFailed = Boolean(failedSrcs[panelAsset.src]);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 640 : false
+  );
+
+  useEffect(() => {
+    const syncBreakpoint = () => {
+      setIsDesktop(window.innerWidth >= 640);
+    };
+    syncBreakpoint();
+    window.addEventListener('resize', syncBreakpoint);
+    return () => window.removeEventListener('resize', syncBreakpoint);
+  }, []);
+
+  const isNineSliceFailed = Boolean(failedSrcs[FRAME_9SLICE_ASSET]);
+  const useNineSlice = isDesktop && !isNineSliceFailed;
+  const isImageFailed = useNineSlice ? false : Boolean(failedSrcs[panelAsset.src]);
 
   // Add subtle inner cushion beyond the steel rail inset so text never crowds painted bevels.
   const padX = Math.max(4.5, panelAsset.insetXPercent + (compact ? 0.5 : 1.0));
@@ -75,34 +91,72 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
         style={
           isImageFailed
             ? undefined
-            : {
-                paddingTop: `${padY}%`,
-                paddingBottom: `${padY}%`,
-                paddingLeft: `${padX}%`,
-                paddingRight: `${padX}%`,
-              }
+            : useNineSlice
+              ? {
+                  paddingTop: compact ? '26px' : '30px',
+                  paddingBottom: compact ? '22px' : '26px',
+                  paddingLeft: compact ? '26px' : '30px',
+                  paddingRight: compact ? '26px' : '30px',
+                }
+              : {
+                  paddingTop: `${padY}%`,
+                  paddingBottom: `${padY}%`,
+                  paddingLeft: `${padX}%`,
+                  paddingRight: `${padX}%`,
+                }
         }
       >
         {children}
       </div>
 
-      {/* Top Overlay: Armored Panel Border (`public/panel/panel_*.png`) */}
-      {!isImageFailed && (
-        <img
-          src={panelAsset.src}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="sync"
-          draggable={false}
-          onError={() =>
-            setFailedSrcs((prev) => ({
-              ...prev,
-              [panelAsset.src]: true,
-            }))
-          }
-          className="pointer-events-none select-none absolute inset-0 z-20 w-full h-full object-fill"
-        />
+      {/* Top Overlay: Fixed-Corner 9-Slice on Desktop, Aspect-Matched Mobile Panel on Mobile */}
+      {useNineSlice ? (
+        <>
+          <img
+            src={FRAME_9SLICE_ASSET}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            onError={() =>
+              setFailedSrcs((prev) => ({
+                ...prev,
+                [FRAME_9SLICE_ASSET]: true,
+              }))
+            }
+            className="sr-only"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 z-20"
+            style={{
+              borderStyle: 'solid',
+              borderWidth: 0,
+              borderImageSource: `url(${FRAME_9SLICE_ASSET})`,
+              borderImageSlice: '640 520 640 520',
+              borderImageWidth: '148px 120px 148px 120px',
+              borderImageRepeat: 'stretch',
+            }}
+          />
+        </>
+      ) : (
+        !isImageFailed && (
+          <img
+            src={panelAsset.src}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            draggable={false}
+            onError={() =>
+              setFailedSrcs((prev) => ({
+                ...prev,
+                [panelAsset.src]: true,
+              }))
+            }
+            className="pointer-events-none select-none absolute inset-0 z-20 w-full h-full object-fill"
+          />
+        )
       )}
     </div>
   );

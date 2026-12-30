@@ -276,11 +276,11 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         </div>
       )}
 
-      {/* Top Controls Bar: Home-only Music Toggle + Language Selector (tucked inside panel chamber clearing corner cyan brackets) */}
+      {/* Top Controls Bar: Home-only Music Toggle + Language Selector (clean transparent overlay without bottom divider line) */}
       <div
         data-testid="welcome-top-controls"
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-20 mx-3 sm:mx-8 border-b border-[#5b87ab]/25 bg-[#08121d]/30 px-2 sm:px-3 pt-2.5 pb-2 sm:py-2 flex items-center justify-end gap-2.5 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
+        className={`relative z-20 mx-3 sm:mx-8 bg-transparent border-0 px-2 sm:px-3 pt-2.5 pb-2 sm:py-2 flex items-center justify-end gap-2.5 shrink-0 transition-opacity duration-[1400ms] ease-out delay-300 ${
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
