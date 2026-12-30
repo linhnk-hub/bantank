@@ -39,6 +39,7 @@ import { TacticalButton } from './TacticalButton.tsx';
 import type { VsMode } from '../core/vsTypes.ts';
 import {
   INFO_BAR_ASSET,
+  TAB_DOCK_ASSET,
   DETAIL_CARD_CYAN_ASSET,
   DETAIL_CARD_AMBER_ASSET,
 } from '../core/responsivePanel.ts';
@@ -594,62 +595,98 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </div>
           </div>
 
-          {/* 3. Mode Tabs (SOLO / CO-OP / VS — clean standalone buttons, no shared outer dock frame) */}
+          {/* 3. Unified 3-Slot Armored Mode Tab Dock (/panel/v2_tab_dock.webp — borderless active fill) */}
           <div
             role="tablist"
             aria-label={t('Chế độ chơi', 'Game modes')}
-            className="relative w-full max-w-[540px] shrink-0 grid grid-cols-3 gap-2 sm:gap-3 items-stretch"
+            className={`relative w-full max-w-[540px] shrink-0 flex items-stretch justify-center ${
+              panelImgError.tabDock
+                ? 'grid grid-cols-3 gap-1.5 sm:gap-2.5'
+                : 'aspect-[1332/194] min-h-[48px] sm:min-h-[60px]'
+            }`}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'SOLO'}
-              data-testid="home-mode-solo-btn"
-              disabled={isActionDisabled}
-              onClick={() => handleTabSelect('SOLO')}
-              className={`relative w-full min-h-[44px] sm:min-h-[52px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 rounded-sm border font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
-                activeTab === 'SOLO'
-                  ? 'border-[#62efff] bg-gradient-to-b from-[#2ec4ec]/65 via-[#136d94]/58 to-[#0b3e58]/72 text-[#e8fcff] shadow-[0_0_16px_rgba(56,217,255,0.55),inset_0_1px_0_rgba(195,250,255,0.7)]'
-                  : 'border-[#4a6075]/65 bg-[#111c29]/80 text-slate-300 hover:text-white hover:border-[#38d9ff]/50'
-              }`}
-            >
-              <SingleTankIcon className={`relative z-10 w-4 h-3 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#8df4ff] drop-shadow-[0_0_6px_rgba(56,217,255,0.8)]' : 'text-slate-400'}`} />
-              <span className="relative z-10 leading-none">SOLO</span>
-            </button>
+            {!panelImgError.tabDock && (
+              <img
+                src={TAB_DOCK_ASSET}
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                draggable={false}
+                onError={() => markPanelError('tabDock')}
+                className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-fill drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)]"
+              />
+            )}
 
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'COOP'}
-              data-testid="home-mode-coop-toggle"
-              disabled={isActionDisabled}
-              onClick={() => handleTabSelect('COOP')}
-              className={`relative w-full min-h-[44px] sm:min-h-[52px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 rounded-sm border font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
-                activeTab === 'COOP'
-                  ? 'border-emerald-300 bg-gradient-to-b from-emerald-400/60 via-emerald-700/62 to-emerald-950/75 text-emerald-50 shadow-[0_0_16px_rgba(52,211,153,0.55),inset_0_1px_0_rgba(167,243,208,0.7)]'
-                  : 'border-[#4a6075]/65 bg-[#111c29]/80 text-slate-300 hover:text-white hover:border-emerald-400/50'
+            <div
+              className={`relative z-10 w-full h-full grid grid-cols-3 items-stretch ${
+                panelImgError.tabDock ? 'gap-1.5 sm:gap-2.5' : 'px-[2.4%] py-[1.6%] gap-[0.6%]'
               }`}
             >
-              <DualTankIcon className={`relative z-10 w-5 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-200 drop-shadow-[0_0_6px_rgba(52,211,153,0.8)]' : 'text-slate-400'}`} />
-              <span className="relative z-10 leading-none">CO-OP</span>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'SOLO'}
+                data-testid="home-mode-solo-btn"
+                disabled={isActionDisabled}
+                onClick={() => handleTabSelect('SOLO')}
+                className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 border-0 ${
+                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                } ${
+                  activeTab === 'SOLO'
+                    ? 'bg-gradient-to-b from-[#2ec4ec]/65 via-[#136d94]/58 to-[#0b3e58]/72 text-[#e8fcff]'
+                    : panelImgError.tabDock
+                      ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
+                      : 'bg-transparent text-slate-300/90 hover:text-white hover:bg-[#38d9ff]/10'
+                }`}
+              >
+                <SingleTankIcon className={`relative z-10 w-4 h-3 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#8df4ff]' : 'text-slate-400'}`} />
+                <span className="relative z-10 leading-none">SOLO</span>
+              </button>
 
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'VS'}
-              data-testid="home-mode-vs-toggle"
-              disabled={isActionDisabled}
-              onClick={() => handleTabSelect('VS')}
-              className={`relative w-full min-h-[44px] sm:min-h-[52px] flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 rounded-sm border font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
-                activeTab === 'VS'
-                  ? 'border-[#ff6e93] bg-gradient-to-b from-[#ff4676]/60 via-[#9c1d41]/62 to-[#580c24]/75 text-[#fff0f4] shadow-[0_0_16px_rgba(255,70,118,0.55),inset_0_1px_0_rgba(255,196,214,0.7)]'
-                  : 'border-[#4a6075]/65 bg-[#111c29]/80 text-slate-300 hover:text-white hover:border-[#ff4676]/50'
-              }`}
-            >
-              <CrossedSwordsIcon className={`relative z-10 w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff9cb6] drop-shadow-[0_0_6px_rgba(255,70,118,0.8)]' : 'text-slate-400'}`} />
-              <span className="relative z-10 leading-none">VS</span>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'COOP'}
+                data-testid="home-mode-coop-toggle"
+                disabled={isActionDisabled}
+                onClick={() => handleTabSelect('COOP')}
+                className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 border-0 ${
+                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                } ${
+                  activeTab === 'COOP'
+                    ? 'bg-gradient-to-b from-emerald-400/60 via-emerald-700/62 to-emerald-950/75 text-emerald-50'
+                    : panelImgError.tabDock
+                      ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
+                      : 'bg-transparent text-slate-300/90 hover:text-white hover:bg-emerald-400/10'
+                }`}
+              >
+                <DualTankIcon className={`relative z-10 w-5 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-200' : 'text-slate-400'}`} />
+                <span className="relative z-10 leading-none">CO-OP</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'VS'}
+                data-testid="home-mode-vs-toggle"
+                disabled={isActionDisabled}
+                onClick={() => handleTabSelect('VS')}
+                className={`relative w-full h-full flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 font-btn text-sm sm:text-lg font-black uppercase tracking-wider transition-all duration-150 active:scale-[0.98] cursor-pointer disabled:opacity-50 border-0 ${
+                  panelImgError.tabDock ? 'rounded-sm min-h-[46px] sm:min-h-[54px]' : 'rounded-[3px] my-[4%]'
+                } ${
+                  activeTab === 'VS'
+                    ? 'bg-gradient-to-b from-[#ff4676]/60 via-[#9c1d41]/62 to-[#580c24]/75 text-[#fff0f4]'
+                    : panelImgError.tabDock
+                      ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
+                      : 'bg-transparent text-slate-300/90 hover:text-white hover:bg-[#ff4676]/10'
+                }`}
+              >
+                <CrossedSwordsIcon className={`relative z-10 w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ff9cb6]' : 'text-slate-400'}`} />
+                <span className="relative z-10 leading-none">VS</span>
+              </button>
+            </div>
           </div>
 
           {/* 4. Paired Cyan & Amber Armored Detail Cards (/panel/v2_detail_cyan.webp & v2_detail_amber.webp) */}
@@ -708,12 +745,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       type="button"
                       onClick={() => handleStageStep(-1)}
                       aria-label={t('Màn trước', 'Previous stage')}
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#54ecff]/75 bg-[#103450] hover:bg-[#194d75] text-[#9ff4ff] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded border-0 bg-transparent hover:bg-white/10 text-[#9ff4ff] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90"
                     >
-                      <ChevronLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <ChevronLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                     </button>
                   ) : (
-                    <span className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" />
                   )}
 
                   <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold text-[#e8fcff] truncate text-center leading-tight px-0.5">
@@ -725,12 +762,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       type="button"
                       onClick={() => handleStageStep(1)}
                       aria-label={t('Màn sau', 'Next stage')}
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#54ecff]/75 bg-[#103450] hover:bg-[#194d75] text-[#9ff4ff] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded border-0 bg-transparent hover:bg-white/10 text-[#9ff4ff] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90"
                     >
-                      <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <ChevronRight className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                     </button>
                   ) : (
-                    <span className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" />
                   )}
                 </div>
               </div>
@@ -982,9 +1019,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           selectedCoopSubMode === 'COOP_AI' ? 'COOP_ONLINE' : 'COOP_AI'
                         )
                       }
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded border-0 bg-transparent hover:bg-white/10 text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 disabled:opacity-50"
                     >
-                      <ChevronLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <ChevronLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                     </button>
                     <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold uppercase text-emerald-100 truncate text-center leading-tight px-0.5">
                       {selectedCoopSubMode === 'COOP_AI' ? 'P1 + A.I' : 'P1 + P2 ONLINE'}
@@ -999,9 +1036,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           selectedCoopSubMode === 'COOP_AI' ? 'COOP_ONLINE' : 'COOP_AI'
                         )
                       }
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-emerald-400/75 bg-[#0f4131] hover:bg-[#165b45] text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded border-0 bg-transparent hover:bg-white/10 text-emerald-200 flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 disabled:opacity-50"
                     >
-                      <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <ChevronRight className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                     </button>
                   </div>
                 ) : activeTab === 'VS' ? (
@@ -1019,9 +1056,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           selectedVsSubMode === 'VS_P1_P2' ? 'VS_P1_AI_P2_AI' : 'VS_P1_P2'
                         )
                       }
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#ff7096]/75 bg-[#4d1730] hover:bg-[#691f41] text-[#ffc2d3] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded border-0 bg-transparent hover:bg-white/10 text-[#ffc2d3] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 disabled:opacity-50"
                     >
-                      <ChevronLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <ChevronLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                     </button>
                     <span className="font-btn text-[9px] xs:text-[10px] sm:text-[11px] font-bold uppercase text-[#ffe8ef] truncate text-center leading-tight px-0.5">
                       {selectedVsSubMode === 'VS_P1_P2' ? 'P1 VS P2' : 'P1-A.I VS P2-A.I'}
@@ -1036,9 +1073,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                           selectedVsSubMode === 'VS_P1_P2' ? 'VS_P1_AI_P2_AI' : 'VS_P1_P2'
                         )
                       }
-                      className="w-5 h-5 sm:w-6 sm:h-6 rounded border border-[#ff7096]/75 bg-[#4d1730] hover:bg-[#691f41] text-[#ffc2d3] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-95 disabled:opacity-50"
+                      className="w-6 h-6 sm:w-7 sm:h-7 rounded border-0 bg-transparent hover:bg-white/10 text-[#ffc2d3] flex items-center justify-center cursor-pointer shrink-0 transition-colors active:scale-90 disabled:opacity-50"
                     >
-                      <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <ChevronRight className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
                     </button>
                   </div>
                 ) : (
