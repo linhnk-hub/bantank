@@ -515,24 +515,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   className="welcome-icon-glow welcome-icon-glow-warm pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
                 />
 
-                {/* Masked Back-and-forth Light Sheen */}
-                <span
-                  aria-hidden="true"
-                  style={{
-                    WebkitMaskImage: "url('/login.webp')",
-                    maskImage: "url('/login.webp')",
-                    WebkitMaskSize: 'contain',
-                    maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskRepeat: 'no-repeat',
-                    WebkitMaskPosition: 'center',
-                    maskPosition: 'center',
-                  }}
-                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-                >
-                  <span className="welcome-light-sweep welcome-light-sweep-warm absolute -inset-y-4 left-0 w-[38%]" />
-                </span>
-
                 {/* Localized System Label Centered Inside Blank Button Bar */}
                 <span
                   data-testid="welcome-signin-gradient-text"
@@ -638,24 +620,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     }}
                     className="welcome-icon-glow welcome-icon-glow-cyan pointer-events-none select-none absolute inset-0 z-[15] block w-full h-full object-contain"
                   />
-
-                  {/* Masked Hover/Touch Color Tint & Back-and-forth Light Sheen */}
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      WebkitMaskImage: "url('/trial.webp')",
-                      maskImage: "url('/trial.webp')",
-                      WebkitMaskSize: 'contain',
-                      maskSize: 'contain',
-                      WebkitMaskRepeat: 'no-repeat',
-                      maskRepeat: 'no-repeat',
-                      WebkitMaskPosition: 'center',
-                      maskPosition: 'center',
-                    }}
-                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-                  >
-                    <span className="welcome-light-sweep welcome-light-sweep-cyan absolute -inset-y-4 left-0 w-[38%]" />
-                  </span>
 
                   {/* Localized System Label Centered Inside Blank Button Bar */}
                   <span

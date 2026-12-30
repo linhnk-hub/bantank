@@ -489,33 +489,67 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
     <div
       data-testid="battle-center-hud"
       translate="no"
-      className={`battle-touch-lock notranslate w-full rounded-lg bg-[#0a131e]/90 border border-[#4a657d]/65 shadow-[inset_0_1px_0_rgba(170,205,232,0.1),0_3px_10px_rgba(0,0,0,0.4)] flex flex-col gap-1.5 ${
-        hideMetricsRow
-          ? 'max-w-[100px] sm:max-w-[154px] px-1.5 py-2'
-          : 'max-w-[158px] sm:max-w-[222px] px-2 py-2'
-      }`}
+      className="battle-touch-lock notranslate w-full flex flex-col items-center justify-center gap-2.5"
     >
       {/* Hidden stage name for test compatibility */}
       <span data-testid="battle-hud-stage-name" className="hidden">
         {stageName}
       </span>
 
-      {/* Top Row: Clock + Bold Time */}
-      <div className="flex flex-col items-center gap-1">
+      {/* Graphic Machined Armored Timer Bezel (mounted flush at the arena/deck junction) */}
+      <div className="relative w-[114px] sm:w-[142px] h-[36px] sm:h-[40px] flex flex-col items-center justify-center px-3 pt-0.5 pb-1.5 select-none">
+        <svg
+          viewBox="0 0 144 42"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="timerBezelSteel" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#4c5f72" />
+              <stop offset="32%" stopColor="#2a3948" />
+              <stop offset="100%" stopColor="#16212c" />
+            </linearGradient>
+            <linearGradient id="timerInnerChamber" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#09131d" />
+              <stop offset="100%" stopColor="#0e1a27" />
+            </linearGradient>
+          </defs>
+          {/* Outer chamfered trapezoid housing locked to top seam */}
+          <polygon
+            points="0,0 144,0 144,10 128,40 16,40 0,10"
+            fill="url(#timerBezelSteel)"
+            stroke="#5c768e"
+            strokeWidth="1.2"
+            strokeOpacity="0.85"
+          />
+          {/* Inner dark recessed readout screen */}
+          <polygon
+            points="7,3 137,3 137,10 124,35 20,35 7,10"
+            fill="url(#timerInnerChamber)"
+            stroke="#2c4154"
+            strokeWidth="1"
+          />
+          {/* Left Cyan & Right Amber micro LED accents echoing v2 frame */}
+          <line x1="16" y1="38" x2="48" y2="38" stroke="#38d9ff" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
+          <line x1="96" y1="38" x2="128" y2="38" stroke="#ff9429" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
+          {/* Tiny corner hex rivets */}
+          <circle cx="9" cy="7" r="1.4" fill="#7c96ae" opacity="0.85" />
+          <circle cx="135" cy="7" r="1.4" fill="#7c96ae" opacity="0.85" />
+        </svg>
+
         <span
           data-testid="battle-hud-timer"
-          className={`font-hud inline-flex items-center gap-1 font-black tracking-wider tabular-nums leading-none ${
-            hideMetricsRow ? 'text-xs sm:text-base' : 'text-sm sm:text-base'
-          } ${
+          className={`relative z-10 font-hud inline-flex items-center gap-1 font-black tracking-wider tabular-nums leading-none text-[13px] sm:text-[15px] ${
             isCrit
               ? 'text-[#ff7866] animate-pulse'
               : isWarn
                 ? 'text-[#ffc95c]'
-                : 'text-[#edf4fa]'
+                : 'text-[#f0f6fc]'
           }`}
         >
           <Clock
-            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
+            className={`w-3.5 h-3.5 shrink-0 ${
               isCrit
                 ? 'text-[#ff5d47]'
                 : isWarn
@@ -526,28 +560,21 @@ export const BattleCenterHudStats: React.FC<BattleCenterHudStatsProps> = ({
           <span>{formatCountdownMMSS(remSec)}</span>
         </span>
 
-        {/* Thin Cyan-to-Amber Remaining-Time Bar echoing v2 frame LEDs */}
-        <div className="relative w-full h-1.5 rounded-full bg-[#152232] overflow-hidden border border-[#2f455b]/60">
+        {/* Compact Cyan-to-Amber Remaining-Time Progress Bar */}
+        <div className="relative z-10 mt-1 w-[80%] h-[4px] rounded-full bg-[#152232] overflow-hidden">
           <div
             className="h-full rounded-full transition-[width] duration-300 ease-linear"
             style={{
               width: `${progressPct}%`,
               background: isCrit
                 ? 'linear-gradient(90deg, #ff3d2e 0%, #ff8c42 100%)'
-                : 'linear-gradient(90deg, #38d9ff 0%, #58b8e0 60%, #ff9429 100%)',
-              boxShadow: isCrit
-                ? '0 0 6px rgba(255,61,46,0.65)'
-                : '0 0 6px rgba(56,217,255,0.45)',
+                : 'linear-gradient(90deg, #38d9ff 0%, #58b8e0 58%, #ff9429 100%)',
             }}
           />
-          {progressPct > 2 && progressPct < 99 && (
-            <span
-              className="pointer-events-none absolute top-0 bottom-0 w-1 rounded-full bg-[#ffe1a6]"
-              style={{ left: `calc(${progressPct}% - 2px)` }}
-            />
-          )}
         </div>
       </div>
+
+
 
       {/* Tactical Metrics Grid (hidden when rendered in the single-row strip beneath stage title on mobile) */}
       {!hideMetricsRow && (isVs2v2 && vsState ? (
@@ -913,15 +940,8 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           )}
         </div>
 
-        {/* Center: Battle Stats Console Card */}
-        <div className="flex-1 flex items-center justify-center min-w-0">
-          <BattleCenterHudStats
-            gameState={gameState}
-            difficulty={difficulty}
-            localOnlineRole={localOnlineRole}
-            hideMetricsRow={hideMetricsRow}
-          />
-        </div>
+        {/* Center Spacer (metrics rendered below timer badge in VS modes only) */}
+        <div className="flex-1 min-w-0" />
 
         {/* Right: Amber Armored Shoot Button (outer halo matched to 112px joystick) */}
         <div className="flex items-center justify-end shrink-0">
@@ -933,6 +953,16 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
             showKeyboardHint={showKeyboardHint}
           />
         </div>
+      </div>
+
+      {/* Graphic Timer Frame Badge Anchored Flush Center Right at Arena/Deck Junction */}
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 max-w-[168px] sm:max-w-[224px] w-full">
+        <BattleCenterHudStats
+          gameState={gameState}
+          difficulty={difficulty}
+          localOnlineRole={localOnlineRole}
+          hideMetricsRow={hideMetricsRow}
+        />
       </div>
     </div>
   );
