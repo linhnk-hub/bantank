@@ -465,7 +465,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
     <TacticalConsoleFrame>
       <div className="relative flex-1 min-h-0 h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden">
         {/* Top Header Bar — tucked inside panel chamber clearing corner cyan brackets */}
-        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 pt-4 pb-2 sm:py-2">
+        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 bg-transparent px-2 sm:px-3 pt-4 pb-2 sm:py-2">
           <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 min-w-0">
           {/* Left: Back Button (Always visible across sub-views including online waiting room) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -1173,7 +1173,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
       </main>
 
       {/* Footer — Online button anchored cleanly directly below copyright line across all devices */}
-      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-1.5 sm:pb-1 text-center text-[11px] sm:text-xs text-[#7c94ab] flex flex-col items-center gap-1">
+      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 bg-transparent px-4 pt-1.5 pb-1.5 sm:pb-1 text-center text-[11px] sm:text-xs text-[#7c94ab] flex flex-col items-center gap-1">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
           <span>© 2026 Bắn Tank Online</span>
         </div>

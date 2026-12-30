@@ -793,10 +793,10 @@ export interface TouchControlsProps {
 
 export const TouchControls: React.FC<TouchControlsProps> = ({
   onInputChange,
-  onPauseClick,
+  onPauseClick: _onPauseClick,
   isPaused,
   controlType = 'joystick',
-  disablePause = false,
+  disablePause: _disablePause = false,
   gameState,
   difficulty = 'DEFAULT',
   localOnlineRole = null,
@@ -804,7 +804,8 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
   dockedTop = false,
   hideMetricsRow = false,
 }) => {
-  const { t } = useLanguage();
+  void _onPauseClick;
+  void _disablePause;
   const [activeDirection, setActiveDirection] = useState<ActiveDirection>(null);
   const [isShooting, setIsShooting] = useState<boolean>(false);
   const [hasDeckError, setHasDeckError] = useState<boolean>(false);
@@ -869,7 +870,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
         WebkitTouchCallout: 'none',
         WebkitUserSelect: 'none',
       }}
-      className={`battle-touch-lock notranslate relative w-full select-none overflow-hidden px-4 sm:px-7 pt-3.5 pb-4 sm:pt-4 sm:pb-5 ${
+      className={`battle-touch-lock notranslate relative w-full select-none overflow-hidden px-5 sm:px-8 pt-6 pb-9 sm:pt-7 sm:pb-11 ${
         hasDeckError
           ? dockedTop
             ? 'bg-gradient-to-b from-[#111d2a] via-[#0b131d] to-[#080f18] border-x border-b border-[#4a6278]/80'
@@ -877,7 +878,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           : 'bg-black'
       }`}
     >
-      {/* Lightweight v2 Armored Control Deck WebP Backdrop (8 KB) */}
+      {/* Lightweight v2 Armored Control Deck WebP Backdrop (8.6 KB) */}
       {!hasDeckError && (
         <img
           src={CONTROL_DECK_ASSET}
@@ -889,39 +890,6 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           onError={() => setHasDeckError(true)}
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-fill z-0"
         />
-      )}
-
-      {/* Top-Right Compact Brushed Steel Corner Pause Button */}
-      {!disablePause && (
-        <button
-          type="button"
-          data-testid="battle-center-pause-btn"
-          onClick={onPauseClick}
-          onContextMenu={(e) => e.preventDefault()}
-          style={{
-            clipPath: 'polygon(0 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px))',
-          }}
-          className="group absolute top-[5px] right-[18px] sm:right-[26px] z-30 w-9 h-6 flex items-center justify-center pl-1 pb-0.5 bg-gradient-to-bl from-[#2f4152] via-[#1d2a38] to-[#111a24] hover:from-[#3a5064] hover:to-[#172330] active:scale-95 transition-all cursor-pointer"
-          aria-label={t('Tạm dừng', 'Pause')}
-        >
-          <svg
-            viewBox="0 0 36 24"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 w-full h-full"
-            aria-hidden="true"
-          >
-            <polyline
-              points="1,0 1,15 9,23 36,23"
-              fill="none"
-              stroke="rgba(130, 168, 198, 0.72)"
-              strokeWidth="1.2"
-            />
-          </svg>
-          <span className="relative z-10 flex items-center justify-center gap-1" aria-hidden="true">
-            <span className="w-1 h-2.5 rounded-[1px] bg-[#dbe9f5]" />
-            <span className="w-1 h-2.5 rounded-[1px] bg-[#dbe9f5]" />
-          </span>
-        </button>
       )}
 
       {/* Main 3-Column Console Layout */}

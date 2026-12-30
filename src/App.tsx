@@ -2029,7 +2029,7 @@ export default function App() {
       {/* Centered Stage Headline Across All Battle Views + VS Status Line + Ping/FPS in Co-op Online & VS Online */}
       <div
         data-testid="battle-stage-center-banner"
-        className="mx-3 sm:mx-8 py-1.5 px-2.5 sm:px-4 bg-transparent border-b border-[#5b87ab]/20 flex flex-col items-center justify-center gap-1 shrink-0 z-20"
+        className="mx-3 sm:mx-8 py-1.5 px-2.5 sm:px-4 bg-transparent flex flex-col items-center justify-center gap-1 shrink-0 z-20"
       >
         <div className="flex items-center justify-center gap-2 min-w-0 max-w-full">
           <span className={`w-2 h-2 rounded-full shrink-0 ${isPaused ? 'bg-[#FFB800]' : 'bg-emerald-500 animate-pulse'}`} />
@@ -2392,7 +2392,7 @@ export default function App() {
       )}
 
       {/* Universal Battle Footer across all screens — lifted slightly on mobile to clear bottom steel bezel */}
-      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-4 sm:py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
+      <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 bg-transparent px-4 pt-1.5 pb-4 sm:py-1.5 text-center text-[11px] sm:text-xs text-[#7c94ab]">
         <div className="max-w-4xl mx-auto flex items-center justify-center gap-3">
           <span>© 2026 Bắn Tank Online</span>
         </div>

@@ -414,7 +414,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden pb-[max(0.15rem,env(safe-area-inset-bottom))]"
       >
         {/* Top Armored Header Bar — tucked inside panel chamber clearing corner cyan brackets */}
-        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 border-b border-[#5b87ab]/30 bg-[#08121d]/40 px-2 sm:px-3 pt-5 pb-2 sm:py-2">
+        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 bg-transparent px-2 sm:px-3 pt-5 pb-2 sm:py-2">
           <div className="w-full flex items-center justify-between gap-2 min-w-0">
             {/* Left: Avatar Ring + Display Name + Rank Tag */}
             <div className="flex items-center gap-2 min-w-0">
@@ -1114,7 +1114,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </main>
 
         {/* Quiet Footer — Online button anchored cleanly directly below copyright line across all devices */}
-        <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-1.5 sm:pb-1 text-center text-[11px] sm:text-xs text-[#7c94ab] flex flex-col items-center gap-1">
+        <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 bg-transparent px-4 pt-1.5 pb-1.5 sm:pb-1 text-center text-[11px] sm:text-xs text-[#7c94ab] flex flex-col items-center gap-1">
           <span>© 2026 Bắn Tank Online</span>
           {footerOnlineSlot && (
             <div className="flex items-center justify-center">{footerOnlineSlot}</div>

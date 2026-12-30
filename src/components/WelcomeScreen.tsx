@@ -743,7 +743,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       {/* Footer — Gradual fade-in cleanly at 5.000s tucked inside panel chamber clearing bottom corner cyan brackets */}
       <footer
         aria-hidden={!isIntroUiVisible}
-        className={`relative z-10 shrink-0 mx-3 sm:mx-8 border-t border-[#5b87ab]/25 bg-transparent px-4 pt-1.5 pb-4 sm:pb-3 text-center text-[11px] sm:text-xs text-[#7c94ab] transition-opacity duration-[1400ms] ease-out delay-[350ms] ${
+        className={`relative z-10 shrink-0 mx-3 sm:mx-8 bg-transparent px-4 pt-1.5 pb-4 sm:pb-3 text-center text-[11px] sm:text-xs text-[#7c94ab] transition-opacity duration-[1400ms] ease-out delay-[350ms] ${
           isIntroUiVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
