@@ -88,6 +88,7 @@ export const INFO_BAR_ASSET = '/panel/v2_info.webp';
 export const TAB_DOCK_ASSET = '/panel/v2_tab_dock.webp';
 export const DETAIL_CARD_CYAN_ASSET = '/panel/v2_detail_cyan.webp';
 export const DETAIL_CARD_AMBER_ASSET = '/panel/v2_detail_amber.webp';
+export const CONTROL_DECK_ASSET = '/panel/v2_control_deck.webp';
 
 /**
  * Selects the panel asset whose natural aspect ratio is closest (via symmetric log-ratio distance)
