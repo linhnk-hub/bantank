@@ -92,6 +92,13 @@ export const TAB_DOCK_SLOT_MASKS = {
   VS: '/panel/v2_tab_mask_vs.webp',
 } as const;
 export const FRAME_9SLICE_ASSET = '/panel/v2_frame_9slice.webp';
+export const FRAME_9SLICE_BLACK_ASSET = '/panel/v2_frame_9slice_black.webp';
+export const PANEL_BLACK_ASSET_BY_ID: Record<PanelAssetId, string> = {
+  portrait: '/panel/v2_frame_outer_black.webp',
+  '1-1': '/panel/v2_panel_11_black.webp',
+  '4-3': '/panel/v2_panel_43_black.webp',
+  '16-9': '/panel/v2_panel_169_black.webp',
+};
 export const CARD_9SLICE_ASSETS = {
   cyan: '/panel/v2_card_cyan.webp',
   amber: '/panel/v2_card_amber.webp',
@@ -102,6 +109,70 @@ export const DETAIL_CARD_CYAN_ASSET = '/panel/v2_detail_cyan.webp';
 export const DETAIL_CARD_AMBER_ASSET = '/panel/v2_detail_amber.webp';
 export const ARENA_TOP_PANEL_ASSET = '/panel/v2_arena_top.webp';
 export const CONTROL_DECK_ASSET = '/panel/v2_control_deck.webp';
+
+const UI_PRELOAD_IMAGE_CACHE = new Map<string, HTMLImageElement>();
+let hasStartedUiPreload = false;
+
+/**
+ * Eagerly fetches and decodes all shared tactical frame, button, tab mask, card, and showcase
+ * sprite assets in parallel so peer controls (e.g. Play Again + Home, SOLO + CO-OP + VS) paint
+ * simultaneously with zero staggered pop-in or flicker when switching tabs/modals.
+ */
+export function preloadAllUiAssets(): void {
+  if (typeof window === 'undefined' || hasStartedUiPreload) return;
+  hasStartedUiPreload = true;
+
+  const urls = [
+    FRAME_9SLICE_ASSET,
+    FRAME_9SLICE_BLACK_ASSET,
+    PANEL_ASSET_SPECS[0].src,
+    PANEL_ASSET_SPECS[1].src,
+    PANEL_ASSET_SPECS[2].src,
+    PANEL_ASSET_SPECS[3].src,
+    PANEL_BLACK_ASSET_BY_ID.portrait,
+    PANEL_BLACK_ASSET_BY_ID['1-1'],
+    HEADER_BAR_ASSET,
+    INFO_BAR_ASSET,
+    TAB_DOCK_ASSET,
+    TAB_DOCK_SLOT_MASKS.SOLO,
+    TAB_DOCK_SLOT_MASKS.COOP,
+    TAB_DOCK_SLOT_MASKS.VS,
+    DETAIL_CARD_CYAN_ASSET,
+    DETAIL_CARD_AMBER_ASSET,
+    ARENA_TOP_PANEL_ASSET,
+    CONTROL_DECK_ASSET,
+    CARD_9SLICE_ASSETS.cyan,
+    CARD_9SLICE_ASSETS.amber,
+    CARD_9SLICE_ASSETS.rose,
+    CARD_9SLICE_ASSETS.emerald,
+    BUTTON_ACTION_ASSETS.primary.src,
+    BUTTON_ACTION_ASSETS.secondary.src,
+    BUTTON_ACTION_ASSETS.cyan.src,
+    BUTTON_ACTION_ASSETS.emerald.src,
+    BUTTON_ACTION_ASSETS.danger.src,
+    '/assets/tanks/p1/p1_up.png',
+    '/assets/tanks/p1/p1_right.png',
+    '/assets/tanks/p2/p2_up.png',
+    '/assets/tanks/p2/p2_left.png',
+    '/assets/tanks/ai-p1/ai_p1_up.png',
+    '/assets/tanks/ai-p1/ai_p1_right.png',
+    '/assets/tanks/ai-p2/ai_p2_left.png',
+  ];
+
+  for (const url of urls) {
+    if (UI_PRELOAD_IMAGE_CACHE.has(url)) continue;
+    const img = new Image();
+    img.decoding = 'sync';
+    img.loading = 'eager';
+    img.src = url;
+    UI_PRELOAD_IMAGE_CACHE.set(url, img);
+    if (typeof img.decode === 'function') {
+      void img.decode().catch(() => {
+        // Ignore transient decode errors; fallback handlers remain active on components
+      });
+    }
+  }
+}
 
 /**
  * Selects the panel asset whose natural aspect ratio is closest (via symmetric log-ratio distance)

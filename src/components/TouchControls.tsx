@@ -902,7 +902,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           ? dockedTop
             ? 'bg-gradient-to-b from-[#111d2a] via-[#0b131d] to-[#080f18] border-x border-b border-[#4a6278]/80'
             : 'rounded-xl bg-gradient-to-b from-[#111d2a] via-[#0b131d] to-[#080f18] border border-[#4a6278]/80'
-          : 'bg-black'
+          : 'bg-transparent'
       }`}
     >
       {/* Lightweight v2 Armored Control Deck WebP Backdrop (8.6 KB) */}

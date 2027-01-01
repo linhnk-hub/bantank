@@ -251,7 +251,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   );
 
   return (
-    <TacticalConsoleFrame backdrop={introBackdrop}>
+    <TacticalConsoleFrame backdrop={introBackdrop} blackOuterBorder>
       <div
         data-testid="welcome-screen-root"
         data-intro-phase={isIntroUiVisible ? 'revealed' : 'intro-only'}

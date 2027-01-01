@@ -53,7 +53,7 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
           ? dockedBottom
             ? 'linear-gradient(180deg, #2b3a4b 0%, #1d2835 38%, #162230 78%, #122031 100%)'
             : 'linear-gradient(145deg, #2d3c4d 0%, #1d2835 38%, #151d27 68%, #253242 100%)'
-          : '#000000',
+          : 'transparent',
         boxShadow: hasPanelError
           ? dockedBottom
             ? 'inset 0 1px 0 rgba(130, 175, 212, 0.35), inset 1px 0 0 rgba(105, 152, 190, 0.32), inset -1px 0 0 rgba(105, 152, 190, 0.32)'

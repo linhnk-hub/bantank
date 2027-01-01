@@ -620,27 +620,34 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               />
             )}
 
-            {/* Pixel-exact beveled slot color overlay hugging the chamfered chamber of the active tab */}
-            {!panelImgError.tabDock && (
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none select-none absolute inset-0 z-[1] transition-all duration-150 ${
-                  activeTab === 'SOLO'
+            {/* Pre-mounted beveled slot color overlays for SOLO, CO-OP, and VS so switching tabs never waits on mask download */}
+            {!panelImgError.tabDock &&
+              (['SOLO', 'COOP', 'VS'] as const).map((tabId) => {
+                const isActive = activeTab === tabId;
+                const fillClass =
+                  tabId === 'SOLO'
                     ? 'bg-gradient-to-b from-[#3ad8ff]/68 via-[#1479a3]/62 to-[#0b4561]/74'
-                    : activeTab === 'COOP'
+                    : tabId === 'COOP'
                       ? 'bg-gradient-to-b from-emerald-400/66 via-emerald-700/64 to-emerald-950/76'
-                      : 'bg-gradient-to-b from-[#ff4676]/66 via-[#a31d43]/64 to-[#5a0b24]/76'
-                }`}
-                style={{
-                  WebkitMaskImage: `url(${TAB_DOCK_SLOT_MASKS[activeTab]})`,
-                  maskImage: `url(${TAB_DOCK_SLOT_MASKS[activeTab]})`,
-                  WebkitMaskSize: '100% 100%',
-                  maskSize: '100% 100%',
-                  WebkitMaskRepeat: 'no-repeat',
-                  maskRepeat: 'no-repeat',
-                }}
-              />
-            )}
+                      : 'bg-gradient-to-b from-[#ff4676]/66 via-[#a31d43]/64 to-[#5a0b24]/76';
+                return (
+                  <div
+                    key={tabId}
+                    aria-hidden="true"
+                    className={`pointer-events-none select-none absolute inset-0 z-[1] transition-opacity duration-150 ${fillClass} ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    style={{
+                      WebkitMaskImage: `url(${TAB_DOCK_SLOT_MASKS[tabId]})`,
+                      maskImage: `url(${TAB_DOCK_SLOT_MASKS[tabId]})`,
+                      WebkitMaskSize: '100% 100%',
+                      maskSize: '100% 100%',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskRepeat: 'no-repeat',
+                    }}
+                  />
+                );
+              })}
 
             <div
               className={`relative z-10 w-full h-full grid grid-cols-3 items-stretch ${
@@ -841,7 +848,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                               <img
                                 src={showcaseProfile.sprites[0].src}
                                 alt="P1"
-                                decoding="async"
+                                loading="eager"
+                                decoding="sync"
                                 onError={() =>
                                   setShowcaseImgError((prev) => ({
                                     ...prev,
@@ -874,7 +882,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                               <img
                                 src={showcaseProfile.sprites[1].src}
                                 alt="AI 1"
-                                decoding="async"
+                                loading="eager"
+                                decoding="sync"
                                 className="w-7 h-7 sm:w-10 sm:h-10 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
                               />
                               <span
@@ -908,7 +917,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                               <img
                                 src={showcaseProfile.sprites[2].src}
                                 alt="P2"
-                                decoding="async"
+                                loading="eager"
+                                decoding="sync"
                                 className="w-8 h-8 sm:w-11 sm:h-11 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
                               />
                               <span
@@ -935,7 +945,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                               <img
                                 src={showcaseProfile.sprites[3].src}
                                 alt="AI 2"
-                                decoding="async"
+                                loading="eager"
+                                decoding="sync"
                                 className="w-7 h-7 sm:w-10 sm:h-10 object-contain [image-rendering:pixelated] drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
                               />
                               <span
@@ -973,7 +984,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                                 <img
                                   src={sp.src}
                                   alt={sp.label}
-                                  decoding="async"
+                                  loading="eager"
+                                  decoding="sync"
                                   onError={() =>
                                     setShowcaseImgError((prev) => ({
                                       ...prev,

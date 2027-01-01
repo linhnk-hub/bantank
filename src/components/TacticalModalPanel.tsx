@@ -74,15 +74,23 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
     <div
       ref={containerRef}
       data-modal-panel-asset={panelAsset.id}
-      className={`relative flex flex-col min-h-0 overflow-hidden bg-[#0c141d] ${
+      className={`relative flex flex-col min-h-0 overflow-hidden bg-transparent ${
         isImageFailed
           ? `border-2 rounded-lg shadow-2xl ${TONE_FALLBACK_BORDER[tone]}`
           : `rounded-sm ${TONE_SHADOW_CLASSES[tone]}`
       } ${className}`}
     >
-      {/* Subtle dark blueprint chamber background visible through the panel's transparent center */}
+      {/* Subtle dark blueprint chamber background clipped cleanly inside the steel rails */}
       <div
         aria-hidden="true"
+        style={
+          isImageFailed
+            ? undefined
+            : {
+                clipPath:
+                  'polygon(16px 6px, calc(100% - 16px) 6px, calc(100% - 6px) 16px, calc(100% - 6px) calc(100% - 16px), calc(100% - 16px) calc(100% - 6px), 16px calc(100% - 6px), 6px calc(100% - 16px), 6px 16px)',
+              }
+        }
         className="pointer-events-none absolute inset-0 z-0 tactical-blueprint-bg"
       />
 

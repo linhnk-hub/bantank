@@ -4,7 +4,12 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { FRAME_9SLICE_ASSET, useResponsivePanelAsset } from '../core/responsivePanel.ts';
+import {
+  FRAME_9SLICE_ASSET,
+  FRAME_9SLICE_BLACK_ASSET,
+  PANEL_BLACK_ASSET_BY_ID,
+  useResponsivePanelAsset,
+} from '../core/responsivePanel.ts';
 
 export interface TacticalConsoleFrameProps {
   children: React.ReactNode;
@@ -15,14 +20,16 @@ export interface TacticalConsoleFrameProps {
   innerClassName?: string;
   /** Optional full-bleed background layer rendered edge-to-edge beneath both content and the top-layer armored panel frame. */
   backdrop?: React.ReactNode;
+  /** When true (used exclusively on Welcome intro video page), fills corners outside the chamfer with solid black. */
+  blackOuterBorder?: boolean;
 }
 
 /**
  * Full-viewport responsive armored dark-steel command console casing.
- * - On desktop (`>= 640px`), renders a 2x-supersampled 9-slice sprite (`v2_frame_9slice.webp`, 604×700)
- *   extracted directly from `frame_7251ac02.png` with fixed crisp corners (`135px × 159px`) and
- *   seamless straight-rail horizontal/vertical stretching so corners never blur or distort.
- * - On mobile (`< 640px`), uses aspect-matched viewport artwork (`v2_frame_outer.webp` / `v2_panel_*`).
+ * - On desktop (`>= 640px`), renders a 2x-supersampled 9-slice sprite (`604×700`) with fixed crisp
+ *   corners (`135px × 159px`) and seamless straight-rail stretching so corners never blur or distort.
+ * - On mobile (`< 640px`), uses aspect-matched viewport artwork.
+ * - Only the Welcome intro video screen sets `blackOuterBorder` so non-Welcome screens have transparent outer corners.
  */
 export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
   children,
@@ -30,6 +37,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
   allowScroll = false,
   innerClassName = '',
   backdrop,
+  blackOuterBorder = false,
 }) => {
   const panelAsset = useResponsivePanelAsset();
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
@@ -50,13 +58,18 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
     };
   }, []);
 
-  const isNineSliceFailed = Boolean(failedSrcs[FRAME_9SLICE_ASSET]);
+  const activeNineSliceSrc = blackOuterBorder ? FRAME_9SLICE_BLACK_ASSET : FRAME_9SLICE_ASSET;
+  const activeMobilePanelSrc = blackOuterBorder
+    ? PANEL_BLACK_ASSET_BY_ID[panelAsset.id]
+    : panelAsset.src;
+  const isNineSliceFailed = Boolean(failedSrcs[activeNineSliceSrc]);
   const useNineSlice = isDesktop && !isNineSliceFailed;
-  const isImageFailed = useNineSlice ? false : Boolean(failedSrcs[panelAsset.src]);
+  const isImageFailed = useNineSlice ? false : Boolean(failedSrcs[activeMobilePanelSrc]);
 
   return (
     <div
       data-panel-asset={panelAsset.id}
+      data-outer-border={blackOuterBorder ? 'black' : 'transparent'}
       className={`relative w-full flex flex-col select-none ${
         allowScroll ? 'min-h-[100dvh] overflow-x-hidden' : 'h-[100dvh] max-h-[100dvh] overflow-hidden'
       } ${
@@ -121,7 +134,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
       {useNineSlice ? (
         <>
           <img
-            src={FRAME_9SLICE_ASSET}
+            src={activeNineSliceSrc}
             alt=""
             aria-hidden="true"
             loading="eager"
@@ -129,7 +142,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
             onError={() =>
               setFailedSrcs((prev) => ({
                 ...prev,
-                [FRAME_9SLICE_ASSET]: true,
+                [activeNineSliceSrc]: true,
               }))
             }
             className="sr-only"
@@ -140,7 +153,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
             style={{
               borderStyle: 'solid',
               borderWidth: 0,
-              borderImageSource: `url(${FRAME_9SLICE_ASSET})`,
+              borderImageSource: `url(${activeNineSliceSrc})`,
               borderImageSlice: '318 270 318 270',
               borderImageWidth: '159px 135px 159px 135px',
               borderImageRepeat: 'stretch',
@@ -150,7 +163,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
       ) : (
         !isImageFailed && (
           <img
-            src={panelAsset.src}
+            src={activeMobilePanelSrc}
             alt=""
             aria-hidden="true"
             loading="eager"
@@ -159,7 +172,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
             onError={() =>
               setFailedSrcs((prev) => ({
                 ...prev,
-                [panelAsset.src]: true,
+                [activeMobilePanelSrc]: true,
               }))
             }
             className="pointer-events-none select-none fixed inset-0 z-30 w-full h-full object-fill"

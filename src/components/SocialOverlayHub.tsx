@@ -1702,7 +1702,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
               ))}
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+            <div className="h-[280px] sm:h-[320px] max-h-[52dvh] overflow-y-auto p-4 space-y-2.5">
               {/* TAB: FRIENDS LIST */}
               {friendsTab === 'LIST' && (
                 <>
@@ -1881,7 +1881,7 @@ export const SocialOverlayHub: React.FC<SocialOverlayHubProps> = ({
               {friendsTab === 'DELETED' && (
                 <>
                   {deletedFriends.length === 0 ? (
-                    <p className="text-center text-xs text-neutral-400 py-8">
+                    <p className="text-center text-xs text-neutral-400 py-10">
                       {t('(Trống)', '(Empty)')}
                     </p>
                   ) : (

@@ -64,15 +64,18 @@ export function getFirebaseDb(): Firestore {
   if (!dbInstance) {
     const app = getFirebaseApp();
     try {
-      // Auto-detect long polling so preview iframes, proxies, and mobile networks
-      // do not hang on blocked WebChannel streams and trigger the 10s offline timeout.
-      dbInstance = initializeFirestore(
-        app,
-        {
-          experimentalAutoDetectLongPolling: true,
-        },
-        FIRESTORE_DATABASE_ID
-      );
+      // Force standard HTTP long-polling in browsers (iframes, proxies, restricted networks)
+      // because auto-detect tries WebChannel streaming first and can hang 10s before falling back.
+      const settings =
+        typeof window !== 'undefined'
+          ? {
+              experimentalForceLongPolling: true,
+              experimentalLongPollingOptions: {
+                timeoutSeconds: 15,
+              },
+            }
+          : {};
+      dbInstance = initializeFirestore(app, settings, FIRESTORE_DATABASE_ID);
     } catch {
       // Fallback if Firestore was already initialized on this app instance
       dbInstance = getFirestore(app, FIRESTORE_DATABASE_ID);
@@ -80,11 +83,17 @@ export function getFirebaseDb(): Firestore {
 
     if (typeof window !== 'undefined' && !onlineListenerBound) {
       onlineListenerBound = true;
-      window.addEventListener('online', () => {
+      const reconnect = () => {
         if (dbInstance) {
           void enableNetwork(dbInstance).catch(() => {
             // Ignore transient reconnect errors
           });
+        }
+      };
+      window.addEventListener('online', reconnect);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          reconnect();
         }
       });
     }
