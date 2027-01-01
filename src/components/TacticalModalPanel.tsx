@@ -35,8 +35,8 @@ const TONE_FALLBACK_BORDER: Record<TacticalModalTone, string> = {
 
 /**
  * Reusable armored popup/notification frame.
- * - Uses crisp fixed-corner 9-slice sprite (`v2_frame_9slice.webp`) on desktop (`>= 640px`)
- *   so modal corners never stretch blurrily across wide dialogs.
+ * - Uses crisp fixed-corner 9-slice sprite (`v2_frame_9slice.webp`, 604×700) extracted from
+ *   `frame_7251ac02.png` on desktop (`>= 640px`) so modal corners stay sharp at fixed scale.
  * - Uses aspect-matched mobile frame artwork on compact screens (`< 640px`).
  */
 export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
@@ -93,10 +93,10 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
             ? undefined
             : useNineSlice
               ? {
-                  paddingTop: compact ? '25px' : '29px',
-                  paddingBottom: compact ? '24px' : '27px',
-                  paddingLeft: compact ? '26px' : '30px',
-                  paddingRight: compact ? '26px' : '30px',
+                  paddingTop: compact ? '22px' : '26px',
+                  paddingBottom: compact ? '22px' : '26px',
+                  paddingLeft: compact ? '24px' : '28px',
+                  paddingRight: compact ? '24px' : '28px',
                 }
               : {
                   paddingTop: `${padY}%`,
@@ -133,8 +133,8 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
               borderStyle: 'solid',
               borderWidth: 0,
               borderImageSource: `url(${FRAME_9SLICE_ASSET})`,
-              borderImageSlice: '360 360 360 360',
-              borderImageWidth: '130px 130px 130px 130px',
+              borderImageSlice: '318 270 318 270',
+              borderImageWidth: '118px 100px 118px 100px',
               borderImageRepeat: 'stretch',
             }}
           />

@@ -19,9 +19,9 @@ export interface TacticalConsoleFrameProps {
 
 /**
  * Full-viewport responsive armored dark-steel command console casing.
- * - On desktop (`>= 640px`), renders a 2x-oversampled 9-slice sprite (`v2_frame_9slice.webp`, 784×784)
- *   with crisp fixed-scale sleek corner plates/LEDs (`162px × 162px`) and straight-rail horizontal/vertical
- *   stretching so corners never distort or blur on wide/tall monitors.
+ * - On desktop (`>= 640px`), renders a 2x-supersampled 9-slice sprite (`v2_frame_9slice.webp`, 604×700)
+ *   extracted directly from `frame_7251ac02.png` with fixed crisp corners (`135px × 159px`) and
+ *   seamless straight-rail horizontal/vertical stretching so corners never blur or distort.
  * - On mobile (`< 640px`), uses aspect-matched viewport artwork (`v2_frame_outer.webp` / `v2_panel_*`).
  */
 export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
@@ -94,10 +94,10 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
             ? undefined
             : useNineSlice
               ? {
-                  paddingTop: 'max(min(34px, 6dvh), env(safe-area-inset-top))',
-                  paddingBottom: 'max(min(32px, 5.5dvh), env(safe-area-inset-bottom))',
-                  paddingLeft: 'max(min(34px, 4.5vw), env(safe-area-inset-left))',
-                  paddingRight: 'max(min(34px, 4.5vw), env(safe-area-inset-right))',
+                  paddingTop: 'max(min(30px, 5.5dvh), env(safe-area-inset-top))',
+                  paddingBottom: 'max(min(28px, 5dvh), env(safe-area-inset-bottom))',
+                  paddingLeft: 'max(min(30px, 4vw), env(safe-area-inset-left))',
+                  paddingRight: 'max(min(30px, 4vw), env(safe-area-inset-right))',
                 }
               : {
                   paddingTop: `max(${panelAsset.insetYPercent}%, env(safe-area-inset-top))`,
@@ -141,8 +141,8 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
               borderStyle: 'solid',
               borderWidth: 0,
               borderImageSource: `url(${FRAME_9SLICE_ASSET})`,
-              borderImageSlice: '360 360 360 360',
-              borderImageWidth: '162px 162px 162px 162px',
+              borderImageSlice: '318 270 318 270',
+              borderImageWidth: '159px 135px 159px 135px',
               borderImageRepeat: 'stretch',
             }}
           />

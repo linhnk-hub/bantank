@@ -406,7 +406,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             <ArmoredCardFrame
               tone="cyan"
               className="w-full"
-              innerClassName="px-4 sm:px-5 pt-4 pb-4 flex flex-col justify-between space-y-3 h-full"
+              innerClassName="px-5 sm:px-6 py-4 flex flex-col justify-between space-y-3 h-full"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -449,7 +449,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             <ArmoredCardFrame
               tone="amber"
               className="w-full"
-              innerClassName="px-4 sm:px-5 pt-4 pb-4 flex flex-col justify-between space-y-3 h-full"
+              innerClassName="px-5 sm:px-6 py-4 flex flex-col justify-between space-y-3 h-full"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -490,7 +490,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
           <ArmoredCardFrame
             tone={isVsOnlineMode ? 'rose' : 'cyan'}
             className="w-full"
-            innerClassName="px-4 sm:px-6 pt-3.5 pb-3.5"
+            innerClassName="px-5 sm:px-6 py-4"
           >
             <form
               onSubmit={handleConfirmCreateRoom}
@@ -761,7 +761,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             <ArmoredCardFrame
               tone={isVsOnlineMode ? 'rose' : 'amber'}
               className="w-full"
-              innerClassName="px-4 sm:px-6 pt-4 pb-4"
+              innerClassName="px-5 sm:px-6 py-4"
             >
               <form
                 onSubmit={handleJoinRoomByCode}
@@ -903,7 +903,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
     <ArmoredCardFrame
       tone={room.roomMode && room.roomMode !== 'COOP_ONLINE' ? 'rose' : 'cyan'}
       className="w-full"
-      innerClassName="px-3.5 sm:px-5 pt-3 pb-3 space-y-2.5"
+      innerClassName="px-5 sm:px-6 py-4 space-y-2.5"
     >
       {/* Room Header & Code (no leading icon before PHÒNG CHỜ) */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[#3a4f63]/45">

@@ -52,10 +52,10 @@ export const VsResultModal: React.FC<VsResultModalProps> = ({
       >
         {/* Top Banner */}
         <div
-          className={`px-5 py-4 border-b border-neutral-800 text-center flex flex-col items-center gap-1.5 ${
+          className={`px-4 py-3.5 rounded-t-sm border-b border-white/[0.08] text-center flex flex-col items-center gap-1.5 ${
             isTeam1Winner
-              ? 'bg-gradient-to-b from-red-950/80 to-[#0b0d1e]'
-              : 'bg-gradient-to-b from-amber-950/80 to-[#0b0d1e]'
+              ? 'bg-gradient-to-b from-red-950/75 to-transparent'
+              : 'bg-gradient-to-b from-amber-950/75 to-transparent'
           }`}
         >
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-neutral-300">

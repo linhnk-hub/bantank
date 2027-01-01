@@ -92,6 +92,12 @@ export const TAB_DOCK_SLOT_MASKS = {
   VS: '/panel/v2_tab_mask_vs.webp',
 } as const;
 export const FRAME_9SLICE_ASSET = '/panel/v2_frame_9slice.webp';
+export const CARD_9SLICE_ASSETS = {
+  cyan: '/panel/v2_card_cyan.webp',
+  amber: '/panel/v2_card_amber.webp',
+  rose: '/panel/v2_card_rose.webp',
+  emerald: '/panel/v2_card_emerald.webp',
+} as const;
 export const DETAIL_CARD_CYAN_ASSET = '/panel/v2_detail_cyan.webp';
 export const DETAIL_CARD_AMBER_ASSET = '/panel/v2_detail_amber.webp';
 export const ARENA_TOP_PANEL_ASSET = '/panel/v2_arena_top.webp';
