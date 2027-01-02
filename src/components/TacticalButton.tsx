@@ -143,6 +143,11 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
 
     const fullClass = fullWidth ? 'tactical-btn-full' : '';
 
+    const hasCustomTextSize = /\b(?:[a-z]+:)*text-(?:xs|sm|base|lg|xl|[2-9]xl|\[)/.test(innerClassName);
+    const labelSizeClass = hasCustomTextSize
+      ? 'font-btn tracking-wider'
+      : SIZE_LABEL_CLASSES[size];
+
     // All five button variants use /button/v2_action_*.webp at their exact natural 658:207 ratio
     const actionAsset = BUTTON_ACTION_ASSETS[variant];
     const artKey = `action-${variant}`;
@@ -172,7 +177,7 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
               className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
             />
             <span
-              className={`relative z-10 w-full h-full px-[10%] flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap leading-none ${TEXT_COLOR_BY_VARIANT[variant]} ${SIZE_LABEL_CLASSES[size]} ${innerClassName}`}
+              className={`relative z-10 w-full h-full px-[10%] flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap leading-none ${TEXT_COLOR_BY_VARIANT[variant]} ${labelSizeClass} ${innerClassName}`}
             >
               {children}
               {showChevron && (

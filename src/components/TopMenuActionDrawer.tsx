@@ -34,6 +34,8 @@ export interface TopMenuActionDrawerProps {
   isExitDisabled?: boolean;
   hideSettings?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
+  /** When true, displays actions directly inline on desktop (`lg:`) while keeping the slide-out hamburger drawer on smaller screens. */
+  desktopInline?: boolean;
 }
 
 /**
@@ -54,6 +56,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
   isExitDisabled = false,
   hideSettings = false,
   onOpenChange,
+  desktopInline = false,
 }) => {
   const { t } = useLanguage();
   const soundManager = SoundManager.getInstance();
@@ -115,11 +118,13 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
       data-testid="top-menu-action-drawer"
       className="flex items-center justify-end gap-1 shrink-0"
     >
-      {/* Horizontal slide-out tray (slides from right to left alongside hamburger button) */}
+      {/* Horizontal slide-out tray (always visible inline on lg+ when desktopInline is enabled) */}
       <div
         data-testid="top-menu-slide-tray"
-        aria-hidden={!isOpen}
-        className={`flex items-center justify-end gap-0.5 sm:gap-1 overflow-hidden transition-all duration-250 ease-out ${
+        aria-hidden={desktopInline ? undefined : !isOpen}
+        className={`flex items-center justify-end gap-0.5 sm:gap-1 ${
+          desktopInline ? 'lg:max-w-none lg:opacity-100 lg:translate-x-0 lg:pointer-events-auto lg:gap-2' : ''
+        } overflow-hidden transition-all duration-250 ease-out ${
           isOpen
             ? 'max-w-[420px] opacity-100 translate-x-0 pointer-events-auto mr-0.5'
             : 'max-w-0 opacity-0 translate-x-4 pointer-events-none'
@@ -127,7 +132,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
       >
         <button
           type="button"
-          tabIndex={isOpen ? 0 : -1}
+          tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
           data-testid="top-menu-drawer-bgm-btn"
           onClick={handleToggleBgm}
           aria-pressed={isBgmMuted}
@@ -149,7 +154,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
 
         <button
           type="button"
-          tabIndex={isOpen ? 0 : -1}
+          tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
           data-testid="top-menu-drawer-sfx-btn"
           onClick={handleToggleSfx}
           aria-pressed={isSfxMuted}
@@ -165,7 +170,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         {onOpenFriends && (
           <button
             type="button"
-            tabIndex={isOpen ? 0 : -1}
+            tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
             data-testid="top-menu-drawer-friends-btn"
             onClick={() => {
               setIsOpen(false);
@@ -190,7 +195,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         {!hideSettings && onOpenSettings && (
           <button
             type="button"
-            tabIndex={isOpen ? 0 : -1}
+            tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
             data-testid="top-menu-drawer-settings-btn"
             onClick={() => {
               setIsOpen(false);
@@ -207,7 +212,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         {onOpenSupport && (
           <button
             type="button"
-            tabIndex={isOpen ? 0 : -1}
+            tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
             data-testid="top-menu-drawer-info-btn"
             onClick={() => {
               setIsOpen(false);
@@ -224,7 +229,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         {onOpenContact && (
           <button
             type="button"
-            tabIndex={isOpen ? 0 : -1}
+            tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
             data-testid="top-menu-drawer-contact-btn"
             onClick={() => {
               setIsOpen(false);
@@ -241,7 +246,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         {isSuperAdmin && onOpenDevTools && (
           <button
             type="button"
-            tabIndex={isOpen ? 0 : -1}
+            tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
             data-testid="top-menu-drawer-qa-btn"
             onClick={() => {
               setIsOpen(false);
@@ -258,7 +263,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         {onExit && (
           <button
             type="button"
-            tabIndex={isOpen ? 0 : -1}
+            tabIndex={desktopInline ? 0 : isOpen ? 0 : -1}
             data-testid="top-menu-drawer-exit-btn"
             onClick={() => {
               setIsOpen(false);
@@ -274,7 +279,7 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         )}
       </div>
 
-      {/* 3-Line Hamburger Toggle Button */}
+      {/* 3-Line Hamburger Toggle Button (hidden on lg+ when desktopInline is enabled) */}
       <button
         type="button"
         data-testid="top-menu-hamburger-btn"
@@ -282,7 +287,9 @@ export const TopMenuActionDrawer: React.FC<TopMenuActionDrawerProps> = ({
         aria-label={isOpen ? t('Đóng menu', 'Close menu') : t('Mở menu', 'Open menu')}
         title={isOpen ? t('Đóng menu', 'Close menu') : t('Menu chức năng', 'Menu')}
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex items-center justify-center min-w-[36px] min-h-[36px] p-1.5 bg-transparent border-0 shadow-none transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation ${
+        className={`${
+          desktopInline ? 'flex lg:hidden' : 'flex'
+        } items-center justify-center min-w-[36px] min-h-[36px] p-1.5 bg-transparent border-0 shadow-none transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation ${
           isOpen ? 'text-[#00F0FF]' : 'text-[#EAF4FF] hover:text-[#FFB800]'
         }`}
       >

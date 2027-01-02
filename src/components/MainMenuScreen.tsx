@@ -415,7 +415,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         className="relative h-full w-full flex flex-col justify-between text-[#EAF4FF] select-none overflow-hidden pb-[max(0.15rem,env(safe-area-inset-bottom))]"
       >
         {/* Top Armored Header Bar — tucked inside panel chamber clearing corner cyan brackets */}
-        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 bg-transparent px-2 sm:px-3 pt-5 pb-2 sm:py-2">
+        <header className="relative z-20 shrink-0 mx-3 sm:mx-8 lg:mx-12 bg-transparent px-2 sm:px-3 pt-5 pb-2 sm:py-2">
           <div className="w-full flex items-center justify-between gap-2 min-w-0">
             {/* Left: Avatar Ring + Display Name + Rank Tag */}
             <div className="flex items-center gap-2 min-w-0">
@@ -456,7 +456,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
                 <span
                   data-testid="top-menu-player-level"
-                  className="inline-flex items-center px-2 py-0.5 rounded bg-[#2a1d0b]/90 border border-[#d69128]/75 text-[10px] sm:text-xs font-bold text-[#ffcb66] shrink-0 shadow-[inset_0_1px_0_rgba(255,220,145,0.2)]"
+                  className="inline-flex lg:hidden items-center px-2 py-0.5 rounded bg-[#2a1d0b]/90 border border-[#d69128]/75 text-[10px] sm:text-xs font-bold text-[#ffcb66] shrink-0 shadow-[inset_0_1px_0_rgba(255,220,145,0.2)]"
                   title={playerStats.levelSystemLabel}
                 >
                   {rankDisplayLabel}
@@ -485,8 +485,9 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               )}
             </div>
 
-            {/* Right: Existing Hamburger Action Drawer */}
+            {/* Right: Inline action bar on desktop (lg+), slide-out hamburger drawer on smaller screens */}
             <TopMenuActionDrawer
+              desktopInline
               onOpenSettings={onOpenSettings}
               onOpenFriends={onOpenFriends}
               pendingFriendRequestsCount={pendingFriendRequestsCount}
@@ -502,8 +503,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           </div>
         </header>
 
-        {/* Compact Centered Console Body (no vertical void stretching) */}
-        <main className="relative z-10 flex-1 min-h-0 w-full max-w-[660px] lg:max-w-[700px] mx-auto px-2.5 sm:px-5 py-1 sm:py-2 flex flex-col items-center justify-center gap-1.5 sm:gap-2 overflow-hidden">
+        {/* Balanced Responsive Console Body (aligned vertical axis, taller/wider on 1080p desktop, compact on 720p) */}
+        <main className="relative z-10 flex-1 min-h-0 w-full max-w-[660px] lg:max-w-[780px] mx-auto px-2.5 sm:px-5 py-1 sm:py-1.5 [@media(min-height:820px)]:lg:py-3 flex flex-col items-center justify-center gap-1.5 sm:gap-2 [@media(min-height:820px)]:lg:gap-3.5 overflow-hidden">
           {/* 1. Hero Brand Row + 2. Riveted Stats Plaque */}
           <div
             data-testid="mode-selection-hero"
@@ -527,10 +528,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </h1>
             </div>
 
-            {/* Riveted 3-Column Armored Stats Plaque (/panel/v2_info.webp — natural 1330:284 ratio) */}
+            {/* Riveted 3-Column Armored Stats Plaque (/panel/v2_info.webp — aligned width with Mode Tab Dock) */}
             <div
               data-testid="home-header-stats-bar"
-              className={`relative w-full max-w-[356px] sm:max-w-[440px] flex items-center justify-center ${
+              className={`relative w-full max-w-[356px] sm:max-w-[400px] [@media(min-height:820px)]:lg:max-w-[620px] flex items-center justify-center ${
                 panelImgError.info
                   ? 'tactical-stats-plaque px-3 sm:px-4 py-2'
                   : 'aspect-[1330/284]'
@@ -600,10 +601,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           <div
             role="tablist"
             aria-label={t('Chế độ chơi', 'Game modes')}
-            className={`relative w-full max-w-[540px] shrink-0 flex items-stretch justify-center ${
+            className={`relative w-full max-w-[356px] sm:max-w-[400px] [@media(min-height:820px)]:lg:max-w-[620px] shrink-0 flex items-stretch justify-center ${
               panelImgError.tabDock
                 ? 'grid grid-cols-3 gap-1.5 sm:gap-2.5'
-                : 'aspect-[1332/194] min-h-[48px] sm:min-h-[60px]'
+                : 'aspect-[1332/194] min-h-[46px] sm:min-h-[54px] [@media(min-height:820px)]:lg:min-h-[68px]'
             }`}
           >
             {!panelImgError.tabDock && (
@@ -669,11 +670,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       ? 'bg-gradient-to-b from-[#2ec4ec]/65 via-[#136d94]/58 to-[#0b3e58]/72 text-[#e8fcff]'
                       : 'bg-transparent text-[#eefcff] drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]'
                     : panelImgError.tabDock
-                      ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
-                      : 'bg-transparent text-slate-300/90 hover:text-white'
+                      ? 'bg-[#15202d]/85 text-slate-200 hover:text-white'
+                      : 'bg-transparent text-slate-200/95 hover:text-white'
                 }`}
               >
-                <SingleTankIcon className={`relative z-10 w-4 h-3 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#9bf6ff]' : 'text-slate-400'}`} />
+                <SingleTankIcon className={`relative z-10 w-5 h-3.5 sm:w-6 sm:h-4 shrink-0 ${activeTab === 'SOLO' ? 'text-[#9bf6ff]' : 'text-slate-300'}`} />
                 <span className="relative z-10 leading-none">SOLO</span>
               </button>
 
@@ -692,11 +693,11 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       ? 'bg-gradient-to-b from-emerald-400/60 via-emerald-700/62 to-emerald-950/75 text-emerald-50'
                       : 'bg-transparent text-emerald-50 drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]'
                     : panelImgError.tabDock
-                      ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
-                      : 'bg-transparent text-slate-300/90 hover:text-white'
+                      ? 'bg-[#15202d]/85 text-slate-200 hover:text-white'
+                      : 'bg-transparent text-slate-200/95 hover:text-white'
                 }`}
               >
-                <DualTankIcon className={`relative z-10 w-5 h-3.5 sm:w-7 sm:h-4 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-200' : 'text-slate-400'}`} />
+                <DualTankIcon className={`relative z-10 w-6 h-4 sm:w-7 sm:h-4.5 shrink-0 ${activeTab === 'COOP' ? 'text-emerald-200' : 'text-slate-300'}`} />
                 <span className="relative z-10 leading-none">CO-OP</span>
               </button>
 
@@ -715,22 +716,22 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                       ? 'bg-gradient-to-b from-[#ff4676]/60 via-[#9c1d41]/62 to-[#580c24]/75 text-[#fff0f4]'
                       : 'bg-transparent text-[#fff2f6] drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]'
                     : panelImgError.tabDock
-                      ? 'bg-[#15202d]/85 text-slate-300 hover:text-white'
-                      : 'bg-transparent text-slate-300/90 hover:text-white'
+                      ? 'bg-[#15202d]/85 text-slate-200 hover:text-white'
+                      : 'bg-transparent text-slate-200/95 hover:text-white'
                 }`}
               >
-                <CrossedSwordsIcon className={`relative z-10 w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] shrink-0 ${activeTab === 'VS' ? 'text-[#ffa6be]' : 'text-slate-400'}`} />
+                <CrossedSwordsIcon className={`relative z-10 w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${activeTab === 'VS' ? 'text-[#ffa6be]' : 'text-slate-300'}`} />
                 <span className="relative z-10 leading-none">VS</span>
               </button>
             </div>
           </div>
 
           {/* 4. Paired Cyan & Amber Armored Detail Cards (/panel/v2_detail_cyan.webp & v2_detail_amber.webp) */}
-          <div className="relative w-full max-w-[580px] shrink-0 grid grid-cols-2 gap-2 sm:gap-3.5 items-center justify-items-center">
+          <div className="relative w-full max-w-[356px] sm:max-w-[400px] [@media(min-height:820px)]:lg:max-w-[620px] shrink-0 grid grid-cols-2 gap-2.5 sm:gap-3 [@media(min-height:820px)]:lg:gap-5 items-center justify-items-stretch">
             {/* LEFT PANEL: MÀN CHƠI (Cyan LED Blueprint Card) */}
             <section
               aria-label={t('Màn chơi', 'Stage')}
-              className={`relative flex flex-col w-full max-w-[264px] aspect-[641/839] ${
+              className={`relative flex flex-col w-full aspect-[641/839] ${
                 panelImgError.detailCyan
                   ? 'rounded-sm tactical-panel-frame border border-[#3ee6ff]/55 overflow-hidden'
                   : 'bg-transparent'
@@ -757,7 +758,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 }`}
               >
                 <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-                  <div className="h-[76%] max-h-[144px] sm:max-h-[154px] max-w-[78%] aspect-square">
+                  <div className="h-[88%] max-h-[212px] max-w-[88%] aspect-square">
                     <StageMapMiniPreview
                       map={activeMapMatrix}
                       theme="tactical"
@@ -768,8 +769,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   </div>
                 </div>
 
-                {/* Map Stepper (no shared outer border frame) */}
-                <div className="w-full shrink-0 flex items-center justify-between gap-1 px-0 py-0.5 sm:py-1">
+                {/* Map Stepper (no shared outer border frame, padded clear of inner glow rail) */}
+                <div className="w-full shrink-0 flex items-center justify-between gap-1 px-2 sm:px-3 py-0.5 sm:py-1">
                   {activeTab !== 'VS' ? (
                     <button
                       type="button"
@@ -806,7 +807,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             {/* RIGHT PANEL: THÔNG TIN (Amber LED Blueprint Card) */}
             <section
               aria-label={t('Thông tin', 'Info')}
-              className={`relative flex flex-col w-full max-w-[264px] aspect-[643/839] ${
+              className={`relative flex flex-col w-full aspect-[643/839] ${
                 panelImgError.detailAmber
                   ? 'rounded-sm tactical-panel-frame border border-[#ff9d2e]/55 overflow-hidden'
                   : 'bg-transparent'
@@ -836,7 +837,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   {/* Flat Perspective Cyan Holographic Radar Disc directly under treads */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-[6%] bottom-[6%] h-[44%] rounded-full tactical-radar-disc opacity-85"
+                    className="pointer-events-none absolute inset-x-[8%] bottom-[10%] h-[38%] rounded-full tactical-radar-disc opacity-70"
                   />
 
                   {!activeImgBroken ? (
@@ -994,8 +995,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                                   }
                                   className={`${
                                     showcaseProfile.sprites.length === 1
-                                      ? 'w-16 h-16 sm:w-24 sm:h-24'
-                                      : 'w-11 h-11 sm:w-[4.25rem] sm:h-[4.25rem]'
+                                      ? 'w-16 h-16 sm:w-20 sm:h-20 [@media(min-height:820px)]:lg:w-28 [@media(min-height:820px)]:lg:h-28'
+                                      : 'w-11 h-11 sm:w-[4rem] sm:h-[4rem] [@media(min-height:820px)]:lg:w-[4.75rem] [@media(min-height:820px)]:lg:h-[4.75rem]'
                                   } object-contain [image-rendering:pixelated] drop-shadow-[0_10px_16px_rgba(0,0,0,0.9)]`}
                                 />
                                 <span
@@ -1014,7 +1015,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                                 />
                               </span>
                               <span
-                                className={`font-hud text-[9.5px] sm:text-xs font-black tracking-wider leading-none ${sp.labelColorClass} drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]`}
+                                className={`font-hud text-[9.5px] sm:text-xs font-black tracking-wider leading-none px-1.5 py-0.5 rounded-sm bg-[#060d16]/75 ${sp.labelColorClass} drop-shadow-[0_2px_4px_rgba(0,0,0,0.98)]`}
                               >
                                 {sp.label}
                               </span>
@@ -1037,7 +1038,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 {activeTab === 'COOP' ? (
                   <div
                     data-testid="home-coop-submodes"
-                    className="w-full shrink-0 flex items-center justify-between gap-1 px-0 py-0.5 sm:py-1"
+                    className="w-full shrink-0 flex items-center justify-between gap-1 px-2 sm:px-3 py-0.5 sm:py-1"
                   >
                     <button
                       type="button"
@@ -1074,7 +1075,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 ) : activeTab === 'VS' ? (
                   <div
                     data-testid="home-vs-submodes"
-                    className="w-full shrink-0 flex items-center justify-between gap-1 px-0 py-0.5 sm:py-1"
+                    className="w-full shrink-0 flex items-center justify-between gap-1 px-2 sm:px-3 py-0.5 sm:py-1"
                   >
                     <button
                       type="button"
@@ -1119,7 +1120,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             </section>
           </div>
 
-          {/* 5. Primary Action Button (/button/action1.png) */}
+          {/* 5. Primary Action Button (/button/v2_action_primary.webp) */}
           <div className="w-full shrink-0 flex items-center justify-center pt-0.5">
             <TacticalButton
               data-testid="home-deploy-btn"
@@ -1129,8 +1130,8 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               showChevron
               disabled={!canLaunch}
               onClick={handleLaunchBattle}
-              className="max-w-[254px] sm:max-w-[292px]"
-              innerClassName="text-xl sm:text-2xl"
+              className="max-w-[196px] [@media(min-height:820px)]:lg:max-w-[264px]"
+              innerClassName="text-sm sm:text-base [@media(min-height:820px)]:lg:text-xl tracking-wider"
             >
               <span>{t('VÀO TRẬN', 'DEPLOY')}</span>
             </TacticalButton>
