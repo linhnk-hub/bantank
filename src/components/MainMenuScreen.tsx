@@ -730,10 +730,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             {/* LEFT PANEL: MÀN CHƠI (Cyan LED Blueprint Card) */}
             <section
               aria-label={t('Màn chơi', 'Stage')}
-              className={`relative flex flex-col w-full max-w-[264px] aspect-[641/839] overflow-hidden ${
+              className={`relative flex flex-col w-full max-w-[264px] aspect-[641/839] ${
                 panelImgError.detailCyan
-                  ? 'rounded-sm tactical-panel-frame border border-[#3ee6ff]/55'
-                  : ''
+                  ? 'rounded-sm tactical-panel-frame border border-[#3ee6ff]/55 overflow-hidden'
+                  : 'bg-transparent'
               }`}
             >
               {!panelImgError.detailCyan && (
@@ -746,7 +746,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   fetchPriority="high"
                   draggable={false}
                   onError={() => markPanelError('detailCyan')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.72)]"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                 />
               )}
 
@@ -806,10 +806,10 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
             {/* RIGHT PANEL: THÔNG TIN (Amber LED Blueprint Card) */}
             <section
               aria-label={t('Thông tin', 'Info')}
-              className={`relative flex flex-col w-full max-w-[264px] aspect-[643/839] overflow-hidden ${
+              className={`relative flex flex-col w-full max-w-[264px] aspect-[643/839] ${
                 panelImgError.detailAmber
-                  ? 'rounded-sm tactical-panel-frame border border-[#ff9d2e]/55'
-                  : ''
+                  ? 'rounded-sm tactical-panel-frame border border-[#ff9d2e]/55 overflow-hidden'
+                  : 'bg-transparent'
               }`}
             >
               {!panelImgError.detailAmber && (
@@ -822,7 +822,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                   fetchPriority="high"
                   draggable={false}
                   onError={() => markPanelError('detailAmber')}
-                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.72)]"
+                  className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
                 />
               )}
 
