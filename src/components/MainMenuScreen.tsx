@@ -1137,12 +1137,12 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
           </div>
         </main>
 
-        {/* Quiet Footer — Online button anchored cleanly directly below copyright line across all devices */}
+        {/* Quiet Footer — Online button anchored cleanly directly above copyright line across all devices */}
         <footer className="relative z-10 shrink-0 mx-3 sm:mx-8 bg-transparent px-4 pt-1.5 pb-1.5 sm:pb-1 text-center text-[11px] sm:text-xs text-[#7c94ab] flex flex-col items-center gap-1">
-          <span>© 2026 Bắn Tank Online</span>
           {footerOnlineSlot && (
             <div className="flex items-center justify-center">{footerOnlineSlot}</div>
           )}
+          <span>© 2026 Bắn Tank Online</span>
         </footer>
       </div>
     </TacticalConsoleFrame>
