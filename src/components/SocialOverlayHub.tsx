@@ -66,10 +66,10 @@ export const OnlinePresenceButton: React.FC<OnlinePresenceButtonProps> = ({
       type="button"
       data-testid="floating-online-presence-btn"
       onClick={onClick}
-      className={`relative inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0b0d1e]/92 hover:bg-[#101833] border text-[#EAF4FF] shadow-[0_0_12px_rgba(0,240,255,0.22)] transition-transform active:scale-95 cursor-pointer ${
+      className={`relative inline-flex items-center gap-1 px-1.5 py-0.5 transition-transform active:scale-95 cursor-pointer ${
         hasUnread
-          ? 'social-online-btn-blink border-2 border-[#FFB800]'
-          : 'border-[#00F0FF]/65 hover:border-[#00F0FF]'
+          ? 'social-online-btn-blink rounded bg-[#0b0d1e]/92 border-2 border-[#FFB800]'
+          : 'bg-transparent border-0 shadow-none text-[#EAF4FF] hover:opacity-90'
       } ${className}`}
       title={
         hasUnread

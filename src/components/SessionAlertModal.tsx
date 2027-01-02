@@ -109,11 +109,11 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
             <TacticalButton
               data-testid="btn-continue-session"
               variant="primary"
-              size="lg"
+              size="md"
               fullWidth
               onClick={handleContinue}
             >
-              <Play className="w-4 h-4 fill-current shrink-0" />
+              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
               <span>{t('Tiếp tục', 'Continue Session')}</span>
             </TacticalButton>
           )}
@@ -121,12 +121,12 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
           {!isIdleWarning && session.status === 'HEARTBEAT_REJECTED_UNCLASSIFIED' && (
             <TacticalButton
               variant="primary"
-              size="lg"
+              size="md"
               fullWidth
               onClick={onReauth}
               disabled={isProcessing}
             >
-              <RefreshCw className={`w-4 h-4 shrink-0 ${isProcessing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isProcessing ? 'animate-spin' : ''}`} />
               <span>{isProcessing ? t('Đang kiểm tra...', 'Verifying...') : t('Xác thực lại', 'Re-authenticate')}</span>
             </TacticalButton>
           )}
@@ -134,12 +134,12 @@ export const SessionAlertModal: React.FC<SessionAlertModalProps> = ({
           {!isIdleWarning && session.status === 'CONNECTION_LOST_UNVERIFIED' && (
             <TacticalButton
               variant="primary"
-              size="lg"
+              size="md"
               fullWidth
               onClick={onReauth}
               disabled={isProcessing}
             >
-              <RefreshCw className={`w-4 h-4 shrink-0 ${isProcessing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isProcessing ? 'animate-spin' : ''}`} />
               <span>{isProcessing ? t('Đang kết nối lại...', 'Reconnecting...') : t('Kết nối lại', 'Reconnect')}</span>
             </TacticalButton>
           )}

@@ -64,7 +64,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
             <div className="space-y-2.5">
               <TacticalButton
                 variant="primary"
-                size="lg"
+                size="md"
                 fullWidth
                 showChevron
                 onClick={onResume}

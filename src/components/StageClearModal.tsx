@@ -300,7 +300,7 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
             </div>
             <TacticalButton
               variant="primary"
-              size="lg"
+              size="md"
               fullWidth
               showChevron
               onClick={onNextStageOrReplay}
@@ -332,10 +332,11 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
                   {showNextBtn && (
                     <TacticalButton
                       variant={nextVariant}
-                      size="lg"
+                      size="md"
                       fullWidth
                       showChevron
                       onClick={onNextStageOrReplay}
+                      innerClassName="text-[9.5px] sm:text-[10.5px] tracking-wide"
                     >
                       {isFinalStage
                         ? t('CHƠI LẠI TỪ MÀN 1', 'PLAY AGAIN FROM STAGE 1')
@@ -350,6 +351,7 @@ export const StageClearModal: React.FC<StageClearModalProps> = ({
                       fullWidth
                       onClick={onReturnToLobby}
                       disabled={isReturningToLobby}
+                      innerClassName="text-[9.5px] sm:text-[10.5px] tracking-wide"
                     >
                       {isReturningToLobby
                         ? t('Đang về phòng Co-op...', 'Returning to Lobby...')

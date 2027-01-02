@@ -168,7 +168,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
           <div className="flex flex-col items-center gap-2 pb-2.5">
             <TacticalButton
               variant="primary"
-              size="lg"
+              size="md"
               fullWidth
               showChevron
               onClick={onRestart}
@@ -267,7 +267,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
               <TacticalButton
                 data-testid="gameover-restart-btn"
                 variant="primary"
-                size="lg"
+                size="md"
                 fullWidth
                 showChevron
                 onClick={
@@ -287,6 +287,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
                 fullWidth
                 onClick={onReturnToLobby}
                 disabled={isReturningToLobby}
+                innerClassName="text-[9.5px] sm:text-[10.5px] tracking-wide"
               >
                 {isReturningToLobby
                   ? t('Đang về phòng Co-op...', 'Returning to Lobby...')

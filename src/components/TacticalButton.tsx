@@ -28,33 +28,33 @@ const SIZE_CORE_CLASSES: Record<TacticalButtonSize, string> = {
 };
 
 const SIZE_LABEL_CLASSES: Record<TacticalButtonSize, string> = {
-  sm: 'text-[11px] sm:text-xs font-btn tracking-wide',
-  md: 'text-xs sm:text-sm font-btn tracking-wider',
-  lg: 'text-sm sm:text-base font-btn tracking-wider',
+  sm: 'text-[10px] sm:text-[10.5px] font-btn tracking-wide',
+  md: 'text-[11px] sm:text-xs font-btn tracking-wider',
+  lg: 'text-xs sm:text-[13px] font-btn tracking-wider',
 };
 
 const ACTION_FULL_MAX_W: Record<TacticalButtonSize, string> = {
-  sm: 'max-w-[168px]',
-  md: 'max-w-[228px]',
-  lg: 'max-w-[256px]',
+  sm: 'max-w-[144px]',
+  md: 'max-w-[196px]',
+  lg: 'max-w-[216px]',
 };
 
 const SELECT_FULL_MAX_W: Record<TacticalButtonSize, string> = {
-  sm: 'max-w-[180px]',
-  md: 'max-w-[248px]',
-  lg: 'max-w-[272px]',
+  sm: 'max-w-[148px]',
+  md: 'max-w-[186px]',
+  lg: 'max-w-[214px]',
 };
 
 const ACTION_INLINE_W: Record<TacticalButtonSize, string> = {
-  sm: 'w-[128px] max-w-full',
-  md: 'w-[196px] max-w-full',
-  lg: 'w-[240px] max-w-full',
+  sm: 'w-[112px] max-w-full',
+  md: 'w-[164px] max-w-full',
+  lg: 'w-[196px] max-w-full',
 };
 
 const SELECT_INLINE_W: Record<TacticalButtonSize, string> = {
-  sm: 'w-[140px] max-w-full',
-  md: 'w-[212px] max-w-full',
-  lg: 'w-[256px] max-w-full',
+  sm: 'w-[120px] max-w-full',
+  md: 'w-[176px] max-w-full',
+  lg: 'w-[208px] max-w-full',
 };
 
 const SELECT_ON_FILTER_BY_VARIANT: Record<Exclude<TacticalButtonVariant, 'primary' | 'secondary'>, string | undefined> = {
@@ -172,7 +172,7 @@ export const TacticalButton = React.forwardRef<HTMLButtonElement, TacticalButton
               className="pointer-events-none select-none absolute inset-0 z-0 w-full h-full object-contain"
             />
             <span
-              className={`relative z-10 w-full h-full px-[12%] flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap leading-none ${TEXT_COLOR_BY_VARIANT[variant]} ${SIZE_LABEL_CLASSES[size]} ${innerClassName}`}
+              className={`relative z-10 w-full h-full px-[10%] flex items-center justify-center gap-1.5 font-black uppercase whitespace-nowrap leading-none ${TEXT_COLOR_BY_VARIANT[variant]} ${SIZE_LABEL_CLASSES[size]} ${innerClassName}`}
             >
               {children}
               {showChevron && (

@@ -953,7 +953,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                   <ArmoredCardFrame
                     tone="cyan"
                     className="w-full mb-2.5 sm:mb-3.5"
-                    innerClassName="px-4 sm:px-6 py-3.5 sm:py-4 text-left"
+                    innerClassName="px-5 sm:px-6 py-4 sm:py-5 text-left"
                   >
                     <section
                       data-testid="campaign-stage-selector"
@@ -1069,7 +1069,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                     tone="amber"
                     active={difficulty === 'DEFAULT'}
                     className="h-full"
-                    innerClassName="px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col justify-between gap-3 h-full"
+                    innerClassName="px-5 sm:px-6 py-4 sm:py-5 flex flex-col justify-between gap-3 h-full"
                   >
                     <div>
                       <div className="flex items-center gap-1.5">
@@ -1113,7 +1113,7 @@ export const ModeSelectionScreen: React.FC<ModeSelectionScreenProps> = ({
                     tone="rose"
                     active={difficulty === 'EXTREME'}
                     className="h-full"
-                    innerClassName="px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col justify-between gap-3 h-full"
+                    innerClassName="px-5 sm:px-6 py-4 sm:py-5 flex flex-col justify-between gap-3 h-full"
                   >
                     <div>
                       <div className="flex items-center gap-1.5">

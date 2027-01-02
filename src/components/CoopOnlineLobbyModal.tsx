@@ -406,7 +406,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             <ArmoredCardFrame
               tone="cyan"
               className="w-full"
-              innerClassName="px-5 sm:px-6 py-4 flex flex-col justify-between space-y-3 h-full"
+              innerClassName="px-6 sm:px-7 py-5 flex flex-col justify-between space-y-3 h-full"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -433,14 +433,15 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               <TacticalButton
                 data-testid="coop-lobby-open-create-btn"
                 variant="cyan"
-                size="lg"
+                size="md"
                 fullWidth
+                className="max-w-[184px] mx-auto"
                 onClick={() => {
                   setErrorMsg(null);
                   setSubView('CREATE');
                 }}
               >
-                <PlusCircle className="w-4 h-4 shrink-0" />
+                <PlusCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{t('TẠO PHÒNG', 'CREATE ROOM')}</span>
               </TacticalButton>
             </ArmoredCardFrame>
@@ -449,7 +450,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             <ArmoredCardFrame
               tone="amber"
               className="w-full"
-              innerClassName="px-5 sm:px-6 py-4 flex flex-col justify-between space-y-3 h-full"
+              innerClassName="px-6 sm:px-7 py-5 flex flex-col justify-between space-y-3 h-full"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -470,15 +471,16 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
               <TacticalButton
                 data-testid="coop-lobby-open-join-btn"
                 variant="primary"
-                size="lg"
+                size="md"
                 fullWidth
                 showChevron
+                className="max-w-[184px] mx-auto"
                 onClick={() => {
                   setErrorMsg(null);
                   setSubView('JOIN');
                 }}
               >
-                <LogIn className="w-4 h-4 shrink-0" />
+                <LogIn className="w-3.5 h-3.5 shrink-0" />
                 <span>{t('THAM GIA PHÒNG', 'JOIN ROOM')}</span>
               </TacticalButton>
             </ArmoredCardFrame>
@@ -490,7 +492,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
           <ArmoredCardFrame
             tone={isVsOnlineMode ? 'rose' : 'cyan'}
             className="w-full"
-            innerClassName="px-5 sm:px-6 py-4"
+            innerClassName="px-6 sm:px-7 py-5"
           >
             <form
               onSubmit={handleConfirmCreateRoom}
@@ -738,15 +740,16 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 <TacticalButton
                   type="submit"
                   variant="cyan"
-                  size="lg"
+                  size="md"
                   showChevron
                   disabled={isBusy}
-                  className="w-full max-w-[268px]"
+                  className="w-full max-w-[216px]"
+                  innerClassName="text-[10px] sm:text-[10.5px] tracking-wide"
                 >
                   {isBusy ? (
-                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                   ) : (
-                    <PlusCircle className="w-4 h-4 shrink-0" />
+                    <PlusCircle className="w-3.5 h-3.5 shrink-0" />
                   )}
                   <span>{t('XÁC NHẬN TẠO PHÒNG', 'CONFIRM CREATE ROOM')}</span>
                 </TacticalButton>
@@ -761,7 +764,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
             <ArmoredCardFrame
               tone={isVsOnlineMode ? 'rose' : 'amber'}
               className="w-full"
-              innerClassName="px-5 sm:px-6 py-4"
+              innerClassName="px-6 sm:px-7 py-5"
             >
               <form
                 onSubmit={handleJoinRoomByCode}
@@ -822,15 +825,17 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
                 <TacticalButton
                   type="submit"
                   variant="cyan"
-                  size="lg"
+                  size="md"
                   fullWidth
                   showChevron
                   disabled={isBusy || !/^[0-9]{4}$/.test(joinCodeInput.trim())}
+                  className="max-w-[216px] mx-auto"
+                  innerClassName="text-[10px] sm:text-[10.5px] tracking-wide"
                 >
                   {isBusy ? (
-                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                   ) : (
-                    <LogIn className="w-4 h-4 shrink-0" />
+                    <LogIn className="w-3.5 h-3.5 shrink-0" />
                   )}
                   <span>{t('XÁC NHẬN VÀO PHÒNG', 'CONFIRM JOIN ROOM')}</span>
                 </TacticalButton>
@@ -903,7 +908,7 @@ export const CoopOnlineLobbyPanel: React.FC<CoopOnlineLobbyPanelProps> = ({
     <ArmoredCardFrame
       tone={room.roomMode && room.roomMode !== 'COOP_ONLINE' ? 'rose' : 'cyan'}
       className="w-full"
-      innerClassName="px-5 sm:px-6 py-4 space-y-2.5"
+      innerClassName="px-6 sm:px-7 py-5 space-y-2.5"
     >
       {/* Room Header & Code (no leading icon before PHÒNG CHỜ) */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[#3a4f63]/45">

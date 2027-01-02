@@ -209,7 +209,7 @@ export const DuplicateDisplayNameModal: React.FC<DuplicateDisplayNameModalProps>
               type="submit"
               data-testid="forced-display-name-submit"
               variant="primary"
-              size="lg"
+              size="md"
               fullWidth
               showChevron
               disabled={isSubmitting || normalizeDisplayName(newName).length < DISPLAY_NAME_MIN_LENGTH}

@@ -63,7 +63,7 @@ export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
   tone = 'cyan',
   active = false,
   className = '',
-  innerClassName = 'px-4 sm:px-5 py-3.5',
+  innerClassName = 'px-6 sm:px-7 py-5',
 }) => {
   const meta = TONE_META[tone];
   const [imgFailed, setImgFailed] = useState(false);
@@ -99,7 +99,7 @@ export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
         className="sr-only"
       />
 
-      {/* Base layer: matte slate card interior fill strictly beneath inner content */}
+      {/* Complete riveted steel armor frame + matte slate interior strictly beneath content */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 z-0"
@@ -113,22 +113,8 @@ export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
         }}
       />
 
-      {/* Inner content sits strictly between the dark slate fill (z-0) and top armor rails (z-20) */}
+      {/* Inner content sits cleanly above the slate interior and clear of the ~16px steel rails */}
       <div className={`relative z-10 h-full ${innerClassName}`}>{children}</div>
-
-      {/* Top layer: riveted steel armor border rails & corners ONLY (no fill) sitting above content */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 z-20"
-        style={{
-          borderStyle: 'solid',
-          borderWidth: 0,
-          borderImageSource: `url(${meta.asset})`,
-          borderImageSlice: '64 100 64 100',
-          borderImageWidth: '30px 46px 30px 46px',
-          borderImageRepeat: 'stretch',
-        }}
-      />
     </div>
   );
 };
