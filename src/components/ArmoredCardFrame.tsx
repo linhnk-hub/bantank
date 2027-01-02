@@ -84,7 +84,7 @@ export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
   return (
     <div
       data-card-frame-tone={tone}
-      className={`relative transition-[filter] duration-150 ${
+      className={`relative isolate transition-[filter] duration-150 ${
         active ? `${meta.activeDrop} brightness-[1.06]` : meta.idleDrop
       } ${className}`}
     >
@@ -99,7 +99,7 @@ export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
         className="sr-only"
       />
 
-      {/* Crisp 9-slice riveted WebP armor frame + matte slate fill (`240x168`, corners locked at 46x30px) */}
+      {/* Base layer: matte slate card interior fill strictly beneath inner content */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 z-0"
@@ -113,8 +113,22 @@ export const ArmoredCardFrame: React.FC<ArmoredCardFrameProps> = ({
         }}
       />
 
-      {/* Inner content sits cleanly inside the straight steel rails & corner rivets */}
+      {/* Inner content sits strictly between the dark slate fill (z-0) and top armor rails (z-20) */}
       <div className={`relative z-10 h-full ${innerClassName}`}>{children}</div>
+
+      {/* Top layer: riveted steel armor border rails & corners ONLY (no fill) sitting above content */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 z-20"
+        style={{
+          borderStyle: 'solid',
+          borderWidth: 0,
+          borderImageSource: `url(${meta.asset})`,
+          borderImageSlice: '64 100 64 100',
+          borderImageWidth: '30px 46px 30px 46px',
+          borderImageRepeat: 'stretch',
+        }}
+      />
     </div>
   );
 };

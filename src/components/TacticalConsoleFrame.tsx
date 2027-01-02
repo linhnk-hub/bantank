@@ -149,7 +149,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none fixed inset-0 z-30"
+            className="pointer-events-none select-none fixed inset-0 z-[45]"
             style={{
               borderStyle: 'solid',
               borderWidth: 0,
@@ -175,7 +175,7 @@ export const TacticalConsoleFrame: React.FC<TacticalConsoleFrameProps> = ({
                 [activeMobilePanelSrc]: true,
               }))
             }
-            className="pointer-events-none select-none fixed inset-0 z-30 w-full h-full object-fill"
+            className="pointer-events-none select-none fixed inset-0 z-[45] w-full h-full object-fill"
           />
         )
       )}

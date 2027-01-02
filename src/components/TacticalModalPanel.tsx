@@ -74,7 +74,7 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
     <div
       ref={containerRef}
       data-modal-panel-asset={panelAsset.id}
-      className={`relative flex flex-col min-h-0 overflow-hidden bg-transparent ${
+      className={`relative isolate flex flex-col min-h-0 overflow-hidden bg-transparent ${
         isImageFailed
           ? `border-2 rounded-lg shadow-2xl ${TONE_FALLBACK_BORDER[tone]}`
           : `rounded-sm ${TONE_SHADOW_CLASSES[tone]}`
@@ -136,7 +136,7 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-0 z-20"
+            className="pointer-events-none select-none absolute inset-0 z-40"
             style={{
               borderStyle: 'solid',
               borderWidth: 0,
@@ -162,7 +162,7 @@ export const TacticalModalPanel: React.FC<TacticalModalPanelProps> = ({
                 [panelAsset.src]: true,
               }))
             }
-            className="pointer-events-none select-none absolute inset-0 z-20 w-full h-full object-fill"
+            className="pointer-events-none select-none absolute inset-0 z-40 w-full h-full object-fill"
           />
         )
       )}

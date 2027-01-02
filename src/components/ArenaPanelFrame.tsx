@@ -38,7 +38,7 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
       data-testid="arena-panel-frame"
       data-panel-asset={dockedBottom ? 'v2-arena-top' : SQUARE_PANEL_ASSET.id}
       data-docked-bottom={dockedBottom ? 'true' : 'false'}
-      className={`relative box-border select-none overflow-hidden ${className}`}
+      className={`relative isolate box-border select-none overflow-hidden ${className}`}
       style={{
         paddingTop: hasPanelError ? `${bezelPx}px` : '5%',
         paddingRight: hasPanelError ? `${bezelPx}px` : '5%',
@@ -72,14 +72,14 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
           decoding="sync"
           draggable={false}
           onError={() => setHasPanelError(true)}
-          className="pointer-events-none select-none absolute inset-0 z-20 w-full h-full object-fill"
+          className="pointer-events-none select-none absolute inset-0 z-30 w-full h-full object-fill"
         />
       ) : (
         /* Vector Fallback Frame if image asset is unavailable */
         <svg
           viewBox="0 0 400 400"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 w-full h-full z-20"
+          className="pointer-events-none absolute inset-0 w-full h-full z-30"
           aria-hidden="true"
         >
           <rect
@@ -98,7 +98,7 @@ export const ArenaPanelFrame: React.FC<ArenaPanelFrameProps> = ({
 
       {/* Inner Dark-Slate Recessed Canvas Viewport (unobstructed square area, flush bottom when docked) */}
       <div
-        className="relative z-10 w-full aspect-square flex items-center justify-center overflow-hidden bg-[#141b23]"
+        className="relative z-0 w-full aspect-square flex items-center justify-center overflow-hidden bg-[#141b23]"
         style={{
           borderRadius: dockedBottom
             ? `${innerRadius}px ${innerRadius}px 0 0`
